@@ -3,6 +3,8 @@
 
 import { useRef, useState, useCallback, useEffect } from "react";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { tx } from "@/lib/tracks/tx";
+import type { TrackTranslations } from "@/lib/tracks/types";
 import { useFigureSpeed, SpeedControl, scaledMs } from "@/components/lesson/kit/Stepper";
 
 import {
@@ -14,8 +16,9 @@ import { Basis2dPlot } from "./Basis2dPlot";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 
 // ── Component ─────────────────────────────────────────────────────────────────
-export function InteractiveBasis2D() {
+export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
   const { theme } = useTheme();
+  const L = (key: string, en: string) => tx(t, `figBasis_${key}`, en);
 
   // `target` is the matrix being edited; `shown` is what is drawn, and trails
   // the target during a preset animation.
@@ -280,7 +283,7 @@ export function InteractiveBasis2D() {
   const entry = (key: keyof Mat, color: string) => (
     <input
       type="number" step={0.1} min={-LIMIT} max={LIMIT}
-      aria-label={`matrix ${key}`}
+      aria-label={`${L("matrix", "matrix")} ${key}`}
       value={draft?.key === key ? draft.text : fmt(target[key])}
       onChange={e => setEntry(key, e.target.value)}
       onFocus={() => setSelected(key === "a" || key === "c" ? "i" : "j")}
@@ -298,7 +301,8 @@ export function InteractiveBasis2D() {
     }`;
   const smallBtn = "h-6 min-w-6 px-1.5 rounded border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:border-[var(--primary)]/40 text-[10px] font-mono flex items-center justify-center transition-all";
 
-  const hint = PRESETS.find(p => p.id === presetId)?.hint;
+  const preset = PRESETS.find(p => p.id === presetId);
+  const hint = preset && L(`h_${preset.id}`, preset.hint);
 
   return (
     <FigureShell as="div">
@@ -306,10 +310,12 @@ export function InteractiveBasis2D() {
       {/* Header */}
       <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3">
         <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-          Matrix = Basis Vectors — Interactive
+          {L("title", "Matrix = Basis Vectors — Interactive")}
         </span>
         <span className="text-[9px] text-[var(--text-muted)] font-mono text-right">
-          drag î, ĵ or v · drag empty space to pan · scroll to zoom
+          {L("drag", "drag î, ĵ or v · drag empty space to pan")}
+          <span data-mouse-only>{L("scroll", " · scroll to zoom")}</span>
+          <span data-touch-only>{L("pinch", " · pinch to zoom")}</span>
         </span>
       </div>
 
@@ -322,7 +328,7 @@ export function InteractiveBasis2D() {
             viewBox={`0 0 ${SZ} ${SZ}`}
             tabIndex={0}
             role="application"
-            aria-label="Matrix as basis vectors"
+            aria-label={L("aria", "Matrix as basis vectors")}
             style={{ width: "min(400px, 88vw)", height: "auto", aspectRatio: "1", touchAction: "none", outline: "none" }}
             className={`select-none rounded ${panning ? "cursor-grabbing" : hover ? "cursor-grab" : "cursor-move"}`}
             onPointerDown={onPointerDown}
@@ -335,17 +341,21 @@ export function InteractiveBasis2D() {
             onKeyDown={onKeyDown}
           >
             <Basis2dPlot shown={shown} vec={vec} view={view} show={show}
-              hover={hover} selected={selected} theme={theme} />
+              hover={hover} selected={selected} theme={theme}
+              status={{
+                collapsed: L("collapsed", "det = 0 · the plane collapsed onto a line"),
+                nearFlat: L("nearFlat", "î and ĵ almost parallel · space nearly flattened"),
+              }} />
           </svg>
 
           {/* View controls */}
           <div className="flex items-center gap-1.5">
-            <button className={smallBtn} onClick={() => applyZoom(0.85, null)} aria-label="Zoom out">−</button>
+            <button className={smallBtn} onClick={() => applyZoom(0.85, null)} aria-label={L("zoomOut", "Zoom out")}>−</button>
             <span className="text-[10px] font-mono text-[var(--primary)] w-10 text-center">{view.zoom.toFixed(1)}×</span>
-            <button className={smallBtn} onClick={() => applyZoom(1.18, null)} aria-label="Zoom in">+</button>
-            <button className={smallBtn} onClick={fitView}>fit</button>
+            <button className={smallBtn} onClick={() => applyZoom(1.18, null)} aria-label={L("zoomIn", "Zoom in")}>+</button>
+            <button className={smallBtn} onClick={fitView}>{L("fit", "fit")}</button>
             <button className={smallBtn} onClick={() => { const v = { zoom: 1, pan: { x: 0, y: 0 } }; viewRef.current = v; setView(v); }}>
-              reset view
+              {L("resetView", "reset view")}
             </button>
           </div>
         </div>
@@ -355,16 +365,16 @@ export function InteractiveBasis2D() {
 
           {/* Presets */}
           <div>
-            <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">Preset</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">{L("preset", "Preset")}</p>
             <div className="flex flex-wrap gap-1.5">
               {PRESETS.map(p => (
                 <button key={p.id} onClick={() => pickPreset(p)} className={btn(presetId === p.id)}>
-                  {p.label}
+                  {L(`p_${p.id}`, p.label)}
                 </button>
               ))}
               <button onClick={() => animateTo(target, IDENTITY, 1200)} className={btn(false)}
-                title="Replay the transform starting from the identity">
-                ▶ replay
+                title={L("replayTitle", "Replay the transform starting from the identity")}>
+                ▶ {L("replay", "replay")}
               </button>
             </div>
             {presetId === "rotate" && (
@@ -377,13 +387,13 @@ export function InteractiveBasis2D() {
               </label>
             )}
             {hint && <p className="mt-2 text-[11px] text-[var(--text-muted)] leading-relaxed">{hint}</p>}
-            <div className="mt-2.5"><SpeedControl speed={speed} setSpeed={setSpeed} /></div>
+            <div className="mt-2.5"><SpeedControl speed={speed} setSpeed={setSpeed} label={L("speed", "speed")} /></div>
           </div>
 
           {/* Matrix */}
           <div>
             <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">
-              Matrix M — each column is a basis vector
+              {L("matrixHead", "Matrix M — each column is a basis vector")}
             </p>
             <div className="flex items-center gap-3">
               <div className="flex items-stretch">
@@ -442,18 +452,18 @@ export function InteractiveBasis2D() {
               {fmt(D)}
             </span>
             <span className="text-[var(--text-muted)]">
-              {collapsed ? " → collapsed, no inverse"
-                : D < 0 ? ` → areas ×${fmt(Math.abs(D))}, mirrored`
-                : ` → areas ×${fmt(D)}`}
+              {collapsed ? ` → ${L("noInverse", "collapsed, no inverse")}`
+                : D < 0 ? ` → ${L("areasMirrored", "areas ×{k}, mirrored").replace("{k}", fmt(Math.abs(D)))}`
+                : ` → ${L("areas", "areas ×{k}").replace("{k}", fmt(D))}`}
             </span>
           </div>
 
           {/* GLM */}
           <pre className="text-[9.5px] font-mono bg-[var(--code-bg)] border border-[var(--code-border)] rounded-lg p-3 text-[var(--code-text)] overflow-auto leading-relaxed whitespace-pre">
-{`// GLM is column-major: the constructor takes columns
+{`// ${L("glmCols", "GLM is column-major: the constructor takes columns")}
 glm::mat2 M(
-    ${fmt(target.a)}f, ${fmt(target.c)}f,   // column 0 → î
-    ${fmt(target.b)}f, ${fmt(target.d)}f    // column 1 → ĵ
+    ${fmt(target.a)}f, ${fmt(target.c)}f,   // ${L("col0", "column 0")} → î
+    ${fmt(target.b)}f, ${fmt(target.d)}f    // ${L("col1", "column 1")} → ĵ
 );
 glm::vec2 r = M * glm::vec2(${fmt(vec.x)}f, ${fmt(vec.y)}f);
 // r = (${fmt(Mv.x)}, ${fmt(Mv.y)})`}
@@ -462,18 +472,18 @@ glm::vec2 r = M * glm::vec2(${fmt(vec.x)}f, ${fmt(vec.y)}f);
           {/* Toggles + help */}
           <div className="space-y-2">
             <div className="flex gap-1.5 flex-wrap">
-              <button onClick={() => setShow(s => ({ ...s, v: !s.v }))} className={btn(show.v)}>vector v</button>
-              <button onClick={() => setShow(s => ({ ...s, shape: !s.shape }))} className={btn(show.shape)}>shape F</button>
-              <button onClick={() => setShow(s => ({ ...s, area: !s.area }))} className={btn(show.area)}>det area</button>
+              <button onClick={() => setShow(s => ({ ...s, v: !s.v }))} className={btn(show.v)}>{L("showV", "vector v")}</button>
+              <button onClick={() => setShow(s => ({ ...s, shape: !s.shape }))} className={btn(show.shape)}>{L("showF", "shape F")}</button>
+              <button onClick={() => setShow(s => ({ ...s, area: !s.area }))} className={btn(show.area)}>{L("showArea", "det area")}</button>
             </div>
             <p className="text-[9px] font-mono text-[var(--text-muted)] opacity-70 leading-relaxed">
-              drags snap to {SNAP} ·{" "}
+              {L("snap", "drags snap to {s}").replace("{s}", String(SNAP))} ·{" "}
               <span data-mouse-only>
-                <span className="text-[var(--primary)]">alt</span> free ·{" "}
-                <span className="text-[var(--primary)]">arrows</span> nudge selected ·{" "}
-                <span className="text-[var(--primary)]">shift</span> bigger step ·{" "}
+                <span className="text-[var(--primary)]">alt</span> {L("free", "free")} ·{" "}
+                <span className="text-[var(--primary)]">{L("arrows", "arrows")}</span> {L("nudge", "nudge selected")} ·{" "}
+                <span className="text-[var(--primary)]">shift</span> {L("bigger", "bigger step")} ·{" "}
               </span>
-              dashed arrows = where î and ĵ started
+              {L("dashed", "dashed arrows = where î and ĵ started")}
             </p>
           </div>
         </div>

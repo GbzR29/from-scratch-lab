@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn, C, Figure, Readout, Row, Slider, Sliders, T, useRaf, useRerender } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
 import { DEFAULT_TUNING, HALF_H, HALF_W, makeLevel, newPlayer, stepPlayer, type Input, type Player, type Tuning } from "./platformer";
+import { JUMP_LINK, tuningFromLink, tuningToLink } from "./platformerLink";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // A small level to play with the controller of platformer.ts, stepped at a
@@ -12,6 +14,8 @@ import { DEFAULT_TUNING, HALF_H, HALF_W, makeLevel, newPlayer, stepPlayer, type 
 // time (jump just after running off a ledge), jump buffering (a press shortly
 // before landing still counts), variable height (let go early for a small hop)
 // and the heavier fall. The trail colours each jump by how it was triggered.
+// "Share these settings" copies a link with the sliders and switches in it
+// (?jump=…, platformerLink.ts), which opens this figure tuned the same way.
 
 const LEVEL = makeLevel([
   "............................",
@@ -44,6 +48,7 @@ export function PlatformerFigure({ t }: { t?: TrackTranslations }) {
   const box = useRef<HTMLDivElement>(null);
   const rerender = useRerender();
   const set = <K extends keyof Tuning>(key: K, v: Tuning[K]) => setK(o => ({ ...o, [key]: v }));
+  useFromLink(JUMP_LINK, v => setK(tuningFromLink(v)));
 
   const rafRef = useRaf(true, dt => {
     acc.current += Math.min(dt, 0.05);
@@ -100,7 +105,10 @@ export function PlatformerFigure({ t }: { t?: TrackTranslations }) {
   return (
     <Figure
       title={tx(t, "figPlat_title", "Platformer controller: play it")}
-      head={<Btn onClick={() => { player.current = newPlayer(START.x, START.y); trail.current = []; counts.current = { normal: 0, coyote: 0, buffered: 0 }; }}>{tx(t, "figPlat_restart", "restart")}</Btn>}
+      head={<>
+        <ShareLinkBtn id={JUMP_LINK} value={() => tuningToLink(k)} t={t} />
+        <Btn onClick={() => { player.current = newPlayer(START.x, START.y); trail.current = []; counts.current = { normal: 0, coyote: 0, buffered: 0 }; }}>{tx(t, "figPlat_restart", "restart")}</Btn>
+      </>}
       controls={<>
         <Row>
           <Btn active={k.useCoyote} onClick={() => set("useCoyote", !k.useCoyote)}>{k.useCoyote ? "✓ " : ""}{tx(t, "figPlat_coyote", "coyote time")}</Btn>
@@ -125,7 +133,7 @@ export function PlatformerFigure({ t }: { t?: TrackTranslations }) {
       note={tx(t, "figPlat_note", "Click the level (or tab to it), then move with ←/→ or A/D and jump with Space, ↑ or W; on a phone use the buttons. The amber and green dots in the trail mark jumps that only happened thanks to an assist: amber jumped up to {coyote} ms after running off a ledge, green was pressed up to {buffer} ms before landing. Switch the assists off and run off the long ledges pressing jump a moment late: the same timing now drops you in the pit. Tap jump briefly for a small hop and hold it for a full jump.")
         .replace("{coyote}", String(Math.round(k.coyote * 1000))).replace("{buffer}", String(Math.round(k.buffer * 1000)))}
     >
-      <div ref={rafRef}>
+      <div ref={rafRef} data-share-for={JUMP_LINK}>
         <div ref={box} tabIndex={0} className="outline-none relative" onKeyDown={onKey(true)} onKeyUp={onKey(false)}
           onFocus={() => setActive(true)} onPointerDown={() => box.current?.focus()}>
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full block">

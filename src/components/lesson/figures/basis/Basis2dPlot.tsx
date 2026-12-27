@@ -35,7 +35,7 @@ function Arrow({ from, to, S, color, width = 2.6, dash, opacity = 1 }: {
   );
 }
 
-export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme }: {
+export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme, status }: {
   shown: Mat;
   vec: Pt;
   view: View;
@@ -43,6 +43,8 @@ export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme }: 
   hover: Handle | null;
   selected: Handle | null;
   theme: keyof typeof PALETTES;
+  /** The warning at the bottom, in the reader's language. */
+  status: { collapsed: string; nearFlat: string };
 }) {
   const P = PALETTES[theme];
   const S = toScreen(view);
@@ -66,8 +68,7 @@ export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme }: 
   const poly = (pts: Pt[]) => pts.map(p => { const s = S(p); return `${s.x},${s.y}`; }).join(" ");
   const unitSquare = [{ x: 0, y: 0 }, iH, { x: iH.x + jH.x, y: iH.y + jH.y }, jH];
 
-  const statusText = collapsed ? "det = 0 · the plane collapsed onto a line"
-    : nearFlat ? "î and ĵ almost parallel · space nearly flattened" : null;
+  const statusText = collapsed ? status.collapsed : nearFlat ? status.nearFlat : null;
 
   return (
     <>

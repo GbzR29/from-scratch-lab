@@ -179,6 +179,9 @@ const text: Record<string, string> = {
   figYP_note: "Aumente o pitch: y cresce, e o anel âmbar à direita encolhe — sobra menos comprimento para x e z. Em 89° o anel é quase um ponto: olhando reto para cima, o yaw quase não importa. Esse cos(pitch) compartilhado é o motivo de ele aparecer nas linhas de x e z, mas não na de y.",
 
   // Lab: the full-screen guided mode of a figure (kit/lab/Lab.tsx)
+  figShare_copy: "compartilhar estes ajustes",
+  figShare_copied: "link copiado",
+  figShare_title: "Copiar um link que abre esta figura com estes ajustes",
   figLab_open: "explorar",
   figLab_openTitle: "Abrir o laboratório guiado em tela cheia",
   figLab_name: "lab",

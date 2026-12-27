@@ -170,10 +170,10 @@ export function StepperControls({ s, labels }: { s: Stepper; labels?: string[] }
 }
 
 /** Speed buttons; any figure can show them, they all share one value. */
-export function SpeedControl({ speed, setSpeed }: { speed: number; setSpeed: (v: number) => void }) {
+export function SpeedControl({ speed, setSpeed, label = "speed" }: { speed: number; setSpeed: (v: number) => void; label?: string }) {
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
-      <span className="text-[10px] font-mono text-[var(--text-muted)] mr-1">speed</span>
+      <span className="text-[10px] font-mono text-[var(--text-muted)] mr-1">{label}</span>
       {SPEEDS.map(v => (
         <button
           key={v}

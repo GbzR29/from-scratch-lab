@@ -32,5 +32,6 @@ export const SIMULATOR_WIDGETS: Record<string, Widget[]> = {
   "neural-network": [named(() => import("@/components/lesson/figures/ai/MlpXorFigure"), "MlpXorFigure")],
   "platformer-jump": [named(() => import("@/components/lesson/figures/gamedev/PlatformerFigure"), "PlatformerFigure")],
   pendulum: [named(() => import("@/components/lesson/figures/physics/BigSwingFigure"), "BigSwingFigure")],
+  "matrix-basis": [named(() => import("@/components/lesson/figures/basis/InteractiveBasis2D"), "InteractiveBasis2D")],
   "black-hole": [named(() => import("@/components/lesson/figures/blackhole/BlackHoleLabFigure"), "BlackHoleLabFigure")],
 };

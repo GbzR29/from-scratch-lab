@@ -217,6 +217,30 @@ export const SIMULATORS: Simulator[] = [
     },
   },
   {
+    id: "matrix-basis",
+    track: "OpenGL", chapter: "linear-algebra", trackId: "opengl",
+    name: { en: "Matrix as basis vectors", pt: "Matriz como vetores de base" },
+    title: { en: "2D matrix transformation visualizer: basis vectors, determinant and GLM", pt: "Visualizador de transformações 2D com matrizes: vetores de base, determinante e GLM" },
+    summary: {
+      en: "Drag the two basis vectors î and ĵ and the whole plane follows: the grid, an F-shaped figure and a vector v, with the 2×2 matrix whose columns are î and ĵ written beside them. The determinant shows how areas grow, shrink, flip or collapse, and the same matrix is printed as GLM code.",
+      pt: "Arraste os dois vetores de base î e ĵ e o plano inteiro vai junto: a grade, uma figura em forma de F e um vetor v, com a matriz 2×2 cujas colunas são î e ĵ escrita ao lado. O determinante mostra como as áreas crescem, encolhem, viram do avesso ou somem, e a mesma matriz aparece como código GLM.",
+    },
+    tryThis: {
+      en: [
+        "Pick shear: î stays at (1, 0) and ĵ leans to (1, 1), so v = (2, 1) lands at 2·(1, 0) + 1·(1, 1) = (3, 1).",
+        "Pick scale: the determinant is 1.5 × 0.75 = 1.125, and the F's area grows by that factor.",
+        "Pick reflect: the determinant turns negative and the F is drawn mirrored.",
+        "Pick det = 0: ĵ = (2, 1) is exactly twice î = (1, 0.5), and the whole plane falls onto one line.",
+      ],
+      pt: [
+        "Escolha cisalhamento: î fica em (1, 0) e ĵ se inclina para (1, 1), então v = (2, 1) vai para 2·(1, 0) + 1·(1, 1) = (3, 1).",
+        "Escolha escala: o determinante é 1,5 × 0,75 = 1,125, e a área do F cresce por esse fator.",
+        "Escolha reflexão: o determinante fica negativo e o F aparece espelhado.",
+        "Escolha det = 0: ĵ = (2, 1) é exatamente o dobro de î = (1, 0,5), e o plano inteiro cai numa reta.",
+      ],
+    },
+  },
+  {
     id: "black-hole",
     track: "GLSL", chapter: "black-hole", trackId: "glsl",
     name: { en: "Black hole", pt: "Buraco negro" },

@@ -136,7 +136,7 @@ export function LinearAlgebraContent({ t }: { t: TrackTranslations }) {
           "The figure also shows det(M), the determinant. It is the area of the shaded square after the change (the square started as 1×1). det = 2 means every area doubled. A negative det means space was mirrored, and the F reads backwards. det = 0 means everything was flattened onto a line. That loses information, so no matrix can undo it. 3D works the same way, with volumes instead of areas.")}
       </p>
 
-      <InteractiveBasis2D />
+      <InteractiveBasis2D t={t} />
 
       {/* ── SCALE ───────────────────────────────────────────────────────── */}
       <H2>{tx(t, "oglMat_scaleTitle", "Scaling")}</H2>
