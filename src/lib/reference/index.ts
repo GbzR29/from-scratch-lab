@@ -15,6 +15,12 @@ export function getReference(trackPath: string): Reference | undefined {
   return ALL_REFERENCES[trackPath];
 }
 
+/** The tracks that have a reference: the pages to build (generateStaticParams). */
+export const referenceParams = () => Object.keys(ALL_REFERENCES).map((trackPath) => ({ trackPath }));
+
+export const functionParams = () =>
+  Object.entries(ALL_REFERENCES).flatMap(([trackPath, ref]) => ref.entries.map((e) => ({ trackPath, fn: e.name })));
+
 const indexCache = new WeakMap<Reference, Map<string, RefEntry>>();
 
 /** Name → entry lookup, built once per reference. */

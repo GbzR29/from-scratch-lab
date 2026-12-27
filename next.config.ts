@@ -29,6 +29,8 @@ const devOrigins = (process.env.DEV_ORIGINS ?? "")
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: devOrigins,
+  // app/global-not-found.tsx: the 404 of an app with two root layouts (EN and /pt)
+  experimental: { globalNotFound: true },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
@@ -42,6 +44,9 @@ const nextConfig: NextConfig = {
       { source: "/learn/:path*", destination: "/:path*", permanent: true },
       { source: "/pt/learn", destination: "/pt", permanent: true },
       { source: "/pt/learn/:path*", destination: "/pt/:path*", permanent: true },
+      // Older links: /<track>?chapter=<id>
+      { source: "/:track", has: [{ type: "query", key: "chapter", value: "(?<chapter>[\\w-]+)" }], destination: "/:track/:chapter", permanent: true },
+      { source: "/pt/:track", has: [{ type: "query", key: "chapter", value: "(?<chapter>[\\w-]+)" }], destination: "/pt/:track/:chapter", permanent: true },
     ];
   },
 };

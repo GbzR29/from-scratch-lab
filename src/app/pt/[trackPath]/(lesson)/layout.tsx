@@ -2,7 +2,7 @@
 // The Portuguese lesson URLs use the same reader as the English ones (see there).
 
 import type { ReactNode } from "react";
-import LessonView from "@/app/[trackPath]/(lesson)/LessonView";
+import LessonView from "@/app/(en)/[trackPath]/(lesson)/LessonView";
 import { requireTrack } from "@/lib/tracks/lessonRoutes";
 
 type Props = { children: ReactNode; params: Promise<{ trackPath: string }> };

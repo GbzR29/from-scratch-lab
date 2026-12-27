@@ -1,4 +1,4 @@
-// app/page.tsx
+// app/(en)/page.tsx
 // The home page: the track list (components/home/TracksHome). The /pt copy
 // reuses it; LanguageProvider reads the /pt prefix and renders it in PT.
 

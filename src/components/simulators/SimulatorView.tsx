@@ -12,6 +12,7 @@ import { Suspense, useMemo } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { LearnTopBar } from "@/components/lesson/LearnTopBar";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
+import { SupportNote } from "@/components/lesson/SupportNote";
 import { SIMULATOR_WIDGETS } from "@/components/simulators/widgets";
 import { trackName } from "@/lib/tracks/crumbs";
 import { getTrack } from "@/lib/tracks";
@@ -88,6 +89,8 @@ export default function SimulatorView({ id }: { id: string }) {
             </Link>
           </section>
         </div>
+
+        <div className="sim-support"><SupportNote text={c.support} link={c.supportLink} /></div>
 
         {others.length > 0 && (
           <nav className="sim-others" aria-label={c.others}>

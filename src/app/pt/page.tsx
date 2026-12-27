@@ -1,5 +1,5 @@
 // app/pt/page.tsx
-// /pt: the home page in Portuguese (see app/page.tsx).
+// /pt: the home page in Portuguese (see app/(en)/page.tsx).
 
 import type { Metadata } from "next";
 import TracksHome from "@/components/home/TracksHome";

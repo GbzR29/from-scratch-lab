@@ -297,7 +297,7 @@
   },
   "cpp/c-pointers": {
     "created": "2026-10-14",
-    "updated": "2026-10-20"
+    "updated": "2026-12-27"
   },
   "cpp/c-memory": {
     "created": "2026-10-14",
@@ -1089,7 +1089,7 @@
   },
   "opengl/linear-algebra": {
     "created": "2026-05-30",
-    "updated": "2026-10-14"
+    "updated": "2026-12-27"
   },
   "opengl/transformations": {
     "created": "2026-05-30",

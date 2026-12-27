@@ -8,10 +8,13 @@ import { JsonLd } from "@/components/JsonLd";
 import SimulatorsIndex from "@/components/simulators/SimulatorsIndex";
 import SimulatorView from "@/components/simulators/SimulatorView";
 import { decodeSegment, type UrlLang } from "@/lib/tracks/urls";
-import { getSimulator } from "./catalog";
+import { getSimulator, SIMULATORS } from "./catalog";
 import { simulatorJsonLd, simulatorMetadata, simulatorsJsonLd, simulatorsMetadata } from "./seo";
 
 export type SimulatorProps = { params: Promise<{ id: string }> };
+
+/** The pages to build (generateStaticParams). */
+export const simulatorParams = () => SIMULATORS.map(({ id }) => ({ id }));
 
 export const simulatorsPageMetadata = (lang: UrlLang): Metadata => simulatorsMetadata(lang);
 

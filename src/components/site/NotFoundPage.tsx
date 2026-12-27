@@ -1,4 +1,4 @@
-// app/not-found.tsx
+// ── 404 page (app/(en)/not-found, app/pt/not-found, app/global-not-found) ───
 // Any address that is not a track, a lesson or a reference page (the track
 // routes sit at the root, so a typo lands here). Same look as the home page.
 "use client";
@@ -13,7 +13,7 @@ import { homeHref } from "@/lib/tracks/urls";
 
 type Strings = Record<string, string | undefined>;
 
-export default function NotFound() {
+export default function NotFoundPage() {
   const { t } = useLanguage();
   const ui = t as unknown as Strings;
   const urlLang = useUrlLang();

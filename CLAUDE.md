@@ -10,6 +10,7 @@ Commands: `npm run dev`, `npm run build`, `npx tsc --noEmit -p .`, `npx eslint <
 `predev`/`prebuild` regenerate `src/lib/generated/assets.json` from `public/textures`
 and `src/lib/generated/chapter-dates.json` (lesson created/updated dates from git, shown in the lesson header;
 `npm run dates`; committed, since the deploy's shallow clone has no history).
+`npm run check:pt [-- <path word>]` lists the texts without PT.
 Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newest first).
 
 ## Where things live
@@ -18,16 +19,18 @@ Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newe
 src/components/home/hero/              the live figure beside the home title: HeroFigure picks one of a deck per visit (frame.tsx =
                                        shared card + useHeroClock; one file per figure; add a figure = one file + one entry in
                                        deck.ts, with the lesson that teaches it); home/FigureGallery.tsx shows six others (sheet 04)
-src/app/page.tsx, src/components/home/ home page = the track list (TracksHome.tsx: cards from the catalog + progress, HomeNav,
-                                       HomeFooter, Stars); styles in src/styles/home.css (--hm-* tokens, .home scope); app/not-found.tsx same look
+src/app/(en)/layout.tsx, src/app/pt/layout.tsx   the two root layouts (server HTML lang en / pt-BR); the document itself = components/site/RootShell.tsx;
+                                       404s: components/site/NotFoundPage (each tree's not-found.tsx + app/global-not-found.tsx for unmatched URLs)
+src/app/(en)/page.tsx, src/components/home/ home page = the track list (TracksHome.tsx: cards from the catalog + progress, HomeNav,
+                                       HomeFooter, Stars); styles in src/styles/home.css (--hm-* tokens, .home scope)
 src/components/nav/                    SiteMenu (phone ☰ sheet, styles in src/styles/sitemenu.css) + siteLinks (BRAND, links, languages)
                                        shared by HomeNav and LearnTopBar; links.ts = outside addresses (GitHub, Ko-fi, author's site)
 src/styles/learn.css                   lesson look: re-values the theme.css tokens while a .learn page is shown, syntax colours, figure numbering
 src/lib/tracks/progress.ts             reading progress + "last lesson" in localStorage (sidebar, home page "resume")
-src/app/[trackPath]/(lesson)/          LessonView.tsx = the ONE reader for every lesson of every track, mounted by layout.tsx
+src/app/(en)/[trackPath]/(lesson)/     LessonView.tsx = the ONE reader for every lesson of every track, mounted by layout.tsx
                                        (which 404s any first segment that is not a track); [chapterId]/page.tsx (/<track>/<id>)
                                        only gives metadata + JSON-LD (src/lib/tracks/lessonRoutes.tsx, seo.ts)
-src/app/[trackPath]/(overview)/        page.tsx = /<track>, the track page (components/track/TrackOverview + TrackMap, styles
+src/app/(en)/[trackPath]/(overview)/   page.tsx = /<track>, the track page (components/track/TrackOverview + TrackMap, styles
                                        src/styles/trackPage.css; redirects old ?chapter= links); outside (lesson), so no reader
 src/components/brand/                  Mark (the logo), TrackGlyph (one drawn icon per track id), ThemeIcon
 src/styles/lessonChrome.css, lessonBody.css   lesson top bar + sidebar, and the inside of lessons (plates, numbered sections, figure frames)
@@ -40,10 +43,10 @@ src/app/sitemap.ts, src/app/robots.ts  EN + PT pages (hreflang) and the API refe
 src/lib/og/                            link-preview images: card.tsx draws (fonts in src/assets/fonts), cards.tsx = text per page;
                                        each route's opengraph-image.tsx only picks a card (a new route with its own openGraph needs one)
 src/lib/simulators/                    /simulators + /simulators/<id> (EN + /pt): catalog.ts = THE list (id in the URL, text EN/PT,
-                                       lesson it comes from), text.ts (page words), seo.ts, routes.tsx (shared by app/simulators and
+                                       lesson it comes from), text.ts (page words), seo.ts, routes.tsx (shared by app/(en)/simulators and
                                        app/pt/simulators); the figures each page mounts: components/simulators/widgets.tsx (add a
                                        simulator = one catalog entry + one widgets entry); styles src/styles/simulators.css
-src/app/[trackPath]/reference/         function reference pages (/OpenGL/reference, English only) (src/lib/reference; one file per category in reference/opengl;
+src/app/(en)/[trackPath]/reference/    function reference pages (/OpenGL/reference, English only) (src/lib/reference; one file per category in reference/opengl;
                                        family pages glUniform* etc. = entries with `family`; `diagram: "<id>"` → components/reference/diagrams)
 src/lib/tracks/catalog.ts              THE list of tracks: id, route path, title, color, status, level/description keys
 src/lib/tracks/index.ts                registry: joins catalog entries with each track's chapter list (getTrack)

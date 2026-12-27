@@ -97,6 +97,8 @@
 .sim-lesson b { font-family: var(--font-spectral), Georgia, serif; font-weight: 500; font-size: 18px; line-height: 1.3; }
 .sim-lesson i { font-style: normal; }
 
+.sim .sim-support a { color: var(--primary); }
+
 .sim-others { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--ink-line); }
 .sim-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .sim .sim-others li a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--ink-line); background: var(--card); font-size: 14.5px; --glyph-bg: var(--card); }
