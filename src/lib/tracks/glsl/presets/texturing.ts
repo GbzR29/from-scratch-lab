@@ -2,9 +2,9 @@
 import type { PlaygroundPreset } from "@/components/lesson/glsl/ShaderPlayground";
 import { pickTexture } from "@/components/lesson/glsl/textures";
 
-const PAVER = pickTexture("mat:squarestackedpavertexture-grey:albedo", "checker");
-const PAVER_N = pickTexture("mat:squarestackedpavertexture-grey:normal", "mat:clayceramicglossy:normal", "noise");
-const PAVER_R = pickTexture("mat:squarestackedpavertexture-grey:roughness", "clouds");
+const PAVER = pickTexture("mat:concretepaving-grey:albedo", "checker");
+const PAVER_N = pickTexture("mat:concretepaving-grey:normal", "mat:clayceramicglossy:normal", "noise");
+const PAVER_R = pickTexture("mat:concretepaving-grey:roughness", "clouds");
 const GRID = pickTexture("proto:orange:8", "checker");
 // ── Texturing tricks ──────────────────────────────────────────────────────────
 export const TEXTURE_PRESETS: PlaygroundPreset[] = [

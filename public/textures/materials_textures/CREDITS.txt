@@ -1,0 +1,16 @@
+Material textures. All of them are CC0 1.0 (public domain):
+https://creativecommons.org/publicdomain/zero/1.0/
+Downloaded on 2026-12-27 at 1K, saved again as 1024 x 1024 JPEG. Normal maps are OpenGL style (green = up).
+
+Poly Haven (https://polyhaven.com/license)
+  BrickWall                          https://polyhaven.com/a/red_brick_03
+  ConcretePaversSquare               https://polyhaven.com/a/concrete_pavers_02
+  ConcretePaving_Grey                https://polyhaven.com/a/concrete_tiles_02
+
+ambientCG (https://docs.ambientcg.com/license/)
+  ClayCeramicGlossy                  https://ambientcg.com/a/Porcelain001
+  GrassPatchyGround                  https://ambientcg.com/a/Grass004
+  GroundSand                         https://ambientcg.com/a/Ground080
+  MetalSteelBrushed                  https://ambientcg.com/a/Metal009
+  SquareCeramicGlossyTile_Aqua Blue  https://ambientcg.com/a/Tiles020
+  wood_texture.jpg                   https://ambientcg.com/a/Wood049 (colour only, turned 90 degrees)

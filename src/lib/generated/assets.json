@@ -206,70 +206,69 @@
   "materials": {
     "brickwall": {
       "label": "BrickWall",
-      "albedo": "/textures/materials_textures/BrickWall/BaseColor/BrickWallReclaimed_BaseColor.jpg",
-      "normal": "/textures/materials_textures/BrickWall/Normal/BrickWallReclaimed_Normal.png",
-      "roughness": "/textures/materials_textures/BrickWall/Roughness/BrickWallReclaimed_Roughness.jpg",
-      "ao": "/textures/materials_textures/BrickWall/AmbientOcclusion/BrickWallReclaimed_AmbientOcclusion.jpg",
-      "metallic": "/textures/materials_textures/BrickWall/Metallic/BrickWallReclaimed_Metallic.jpg"
+      "albedo": "/textures/materials_textures/BrickWall/red_brick_03_BaseColor.jpg",
+      "normal": "/textures/materials_textures/BrickWall/red_brick_03_Normal.jpg",
+      "roughness": "/textures/materials_textures/BrickWall/red_brick_03_Roughness.jpg",
+      "ao": "/textures/materials_textures/BrickWall/red_brick_03_AmbientOcclusion.jpg",
+      "height": "/textures/materials_textures/BrickWall/red_brick_03_Displacement.jpg"
     },
     "clayceramicglossy": {
       "label": "ClayCeramicGlossy",
-      "albedo": "/textures/materials_textures/ClayCeramicGlossy/BaseColor/ClayCeramicGlossy_BaseColor.jpg",
-      "normal": "/textures/materials_textures/ClayCeramicGlossy/Normal/ClayCeramicGlossy_Normal.png",
-      "roughness": "/textures/materials_textures/ClayCeramicGlossy/Roughness/ClayCeramicGlossy_Roughness.jpg",
-      "ao": "/textures/materials_textures/ClayCeramicGlossy/AmbientOcclusion/ClayCeramicGlossy_AmbientOcclusion.jpg",
-      "metallic": "/textures/materials_textures/ClayCeramicGlossy/Metallic/ClayCeramicGlossy_Metallic.jpg"
+      "albedo": "/textures/materials_textures/ClayCeramicGlossy/Porcelain001_BaseColor.jpg",
+      "normal": "/textures/materials_textures/ClayCeramicGlossy/Porcelain001_Normal.jpg",
+      "roughness": "/textures/materials_textures/ClayCeramicGlossy/Porcelain001_Roughness.jpg",
+      "height": "/textures/materials_textures/ClayCeramicGlossy/Porcelain001_Displacement.jpg"
     },
     "concretepaverssquare": {
       "label": "ConcretePaversSquare",
-      "albedo": "/textures/materials_textures/ConcretePaversSquare/BaseColor/ConcretePaversSquare_BaseColor.jpg",
-      "normal": "/textures/materials_textures/ConcretePaversSquare/Normal/ConcretePaversSquare_Normal.png",
-      "roughness": "/textures/materials_textures/ConcretePaversSquare/Roughness/ConcretePaversSquare_Roughness.jpg",
-      "ao": "/textures/materials_textures/ConcretePaversSquare/AmbientOcclusion/ConcretePaversSquare_AmbientOcclusion.jpg",
-      "metallic": "/textures/materials_textures/ConcretePaversSquare/Metallic/ConcretePaversSquare_Metallic.jpg"
+      "albedo": "/textures/materials_textures/ConcretePaversSquare/concrete_pavers_02_BaseColor.jpg",
+      "normal": "/textures/materials_textures/ConcretePaversSquare/concrete_pavers_02_Normal.jpg",
+      "roughness": "/textures/materials_textures/ConcretePaversSquare/concrete_pavers_02_Roughness.jpg",
+      "ao": "/textures/materials_textures/ConcretePaversSquare/concrete_pavers_02_AmbientOcclusion.jpg",
+      "height": "/textures/materials_textures/ConcretePaversSquare/concrete_pavers_02_Displacement.jpg"
+    },
+    "concretepaving-grey": {
+      "label": "ConcretePaving_Grey",
+      "albedo": "/textures/materials_textures/ConcretePaving_Grey/concrete_tiles_02_BaseColor.jpg",
+      "normal": "/textures/materials_textures/ConcretePaving_Grey/concrete_tiles_02_Normal.jpg",
+      "roughness": "/textures/materials_textures/ConcretePaving_Grey/concrete_tiles_02_Roughness.jpg",
+      "ao": "/textures/materials_textures/ConcretePaving_Grey/concrete_tiles_02_AmbientOcclusion.jpg",
+      "height": "/textures/materials_textures/ConcretePaving_Grey/concrete_tiles_02_Displacement.jpg"
     },
     "grasspatchyground": {
       "label": "GrassPatchyGround",
-      "albedo": "/textures/materials_textures/GrassPatchyGround/BaseColor/GrassPatchyGround_BaseColor.jpg",
-      "normal": "/textures/materials_textures/GrassPatchyGround/Normal/GrassPatchyGround_Normal.png",
-      "roughness": "/textures/materials_textures/GrassPatchyGround/Roughness/GrassPatchyGround_Roughness.jpg",
-      "ao": "/textures/materials_textures/GrassPatchyGround/AmbientOcclusion/GrassPatchyGround_AmbientOcclusion.jpg",
-      "metallic": "/textures/materials_textures/GrassPatchyGround/Metallic/GrassPatchyGround_Metallic.jpg"
+      "albedo": "/textures/materials_textures/GrassPatchyGround/Grass004_BaseColor.jpg",
+      "normal": "/textures/materials_textures/GrassPatchyGround/Grass004_Normal.jpg",
+      "roughness": "/textures/materials_textures/GrassPatchyGround/Grass004_Roughness.jpg",
+      "ao": "/textures/materials_textures/GrassPatchyGround/Grass004_AmbientOcclusion.jpg",
+      "height": "/textures/materials_textures/GrassPatchyGround/Grass004_Displacement.jpg"
     },
     "groundsand": {
       "label": "GroundSand",
-      "albedo": "/textures/materials_textures/GroundSand/BaseColor/GroundSand_BaseColor.jpg",
-      "normal": "/textures/materials_textures/GroundSand/Normal/GroundSand_Normal.jpg",
-      "gloss": "/textures/materials_textures/GroundSand/GroundSand005_GLOSS_1K.jpg",
-      "ao": "/textures/materials_textures/GroundSand/AmbientOcclusion/GroundSand_AmbientOcclusion.jpg",
-      "height": "/textures/materials_textures/GroundSand/Displacement/GroundSand_Displacement.jpg"
+      "albedo": "/textures/materials_textures/GroundSand/Ground080_BaseColor.jpg",
+      "normal": "/textures/materials_textures/GroundSand/Ground080_Normal.jpg",
+      "roughness": "/textures/materials_textures/GroundSand/Ground080_Roughness.jpg",
+      "ao": "/textures/materials_textures/GroundSand/Ground080_AmbientOcclusion.jpg",
+      "height": "/textures/materials_textures/GroundSand/Ground080_Displacement.jpg"
     },
     "metalsteelbrushed": {
       "label": "MetalSteelBrushed",
-      "albedo": "/textures/materials_textures/MetalSteelBrushed/BaseColor/MetalSteelBrushed_BaseColor.jpg",
-      "normal": "/textures/materials_textures/MetalSteelBrushed/Normal/MetalSteelBrushed_Normal.png",
-      "roughness": "/textures/materials_textures/MetalSteelBrushed/Roughness/MetalSteelBrushed_Roughness.jpg",
-      "ao": "/textures/materials_textures/MetalSteelBrushed/AmbientOcclusion/MetalSteelBrushed_AmbientOcclusion.jpg",
-      "metallic": "/textures/materials_textures/MetalSteelBrushed/Metallic/MetalSteelBrushed_Metallic.jpg"
+      "albedo": "/textures/materials_textures/MetalSteelBrushed/Metal009_BaseColor.jpg",
+      "normal": "/textures/materials_textures/MetalSteelBrushed/Metal009_Normal.jpg",
+      "roughness": "/textures/materials_textures/MetalSteelBrushed/Metal009_Roughness.jpg",
+      "metallic": "/textures/materials_textures/MetalSteelBrushed/Metal009_Metallic.jpg",
+      "height": "/textures/materials_textures/MetalSteelBrushed/Metal009_Displacement.jpg"
     },
     "squareceramicglossytile-aqua-blue": {
       "label": "SquareCeramicGlossyTile_Aqua Blue",
-      "albedo": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/BaseColor/TilesSquarePoolMixed_BaseColor.jpg",
-      "normal": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/TilesSquarePoolMixed001_NRM_1K.jpg",
-      "gloss": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/TilesSquarePoolMixed001_GLOSS_1K.jpg",
-      "height": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/Displacement/TilesSquarePoolMixed_Displacement.jpg"
-    },
-    "squarestackedpavertexture-grey": {
-      "label": "SquareStackedPaverTexture_Grey",
-      "albedo": "/textures/materials_textures/SquareStackedPaverTexture_Grey/BaseColor/ConcretePaversSquare_BaseColor.jpg",
-      "normal": "/textures/materials_textures/SquareStackedPaverTexture_Grey/Normal/ConcretePaversSquare_Normal.png",
-      "roughness": "/textures/materials_textures/SquareStackedPaverTexture_Grey/Roughness/ConcretePaversSquare_Roughness.jpg",
-      "ao": "/textures/materials_textures/SquareStackedPaverTexture_Grey/AmbientOcclusion/ConcretePaversSquare_AmbientOcclusion.jpg",
-      "metallic": "/textures/materials_textures/SquareStackedPaverTexture_Grey/Metallic/ConcretePaversSquare_Metallic.jpg"
+      "albedo": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/Tiles020_BaseColor.jpg",
+      "normal": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/Tiles020_Normal.jpg",
+      "roughness": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/Tiles020_Roughness.jpg",
+      "height": "/textures/materials_textures/SquareCeramicGlossyTile_Aqua%20Blue/Tiles020_Displacement.jpg"
     },
     "wood-texture": {
       "label": "wood_texture",
-      "albedo": "/textures/materials_textures/wood_texture.png"
+      "albedo": "/textures/materials_textures/wood_texture.jpg"
     }
   }
 }
