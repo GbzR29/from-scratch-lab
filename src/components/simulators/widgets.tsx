@@ -19,8 +19,17 @@ const MemoryBox = lazy(() => import("@/components/lesson/figures/c/MemoryBoxFigu
   default: (({ t }) => <m.MemoryBoxFigure t={t} programs={["swapVal", "swapPtr"]} />) as Widget,
 })));
 
+const Cpu = lazy(() => import("@/components/lesson/figures/asm/CpuFigure").then((m) => ({
+  default: (({ t }) => <m.CpuFigure t={t} programs={["hello", "loop", "fact"]} />) as Widget,
+})));
+
 export const SIMULATOR_WIDGETS: Record<string, Widget[]> = {
   "c-pointers": [PointerExplorer, MemoryBox, PointerStep],
+  "assembly-cpu": [Cpu],
+  projectile: [named(() => import("@/components/lesson/figures/physics/ProjectileFigure"), "ProjectileFigure")],
+  "periodic-table": [named(() => import("@/components/lesson/figures/chemistry/PeriodicTrendsFigure"), "PeriodicTrendsFigure")],
+  perceptron: [named(() => import("@/components/lesson/figures/ai/PerceptronFigure"), "PerceptronFigure")],
+  "neural-network": [named(() => import("@/components/lesson/figures/ai/MlpXorFigure"), "MlpXorFigure")],
   "platformer-jump": [named(() => import("@/components/lesson/figures/gamedev/PlatformerFigure"), "PlatformerFigure")],
   pendulum: [named(() => import("@/components/lesson/figures/physics/BigSwingFigure"), "BigSwingFigure")],
   "black-hole": [named(() => import("@/components/lesson/figures/blackhole/BlackHoleLabFigure"), "BlackHoleLabFigure")],

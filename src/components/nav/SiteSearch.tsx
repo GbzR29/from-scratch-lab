@@ -15,7 +15,7 @@ import { Search } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
-import { chapterHref, trackHref, type UrlLang } from "@/lib/tracks/urls";
+import { chapterHref, simulatorHref, trackHref, type UrlLang } from "@/lib/tracks/urls";
 import { fold, search } from "@/lib/search/match";
 import type { SearchDoc } from "@/lib/search/types";
 
@@ -35,6 +35,7 @@ function loadIndex(): Promise<SearchDoc[]> {
 function hrefOf(doc: SearchDoc, lang: UrlLang): string {
   if (doc.k === "track") return trackHref(doc.p, lang);
   if (doc.k === "lesson") return chapterHref(doc.p, doc.id!, lang);
+  if (doc.k === "sim") return simulatorHref(doc.id!, lang);
   return `${trackHref(doc.p)}/reference/${encodeURIComponent(doc.id!)}`; // the reference is English-only
 }
 
@@ -131,7 +132,9 @@ export function SiteSearch({ className = "", wide = false }: { className?: strin
   };
 
   const kind = (doc: SearchDoc) =>
-    doc.k === "lesson" ? `${ui.searchLesson ?? "lesson"} ${doc.n}` : doc.k === "ref" ? ui.searchFunction ?? "function" : ui.searchTrack ?? "track";
+    doc.k === "lesson" ? `${ui.searchLesson ?? "lesson"} ${doc.n}`
+      : doc.k === "sim" ? ui.searchSim ?? "simulator"
+      : doc.k === "ref" ? ui.searchFunction ?? "function" : ui.searchTrack ?? "track";
 
   return (
     <>

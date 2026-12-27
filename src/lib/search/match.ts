@@ -3,7 +3,8 @@
 // ("funcao" finds "função"); every word typed must appear somewhere in the
 // entry, except filler and intent words ("como", "um", "criar", "how", "make"),
 // which only add to the score; hits in the title count most, then a track's
-// keywords, then the place, then the description.
+// keywords, then the place, then the description. On a tie a lesson comes
+// before the simulator made from it.
 
 import type { SearchDoc } from "./types";
 
@@ -56,7 +57,7 @@ function folded(doc: SearchDoc, li: 0 | 1): Folded {
   return pair[li];
 }
 
-const KIND_BONUS: Record<SearchDoc["k"], number> = { track: 30, lesson: 0, ref: -4 };
+const KIND_BONUS: Record<SearchDoc["k"], number> = { track: 30, lesson: 0, sim: -1, ref: -4 };
 
 export function search(index: SearchDoc[], query: string, lang: "en" | "pt", limit = 40): SearchHit[] {
   const q = fold(query.trim());

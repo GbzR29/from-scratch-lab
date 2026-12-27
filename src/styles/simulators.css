@@ -6,14 +6,14 @@
    bring their own frame (figure.css).
 ========================================================= */
 
-.sm { min-height: 100vh; background: var(--bg); color: var(--text-main); }
-.sm-in { max-width: 1080px; margin: 0 auto; padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 24px) 80px; }
-.sm a { color: inherit; }
+.sim { min-height: 100vh; background: var(--bg); color: var(--text-main); }
+.sim-in { max-width: 1080px; margin: 0 auto; padding: clamp(28px, 5vw, 48px) clamp(16px, 4vw, 24px) 80px; }
+.sim a { color: inherit; }
 
 /* ── Heading ────────────────────────────────────────────── */
 
-.sm-head { max-width: 760px; }
-.sm-head h1 {
+.sim-head { max-width: 760px; }
+.sim-head h1 {
   margin: 0;
   font-family: var(--font-archivo), "Arial Narrow", sans-serif;
   font-stretch: 72%;
@@ -23,7 +23,7 @@
   text-transform: uppercase;
 }
 /* A simulator's title is a sentence: set it like a lesson title, not a sheet name */
-.sm-head h1.sm-title {
+.sim-head h1.sim-title {
   font-family: var(--font-spectral), Georgia, serif;
   font-stretch: normal;
   font-weight: 500;
@@ -32,9 +32,9 @@
   text-transform: none;
   text-wrap: balance;
 }
-.sm-head p { margin: 16px 0 0; font-family: var(--font-spectral), Georgia, serif; font-size: 19px; line-height: 1.55; color: var(--text-muted); }
-.sm-count { display: block; margin-top: 14px; font-family: var(--font-plex-mono), monospace; font-size: 12px; color: var(--primary); }
-.sm .sm-kicker {
+.sim-head p { margin: 16px 0 0; font-family: var(--font-spectral), Georgia, serif; font-size: 19px; line-height: 1.55; color: var(--text-muted); }
+.sim-count { display: block; margin-top: 14px; font-family: var(--font-plex-mono), monospace; font-size: 12px; color: var(--primary); }
+.sim .sim-kicker {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -44,19 +44,19 @@
   color: var(--primary);
   --glyph-bg: var(--bg);
 }
-.sm .sm-kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
-.sm .sm-needs { font-family: var(--font-plex-mono), monospace; font-size: 12.5px; line-height: 1.5; }
+.sim .sim-kicker:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sim .sim-needs { font-family: var(--font-plex-mono), monospace; font-size: 12.5px; line-height: 1.5; }
 
 /* ── The list ───────────────────────────────────────────── */
 
-.sm-list { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--ink-line); }
-.sm-list li { border-bottom: 1px solid var(--ink-line); }
-.sm .sm-row { display: flex; align-items: center; gap: 20px; padding: 18px 6px; transition: background 0.15s; --glyph-bg: var(--bg); }
-.sm .sm-row:hover { background: var(--primary-low); --glyph-bg: transparent; }
-.sm-glyph { flex: none; width: 64px; height: 64px; display: grid; place-items: center; border: 1px dashed var(--draw); }
-.sm-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.sm-row-text small { font-family: var(--font-plex-mono), monospace; font-size: 11.5px; color: var(--text-muted); }
-.sm-row-text b {
+.sim-list { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--ink-line); }
+.sim-list li { border-bottom: 1px solid var(--ink-line); }
+.sim .sim-row { display: flex; align-items: center; gap: 20px; padding: 18px 6px; transition: background 0.15s; --glyph-bg: var(--bg); }
+.sim .sim-row:hover { background: var(--primary-low); --glyph-bg: transparent; }
+.sim-glyph { flex: none; width: 64px; height: 64px; display: grid; place-items: center; border: 1px dashed var(--draw); }
+.sim-row-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.sim-row-text small { font-family: var(--font-plex-mono), monospace; font-size: 11.5px; color: var(--text-muted); }
+.sim-row-text b {
   font-family: var(--font-archivo), "Arial Narrow", sans-serif;
   font-stretch: 85%;
   font-weight: 700;
@@ -64,19 +64,19 @@
   line-height: 1.1;
   text-transform: uppercase;
 }
-.sm-row-text span { font-size: 15px; line-height: 1.45; color: var(--text-muted); max-width: 70ch; }
-.sm-open { flex: none; font-family: var(--font-plex-mono), monospace; font-size: 12.5px; color: var(--primary); }
-@media (max-width: 599px) { .sm-glyph { display: none; } .sm-open { display: none; } }
+.sim-row-text span { font-size: 15px; line-height: 1.45; color: var(--text-muted); max-width: 70ch; }
+.sim-open { flex: none; font-family: var(--font-plex-mono), monospace; font-size: 12.5px; color: var(--primary); }
+@media (max-width: 599px) { .sim-glyph { display: none; } .sim-open { display: none; } }
 
 /* ── A simulator ────────────────────────────────────────── */
 
-.sm-stage { margin-top: 32px; display: grid; gap: 28px; }
-.sm-stage > * { margin-block: 0; }
-.sm-wait { min-height: 60vh; border: 1px dashed var(--border-strong); }
+.sim-stage { margin-top: 32px; display: grid; gap: 28px; }
+.sim-stage > * { margin-block: 0; }
+.sim-wait { min-height: 60vh; border: 1px dashed var(--border-strong); }
 
-.sm-after { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
-.sm-after h2,
-.sm-others h2 {
+.sim-after { margin-top: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }
+.sim-after h2,
+.sim-others h2 {
   margin: 0 0 12px;
   font-family: var(--font-archivo), "Arial Narrow", sans-serif;
   font-stretch: 75%;
@@ -85,20 +85,20 @@
   letter-spacing: 0.035em;
   text-transform: uppercase;
 }
-.sm-try { flex: 999 1 460px; min-width: 0; }
-.sm-try ol { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-family: var(--font-spectral), Georgia, serif; font-size: 17.5px; line-height: 1.55; }
-.sm-try li::marker { font-family: var(--font-plex-mono), monospace; font-size: 13px; color: var(--primary); }
+.sim-try { flex: 999 1 460px; min-width: 0; }
+.sim-try ol { margin: 0; padding-left: 1.4em; display: grid; gap: 10px; font-family: var(--font-spectral), Georgia, serif; font-size: 17.5px; line-height: 1.55; }
+.sim-try li::marker { font-family: var(--font-plex-mono), monospace; font-size: 13px; color: var(--primary); }
 
-.sm-lesson { flex: 1 1 300px; min-width: 0; }
-.sm .sm-lesson a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--text-main); color: var(--bg); --glyph-bg: var(--text-main); }
-.sm .sm-lesson a:hover { background: var(--primary); color: var(--text-inverse); --glyph-bg: var(--primary); }
-.sm-lesson a span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.sm-lesson small { font-family: var(--font-plex-mono), monospace; font-size: 11.5px; opacity: 0.75; }
-.sm-lesson b { font-family: var(--font-spectral), Georgia, serif; font-weight: 500; font-size: 18px; line-height: 1.3; }
-.sm-lesson i { font-style: normal; }
+.sim-lesson { flex: 1 1 300px; min-width: 0; }
+.sim .sim-lesson a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--text-main); color: var(--bg); --glyph-bg: var(--text-main); }
+.sim .sim-lesson a:hover { background: var(--primary); color: var(--text-inverse); --glyph-bg: var(--primary); }
+.sim-lesson a span { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sim-lesson small { font-family: var(--font-plex-mono), monospace; font-size: 11.5px; opacity: 0.75; }
+.sim-lesson b { font-family: var(--font-spectral), Georgia, serif; font-weight: 500; font-size: 18px; line-height: 1.3; }
+.sim-lesson i { font-style: normal; }
 
-.sm-others { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--ink-line); }
-.sm-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
-.sm .sm-others li a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--ink-line); background: var(--card); font-size: 14.5px; --glyph-bg: var(--card); }
-.sm .sm-others li a:hover { border-color: var(--primary); color: var(--primary); }
-.sm .sm-all { display: inline-block; margin-top: 14px; font-family: var(--font-plex-mono), monospace; font-size: 12.5px; color: var(--primary); }
+.sim-others { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--ink-line); }
+.sim-others ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.sim .sim-others li a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px; border: 1px solid var(--ink-line); background: var(--card); font-size: 14.5px; --glyph-bg: var(--card); }
+.sim .sim-others li a:hover { border-color: var(--primary); color: var(--primary); }
+.sim .sim-all { display: inline-block; margin-top: 14px; font-family: var(--font-plex-mono), monospace; font-size: 12.5px; color: var(--primary); }

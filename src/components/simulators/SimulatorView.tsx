@@ -17,7 +17,7 @@ import { trackName } from "@/lib/tracks/crumbs";
 import { getTrack } from "@/lib/tracks";
 import { getSimulator, SIMULATORS } from "@/lib/simulators/catalog";
 import { SIM_TEXT } from "@/lib/simulators/text";
-import { chapterHref, homeHref, simulatorHref, simulatorsHref } from "@/lib/tracks/urls";
+import { chapterHref, homeHref, simulatorHref, simulatorsHref, type UrlLang } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 import { useLessonText } from "@/lib/i18n/lessons";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -27,7 +27,10 @@ type Strings = Record<string, string | undefined>;
 export default function SimulatorView({ id }: { id: string }) {
   const { t, language } = useLanguage();
   const ui = t as unknown as Strings;
-  const lang = useUrlLang();
+  // Links stay in the URL's copy; the words follow the reading language, as in a lesson
+  // (a reader who chose PT sees PT on an English URL too; ES and ZH have no simulator text yet)
+  const urlLang = useUrlLang();
+  const lang: UrlLang = language === "pt" ? "pt" : "en";
   const c = SIM_TEXT[lang];
   const sim = getSimulator(id)!;
   const lessonText = useLessonText(sim.trackId, language);
@@ -35,45 +38,45 @@ export default function SimulatorView({ id }: { id: string }) {
 
   const chapter = getTrack(sim.track)?.chapters.find((ch) => ch.id === sim.chapter);
   const lessonTitle = lessonText?.titles[sim.chapter] ?? chapter?.title ?? sim.chapter;
-  const lessonHref = chapterHref(sim.track, sim.chapter, lang);
+  const lessonHref = chapterHref(sim.track, sim.chapter, urlLang);
   const track = trackName(ui, sim.track);
   const widgets = SIMULATOR_WIDGETS[sim.id] ?? [];
   const others = SIMULATORS.filter((s) => s.id !== sim.id);
 
   return (
-    <div className="learn sm">
+    <div className="learn sim">
       <LearnTopBar crumbs={[
-        { label: ui.learnCrumb ?? "tracks", href: homeHref(lang) },
-        { label: c.crumb, href: simulatorsHref(lang) },
+        { label: ui.learnCrumb ?? "tracks", href: homeHref(urlLang) },
+        { label: c.crumb, href: simulatorsHref(urlLang) },
         { label: sim.name[lang] },
       ]} />
 
-      <main className="sm-in">
-        <header className="sm-head">
-          <Link className="sm-kicker" href={lessonHref}>
+      <main className="sim-in">
+        <header className="sim-head">
+          <Link className="sim-kicker" href={lessonHref}>
             <TrackGlyph id={sim.trackId} size={22} />
             {track} · {c.from} “{lessonTitle}”
           </Link>
-          <h1 className="sm-title">{sim.title[lang]}</h1>
+          <h1 className="sim-title">{sim.title[lang]}</h1>
           <p>{sim.summary[lang]}</p>
-          {sim.needs === "webgl2" && <p className="sm-needs">{c.webgl2}</p>}
+          {sim.needs === "webgl2" && <p className="sim-needs">{c.webgl2}</p>}
         </header>
 
         {/* The figures wait for their text, as in a lesson, so they never flash English first */}
-        <div className="sm-stage">
+        <div className="sim-stage">
           {lessonText ? (
-            <Suspense fallback={<div className="sm-wait" aria-busy="true" />}>
+            <Suspense fallback={<div className="sim-wait" aria-busy="true" />}>
               {widgets.map((Widget, i) => <Widget key={i} t={widgetT} />)}
             </Suspense>
-          ) : <div className="sm-wait" aria-busy="true" />}
+          ) : <div className="sim-wait" aria-busy="true" />}
         </div>
 
-        <div className="sm-after">
-          <section className="sm-try">
+        <div className="sim-after">
+          <section className="sim-try">
             <h2>{c.tryThis}</h2>
             <ol>{sim.tryThis[lang].map((step, i) => <li key={i}>{step}</li>)}</ol>
           </section>
-          <section className="sm-lesson">
+          <section className="sim-lesson">
             <h2>{c.lesson}</h2>
             <Link href={lessonHref}>
               <TrackGlyph id={sim.trackId} size={34} />
@@ -87,16 +90,16 @@ export default function SimulatorView({ id }: { id: string }) {
         </div>
 
         {others.length > 0 && (
-          <nav className="sm-others" aria-label={c.others}>
+          <nav className="sim-others" aria-label={c.others}>
             <h2>{c.others}</h2>
             <ul>
               {others.map((s) => (
                 <li key={s.id}>
-                  <Link href={simulatorHref(s.id, lang)}><TrackGlyph id={s.trackId} size={22} />{s.name[lang]}</Link>
+                  <Link href={simulatorHref(s.id, urlLang)}><TrackGlyph id={s.trackId} size={22} />{s.name[lang]}</Link>
                 </li>
               ))}
             </ul>
-            <Link className="sm-all" href={simulatorsHref(lang)}>{c.all} →</Link>
+            <Link className="sim-all" href={simulatorsHref(urlLang)}>{c.all} →</Link>
           </nav>
         )}
       </main>

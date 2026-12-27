@@ -55,6 +55,30 @@ export const SIMULATORS: Simulator[] = [
     },
   },
   {
+    id: "assembly-cpu",
+    track: "Assembly", chapter: "first-program", trackId: "asm",
+    name: { en: "x86-64 CPU", pt: "CPU x86-64" },
+    title: { en: "x86-64 assembly simulator: run a program one instruction at a time", pt: "Simulador de assembly x86-64: rode um programa uma instrução por vez" },
+    summary: {
+      en: "Real x86-64 programs for Linux, with the address and machine-code bytes of every instruction, run on a CPU you can watch: rip, the registers in hex, the flags, the stack, the memory each step reads and writes, and the terminal. Remove a marked line and run again to see what the processor does with a broken program: a segmentation fault, an endless loop or a stack overflow.",
+      pt: "Programas x86-64 de verdade para Linux, com o endereço e os bytes de código de máquina de cada instrução, rodando numa CPU que você acompanha: o rip, os registradores em hexadecimal, as flags, a pilha, a memória que cada passo lê e escreve e o terminal. Remova uma linha marcada e rode de novo para ver o que o processador faz com um programa quebrado: falha de segmentação, laço sem fim ou estouro de pilha.",
+    },
+    tryThis: {
+      en: [
+        "Step through hello: rax = 1 picks the write system call, and the 17 bytes appear in the terminal at the first syscall.",
+        "In hello, press remove beside mov rax, 60 (it takes out the three exit lines) and play again: the CPU runs on into the zeros after the code and Linux stops it with exit status 139.",
+        "In the for loop, remove inc ecx: nothing changes what cmp compares, and the loop never ends.",
+        "In recursion, watch the stack grow two slots per call while computing 5! = 120, then remove the base case and let it overflow.",
+      ],
+      pt: [
+        "Avance passo a passo no hello: rax = 1 escolhe a chamada de sistema write, e os 17 bytes aparecem no terminal no primeiro syscall.",
+        "No hello, aperte remover ao lado de mov rax, 60 (isso tira as três linhas de saída) e rode de novo: a CPU segue para os zeros depois do código e o Linux encerra o programa com status 139.",
+        "No laço for, remova o inc ecx: nada muda o que o cmp compara, e o laço não acaba nunca.",
+        "Em recursão, veja a pilha crescer duas posições por chamada enquanto calcula 5! = 120; depois remova o caso base e deixe estourar.",
+      ],
+    },
+  },
+  {
     id: "platformer-jump",
     track: "GameDev", chapter: "platformer", trackId: "gamedev",
     name: { en: "Platformer jump", pt: "Pulo de plataforma" },
@@ -97,6 +121,98 @@ export const SIMULATORS: Simulator[] = [
         "Em 10° as duas massas andam juntas por muitas oscilações: a aproximação é boa.",
         "Em 90° o período verdadeiro já é cerca de 18 % maior.",
         "Em 175° a aproximação continua dizendo cerca de 2,0 s, enquanto o pêndulo real leva cerca de 5,8 s, quase três vezes mais.",
+      ],
+    },
+  },
+  {
+    id: "projectile",
+    track: "Physics", chapter: "kinematics-2d", trackId: "physics",
+    name: { en: "Projectile launcher", pt: "Lançador de projéteis" },
+    title: { en: "Projectile motion simulator: angle, speed, range and air drag", pt: "Simulador de lançamento oblíquo: ângulo, velocidade, alcance e resistência do ar" },
+    summary: {
+      en: "Fire a ball at any angle and speed, from the ground or from a height, on the Earth, the Moon or Mars. Two shadow balls copy only its height and only its horizontal position, which shows that a projectile is two independent one-dimensional motions; switch on air drag to see where the textbook parabola stops being true.",
+      pt: "Dispare uma bola com qualquer ângulo e velocidade, do chão ou de uma altura, na Terra, na Lua ou em Marte. Duas bolas sombra copiam só a altura e só a posição horizontal, o que mostra que um projétil são dois movimentos independentes em uma dimensão; ligue a resistência do ar para ver onde a parábola do livro deixa de valer.",
+    },
+    tryThis: {
+      en: [
+        "Fire at 45° and 20 m/s: the ball lands about 40.8 m away after 2.88 s.",
+        "Fire at 30° and then at 60°: both trails land at the same spot, about 35.3 m.",
+        "Switch to the Moon with the same shot: the range grows to about 247 m, six times as far.",
+        "Back on Earth, switch on air drag: the 45° shot falls to about 26 m, and the best angle drops to about 42°.",
+      ],
+      pt: [
+        "Dispare a 45° e 20 m/s: a bola cai a cerca de 40,8 m depois de 2,88 s.",
+        "Dispare a 30° e depois a 60°: os dois rastros caem no mesmo ponto, a cerca de 35,3 m.",
+        "Troque para a Lua com o mesmo disparo: o alcance vai para cerca de 247 m, seis vezes mais longe.",
+        "De volta à Terra, ligue a resistência do ar: o disparo a 45° cai para cerca de 26 m, e o melhor ângulo desce para cerca de 42°.",
+      ],
+    },
+  },
+  {
+    id: "periodic-table",
+    track: "Chemistry", chapter: "periodic-trends", trackId: "chemistry",
+    name: { en: "Periodic table trends", pt: "Tendências da tabela periódica" },
+    title: { en: "Interactive periodic table: radius, ionisation energy and electronegativity trends", pt: "Tabela periódica interativa: tendências de raio, energia de ionização e eletronegatividade" },
+    summary: {
+      en: "All 118 elements coloured by one property at a time: category, state at 25 °C, covalent radius, first ionisation energy, electronegativity, electron affinity, density and melting point, with a card for each element. Switch to the graph against the atomic number to see the saw-tooth that gives the table its name.",
+      pt: "Os 118 elementos coloridos por uma propriedade de cada vez: categoria, estado a 25 °C, raio covalente, primeira energia de ionização, eletronegatividade, afinidade eletrônica, densidade e ponto de fusão, com uma ficha para cada elemento. Troque para o gráfico contra o número atômico para ver o dente de serra que dá nome à tabela.",
+    },
+    tryThis: {
+      en: [
+        "Colour by category: metals fill the left and the middle, with a staircase of metalloids before the nonmetals.",
+        "Colour by electronegativity and find the top: fluorine, 3.98.",
+        "Switch to the graph of ionisation energy: it peaks at every noble gas and drops at the alkali metal that follows.",
+        "Press \"break it: order by mass\": Ar and K, Co and Ni, Te and I come out swapped.",
+      ],
+      pt: [
+        "Colora por categoria: os metais ocupam a esquerda e o meio, com uma escada de semimetais antes dos não metais.",
+        "Colora por eletronegatividade e ache o topo: o flúor, 3,98.",
+        "Troque para o gráfico da energia de ionização: ela tem um pico em cada gás nobre e cai no metal alcalino seguinte.",
+        "Aperte \"quebre: ordenar pela massa\": Ar e K, Co e Ni, Te e I saem trocados.",
+      ],
+    },
+  },
+  {
+    id: "perceptron",
+    track: "AI", chapter: "perceptron", trackId: "ai",
+    name: { en: "Perceptron", pt: "Perceptron" },
+    title: { en: "Perceptron simulator: watch the learning rule move the line", pt: "Simulador de perceptron: veja a regra de aprendizado mover a reta" },
+    summary: {
+      en: "A single neuron learns to tell which students passed from their hours of study and of sleep. Step through the perceptron rule one student at a time: every mistake turns and shifts the dividing line, and the counters show how many epochs and updates it takes, or that it never finishes when no line can separate the data.",
+      pt: "Um único neurônio aprende a dizer quais alunos passaram a partir das horas de estudo e de sono. Avance a regra do perceptron um aluno de cada vez: cada erro gira e desloca a reta divisória, e os contadores mostram quantas épocas e atualizações ela leva, ou que nunca termina quando nenhuma reta separa os dados.",
+    },
+    tryThis: {
+      en: [
+        "With 12 students and centred features, press one epoch twice: the rule stops after 3 updates.",
+        "Switch to raw hours and press 100 epochs until it stops: the same data now takes 804 epochs and 1807 updates.",
+        "Switch to all 14: no line separates them, so the rule never stops; the pocket keeps the best line, with 1 student wrong.",
+      ],
+      pt: [
+        "Com 12 alunos e dados centrados, aperte uma época duas vezes: a regra para depois de 3 atualizações.",
+        "Troque para horas cruas e aperte 100 épocas até parar: os mesmos dados agora levam 804 épocas e 1807 atualizações.",
+        "Troque para todos os 14: nenhuma reta separa os alunos, então a regra nunca para; o bolso guarda a melhor reta, com 1 aluno errado.",
+      ],
+    },
+  },
+  {
+    id: "neural-network",
+    track: "AI", chapter: "mlp", trackId: "ai",
+    name: { en: "Neural network: XOR", pt: "Rede neural: XOR" },
+    title: { en: "Neural network simulator: how a hidden layer solves XOR", pt: "Simulador de rede neural: como uma camada escondida resolve o XOR" },
+    summary: {
+      en: "A network with two hidden neurons computes XOR, the problem a single neuron cannot solve, and shows every value inside it. Beside the network, the input square shaded by the output, and the same square after the hidden layer has bent it, where one straight line is now enough.",
+      pt: "Uma rede com dois neurônios escondidos calcula o XOR, o problema que um neurônio sozinho não resolve, e mostra cada valor dentro dela. Ao lado da rede, o quadrado das entradas sombreado pela saída e o mesmo quadrado depois que a camada escondida o dobrou, onde uma única reta passa a bastar.",
+    },
+    tryThis: {
+      en: [
+        "Click each corner of the square and follow its values through the network.",
+        "Lower the steepness k: below about 2.2 the network starts getting XOR wrong.",
+        "Choose \"no activation (break it)\": the square is flattened onto one line, and no k gets all four corners right.",
+      ],
+      pt: [
+        "Clique em cada canto do quadrado e acompanhe os valores dele pela rede.",
+        "Diminua a inclinação k: abaixo de cerca de 2,2 a rede começa a errar o XOR.",
+        "Escolha \"sem ativação (quebre isso)\": o quadrado vira uma única reta, e nenhum k acerta os quatro cantos.",
       ],
     },
   },

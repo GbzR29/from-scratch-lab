@@ -1,5 +1,5 @@
 // src/lib/search/index.ts
-// The site search index: every track, every lesson and every reference entry,
+// The site search index: every track, lesson, simulator and reference entry,
 // with its title, where it sits and its one-line description, in English and
 // Portuguese. Built on the server and served once as /search-index.json
 // (src/app/search-index.json/route.ts); the search box (components/nav/
@@ -9,6 +9,8 @@ import { TRACK_CATALOG } from "@/lib/tracks/catalog";
 import { getTrack } from "@/lib/tracks";
 import { chapterTitle, lessonDescription, sectionName, trackBlurb, trackName } from "@/lib/tracks/seo";
 import { getReference, displayName } from "@/lib/reference";
+import { SIMULATORS } from "@/lib/simulators/catalog";
+import { SIM_TEXT } from "@/lib/simulators/text";
 import { TRACK_KEYWORDS } from "./keywords";
 import type { SearchDoc } from "./types";
 
@@ -55,6 +57,22 @@ export function buildSearchIndex(): SearchDoc[] {
         d: both(e.summary.en, e.summary.pt),
       });
     }
+  }
+
+  for (const sim of SIMULATORS) {
+    const info = TRACK_CATALOG.find((i) => i.id === sim.trackId);
+    if (!info) continue;
+    docs.push({
+      k: "sim",
+      p: sim.track,
+      g: sim.trackId,
+      id: sim.id,
+      t: [sim.name.en, sim.name.pt],
+      s: [`${SIM_TEXT.en.name} · ${trackName(info, "en")}`, `${SIM_TEXT.pt.name} · ${trackName(info, "pt")}`],
+      d: [sim.summary.en, sim.summary.pt],
+      // the page title carries "simulator" and the words people search with
+      w: [sim.title.en, sim.title.pt],
+    });
   }
   return docs;
 }
