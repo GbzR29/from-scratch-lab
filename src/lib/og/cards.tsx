@@ -7,6 +7,8 @@ import { chapterTitle, findChapter, sectionName, trackInfo, trackName } from "@/
 import { seoWording } from "@/lib/tracks/seoText";
 import { decodeSegment, type UrlLang } from "@/lib/tracks/urls";
 import { displayName, getReference, referenceIndex } from "@/lib/reference";
+import { getSimulator, SIMULATORS } from "@/lib/simulators/catalog";
+import { SIM_TEXT } from "@/lib/simulators/text";
 import { renderOgCard } from "./card";
 
 const COPY = {
@@ -105,5 +107,35 @@ export function referenceImage(params: { trackPath: string; fn?: string }) {
     detail: entry.summary.en.length > 96 ? `${entry.summary.en.slice(0, 93).trimEnd()}…` : entry.summary.en,
     footer: "free interactive course",
     glyph,
+  });
+}
+
+// ── Simulators ──────────────────────────────────────────────────────────────
+
+const SIM_COPY = {
+  en: { footer: "free interactive simulator", from: "from the lesson" },
+  pt: { footer: "simulador interativo e gratuito", from: "da aula" },
+};
+
+export function simulatorsImage(lang: UrlLang) {
+  return renderOgCard({
+    eyebrow: "From Scratch Lab",
+    title: SIM_TEXT[lang].name,
+    detail: SIMULATORS.map((s) => s.name[lang]).join(" · "),
+    footer: COPY[lang].footerMany,
+  });
+}
+
+export function simulatorImage(params: { id: string }, lang: UrlLang) {
+  const sim = getSimulator(decodeSegment(params.id));
+  if (!sim) return simulatorsImage(lang);
+  const info = trackInfo(sim.track);
+  const chapter = getTrack(sim.track)?.chapters.find((c) => c.id === sim.chapter);
+  return renderOgCard({
+    eyebrow: [SIM_TEXT[lang].name, info ? trackName(info, lang) : sim.track].join(" / "),
+    title: sim.title[lang],
+    detail: info && chapter ? `${SIM_COPY[lang].from} “${chapterTitle(info.id, chapter, lang)}”` : undefined,
+    footer: SIM_COPY[lang].footer,
+    glyph: sim.trackId,
   });
 }

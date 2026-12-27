@@ -18,8 +18,8 @@ import PathsSection from "@/components/home/PathsSection";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { getTrack } from "@/lib/tracks";
 import { TRACK_CATALOG } from "@/lib/tracks/catalog";
-import { readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
-import { chapterHref } from "@/lib/tracks/urls";
+import { readDone, readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
+import { chapterHref, simulatorsHref } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 
 type Strings = Record<string, string | undefined>;
@@ -43,9 +43,11 @@ export default function TracksHome() {
 
   // Progress lives in localStorage, so it is read after mount (the server has none)
   const [visited, setVisited] = useState<Record<string, number>>({});
+  const [done, setDone] = useState<Record<string, number>>({});
   const [last, setLast] = useState<LastLesson | null>(null);
   useEffect(() => {
     setVisited(Object.fromEntries(AVAILABLE.map((info) => [info.id, readVisited(info.id).size])));
+    setDone(Object.fromEntries(AVAILABLE.map((info) => [info.id, readDone(info.id).size])));
     const l = readLastLesson();
     setLast(l && getTrack(l.track) ? l : null);
   }, []);
@@ -93,27 +95,28 @@ export default function TracksHome() {
                 <h2>{ui.learnTracks ?? "Tracks"}</h2>
               </div>
             </div>
-            <TrackCatalog t={ui} visited={visited} lang={urlLang} />
+            <TrackCatalog t={ui} visited={visited} done={done} lang={urlLang} />
           </div>
         </section>
 
-        {/* ── Sheet 03: figures ── */}
-        <section id="figures" className="hm-sec">
+        {/* ── Sheet 03: paths, right after the catalog so a beginner finds them early ── */}
+        <section id="paths" className="hm-sec">
           <div className="hm-in">
-            <div className="hm-kicker hm-label">{sheet} 03 · {ui.homeGallery ?? "figures"}</div>
-            <h2>{ui.homeGalleryTitle ?? "Figures you can move"}</h2>
-            <p className="hm-sec-lead">{ui.homeGalleryLead}</p>
-            <FigureGallery heroIndex={hero.index} sheet={3} lang={urlLang} />
-          </div>
-        </section>
-
-        {/* ── Sheet 04: paths ── */}
-        <section id="paths" className="hm-sec alt">
-          <div className="hm-in">
-            <div className="hm-kicker hm-label">{sheet} 04 · {ui.homeAssembly ?? "assembly"}</div>
+            <div className="hm-kicker hm-label">{sheet} 03 · {ui.homeAssembly ?? "assembly"}</div>
             <h2>{ui.homePathsTitle ?? "Where to start"}</h2>
             <p className="hm-sec-lead">{ui.homePathsLead}</p>
             <PathsSection t={ui} lang={urlLang} />
+          </div>
+        </section>
+
+        {/* ── Sheet 04: figures ── */}
+        <section id="figures" className="hm-sec alt">
+          <div className="hm-in">
+            <div className="hm-kicker hm-label">{sheet} 04 · {ui.homeGallery ?? "figures"}</div>
+            <h2>{ui.homeGalleryTitle ?? "Figures you can move"}</h2>
+            <p className="hm-sec-lead">{ui.homeGalleryLead}</p>
+            <FigureGallery heroIndex={hero.index} sheet={4} lang={urlLang} />
+            <Link className="hm-gal-more" href={simulatorsHref(urlLang)}>{ui.homeGallerySims ?? "Simulators you can open on their own"} →</Link>
           </div>
         </section>
 

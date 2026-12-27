@@ -35,6 +35,17 @@ export function chapterHref(trackPath: string, chapterId: string, lang?: UrlLang
   return `${trackHref(trackPath, lang)}/${encodeURIComponent(chapterId)}`;
 }
 
+// ── Simulators (/simulators, /simulators/<id>) ─────────────────────────────
+// A fixed first segment: it is matched before the [trackPath] routes.
+
+export function simulatorsHref(lang?: UrlLang): string {
+  return `${prefix(lang)}/simulators`;
+}
+
+export function simulatorHref(id: string, lang?: UrlLang): string {
+  return `${simulatorsHref(lang)}/${encodeURIComponent(id)}`;
+}
+
 // ── Moving between the language copies ────────────────────────────────────
 
 /** The URL language of a pathname: "pt" under /pt, else "en". */

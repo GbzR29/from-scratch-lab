@@ -282,7 +282,7 @@ html.dark:has(.home) body { background-color: #1a1c29; }
 .hm-fig-formula { font-family: var(--hm-serif); font-size: 19px; }
 .hm-fig-formula b { color: var(--hm-accent-text); }
 
-/* ── Figure gallery (sheet 03, FigureGallery.tsx) ───────── */
+/* ── Figure gallery (sheet 04, FigureGallery.tsx) ───────── */
 
 .hm-gal {
   display: grid;
@@ -305,6 +305,21 @@ html.dark:has(.home) body { background-color: #1a1c29; }
   }
   .hm-gal-card { scroll-snap-align: start; }
 }
+/* Under the gallery: the way to the simulators page */
+.home .hm-gal-more {
+  display: inline-block;
+  margin-top: 26px;
+  font-family: var(--hm-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--hm-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.home .hm-gal-more:hover { color: var(--hm-ink); }
 .hm-gal-card {
   display: flex;
   flex-direction: column;

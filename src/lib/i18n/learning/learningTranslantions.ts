@@ -63,6 +63,9 @@ export const learningTranslations = {
     lessonPrevShort: "previous",
     lessonNextShort: "next",
     lessonTrackDone: "track complete",
+    lessonMarkDone: "Mark as complete",
+    lessonDone: "Lesson complete",
+    lessonMarkUndo: "mark as not done",
     lessonAllTracks: "All tracks",
     lessonSupport: "These lessons are free. If one helped you, a coffee helps keep them coming.",
     lessonSupportLink: "support on Ko-fi",
@@ -161,6 +164,8 @@ export const learningTranslations = {
       "Assembly x86-64 desde a base com NASM: registradores e memória, mov e modos de endereçamento, flags, saltos e a pilha, convenções de chamada, e depois ler a saída do compilador, ponto flutuante, SIMD e o pipeline da CPU — cada instrução executada passo a passo numa CPU interativa.",
     trackOpenglDesc:
       "Entenda o pipeline completo do OpenGL: vertex buffers, shaders, texturas, framebuffers e compute shaders — com código C++ prático.",
+    trackGlslDesc:
+      "Domine os tipos do GLSL, as funções embutidas, SDFs, ruído procedural e técnicas de shader — dos primeiros princípios até uma classe Shader pronta para produção.",
     trackVulkanDesc:
       "Vulkan 1.3 de uma janela vazia até uma cena 3D texturizada: instance e dispositivos, swapchain, pipelines, command buffers, sincronização, memória e descritores — a API explícita de GPU, cada objeto explicado.",
     trackSdlDesc:
@@ -212,6 +217,9 @@ export const learningTranslations = {
     lessonPrevShort: "anterior",
     lessonNextShort: "próxima",
     lessonTrackDone: "trilha concluída",
+    lessonMarkDone: "Marcar como concluída",
+    lessonDone: "Aula concluída",
+    lessonMarkUndo: "desmarcar",
     lessonAllTracks: "Todas as trilhas",
     lessonSupport: "As lições são gratuitas. Se alguma te ajudou, um café ajuda a manter novas chegando.",
     lessonSupportLink: "apoiar no Ko-fi",
@@ -308,6 +316,8 @@ export const learningTranslations = {
       "Domina C++ moderno desde la base: gestión de memoria, RAII, plantillas, move semantics y los patrones que impulsan motores de juegos de alto rendimiento.",
     trackOpenglDesc:
       "Comprende el pipeline completo de OpenGL: vertex buffers, shaders, texturas, framebuffers y compute shaders — con código C++ práctico.",
+    trackGlslDesc:
+      "Domina los tipos de GLSL, las funciones integradas, los SDF, el ruido procedural y las técnicas de shader — desde los primeros principios hasta una clase Shader lista para producción.",
     trackVulkanDesc:
       "Vulkan 1.3 desde una ventana vacía hasta una escena 3D texturizada: instancia y dispositivos, swapchain, pipelines, command buffers, sincronización, memoria y descriptores — la API explícita de GPU, cada objeto explicado.",
     trackSdlDesc:
@@ -344,6 +354,9 @@ export const learningTranslations = {
     lessonPrevShort: "anterior",
     lessonNextShort: "siguiente",
     lessonTrackDone: "curso completado",
+    lessonMarkDone: "Marcar como completada",
+    lessonDone: "Lección completada",
+    lessonMarkUndo: "desmarcar",
     lessonAllTracks: "Todos los cursos",
     learnEyebrow: "aprender · {lessons} lecciones en {tracks} cursos",
     learnHeroTitle: "Aprender desde cero",
@@ -413,6 +426,8 @@ export const learningTranslations = {
       "从零掌握现代C++：内存管理、RAII、模板、移动语义，以及驱动高性能游戏引擎的设计模式。",
     trackOpenglDesc:
       "深入理解完整的OpenGL管线：顶点缓冲、着色器、纹理、帧缓冲和计算着色器——通过实践C++代码。",
+    trackGlslDesc:
+      "掌握 GLSL 的类型、内置函数、SDF、程序化噪声与着色器技巧——从基本原理到可用于生产的 Shader 类。",
     trackVulkanDesc:
       "Vulkan 1.3：从空窗口到带纹理的 3D 场景——实例与设备、交换链、管线、命令缓冲区、同步、内存与描述符。显式 GPU API，每个对象都有讲解。",
     trackSdlDesc:
@@ -449,6 +464,9 @@ export const learningTranslations = {
     lessonPrevShort: "上一节",
     lessonNextShort: "下一节",
     lessonTrackDone: "课程完成",
+    lessonMarkDone: "标记为已完成",
+    lessonDone: "本课已完成",
+    lessonMarkUndo: "取消标记",
     lessonAllTracks: "全部课程",
     learnEyebrow: "学习 · {tracks} 门课程，共 {lessons} 节",
     learnHeroTitle: "从零开始学",

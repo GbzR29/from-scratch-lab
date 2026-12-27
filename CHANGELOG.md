@@ -10,6 +10,24 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ---
 
+## Dezembro de 2026
+
+### 2026-12-27
+
+- **Simuladores: página própria para as figuras das aulas (`/simulators`, `/pt/simulators`).** Pedido do usuário, a partir da sugestão de "Interactive Labs" da análise externa; o nome ficou Simuladores para não confundir com o botão Lab das figuras. Cada simulador tem endereço próprio (`/simulators/<id>`), título e descrição para busca, canonical e hreflang, JSON-LD (`LearningResource` do tipo `simulation`, ligado à aula), imagem de prévia e entrada no sitemap; a página mostra o que ele faz, as figuras da própria aula (com o texto no idioma do leitor, já no HTML do servidor), passos "Para experimentar" e o link para a aula. Primeiros quatro: ponteiros em C (três figuras: expressões & e *, troca por valor e por ponteiro, aritmética de ponteiros), pulo de plataforma, pêndulo em grandes amplitudes e buraco negro (avisa que precisa de WebGL2). Link "simuladores" no menu (quatro idiomas) e "Simuladores para abrir sozinhos" embaixo da galeria da home. Acrescentar um: uma entrada em `lib/simulators/catalog.ts` e uma em `components/simulators/widgets.tsx`.
+
+- **Correções a partir de uma análise externa do site.** Pedido do usuário: destrinchar a análise ponto a ponto, conferindo no código.
+  - **Progresso com três estados.** Abrir uma aula não conta mais como lida: ela fica "em andamento" (meia bolinha na barra lateral, borda escura no mapa da trilha, item novo na legenda). Fica concluída quando o leitor chega ao fim depois de rolar pelo menos uma tela (no modo foco, ao chegar ao último passo), ou pelo botão "Marcar como concluída" no fim da aula, que também desmarca (`LessonComplete.tsx`). Contagens, barras, "n de N lidas", o "continuar" da página da trilha e os pré-requisitos usam só as concluídas (`lesson:<trilha>:done` no localStorage). As aulas abertas antes desta versão aparecem como em andamento.
+  - **Ponteiros (fig. "p + i"):** para `int a[4]`, `a + 5` e `a + 6` agora dizem que só calcular o ponteiro já é comportamento indefinido, antes de qualquer leitura (só `a + 0` … `a + n` são válidos); a nota da figura e a tabela da aula (`a + 6` com `int a[5]`) também. EN e PT.
+  - **Pulo (fig. do controle de plataforma):** a nota acompanha os sliders de coyote time e jump buffer em vez de dizer sempre 100 ms e 120 ms.
+  - **Traduções:** descrição da trilha GLSL em PT, ES e ZH (faltava a chave e aparecia em inglês); no laboratório do buraco negro, abas de visualização, modos de curvatura, tocar/pausar e os oito sliders passam por `tx` e ganharam PT; rótulo do array no object pool e os dois ganhos do mixer de áudio do SDL3. Auditoria das chaves `tx` sem PT: fora a trilha de Algoritmos (já pendente), só sobram fórmulas e nomes de código.
+  - **Busca:** palavras de ligação e de intenção ("como", "um", "criar", "fazer", "how", "make"…) não precisam mais aparecer na entrada, só somam pontos; cada trilha tem palavras que um iniciante digitaria (`search/keywords.ts`). "como criar um jogo" e "como fazer um jogo" passam de nenhum resultado para SDL3 e Game Dev no topo; as buscas que já funcionavam mantêm os mesmos resultados.
+  - **Home: "Por onde começar" subiu.** Os caminhos de aprendizado vêm logo depois do catálogo (folha 03) e as figuras móveis passaram para a folha 04 (numeração "fig. 4.x"), com o fundo alternado acompanhando.
+
+### 2026-12-01
+
+- **Servidor de desenvolvimento pela rede.** O `next dev` bloqueia os recursos de desenvolvimento (HMR, chunks do cliente) para qualquer host que não seja localhost, e a página aberta pelo IP da rede ficava sem JavaScript (animações paradas). `next.config.ts` agora passa para `allowedDevOrigins` os hosts listados em `DEV_ORIGINS` no `.env.local` (separados por vírgula; fora do git porque podem ser IPs públicos).
+
 ## Novembro de 2026
 
 ### 2026-11-03

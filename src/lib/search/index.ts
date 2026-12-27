@@ -9,6 +9,7 @@ import { TRACK_CATALOG } from "@/lib/tracks/catalog";
 import { getTrack } from "@/lib/tracks";
 import { chapterTitle, lessonDescription, sectionName, trackBlurb, trackName } from "@/lib/tracks/seo";
 import { getReference, displayName } from "@/lib/reference";
+import { TRACK_KEYWORDS } from "./keywords";
 import type { SearchDoc } from "./types";
 
 /** Text in [English, Portuguese]; PT falls back to English. */
@@ -22,7 +23,7 @@ export function buildSearchIndex(): SearchDoc[] {
     if (!track) continue;
     const name = both(trackName(info, "en"), trackName(info, "pt"));
 
-    docs.push({ k: "track", p: info.path, g: info.id, t: name, d: both(trackBlurb(info, "en"), trackBlurb(info, "pt")) });
+    docs.push({ k: "track", p: info.path, g: info.id, t: name, d: both(trackBlurb(info, "en"), trackBlurb(info, "pt")), w: TRACK_KEYWORDS[info.id] });
 
     track.chapters.forEach((c, i) => {
       const sectionEn = sectionName(info.id, c.section, "en");

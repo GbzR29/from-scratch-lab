@@ -152,7 +152,7 @@ export function PoolFigure({ t }: { t?: TrackTranslations }) {
             <T key={i} x={50 + ((s.time - tm) * 60)} y={24 + (i % 5) * 9} size={7.5} color={C.red}>{"new"}</T>
           ))}
           {mode === "pool" ? <>
-            <T x={20} y={ROW_Y - 30} size={8.5}>{tx(t, "figPool_arr", `pool array (${n} slots) · arcs: free list from head`)}</T>
+            <T x={20} y={ROW_Y - 30} size={8.5}>{tx(t, "figPool_arr", "pool array ({n} slots) · arcs: free list from head").replace("{n}", String(n))}</T>
             {links.map(([a, b], k) => {
               const x1 = cellX(a) + cw / 2, x2 = cellX(b) + cw / 2, hgt = Math.min(22, 6 + Math.abs(x2 - x1) * 0.12);
               return <path key={k} d={`M${x1},${ROW_Y - 2} Q${(x1 + x2) / 2},${ROW_Y - 2 - hgt} ${x2},${ROW_Y - 2}`} fill="none" stroke={C.green} strokeWidth={1.1} opacity={0.7} />;

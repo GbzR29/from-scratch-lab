@@ -23,6 +23,7 @@ import { LessonSidebar } from "@/components/sidebar/LessonSidebar";
 import { DocsLayout } from "@/components/lesson/DocsLayout";
 import { OnThisPage, type TocHeading } from "@/components/lesson/OnThisPage";
 import { ChapterPager } from "@/components/lesson/ChapterPager";
+import { LessonComplete } from "@/components/lesson/LessonComplete";
 import { LessonLookContext } from "@/components/lesson/look";
 import { SupportNote } from "@/components/lesson/SupportNote";
 import { FigureMark } from "@/components/lesson/FigureMark";
@@ -95,7 +96,8 @@ export default function LessonView() {
     })),
     [track, lessonText],
   );
-  const { visited, markVisited } = useLessonProgress(track?.id ?? "");
+  const { visited, done, markVisited, setDone } = useLessonProgress(track?.id ?? "");
+  const finishOpen = useCallback((on: boolean) => { if (activeChapterId) setDone(activeChapterId, on); }, [activeChapterId, setDone]);
 
   // Reference functions mentioned in the open chapter (scanned once its content has loaded)
   const [chapterFns, setChapterFns] = useState<string[]>([]);
@@ -295,7 +297,7 @@ export default function LessonView() {
 
   return (
     <ReferenceProvider reference={reference}>
-    <PrereqProvider chapters={shownChapters} visited={visited} open={openPrereq} labels={prereqLabels}>
+    <PrereqProvider chapters={shownChapters} visited={done} open={openPrereq} labels={prereqLabels}>
     <LessonLookContext.Provider value={look}>
       <DocsLayout
         wide={clean}
@@ -311,6 +313,7 @@ export default function LessonView() {
             chapters={shownChapters}
             activeId={activeChapterId}
             visited={visited}
+            done={done}
             onSelect={setActiveChapterId}
             chapterHref={(id) => chapterHref(trackPath, id, urlLang)}
             t={t}
@@ -407,6 +410,21 @@ export default function LessonView() {
               nextChapter: ui.focusNextChapter ?? "next lesson",
               hintKeys: ui.focusHintKeys ?? "← → move between steps",
               hintSwipe: ui.focusHintSwipe ?? "swipe to move between steps",
+            }}
+          />
+        )}
+
+        {lastStep && activeChapterId && (
+          <LessonComplete
+            key={activeChapterId}
+            done={done.has(activeChapterId)}
+            onChange={finishOpen}
+            ready={!!lessonText}
+            stepped={focusSteps}
+            labels={{
+              mark: ui.lessonMarkDone ?? "Mark as complete",
+              done: ui.lessonDone ?? "Lesson complete",
+              undo: ui.lessonMarkUndo ?? "mark as not done",
             }}
           />
         )}

@@ -1,13 +1,15 @@
 // src/lib/tracks/progress.ts
 // Reading progress, kept in this browser only:
-//   lesson:<trackId>:progress   the chapters opened in a track (JSON array of ids)
+//   lesson:<trackId>:progress   the chapters opened in a track (JSON array of ids): "started"
+//   lesson:<trackId>:done       the chapters finished: read to the end, or marked by hand
 //   lesson:last                 the last chapter opened anywhere ({ track, chapter })
-// The home page reads both to show progress bars and "resume where you left off".
+// Counts and progress bars use the finished list; opening a lesson only starts it.
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
 
 const progressKey = (trackId: string) => `lesson:${trackId}:progress`;
+const doneKey = (trackId: string) => `lesson:${trackId}:done`;
 const LAST_KEY = "lesson:last";
 
 export interface LastLesson {
@@ -19,14 +21,28 @@ export interface LastLesson {
   number?: number;
 }
 
-export function readVisited(trackId: string): Set<string> {
+function readSet(key: string): Set<string> {
   if (typeof window === "undefined") return new Set();
   try {
-    const stored = localStorage.getItem(progressKey(trackId));
+    const stored = localStorage.getItem(key);
     return stored ? new Set<string>(JSON.parse(stored)) : new Set();
   } catch {
     return new Set();
   }
+}
+
+function writeSet(key: string, ids: Set<string>) {
+  try { localStorage.setItem(key, JSON.stringify([...ids])); } catch { /* storage blocked */ }
+}
+
+/** Chapters opened at least once (started, finished or not). */
+export function readVisited(trackId: string): Set<string> {
+  return readSet(progressKey(trackId));
+}
+
+/** Chapters finished. */
+export function readDone(trackId: string): Set<string> {
+  return readSet(doneKey(trackId));
 }
 
 export function readLastLesson(): LastLesson | null {
@@ -45,11 +61,13 @@ export function rememberLastLesson(last: LastLesson) {
 }
 
 export function useLessonProgress(trackId: string) {
-  // Empty on the first render, as on the server; the stored list arrives after mounting
+  // Empty on the first render, as on the server; the stored lists arrive after mounting
   const [visited, setVisited] = useState<Set<string>>(() => new Set());
+  const [done, setDoneSet] = useState<Set<string>>(() => new Set());
   useEffect(() => {
-    const stored = readVisited(trackId);
-    setVisited((prev) => (stored.size ? new Set([...stored, ...prev]) : prev));
+    const opened = readVisited(trackId), finished = readDone(trackId);
+    setVisited((prev) => (opened.size ? new Set([...opened, ...prev]) : prev));
+    setDoneSet((prev) => (finished.size ? new Set([...finished, ...prev]) : prev));
   }, [trackId]);
 
   const markVisited = useCallback(
@@ -58,12 +76,28 @@ export function useLessonProgress(trackId: string) {
         if (prev.has(chapterId)) return prev;
         const next = new Set([...readVisited(trackId), ...prev]);
         next.add(chapterId);
-        try { localStorage.setItem(progressKey(trackId), JSON.stringify([...next])); } catch { /* storage blocked */ }
+        writeSet(progressKey(trackId), next);
         return next;
       });
     },
     [trackId],
   );
 
-  return { visited, markVisited };
+  /** Finish a chapter (on = true) or take it back to "started". */
+  const setDone = useCallback(
+    (chapterId: string, on: boolean) => {
+      setDoneSet((prev) => {
+        if (prev.has(chapterId) === on) return prev;
+        // Re-read storage so another open tab's progress is not overwritten
+        const next = new Set([...readDone(trackId), ...prev]);
+        if (on) next.add(chapterId);
+        else next.delete(chapterId);
+        writeSet(doneKey(trackId), next);
+        return next;
+      });
+    },
+    [trackId],
+  );
+
+  return { visited, done, markVisited, setDone };
 }

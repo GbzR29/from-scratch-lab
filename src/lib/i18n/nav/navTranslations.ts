@@ -4,6 +4,7 @@
 export const navTranslations = {
   en: {
     navTracks:    "tracks",
+    navSimulators: "simulators",
     navReference: "OpenGL reference",
     navAuthor:    "author",
     navDark:      "☾ dark",
@@ -34,6 +35,7 @@ export const navTranslations = {
 
   pt: {
     navTracks:    "trilhas",
+    navSimulators: "simuladores",
     navReference: "referência OpenGL",
     navAuthor:    "autor",
     navDark:      "☾ escuro",
@@ -64,6 +66,7 @@ export const navTranslations = {
 
   es: {
     navTracks:    "cursos",
+    navSimulators: "simuladores",
     navReference: "referencia OpenGL",
     navAuthor:    "autor",
     navDark:      "☾ oscuro",
@@ -78,6 +81,7 @@ export const navTranslations = {
 
   zh: {
     navTracks:    "课程",
+    navSimulators: "模拟器",
     navReference: "OpenGL 参考",
     navAuthor:    "作者",
     navDark:      "☾ 深色",

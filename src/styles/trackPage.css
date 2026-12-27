@@ -85,6 +85,7 @@
 .tp-keys li { display: flex; align-items: center; gap: 6px; }
 .tp-keys i { width: 12px; height: 12px; box-sizing: border-box; }
 .tp-keys .read { background: var(--text-main); }
+.tp-keys .started { border: 1px solid var(--text-main); background: linear-gradient(90deg, var(--text-main) 50%, transparent 50%); }
 .tp-keys .last { background: var(--primary); }
 .tp-keys .ready { border: 1px solid var(--ink-line); }
 .tp-keys .planned { border: 1px dashed var(--border-strong); }
@@ -121,6 +122,8 @@
 .tp .tp-cell.read { background: var(--text-main); border-color: var(--text-main); color: var(--bg); }
 .tp .tp-cell.read :is(.tp-cell-no, .tp-cell-min) { color: inherit; opacity: 0.7; }
 .tp .tp-cell.read:hover { background: var(--primary); border-color: var(--primary); }
+/* opened but not finished: dark border and a half-filled stripe on the left */
+.tp .tp-cell.started { border-color: var(--text-main); box-shadow: inset 4px 0 0 var(--text-main); }
 /* --primary, not --brand-accent: its shade keeps the white title readable */
 .tp .tp-cell.last { background: var(--primary); border-color: var(--primary); color: var(--text-inverse); }
 .tp .tp-cell.last :is(.tp-cell-no, .tp-cell-min) { color: inherit; opacity: 0.75; }

@@ -133,8 +133,8 @@ export function AudioMixFigure({ t }: { t?: TrackTranslations }) {
       controls={
         <div className="space-y-3">
           <Sliders>
-            <Slider label="music gain" value={gm} min={0} max={2} step={0.05} onChange={setGm} fmt={v => v.toFixed(2)} />
-            <Slider label="sfx gain" value={gs} min={0} max={2} step={0.05} onChange={setGs} fmt={v => v.toFixed(2)} />
+            <Slider label={tx(t, "figSdlMix_gMusic", "music gain")} value={gm} min={0} max={2} step={0.05} onChange={setGm} fmt={v => v.toFixed(2)} />
+            <Slider label={tx(t, "figSdlMix_gSfx", "sfx gain")} value={gs} min={0} max={2} step={0.05} onChange={setGs} fmt={v => v.toFixed(2)} />
           </Sliders>
           <Row>
             <Readout color={C.teal}>music {dB(gm)}</Readout>

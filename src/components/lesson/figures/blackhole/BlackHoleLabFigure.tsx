@@ -20,7 +20,10 @@ import { redshift, shadowRadius, orbitSpeed, tangentialEll, type Bending } from 
 // pixel sees, the frequency shift g, and how many steps each ray took.
 
 const BENDINGS: readonly Bending[] = ["none", "newton", "einstein"];
-const VIEWS = ["final", "images", "shift g", "steps"] as const;
+const VIEWS = [["figBh_vFinal", "final"], ["figBh_vImages", "images"], ["figBh_vShift", "shift g"], ["figBh_vSteps", "steps"]] as const;
+const BENDING_LABEL: Record<Bending, readonly [string, string]> = {
+  none: ["figBh_bNone", "none"], newton: ["figBh_bNewton", "newton"], einstein: ["figBh_bEinstein", "einstein"],
+};
 
 type Params = {
   bending: number; dist: number; disk: boolean; rIn: number; rOut: number; temp: number; density: number;
@@ -105,7 +108,7 @@ export function BlackHoleLabFigure({ t }: { t?: TrackTranslations }) {
           {tx(t, "figBh_title", "Black Hole Lab")}
         </span>
         <div className="flex gap-1.5 flex-wrap">
-          {VIEWS.map((v, i) => <Btn key={v} active={p.view === i} onClick={() => set("view", i)}>{v}</Btn>)}
+          {VIEWS.map(([key, en], i) => <Btn key={key} active={p.view === i} onClick={() => set("view", i)}>{tx(t, key, en)}</Btn>)}
         </div>
       </div>
 
@@ -116,11 +119,11 @@ export function BlackHoleLabFigure({ t }: { t?: TrackTranslations }) {
 
       <div className="p-4 md:p-5 space-y-3">
         <Row>
-          <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</Btn>
+          <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figBh_pause", "pause")}` : `▶ ${tx(t, "figBh_play", "play")}`}</Btn>
           <Btn onClick={() => { setLook(START); setP(DEFAULT); }}>{tx(t, "figBh_reset", "reset")}</Btn>
           <span className="w-px h-5 bg-[var(--border)] mx-1" />
           <span className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{tx(t, "figBh_bending", "bending")}</span>
-          {BENDINGS.map((b, i) => <Btn key={b} active={p.bending === i} onClick={() => set("bending", i)}>{b}</Btn>)}
+          {BENDINGS.map((b, i) => <Btn key={b} active={p.bending === i} onClick={() => set("bending", i)}>{tx(t, ...BENDING_LABEL[b])}</Btn>)}
         </Row>
         <Row>
           <Btn active={p.disk} onClick={() => set("disk", !p.disk)}>{p.disk ? "✓ " : ""}{tx(t, "figBh_disk", "disk")}</Btn>
@@ -131,14 +134,14 @@ export function BlackHoleLabFigure({ t }: { t?: TrackTranslations }) {
           <Btn active={p.back === 1} onClick={() => set("back", 1)}>{tx(t, "figBh_grid", "sky grid")}</Btn>
         </Row>
         <Sliders>
-          <Slider label="distance D" value={p.dist} min={2.5} max={60} step={0.1} onChange={v => set("dist", v)} fmt={v => `${v.toFixed(1)} rₛ`} width="w-28" />
-          <Slider label="peak temperature" value={p.temp} min={2500} max={20000} step={100} onChange={v => set("temp", v)} fmt={v => `${Math.round(v)} K`} width="w-28" />
-          <Slider label="inner edge" value={p.rIn} min={1.6} max={6} step={0.05} onChange={v => set("rIn", Math.min(v, p.rOut - 1))} fmt={v => `${v.toFixed(2)} rₛ`} width="w-28" />
-          <Slider label="outer edge" value={p.rOut} min={5} max={30} step={0.5} onChange={v => set("rOut", Math.max(v, p.rIn + 1))} fmt={v => `${v.toFixed(1)} rₛ`} width="w-28" />
-          <Slider label="opacity" value={p.density} min={0} max={1} step={0.01} onChange={v => set("density", v)} width="w-28" />
-          <Slider label="time scale" value={p.spin} min={0} max={40} step={0.5} onChange={v => set("spin", v)} fmt={v => `${v.toFixed(1)}×`} width="w-28" />
-          <Slider label="exposure" value={p.exposure} min={-4} max={4} step={0.1} onChange={v => set("exposure", v)} fmt={v => `${v.toFixed(1)} EV`} width="w-28" />
-          <Slider label="step k" value={p.step} min={0.02} max={0.4} step={0.01} onChange={v => set("step", v)} width="w-28" />
+          <Slider label={tx(t, "figBh_sDist", "distance D")} value={p.dist} min={2.5} max={60} step={0.1} onChange={v => set("dist", v)} fmt={v => `${v.toFixed(1)} rₛ`} width="w-28" />
+          <Slider label={tx(t, "figBh_sTemp", "peak temperature")} value={p.temp} min={2500} max={20000} step={100} onChange={v => set("temp", v)} fmt={v => `${Math.round(v)} K`} width="w-28" />
+          <Slider label={tx(t, "figBh_sIn", "inner edge")} value={p.rIn} min={1.6} max={6} step={0.05} onChange={v => set("rIn", Math.min(v, p.rOut - 1))} fmt={v => `${v.toFixed(2)} rₛ`} width="w-28" />
+          <Slider label={tx(t, "figBh_sOut", "outer edge")} value={p.rOut} min={5} max={30} step={0.5} onChange={v => set("rOut", Math.max(v, p.rIn + 1))} fmt={v => `${v.toFixed(1)} rₛ`} width="w-28" />
+          <Slider label={tx(t, "figBh_sOpacity", "opacity")} value={p.density} min={0} max={1} step={0.01} onChange={v => set("density", v)} width="w-28" />
+          <Slider label={tx(t, "figBh_sTime", "time scale")} value={p.spin} min={0} max={40} step={0.5} onChange={v => set("spin", v)} fmt={v => `${v.toFixed(1)}×`} width="w-28" />
+          <Slider label={tx(t, "figBh_sExposure", "exposure")} value={p.exposure} min={-4} max={4} step={0.1} onChange={v => set("exposure", v)} fmt={v => `${v.toFixed(1)} EV`} width="w-28" />
+          <Slider label={tx(t, "figBh_sStep", "step k")} value={p.step} min={0.02} max={0.4} step={0.01} onChange={v => set("step", v)} width="w-28" />
         </Sliders>
         <Row>
           <Readout>{tx(t, "figBh_shadow", "shadow")} ≈ {shadow.toFixed(1)}°</Readout>

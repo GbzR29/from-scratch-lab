@@ -262,6 +262,8 @@ const text: Record<string, string> = {
   figSdlMix_stop: "parar música",
   figSdlMix_pickup: "som de coleta",
   figSdlMix_peak: "pico da soma",
+  figSdlMix_gMusic: "ganho da música",
+  figSdlMix_gSfx: "ganho dos efeitos",
   figSdlMix_clipped: "limitado",
   figSdlMix_over: "A soma passa de ±1. O SDL a limita, então os topos da onda são cortados retos (vermelho): um som áspero e crepitante enquanto os dois tocam. Abaixe um ganho até o pico ficar abaixo de 1.",
   figSdlMix_ok: "A soma fica dentro de ±1, então nada é limitado. Suba os dois ganhos, ou toque a música e aperte o som de coleta, para ouvir o que o clipping faz.",

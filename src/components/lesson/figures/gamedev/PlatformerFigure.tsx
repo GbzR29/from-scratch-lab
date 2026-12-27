@@ -122,7 +122,8 @@ export function PlatformerFigure({ t }: { t?: TrackTranslations }) {
           <Readout color={C.green}>{tx(t, "figPlat_bufferedN", "buffered jumps")}: {counts.current.buffered}</Readout>
         </Row>
       </>}
-      note={tx(t, "figPlat_note", "Click the level (or tab to it), then move with ←/→ or A/D and jump with Space, ↑ or W; on a phone use the buttons. The amber and green dots in the trail mark jumps that only happened thanks to an assist: amber jumped up to 100 ms after running off a ledge, green was pressed up to 120 ms before landing. Switch the assists off and run off the long ledges pressing jump a moment late: the same timing now drops you in the pit. Tap jump briefly for a small hop and hold it for a full jump.")}
+      note={tx(t, "figPlat_note", "Click the level (or tab to it), then move with ←/→ or A/D and jump with Space, ↑ or W; on a phone use the buttons. The amber and green dots in the trail mark jumps that only happened thanks to an assist: amber jumped up to {coyote} ms after running off a ledge, green was pressed up to {buffer} ms before landing. Switch the assists off and run off the long ledges pressing jump a moment late: the same timing now drops you in the pit. Tap jump briefly for a small hop and hold it for a full jump.")
+        .replace("{coyote}", String(Math.round(k.coyote * 1000))).replace("{buffer}", String(Math.round(k.buffer * 1000)))}
     >
       <div ref={rafRef}>
         <div ref={box} tabIndex={0} className="outline-none relative" onKeyDown={onKey(true)} onKeyUp={onKey(false)}

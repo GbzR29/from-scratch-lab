@@ -17,7 +17,7 @@ Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newe
 ```
 src/components/home/hero/              the live figure beside the home title: HeroFigure picks one of a deck per visit (frame.tsx =
                                        shared card + useHeroClock; one file per figure; add a figure = one file + one entry in
-                                       deck.ts, with the lesson that teaches it); home/FigureGallery.tsx shows six others (sheet 03)
+                                       deck.ts, with the lesson that teaches it); home/FigureGallery.tsx shows six others (sheet 04)
 src/app/page.tsx, src/components/home/ home page = the track list (TracksHome.tsx: cards from the catalog + progress, HomeNav,
                                        HomeFooter, Stars); styles in src/styles/home.css (--hm-* tokens, .home scope); app/not-found.tsx same look
 src/components/nav/                    SiteMenu (phone ☰ sheet, styles in src/styles/sitemenu.css) + siteLinks (BRAND, links, languages)
@@ -39,6 +39,10 @@ src/lib/tracks/seoText.ts              per-track search wording ("OpenGL Tutoria
 src/app/sitemap.ts, src/app/robots.ts  EN + PT pages (hreflang) and the API reference, for search engines
 src/lib/og/                            link-preview images: card.tsx draws (fonts in src/assets/fonts), cards.tsx = text per page;
                                        each route's opengraph-image.tsx only picks a card (a new route with its own openGraph needs one)
+src/lib/simulators/                    /simulators + /simulators/<id> (EN + /pt): catalog.ts = THE list (id in the URL, text EN/PT,
+                                       lesson it comes from), text.ts (page words), seo.ts, routes.tsx (shared by app/simulators and
+                                       app/pt/simulators); the figures each page mounts: components/simulators/widgets.tsx (add a
+                                       simulator = one catalog entry + one widgets entry); styles src/styles/simulators.css
 src/app/[trackPath]/reference/         function reference pages (/OpenGL/reference, English only) (src/lib/reference; one file per category in reference/opengl;
                                        family pages glUniform* etc. = entries with `family`; `diagram: "<id>"` → components/reference/diagrams)
 src/lib/tracks/catalog.ts              THE list of tracks: id, route path, title, color, status, level/description keys

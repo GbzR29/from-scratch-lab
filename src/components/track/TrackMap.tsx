@@ -31,9 +31,12 @@ export function mapSections(chapters: Chapter[]): MapSection[] {
   return out;
 }
 
-export default function TrackMap({ sections, visited, lastId, planned, href, t }: {
+export default function TrackMap({ sections, visited, done, lastId, planned, href, t }: {
   sections: MapSection[];
+  /** Opened at least once. */
   visited: Set<string>;
+  /** Finished: what the counts use. */
+  done: Set<string>;
   lastId: string | null;
   /** Lessons still being written (catalog plan minus what exists). */
   planned: number;
@@ -43,7 +46,7 @@ export default function TrackMap({ sections, visited, lastId, planned, href, t }
   return (
     <ol className="tp-map">
       {sections.map((s, si) => {
-        const read = s.entries.filter((e) => visited.has(e.chapter.id)).length;
+        const read = s.entries.filter((e) => done.has(e.chapter.id)).length;
         return (
           <li key={si} className="tp-row">
             <div className="tp-row-label">
@@ -52,7 +55,7 @@ export default function TrackMap({ sections, visited, lastId, planned, href, t }
             </div>
             <div className="tp-cells">
               {s.entries.map(({ chapter, index }) => {
-                const state = chapter.id === lastId ? "last" : visited.has(chapter.id) ? "read" : "ready";
+                const state = chapter.id === lastId ? "last" : done.has(chapter.id) ? "read" : visited.has(chapter.id) ? "started" : "ready";
                 return (
                   <Link key={chapter.id} href={href(chapter.id)} className={`tp-cell ${state}`}>
                     <span className="tp-cell-no">{String(index + 1).padStart(2, "0")}</span>

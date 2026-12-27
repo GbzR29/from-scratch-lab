@@ -28,7 +28,8 @@ function matchesLevel(info: TrackInfo, level: Level) {
 
 // ── One plate ────────────────────────────────────────────────────────────────
 
-function Plate({ info, code, t, visited, lang }: { info: TrackInfo; code: string; t: Strings; visited: number; lang: UrlLang }) {
+/** visited = lessons opened (shows "Continue"), done = lessons finished (the bar and the count). */
+function Plate({ info, code, t, visited, done, lang }: { info: TrackInfo; code: string; t: Strings; visited: number; done: number; lang: UrlLang }) {
   const track = getTrack(info.path);
   const level = t[info.levelKey] ?? info.levelFallback;
   const desc = t[info.descKey] ?? info.descFallback;
@@ -53,7 +54,7 @@ function Plate({ info, code, t, visited, lang }: { info: TrackInfo; code: string
 
   const lessons = track.chapters.length;
   const reference = getReference(info.path);
-  const pct = Math.round((visited / lessons) * 100);
+  const pct = Math.round((done / lessons) * 100);
 
   return (
     <article className="hm-plate">
@@ -66,11 +67,11 @@ function Plate({ info, code, t, visited, lang }: { info: TrackInfo; code: string
         </div>
       </div>
       <p>{desc}</p>
-      {visited > 0 && <div className="hm-prog" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>}
+      {done > 0 && <div className="hm-prog" aria-hidden="true"><i style={{ width: `${pct}%` }} /></div>}
       <div className="hm-plate-foot">
         {visited > 0 ? t.learnContinue ?? "Continue →" : t.learnStart ?? "Start →"}
         {visited > 0 ? (
-          <span>{fill(t.homeOfN ?? "{n} of {total}", { n: visited, total: lessons })}</span>
+          <span>{fill(t.homeOfN ?? "{n} of {total}", { n: done, total: lessons })}</span>
         ) : reference ? (
           <Link className="hm-ref" href={referenceHref(reference)}>{t.learnReference ?? "reference"}</Link>
         ) : null}
@@ -81,7 +82,7 @@ function Plate({ info, code, t, visited, lang }: { info: TrackInfo; code: string
 
 // ── Catalog ──────────────────────────────────────────────────────────────────
 
-export default function TrackCatalog({ t, visited, lang }: { t: Strings; visited: Record<string, number>; lang: UrlLang }) {
+export default function TrackCatalog({ t, visited, done, lang }: { t: Strings; visited: Record<string, number>; done: Record<string, number>; lang: UrlLang }) {
   const [area, setArea] = useState<TrackArea | "all">("all");
   const [level, setLevel] = useState<Level>("all");
   const levels: [Level, string][] = [
@@ -126,7 +127,7 @@ export default function TrackCatalog({ t, visited, lang }: { t: Strings; visited
           </div>
           <div className="hm-plates">
             {g.tracks.map(({ info, code }) => (
-              <Plate key={info.id} info={info} code={code} t={t} visited={visited[info.id] ?? 0} lang={lang} />
+              <Plate key={info.id} info={info} code={code} t={t} visited={visited[info.id] ?? 0} done={done[info.id] ?? 0} lang={lang} />
             ))}
           </div>
         </div>

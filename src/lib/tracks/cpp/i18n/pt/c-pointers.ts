@@ -35,7 +35,7 @@ const text: Record<string, string> = {
   cPtr_a3: "p passa a apontar para o próximo elemento",
   cPtr_a4: "para dois ponteiros no mesmo array: quantos elementos os separam",
   cPtr_a5: "compara posições no mesmo array; usado como condição de laço",
-  cPtr_a6: "uma posição depois do fim: permitido como marcador de parada, mas nunca pode ser lido",
+  cPtr_a6: "uma posição depois do fim: permitido como marcador de parada, mas nunca pode ser lido. a + 6 ou além já é comportamento indefinido no momento em que é calculado",
 
   cPtr_passTitle: "Passando um array para uma função",
   cPtr_passBody: "Um array não pode ser passado por valor. Quando você escreve sum(a), a função recebe só o endereço de a[0], então não tem como saber quantos elementos vêm depois. Sempre passe o tamanho como segundo parâmetro. Dentro da função, sizeof do parâmetro dá o tamanho de um ponteiro (8), não do array: um erro clássico.",

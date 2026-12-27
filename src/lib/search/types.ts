@@ -19,4 +19,6 @@ export interface SearchDoc {
   s?: [string, string];
   /** One-line description [en, pt]. */
   d?: [string, string];
+  /** Extra words a beginner might type (tracks only, search/keywords.ts) [en, pt]. */
+  w?: [string, string];
 }

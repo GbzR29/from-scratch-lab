@@ -11,8 +11,8 @@ import { Figure, Choice, Readout, Row, Slider, C, T } from "@/components/lesson/
 // double[2], filled with sample values and encoded little-endian, as on x86
 // and ARM). The slider sets i: p + i lands sizeof(T) × i bytes after a, and
 // the bytes of a[i] = *(a + i) light up. i = n is "one past the end": a
-// valid address to compare with, never to read. Beyond that is out of
-// bounds (the break-it end of the slider): undefined behaviour.
+// valid address to compare with, never to read. Beyond that (the break-it
+// end of the slider) even computing a + i is undefined behaviour, before any read.
 
 const W = 560, H = 190, BASE = 0x2000, NB = 16;
 type Ty = "char" | "short" | "int" | "double";
@@ -59,10 +59,10 @@ export function PointerStepFigure({ t }: { t?: TrackTranslations }) {
           <Readout color={col}>{inside
             ? `a[${ii}] = *(a + ${ii}) = ${shown(DATA[ty][ii])}`
             : edge ? tx(t, "figCPtrS_edge", "one past the end: fine to compare (p != a + n), never to read")
-              : tx(t, "figCPtrS_out", "out of bounds: reading here is undefined behaviour (garbage, a crash, or silent damage)")}</Readout>
+              : tx(t, "figCPtrS_out", "out of bounds: just computing a + {i} is already undefined behaviour, before any read. Only a + 0 … a + {n} are valid pointers").replace("{i}", String(ii)).replace("{n}", String(n))}</Readout>
         </Row>
       </>}
-      note={tx(t, "figCPtrS_note", "The same 16 bytes, seen through four types. Pick int: a + 1 is 4 bytes after a, because one int takes 4 bytes. Pick double: a + 1 is 8 bytes on, and the array has only two elements. Pick char: one byte per step. You never multiply by the size yourself; the type of the pointer tells the compiler how far one step is, and that is why a[i] and *(a + i) are the same thing. Notice too that numbers are stored lowest byte first (little-endian): the int 3 is the bytes 03 00 00 00. Slide i to n: that address, one past the end, is legal to form and to compare against, which is how loops stop. Slide further and you are reading memory that belongs to something else. C does not check: it is your job to stay inside.")}>
+      note={tx(t, "figCPtrS_note", "The same 16 bytes, seen through four types. Pick int: a + 1 is 4 bytes after a, because one int takes 4 bytes. Pick double: a + 1 is 8 bytes on, and the array has only two elements. Pick char: one byte per step. You never multiply by the size yourself; the type of the pointer tells the compiler how far one step is, and that is why a[i] and *(a + i) are the same thing. Notice too that numbers are stored lowest byte first (little-endian): the int 3 is the bytes 03 00 00 00. Slide i to n: that address, one past the end, is legal to form and to compare against, which is how loops stop. Slide further and the rule changes: C allows a pointer only from a + 0 to a + n, so even computing a + n + 1 is undefined behaviour, whether or not you read it. In practice that address holds memory that belongs to something else. C does not check: it is your job to stay inside.")}>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
         {bytes.map((b, k) => {
           const el = Math.floor(k / size), hot = inside && el === ii;

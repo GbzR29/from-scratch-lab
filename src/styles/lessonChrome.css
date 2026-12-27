@@ -146,6 +146,8 @@
   place-items: center;
 }
 .lc-ch.done .lc-dot { border-color: var(--text-main); background: var(--text-main); }
+/* started, not finished: half a dot */
+.lc-ch.started .lc-dot { border-color: var(--text-main); background: linear-gradient(90deg, var(--text-main) 50%, transparent 50%); }
 .lc-ch[aria-current="page"] .lc-dot { border-color: var(--brand-accent); background: transparent; }
 .lc-ch[aria-current="page"] .lc-dot::after { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--brand-accent); }
 

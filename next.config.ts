@@ -18,7 +18,17 @@ const securityHeaders = [
   },
 ];
 
+// ── Dev server on the network ─────────────────────────────────────────────────
+// `next dev` blocks its dev resources (HMR, client chunks) for any host but
+// localhost, which leaves pages without JavaScript. Hosts to allow (LAN or public
+// IPs, comma-separated) go in DEV_ORIGINS in .env.local, kept out of git.
+const devOrigins = (process.env.DEV_ORIGINS ?? "")
+  .split(",")
+  .map((h) => h.trim())
+  .filter(Boolean);
+
 const nextConfig: NextConfig = {
+  allowedDevOrigins: devOrigins,
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

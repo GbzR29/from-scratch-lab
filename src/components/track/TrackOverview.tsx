@@ -21,7 +21,7 @@ import { getTrack } from "@/lib/tracks";
 import { TRACK_CATALOG, trackCode } from "@/lib/tracks/catalog";
 import { LEARNING_PATHS } from "@/lib/tracks/paths";
 import { trackName } from "@/lib/tracks/crumbs";
-import { readLastLesson, readVisited } from "@/lib/tracks/progress";
+import { readDone, readLastLesson, readVisited } from "@/lib/tracks/progress";
 import { getReference, referenceHref } from "@/lib/reference";
 import { chapterHref, homeHref, trackHref } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
@@ -61,10 +61,12 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
   );
 
   const [visited, setVisited] = useState<Set<string>>(new Set());
+  const [done, setDone] = useState<Set<string>>(new Set());
   const [lastId, setLastId] = useState<string | null>(null);
   useEffect(() => {
     if (!track) return;
     setVisited(readVisited(track.id));
+    setDone(readDone(track.id));
     const last = readLastLesson();
     setLastId(last && last.track === trackPath && track.chapters.some((c) => c.id === last.chapter) ? last.chapter : null);
   }, [track, trackPath]);
@@ -75,15 +77,15 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
   const sections = mapSections(chapters);
   const lessons = chapters.length;
   const total = Math.max(info.plannedLessons, lessons);
-  const read = chapters.filter((c) => visited.has(c.id)).length;
+  const read = chapters.filter((c) => done.has(c.id)).length;
   const minutes = chapters.reduce((n, c) => n + (c.minRead ?? 0), 0);
   const hours = Math.max(1, Math.round(minutes / 30) / 2);
   const reference = getReference(trackPath);
   const before = prerequisites(info.id);
   const about = trackAbout(info.id, language);
 
-  // Continue where the reader stopped, else the first unread chapter, else start
-  const resume = lastId ?? (read > 0 ? chapters.find((c) => !visited.has(c.id))?.id ?? null : null);
+  // Continue where the reader stopped, else the first unfinished chapter, else start
+  const resume = lastId ?? (read > 0 ? chapters.find((c) => !done.has(c.id))?.id ?? null : null);
   const resumeIndex = resume ? chapters.findIndex((c) => c.id === resume) : 0;
   const target = chapters[resumeIndex] ?? chapters[0];
   const sheet = ui.tvSheet ?? "Sheet";
@@ -160,6 +162,7 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
             </div>
             <ul className="tp-keys">
               <li><i className="read" />{ui.tvKeyRead ?? "read"}</li>
+              <li><i className="started" />{ui.tvKeyStarted ?? "started"}</li>
               <li><i className="last" />{ui.tvKeyLast ?? "last opened"}</li>
               <li><i className="ready" />{ui.tvKeyReady ?? "ready"}</li>
               {total > lessons && <li><i className="planned" />{ui.tvKeyPlanned ?? "in preparation"}</li>}
@@ -168,6 +171,7 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
           <TrackMap
             sections={sections}
             visited={visited}
+            done={done}
             lastId={lastId}
             planned={total - lessons}
             href={(id) => chapterHref(trackPath, id, lang)}

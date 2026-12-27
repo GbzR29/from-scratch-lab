@@ -95,7 +95,7 @@ minmax(data, 4, &lo, &hi);   // lo = 1, hi = 9`}</CodeBlock>
           ["p++", tx(t, "cPtr_a3", "p now points at the next element")],
           ["q − p", tx(t, "cPtr_a4", "for two pointers into the same array: how many elements apart they are")],
           ["p < q", tx(t, "cPtr_a5", "compares positions in the same array; used as a loop condition")],
-          ["a + 5", tx(t, "cPtr_a6", "one past the end: allowed as a stop marker, but must never be read")],
+          ["a + 5", tx(t, "cPtr_a6", "one past the end: allowed as a stop marker, but must never be read. a + 6 or beyond is undefined behaviour as soon as it is computed")],
         ]}
       />
       <PointerStepFigure t={t} />

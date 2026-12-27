@@ -62,6 +62,7 @@ const text: Record<string, string> = {
   figPerlin_drag: "arraste P",
   figPool_title: "Object pool com free list",
   figPool_pool: "pool",
+  figPool_arr: "array do pool ({n} posições) · arcos: free list a partir do head",
   figPool_rate: "cadência de tiro",
   figPool_life: "vida da bala",
   figPool_size: "tamanho do pool",
@@ -276,7 +277,7 @@ const text: Record<string, string> = {
   figPlat_bufferedN: "pulos do buffer",
   figPlat_click: "clique para jogar",
   figPlat_jump: "pular",
-  figPlat_note: "Clique na fase (ou chegue nela com Tab), depois ande com ←/→ ou A/D e pule com Espaço, ↑ ou W; no celular use os botões. Os pontos âmbar e verdes do rastro marcam pulos que só aconteceram graças a uma ajuda: o âmbar pulou até 100 ms depois de sair de uma beirada, o verde foi apertado até 120 ms antes de pousar. Desligue as ajudas e saia correndo das beiradas longas apertando pular um instante atrasado: o mesmo tempo agora te derruba no buraco. Toque o pulo rapidinho para um pulinho e segure para um pulo completo.",
+  figPlat_note: "Clique na fase (ou chegue nela com Tab), depois ande com ←/→ ou A/D e pule com Espaço, ↑ ou W; no celular use os botões. Os pontos âmbar e verdes do rastro marcam pulos que só aconteceram graças a uma ajuda: o âmbar pulou até {coyote} ms depois de sair de uma beirada, o verde foi apertado até {buffer} ms antes de pousar. Desligue as ajudas e saia correndo das beiradas longas apertando pular um instante atrasado: o mesmo tempo agora te derruba no buraco. Toque o pulo rapidinho para um pulinho e segure para um pulo completo.",
 };
 
 export default text;

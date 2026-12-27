@@ -41,7 +41,7 @@ import { vulkanDescriptions } from "./vulkan/descriptions";
 
 export const SITE_NAME = "From Scratch Lab";
 const LOCALE: Record<UrlLang, string> = { en: "en_US", pt: "pt_BR" };
-const IN_LANGUAGE: Record<UrlLang, string> = { en: "en", pt: "pt-BR" };
+export const IN_LANGUAGE: Record<UrlLang, string> = { en: "en", pt: "pt-BR" };
 
 type TitleFile = { titles: Record<string, string>; sections: Record<string, string> };
 const PT_TITLES: Record<string, TitleFile> = {
@@ -101,7 +101,7 @@ export function trackBlurb(info: TrackInfo, lang: UrlLang): string {
 }
 
 /** Shared head tags: canonical in this language + hreflang to both copies. */
-function pageMeta(title: string, description: string, enPath: string, lang: UrlLang, type: "website" | "article"): Metadata {
+export function pageMeta(title: string, description: string, enPath: string, lang: UrlLang, type: "website" | "article"): Metadata {
   const url = lang === "pt" ? (enPath === "/" ? "/pt" : `/pt${enPath}`) : enPath;
   return {
     title,
@@ -144,9 +144,9 @@ export function chapterMetadata(trackPath: string, chapterId: string, lang: UrlL
 // ── JSON-LD (structured data) ───────────────────────────────────────────────
 
 const AUTHOR = { "@type": "Person", name: "Gabriel Carvalho", url: "https://www.gabrielfrc.dev" };
-const PROVIDER = { "@type": "Organization", name: SITE_NAME, url: SITE_URL, founder: AUTHOR };
+export const PROVIDER = { "@type": "Organization", name: SITE_NAME, url: SITE_URL, founder: AUTHOR };
 
-function breadcrumbs(items: { name: string; path: string }[]) {
+export function breadcrumbs(items: { name: string; path: string }[]) {
   return {
     "@type": "BreadcrumbList",
     itemListElement: items.map((item, i) => ({
