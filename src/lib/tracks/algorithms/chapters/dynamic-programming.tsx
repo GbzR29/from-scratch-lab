@@ -104,11 +104,11 @@ long long fibTwoVars(int n) {
       </ol>
       <Equation label={tx(t, "alDp_eqCost", "The running time of a dynamic program")}
         where={[
-          [r`\#\text{states}`, tx(t, "alDp_wStates", "how many different table entries there are")],
-          [r`\text{work per state}`, tx(t, "alDp_wWork", "how many smaller entries the recurrence looks at for one entry, usually the number of choices tried")],
+          [r`\#\text{${tx(t, "alDp_texStates", "states")}}`, tx(t, "alDp_wStates", "how many different table entries there are")],
+          [r`\text{${tx(t, "alDp_texWork", "work per state")}}`, tx(t, "alDp_wWork", "how many smaller entries the recurrence looks at for one entry, usually the number of choices tried")],
         ]}
         note={tx(t, "alDp_eqCostNote", "fib: n + 1 states × 1 addition = O(n). The memory is the size of the table, unless rows that are no longer needed are thrown away.")}>
-        {r`T = \#\text{states} \times \text{work per state}`}
+        {r`T = \#\text{${tx(t, "alDp_texStates", "states")}} \times \text{${tx(t, "alDp_texWork", "work per state")}}`}
       </Equation>
 
       <H2>{tx(t, "alDp_coinsTitle", "Fewest coins, for any coins")}</H2>

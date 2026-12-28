@@ -14,6 +14,7 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-28
 
+- **Algoritmos em português: seção Projeto de algoritmos.** As aulas "Algoritmos gulosos" e "Programação dinâmica" e as três figuras delas (agendamento de intervalos, árvore de Huffman, tabela de programação dinâmica) estão traduzidas, inclusive as palavras dentro das fórmulas. O C++ das duas aulas foi compilado, e o agendamento, as salas e a mochila foram comparados com força bruta em 3.000 entradas aleatórias, sem erro. Falta uma seção da trilha, Grafos, com 4 aulas.
 - **Correção: erro interno na página 404 em português.** O servidor manda a página em inglês para qualquer endereço que não existe; em `/pt` o navegador já começava em português, e o React descartava a página e a montava de novo. Agora o português entra logo depois da primeira renderização.
 - **Correção: a página rolava atrás da janela "Reportar um erro".** Agora ela fica parada enquanto a janela está aberta e volta a rolar ao fechar.
 - **Janela para reportar um erro, sem precisar de conta.** O link "Reportar um erro" agora abre uma janela no próprio site: a pessoa escolhe a seção, escreve o que está errado e como deveria ser, e o site cria a issue no GitHub (`/api/report`). Página, endereço e, se a pessoa deixar, o navegador vão junto. Se o envio falhar, o texto não se perde e pode ser aberto no GitHub. Precisa da variável `GITHUB_REPORT_TOKEN` na Vercel.
