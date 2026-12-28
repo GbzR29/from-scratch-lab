@@ -136,6 +136,7 @@
 /* ── About this track (TrackAbout.tsx) ──────────────────── */
 
 .tp-about { margin-top: 52px; }
+#track-links { scroll-margin-top: calc(var(--nav-h) + 16px); }
 .tp-about > h2 {
   margin: 8px 0 18px;
   font-family: var(--font-spectral), Georgia, serif;

@@ -14,9 +14,9 @@ export const learningTranslations = {
     trackCppDesc:
       "From C to modern C++: pointers, memory and the stack and heap first, then RAII, templates, move semantics and the patterns that power performant game engines.",
     trackAsmDesc:
-      "x86-64 assembly from the ground up with NASM: registers and memory, mov and addressing, flags, jumps and the stack, calling conventions, then reading compiler output, floating point, SIMD and the CPU pipeline — every instruction stepped through on a live CPU.",
+      "Learn x86-64 assembly with NASM by running programs one instruction at a time in your browser, watching the registers, flags, memory and stack. From mov to calling conventions, compiler output, SIMD and the CPU pipeline.",
     trackOpenglDesc:
-      "Understand the full OpenGL pipeline: vertex buffers, shaders, textures, framebuffers, and compute shaders — through hands-on C++ code.",
+      "Learn modern OpenGL 4.6 in C++ with interactive figures in your browser and complete projects to download: from the first triangle to lighting, shadows, PBR and compute shaders.",
     trackVulkanDesc:
       "Vulkan 1.3 from an empty window to a textured 3D scene: instance and devices, swapchain, pipelines, command buffers, synchronization, memory and descriptors — the explicit GPU API, every object explained.",
     trackSdlDesc:
@@ -161,9 +161,9 @@ export const learningTranslations = {
     trackCppDesc:
       "Do C ao C++ moderno: primeiro ponteiros, memória, stack e heap, depois RAII, templates, move semantics e os padrões que alimentam game engines de alta performance.",
     trackAsmDesc:
-      "Assembly x86-64 desde a base com NASM: registradores e memória, mov e modos de endereçamento, flags, saltos e a pilha, convenções de chamada, e depois ler a saída do compilador, ponto flutuante, SIMD e o pipeline da CPU — cada instrução executada passo a passo numa CPU interativa.",
+      "Aprenda Assembly x86-64 com NASM rodando programas uma instrução por vez no navegador, de olho nos registradores, nas flags, na memória e na pilha. Do mov às convenções de chamada, à saída do compilador, ao SIMD e ao pipeline da CPU.",
     trackOpenglDesc:
-      "Entenda o pipeline completo do OpenGL: vertex buffers, shaders, texturas, framebuffers e compute shaders — com código C++ prático.",
+      "Aprenda OpenGL 4.6 moderno em C++, com figuras interativas no navegador e projetos completos para baixar: do primeiro triângulo à iluminação, às sombras, ao PBR e aos compute shaders.",
     trackGlslDesc:
       "Domine os tipos do GLSL, as funções embutidas, SDFs, ruído procedural e técnicas de shader — dos primeiros princípios até uma classe Shader pronta para produção.",
     trackVulkanDesc:

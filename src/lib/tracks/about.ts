@@ -1,14 +1,21 @@
 // ── "About this track" texts ──────────────────────────────────────────────────
 // Optional prose block for a track page: a title, a few paragraphs, what the
-// reader builds and what they need. One file per track (<track>/about.ts),
+// reader builds, what they need and optional links (projects to download, a
+// simulator), which the facts at the top of the page also point to. One file per track (<track>/about.ts),
 // registered here by track id. EN + PT; other languages show English.
 
+import { asmAbout } from "./asm/about";
+import { openglAbout } from "./opengl/about";
 import { vulkanAbout } from "./vulkan/about";
 
-export type AboutText = { title: string; paragraphs: string[]; build: string[]; need: string[] };
+/** A box of links; `short` is the line in the facts box that leads down to it. */
+export type AboutLinks = { title: string; short: string; items: { label: string; href: string }[] };
+export type AboutText = { title: string; paragraphs: string[]; build: string[]; need: string[]; links?: AboutLinks };
 export type TrackAbout = { en: AboutText; pt: AboutText };
 
 const ABOUT: Record<string, TrackAbout> = {
+  asm: asmAbout,
+  opengl: openglAbout,
   vulkan: vulkanAbout,
 };
 

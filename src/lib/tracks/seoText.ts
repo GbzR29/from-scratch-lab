@@ -76,7 +76,7 @@ export const SEO_COPY = {
       "Every step explained, with live figures you can play with.",
     learnTitle: "Free interactive courses: OpenGL, GLSL, Vulkan, C++, math and AI",
     learnDesc:
-      "Free interactive courses in graphics programming and the math behind it: OpenGL, GLSL shaders, Vulkan, modern C++, SDL3, game dev, algorithms, AI and music theory. Every step explained, with live figures.",
+      "Free interactive courses in graphics programming and the math behind it: OpenGL, GLSL shaders, Vulkan, modern C++, x86-64 assembly, SDL3, game dev, algorithms, AI and music theory. Every step explained, with live figures.",
   },
   pt: {
     free: "(grátis e interativo)",
@@ -85,6 +85,6 @@ export const SEO_COPY = {
       "Cada passo explicado, com figuras interativas para explorar.",
     learnTitle: "Cursos interativos e gratuitos: OpenGL, GLSL, Vulkan, C++, matemática e IA",
     learnDesc:
-      "Cursos interativos e gratuitos de programação gráfica e da matemática por trás dela: OpenGL, shaders GLSL, Vulkan, C++ moderno, SDL3, desenvolvimento de jogos, algoritmos, IA e teoria musical. Cada passo explicado, com figuras interativas.",
+      "Cursos interativos e gratuitos de programação gráfica e da matemática por trás dela: OpenGL, shaders GLSL, Vulkan, C++ moderno, Assembly x86-64, SDL3, desenvolvimento de jogos, algoritmos, IA e teoria musical. Cada passo explicado, com figuras interativas.",
   },
 } as const;

@@ -5,8 +5,10 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { inflateRawSync } from "node:zlib";
+import { slug } from "@/components/lesson/headingId";
 import { EXES, sha256, sourceHash } from "../scripts/build-exes.mjs";
 import { projectFiles, zip } from "../scripts/pack-projects.mjs";
+import { openglAbout } from "@/lib/tracks/opengl/about";
 import { chapterFiles, codeBlock, read, withHelpers } from "./sources";
 
 const chapters = "src/lib/tracks/opengl/chapters";
@@ -36,6 +38,18 @@ test("every project a lesson offers exists", () => {
   const offered = chapterFiles().flatMap((f) => [...read(f).matchAll(/<ProjectDownload name="([^"]+)"/g)].map((m) => m[1]));
   assert.ok(offered.length > 0);
   for (const name of offered) assert.ok(existsSync(`projects/${name}/CMakeLists.txt`), name);
+});
+
+test("the OpenGL page lists every project the lessons offer", () => {
+  const offered = chapterFiles().flatMap((f) => [...read(f).matchAll(/<ProjectDownload name="opengl-([^"]+)"/g)].map((m) => m[1])).sort();
+  for (const { links } of [openglAbout.en, openglAbout.pt]) {
+    assert.deepEqual(links?.items.map((l) => l.href.match(/\/([\w-]+)#/)?.[1]).sort(), offered);
+    assert.ok(links?.short.startsWith(`${offered.length} `), links?.short);
+  }
+  // the links end at this section, so each of those lessons must have it
+  const titled = chapterFiles().filter((f) => read(f).includes("<ProjectDownload"));
+  for (const f of titled) assert.ok(read(f).includes('"The whole project, ready to build")}</H3>'), f);
+  assert.equal(slug("The whole project, ready to build"), "the-whole-project-ready-to-build");
 });
 
 test("every .exe a lesson offers was built from the project's current code", () => {

@@ -148,6 +148,7 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
                 <li>{fill(ui.tvLessonsSections ?? "{n} lessons in {s} sections", { n: num(lessons), s: num(sections.length) })}</li>
                 <li>{fill(ui.tvReading ?? "about {h} h of reading", { h: num(hours) })}</li>
                 {reference && <li><Link href={referenceHref(reference)}>{ui.tvReference ?? "Function reference"} →</Link></li>}
+                {about?.links && <li><a href="#track-links">{about.links.short} ↓</a></li>}
               </ul>
             </section>
           </aside>
