@@ -12,13 +12,14 @@ import { Suspense, useMemo } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { LearnTopBar } from "@/components/lesson/LearnTopBar";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
+import { ReportLink } from "@/components/lesson/ReportLink";
 import { SupportNote } from "@/components/lesson/SupportNote";
 import { SIMULATOR_WIDGETS } from "@/components/simulators/widgets";
 import { trackName } from "@/lib/tracks/crumbs";
 import { getTrack } from "@/lib/tracks";
 import { getSimulator, SIMULATORS } from "@/lib/simulators/catalog";
 import { SIM_TEXT } from "@/lib/simulators/text";
-import { chapterHref, homeHref, simulatorHref, simulatorsHref, type UrlLang } from "@/lib/tracks/urls";
+import { SITE_URL, chapterHref, homeHref, simulatorHref, simulatorsHref, type UrlLang } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 import { useLessonText } from "@/lib/i18n/lessons";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -90,7 +91,10 @@ export default function SimulatorView({ id }: { id: string }) {
           </section>
         </div>
 
-        <div className="sim-support"><SupportNote text={c.support} link={c.supportLink} /></div>
+        <div className="sim-support"><SupportNote text={c.support} link={c.supportLink} />
+          <ReportLink withContact className="mt-4 justify-center"
+            report={{ place: `simulators/${sim.id}`, title: sim.name[lang], url: SITE_URL + simulatorHref(sim.id, urlLang), lang }} />
+        </div>
 
         {others.length > 0 && (
           <nav className="sim-others" aria-label={c.others}>

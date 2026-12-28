@@ -10,12 +10,14 @@ export interface TocHeading {
   level: 2 | 3;
 }
 
-export function OnThisPage({ headings, activeId, label, onJump }: {
+export function OnThisPage({ headings, activeId, label, onJump, footer }: {
   headings: TocHeading[];
   activeId: string;
   label: string;
   /** Takes over the jump (focus mode first opens the heading's step). */
   onJump?: (id: string) => void;
+  /** Something quiet under the list. */
+  footer?: React.ReactNode;
 }) {
   if (headings.length === 0) return null;
 
@@ -44,6 +46,7 @@ export function OnThisPage({ headings, activeId, label, onJump }: {
           </a>
         ))}
       </nav>
+      {footer}
     </div>
   );
 }

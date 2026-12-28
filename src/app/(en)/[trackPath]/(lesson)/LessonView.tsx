@@ -9,7 +9,7 @@ import { ChapterBoundary } from "@/components/lesson/ChapterBoundary";
 import { ChapterContent } from "@/components/lesson/ChapterContent";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import { chapterHref, decodeSegment, homeHref, langOfPath, trackHref, type UrlLang } from "@/lib/tracks/urls";
+import { chapterHref, decodeSegment, homeHref, langOfPath, SITE_URL, trackHref, type UrlLang } from "@/lib/tracks/urls";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { getTrack } from "@/lib/tracks";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -26,6 +26,7 @@ import { ChapterPager } from "@/components/lesson/ChapterPager";
 import { LessonComplete } from "@/components/lesson/LessonComplete";
 import { findHeading } from "@/components/lesson/headingId";
 import { LessonLookContext } from "@/components/lesson/look";
+import { ReportLink } from "@/components/lesson/ReportLink";
 import { SupportNote } from "@/components/lesson/SupportNote";
 import { FigureMark } from "@/components/lesson/FigureMark";
 import { BeforeYouStart, PrereqProvider } from "@/components/lesson/Prerequisites";
@@ -295,6 +296,12 @@ export default function LessonView() {
 
   const ui = t as unknown as Record<string, string | undefined>;
   const trackName      = trackNameOf(ui, trackPath);
+  const report         = {
+    place: `${trackPath}/${activeChapterId}`,
+    title: `${shownChapters[openIndex]?.title ?? activeChapterId} (${trackName})`,
+    url: SITE_URL + chapterHref(trackPath, activeChapterId, urlLang),
+    lang: language === "pt" ? "pt" as const : "en" as const,
+  };
   const currentIndex   = track.chapters.findIndex((c) => c.id === activeChapterId);
   const currentChapter = shownChapters[currentIndex];
   const dates          = chapterDates(track?.id, currentChapter?.id);
@@ -338,7 +345,8 @@ export default function LessonView() {
             referenceHref={reference ? referenceHref(reference) : undefined}
           />
         }
-        right={<OnThisPage headings={headings} activeId={activeTocId} label={ui.lessonOnThisPage ?? "On this page"} onJump={jumpToHeading} />}
+        right={<OnThisPage headings={headings} activeId={activeTocId} label={ui.lessonOnThisPage ?? "On this page"} onJump={jumpToHeading}
+          footer={<ReportLink report={{ ...report, section: headings.find((h) => h.id === activeTocId) }} className="mt-6" />} />}
       >
         <div className={clean ? "lesson-wide" : undefined}>
         {foldCss && <style>{foldCss}</style>}
@@ -433,6 +441,7 @@ export default function LessonView() {
         )}
 
         {lastStep && activeChapterId && (
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
           <LessonComplete
             key={activeChapterId}
             done={done.has(activeChapterId)}
@@ -445,6 +454,8 @@ export default function LessonView() {
               undo: ui.lessonMarkUndo ?? "mark as not done",
             }}
           />
+          <ReportLink report={report} withContact />
+          </div>
         )}
 
         {/* In focus mode the pager appears only when the track ends here */}
