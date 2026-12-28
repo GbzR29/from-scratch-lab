@@ -57,7 +57,7 @@ void main() {
         )}
       </p>
 
-      <InteractiveUV />
+      <InteractiveUV t={t} />
 
       <Callout type="tip" t={t}>
         {tx(t, "glsl03_uvVisTip",

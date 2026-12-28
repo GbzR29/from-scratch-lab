@@ -5,6 +5,9 @@ import { useVisible } from "./kit/figure";
 import { claimContext, releaseContext } from "./kit/gl/context";
 import { useGLText } from "./kit/gl/GLFallback";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
+import { tx } from "@/lib/tracks/tx";
+import type { TrackTranslations } from "@/lib/tracks/types";
+import { uvHeader, uvPresets, type Preset } from "./uvPresets";
 
 // ── What this widget is ───────────────────────────────────────────────────────
 // A real fragment shader running in WebGL. The body of main() is editable, the
@@ -28,99 +31,6 @@ const RESOLUTIONS = [
 ] as const;
 const GRID_MAX_COLS = 32;      // draw the fragment grid only while it stays readable
 
-// ── Presets ───────────────────────────────────────────────────────────────────
-// Bodies are written the way the lesson writes GLSL (FragColor, not
-// gl_FragColor). The WebGL preamble below maps one onto the other.
-type Preset = { id: string; label: string; body: string };
-
-const PRESETS: Preset[] = [
-  {
-    id: "uv", label: "UV",
-    body: `// Pixel position → [0, 1] on both axes
-vec2 uv = gl_FragCoord.xy / uResolution;
-
-// red = u (left → right), green = v (bottom → top)
-FragColor = vec4(uv, 0.0, 1.0);`,
-  },
-  {
-    id: "centered", label: "Centered",
-    body: `// Origin in the middle, height is [-1, 1],
-// width is [-aspect, aspect] so circles stay round
-vec2 uv = (gl_FragCoord.xy * 2.0 - uResolution) / uResolution.y;
-
-vec3 col = vec3(uv * 0.5 + 0.5, 0.0);
-
-// Ring where length(uv) == 0.5
-float ring = smoothstep(0.02, 0.0, abs(length(uv) - 0.5));
-col = mix(col, vec3(1.0), ring);
-
-FragColor = vec4(col, 1.0);`,
-  },
-  {
-    id: "tiling", label: "fract()",
-    body: `vec2 uv = gl_FragCoord.xy / uResolution;
-
-// Scale up, keep only the fractional part:
-// every tile gets its own [0, 1) UV
-vec2 cell = fract(uv * uTiles);
-
-FragColor = vec4(cell, 0.0, 1.0);`,
-  },
-  {
-    id: "checker", label: "Checker",
-    body: `vec2 uv = gl_FragCoord.xy / uResolution;
-
-// floor() gives the integer id of each tile
-vec2  id = floor(uv * uTiles);
-float c  = mod(id.x + id.y, 2.0);
-
-FragColor = vec4(vec3(c), 1.0);`,
-  },
-  {
-    id: "polar", label: "Polar",
-    body: `vec2 uv = (gl_FragCoord.xy * 2.0 - uResolution) / uResolution.y;
-
-float angle = atan(uv.y, uv.x);   // [-PI, PI]
-float r     = length(uv);         // distance from the centre
-
-// red = angle mapped to [0, 1], green = radius
-FragColor = vec4(angle / 6.2831853 + 0.5, r, 0.0, 1.0);`,
-  },
-  {
-    id: "mouse", label: "Mouse",
-    body: `vec2 uv = gl_FragCoord.xy / uResolution;
-vec2 m  = uMouse / uResolution;   // cursor, also in UV space
-
-// Distance from this fragment to the cursor
-float d = distance(uv, m);
-
-vec3 col = vec3(uv, 0.0) * 0.35;
-col += vec3(1.0, 0.8, 0.3) * smoothstep(0.25, 0.0, d);
-
-FragColor = vec4(col, 1.0);`,
-  },
-  {
-    id: "time", label: "uTime",
-    body: `vec2 uv = (gl_FragCoord.xy * 2.0 - uResolution) / uResolution.y;
-
-float angle = atan(uv.y, uv.x) + uTime;
-float r     = length(uv);
-float bands = sin(angle * 6.0 + r * 10.0) * 0.5 + 0.5;
-
-FragColor = vec4(bands, bands * 0.5, 1.0 - bands, 1.0);`,
-  },
-];
-
-// What the reader sees above the editable body.
-const HEADER = `uniform vec2  uResolution;  // canvas size, in fragments
-uniform float uTime;        // seconds since start
-uniform float uTiles;       // the tiles slider
-uniform vec2  uMouse;       // cursor, in fragments
-
-out vec4 FragColor;
-
-void main() {`;
-
 // What WebGL actually compiles. Keep the line count in sync with PREAMBLE_LINES.
 const PREAMBLE = `precision highp float;
 #define FragColor gl_FragColor
@@ -138,18 +48,18 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
 // ── GL helpers ────────────────────────────────────────────────────────────────
 function compile(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | string {
   const sh = gl.createShader(type);
-  if (!sh) return "Could not create shader";
+  if (!sh) return "";
   gl.shaderSource(sh, src);
   gl.compileShader(sh);
   if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-    const log = gl.getShaderInfoLog(sh) ?? "Unknown compile error";
+    const log = gl.getShaderInfoLog(sh) ?? "";
     gl.deleteShader(sh);
     return log;
   }
   return sh;
 }
 
-/** Links a program from the user body. Returns the program or an error log. */
+/** Links a program from the user body. Returns the program or an error log ("" if WebGL gives none). */
 function buildProgram(gl: WebGLRenderingContext, body: string): WebGLProgram | string {
   const vs = compile(gl, gl.VERTEX_SHADER, VERT);
   if (typeof vs === "string") return vs;
@@ -157,7 +67,7 @@ function buildProgram(gl: WebGLRenderingContext, body: string): WebGLProgram | s
   if (typeof fs === "string") { gl.deleteShader(vs); return fs; }
 
   const prog = gl.createProgram();
-  if (!prog) return "Could not create program";
+  if (!prog) return "";
   gl.attachShader(prog, vs);
   gl.attachShader(prog, fs);
   gl.bindAttribLocation(prog, 0, "aPos");
@@ -165,7 +75,7 @@ function buildProgram(gl: WebGLRenderingContext, body: string): WebGLProgram | s
   gl.deleteShader(vs);
   gl.deleteShader(fs);
   if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
-    const log = gl.getProgramInfoLog(prog) ?? "Unknown link error";
+    const log = gl.getProgramInfoLog(prog) ?? "";
     gl.deleteProgram(prog);
     return log;
   }
@@ -173,9 +83,9 @@ function buildProgram(gl: WebGLRenderingContext, body: string): WebGLProgram | s
 }
 
 /** Rewrites "ERROR: 0:12:" so the line number matches the editable body. */
-const remapLog = (log: string) =>
+const remapLog = (log: string, line: string) =>
   log
-    .replace(/ERROR:\s*0:(\d+):/g, (_, n) => `line ${Math.max(1, Number(n) - PREAMBLE_LINES)}:`)
+    .replace(/ERROR:\s*0:(\d+):/g, (_, n) => `${line} ${Math.max(1, Number(n) - PREAMBLE_LINES)}:`)
     .replace(/\u0000/g, "")
     .trim();
 
@@ -183,7 +93,8 @@ const f2 = (n: number) => n.toFixed(2);
 const f3 = (n: number) => n.toFixed(3);
 
 // ── Component ─────────────────────────────────────────────────────────────────
-export function InteractiveUV() {
+export function InteractiveUV({ t }: { t?: TrackTranslations }) {
+  const presets   = uvPresets(t);
   const glText    = useGLText();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const glRef     = useRef<WebGLRenderingContext | null>(null);
@@ -191,7 +102,9 @@ export function InteractiveUV() {
   const startRef  = useRef(0);
 
   const [presetId, setPresetId] = useState("uv");
-  const [body,     setBody]     = useState(PRESETS[0].body);
+  // null = the preset as written, so its comments follow the page's language; an edit is kept as typed
+  const [edited,   setEdited]   = useState<string | null>(null);
+  const body = edited ?? (presets.find(p => p.id === presetId) ?? presets[0]).body;
   const [error,    setError]    = useState<string | null>(null);
   const [noGL,     setNoGL]     = useState(false);
   const [tiles,    setTiles]    = useState(4);
@@ -253,7 +166,7 @@ export function InteractiveUV() {
       const gl = glRef.current;
       if (!gl) return;
       const result = buildProgram(gl, body);
-      if (typeof result === "string") { setError(remapLog(result)); return; }
+      if (typeof result === "string") { setError(result); return; }
       // Keep drawing the last good program until a new one links.
       if (progRef.current) gl.deleteProgram(progRef.current);
       progRef.current = result;
@@ -274,9 +187,9 @@ export function InteractiveUV() {
     gl.useProgram(prog);
 
     const L = live.current;
-    const t = (performance.now() - startRef.current) / 1000;
+    const time = (performance.now() - startRef.current) / 1000;
     gl.uniform2f(gl.getUniformLocation(prog, "uResolution"), cols, rows);
-    gl.uniform1f(gl.getUniformLocation(prog, "uTime"), t);
+    gl.uniform1f(gl.getUniformLocation(prog, "uTime"), time);
     gl.uniform1f(gl.getUniformLocation(prog, "uTiles"), L.tiles);
     gl.uniform2f(gl.getUniformLocation(prog, "uMouse"), L.mouse.x, L.mouse.y);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -317,7 +230,7 @@ export function InteractiveUV() {
 
   const selectPreset = (p: Preset) => {
     setPresetId(p.id);
-    setBody(p.body);
+    setEdited(null);
   };
 
   // ── Readout values ───────────────────────────────────────────────────────
@@ -339,10 +252,12 @@ export function InteractiveUV() {
       {/* Header */}
       <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3">
         <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-          UV &amp; Fragment Shader — Interactive
+          {tx(t, "figUv_title", "UV & Fragment Shader — Interactive")}
         </span>
         <span className="text-[9px] text-[var(--text-muted)] font-mono text-right">
-          hover a fragment · edit the shader
+          <span data-mouse-only>{tx(t, "figUv_hintMouse", "hover a fragment")}</span>
+          <span data-touch-only>{tx(t, "figUv_hintTouch", "touch a fragment")}</span>
+          {" · "}{tx(t, "figUv_hintEdit", "edit the shader")}
         </span>
       </div>
 
@@ -397,8 +312,8 @@ export function InteractiveUV() {
           )}
 
           <div className="flex items-center gap-3 text-[9px] font-mono text-[var(--text-muted)]">
-            <span><span className="text-red-400">u →</span> left to right</span>
-            <span><span className="text-green-400">v ↑</span> bottom to top</span>
+            <span><span className="text-red-400">u →</span> {tx(t, "figUv_axisU", "left to right")}</span>
+            <span><span className="text-green-400">v ↑</span> {tx(t, "figUv_axisV", "bottom to top")}</span>
           </div>
         </div>
 
@@ -407,9 +322,9 @@ export function InteractiveUV() {
 
           {/* Presets */}
           <div>
-            <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">Preset</p>
+            <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">{tx(t, "figUv_preset", "Preset")}</p>
             <div className="flex flex-wrap gap-1.5">
-              {PRESETS.map(p => (
+              {presets.map(p => (
                 <button key={p.id} onClick={() => selectPreset(p)} className={btn(presetId === p.id)}>
                   {p.label}
                 </button>
@@ -420,7 +335,7 @@ export function InteractiveUV() {
           {/* Readout */}
           <div>
             <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)] mb-2">
-              Hovered fragment
+              {tx(t, "figUv_hovered", "Fragment under the cursor")}
             </p>
             <div className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 font-mono text-[10px] min-h-[64px]">
               {frag && uv && centered ? (
@@ -431,7 +346,7 @@ export function InteractiveUV() {
                   <span>
                     (<span className="text-red-400">{f3(uv.x)}</span>, <span className="text-green-400">{f3(uv.y)}</span>)
                   </span>
-                  <span className="text-[var(--text-muted)]">centered</span>
+                  <span className="text-[var(--text-muted)]">{tx(t, "figUv_centered", "centered")}</span>
                   <span className="text-[var(--text-main)]">({f3(centered.x)}, {f3(centered.y)})</span>
                   <span className="text-[var(--text-muted)]">FragColor</span>
                   <span className="flex items-center gap-2 text-[var(--text-main)]">
@@ -446,7 +361,7 @@ export function InteractiveUV() {
                 </>
               ) : (
                 <span className="col-span-2 text-[var(--text-muted)] opacity-70">
-                  Move the cursor over the canvas. Each square is one fragment, and the shader runs once for each of them.
+                  {tx(t, "figUv_empty", "Move the cursor over the canvas, or touch it. Each square is one fragment, and the shader runs once for each of them.")}
                 </span>
               )}
             </div>
@@ -455,19 +370,19 @@ export function InteractiveUV() {
           {/* Controls */}
           <div className="space-y-2">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[9px] font-mono text-[var(--text-muted)] w-16">fragments</span>
+              <span className="text-[9px] font-mono text-[var(--text-muted)] w-16">{tx(t, "figUv_frags", "fragments")}</span>
               {RESOLUTIONS.map((r, i) => (
                 <button key={r.label} onClick={() => { setResIdx(i); setHover(null); setColor(null); }}
                   className={btn(resIdx === i)}>
-                  {r.label}
+                  {r.cols ? r.label : tx(t, "figUv_full", "full")}
                 </button>
               ))}
               <button onClick={() => setGrid(g => !g)} className={btn(grid)} disabled={!pixelated}>
-                grid
+                {tx(t, "figUv_grid", "grid")}
               </button>
             </div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[9px] font-mono text-[var(--text-muted)] w-16">aspect</span>
+              <span className="text-[9px] font-mono text-[var(--text-muted)] w-16">{tx(t, "figUv_aspect", "aspect")}</span>
               {(Object.keys(ASPECTS) as AspectKey[]).map(k => (
                 <button key={k} onClick={() => { setAspect(k); setHover(null); setColor(null); }}
                   className={btn(aspect === k)}>
@@ -476,7 +391,7 @@ export function InteractiveUV() {
               ))}
               {usesTime && (
                 <button onClick={() => setPlaying(p => !p)} className={btn(playing)}>
-                  {playing ? "❚❚ pause" : "▶ play"}
+                  {playing ? `❚❚ ${tx(t, "figUv_pause", "pause")}` : `▶ ${tx(t, "figUv_play", "play")}`}
                 </button>
               )}
             </div>
@@ -497,22 +412,22 @@ export function InteractiveUV() {
               <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
                 Fragment shader
               </p>
-              <button onClick={() => selectPreset(PRESETS.find(p => p.id === presetId) ?? PRESETS[0])}
+              <button onClick={() => setEdited(null)}
                 className="text-[9px] font-mono text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors px-2 py-0.5 rounded border border-transparent hover:border-[var(--border)]">
-                reset code
+                {tx(t, "figUv_reset", "reset code")}
               </button>
             </div>
             <div className={`rounded-lg border bg-[var(--code-bg)] overflow-hidden ${
-              error ? "border-red-500/50" : "border-[var(--code-border)]"
+              error !== null ? "border-red-500/50" : "border-[var(--code-border)]"
             }`}>
               <pre className="text-[9.5px] font-mono px-3 pt-2.5 text-[var(--code-text)] opacity-55 whitespace-pre overflow-x-auto leading-relaxed">
-                {HEADER}
+                {uvHeader(t)}
               </pre>
               <textarea
                 value={body}
-                onChange={e => setBody(e.target.value)}
+                onChange={e => setEdited(e.target.value)}
                 spellCheck={false}
-                aria-label="Fragment shader body"
+                aria-label={tx(t, "figUv_aria", "Fragment shader body")}
                 rows={Math.min(14, Math.max(6, body.split("\n").length + 1))}
                 onKeyDown={e => {
                   // Tab indents instead of leaving the editor
@@ -521,7 +436,7 @@ export function InteractiveUV() {
                   const el = e.currentTarget;
                   const { selectionStart: a, selectionEnd: b } = el;
                   const next = body.slice(0, a) + "    " + body.slice(b);
-                  setBody(next);
+                  setEdited(next);
                   requestAnimationFrame(() => { el.selectionStart = el.selectionEnd = a + 4; });
                 }}
                 className="block w-full bg-transparent text-[10px] font-mono text-[var(--code-text)] leading-relaxed
@@ -529,9 +444,9 @@ export function InteractiveUV() {
               />
               <pre className="text-[9.5px] font-mono px-3 pb-2.5 text-[var(--code-text)] opacity-55">{"}"}</pre>
             </div>
-            {error && (
+            {error !== null && (
               <pre className="mt-2 text-[9.5px] font-mono text-red-400 whitespace-pre-wrap leading-relaxed">
-                {error}
+                {remapLog(error, tx(t, "figUv_line", "line")) || tx(t, "figUv_noShader", "The shader could not be built.")}
               </pre>
             )}
           </div>

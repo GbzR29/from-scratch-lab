@@ -145,8 +145,7 @@ from the `chapters` array — never hand-write them.
 
 ## Still to do (agreed, one small step at a time)
 
-- Translations: PT is complete (the Algorithms track, the last one, on 2026-12-28), and `npm test` fails if a text lacks it. `InteractiveUV` (GLSL) still has
-  all its text fixed in English, without `tx`. ES/ZH exist only for OpenGL and GLSL lessons; no ES/ZH widget text yet.
+- Translations: PT is complete (the Algorithms track, the last one, on 2026-12-28), and `npm test` fails if a text lacks it. ES/ZH exist only for OpenGL and GLSL lessons; no ES/ZH widget text yet.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
