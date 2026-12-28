@@ -14,6 +14,7 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-28
 
+- **Phong no `main.cpp`, e o projeto da iluminação para baixar.** A aula "Iluminação básica (Phong)" parava nos shaders, embora "Luz e cor" prometesse levar a luz aos cubos. Agora ela mostra o que muda no programa (uma normal em cada vértice, o formato de 8 floats, os uniforms novos, uma lâmpada que dá voltas), o arquivo inteiro, o que se vê e as causas prováveis dos erros. O programa também está como projeto completo (`projects/opengl-lighting`) e `.exe` para Windows. Compilado a partir do zip com Visual Studio e com MinGW e aberto no Windows; no Linux ainda não foi testado.
 - **Correções da terceira revisão externa**, conferidas no código e no navegador, em EN e PT:
   - **Código C++ gerado com precisão completa.** O simulador de matriz arredondava os números do código para duas casas: uma rotação de 45° virava 0.71, com determinante 1,0082. Agora saem seis casas (`0.707107f`), e as figuras de NDC 2D e 3D, que tinham o mesmo problema, também. A tela continua com duas.
   - **Trocar entre inglês e português mantém os ajustes** do simulador de matriz e do pulo de plataforma (as figuras com "compartilhar estes ajustes"). As outras ainda voltam ao início.

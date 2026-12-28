@@ -22,7 +22,7 @@ export function withHelpers(code: string, ...sources: string[]): string {
     return source.slice(at, source.indexOf(end, at) + end.length);
   };
   return code
-    .replace(/^(\w+ \w+\([^\n]*\)) \{ \/\* \.\.\. \*\/ \}$/gm, (_, head: string) => `${full(`${head} {\n`, "\n}\n")}`)
+    .replace(/^(\w+ \w+\([^\n]*\)) \{ \/\* \.\.\. .*\*\/ \}$/gm, (_, head: string) => `${full(`${head} {\n`, "\n}\n")}`)
     .replace(/^ {4}(\w+ \w+\[\]) += \{ \/\* \.\.\. .*\*\/ \};$/gm, (_, head: string) => full(`    ${head} = {\n`, "\n    };"))
     .replace(/\n{3,}/g, "\n\n");
 }

@@ -19,11 +19,11 @@ test("triangle project: same code as in the lessons", () => {
 
 // The later projects read an image, and their lessons shorten what did not change
 // since an earlier one: the project has it in full.
-for (const chapter of ["cube", "camera"]) {
-  test(`${chapter} project: same code as in the lessons, with the helpers in full`, () => {
-    const project = `projects/opengl-${chapter}`;
-    const main = (name: string) => codeBlock(`${chapters}/${name}.tsx`, "src/main.cpp");
-    assert.equal(read(`${project}/src/main.cpp`), `${withHelpers(main(chapter), main("cube"), main("triangle"), main("textures"))}\n`);
+for (const [name, chapter] of [["cube", "cube"], ["camera", "camera"], ["lighting", "lighting-basics/lighting-program"]]) {
+  test(`${name} project: same code as in the lessons, with the helpers in full`, () => {
+    const project = `projects/opengl-${name}`;
+    const main = (file: string) => codeBlock(`${chapters}/${file}.tsx`, "src/main.cpp");
+    assert.equal(read(`${project}/src/main.cpp`), `${withHelpers(main(chapter), main("camera"), main("cube"), main("triangle"), main("textures"))}\n`);
     assert.equal(read(`${project}/src/stb_image.cpp`), `${codeBlock(`${chapters}/textures.tsx`, "src/stb_image.cpp")}\n`);
     // The Textures lesson replaces the last lines of the CMake file, from add_executable on
     const cmake = codeBlock(`${chapters}/setup.tsx`, "CMakeLists.txt");

@@ -7,6 +7,10 @@
     "source": "bf051f6ebc7084720748bfce70c6b437b3d5f99e5c51fb6d8139f03116a5ce38",
     "exe": "dafb01c0f517ec77c589a3c865de5b2712c5a35e8d582d032f38d122254c31bc"
   },
+  "opengl-lighting": {
+    "source": "2cedf133e321c1084406436d40747da9ab89cf34e396796e5c0919318b23afe3",
+    "exe": "0650068d44e3f6916c7fdd00dc477a2da813ee1fe915b8f72091a35229b880d0"
+  },
   "opengl-triangle": {
     "source": "39e61d7ef5506e10d03fddcb8e59cfa5c4c70aa402905b7993ebc191fb5fe143",
     "exe": "3fa54f2a0d89eae9e3dac5e24b3e5a1a21562055448361a2cdfdc6ddfe37b208"

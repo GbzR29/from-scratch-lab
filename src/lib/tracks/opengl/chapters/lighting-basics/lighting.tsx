@@ -12,6 +12,7 @@ import { PhongFigure } from "@/components/lesson/figures/PhongFigure";
 import { LambertFigure } from "@/components/lesson/figures/lighting/LambertFigure";
 import { ReflectFigure } from "@/components/lesson/figures/lighting/ReflectFigure";
 import { NormalMatrixFigure } from "@/components/lesson/figures/lighting/NormalMatrixFigure";
+import { PhongProgram } from "./lighting-program";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
 
 const r = String.raw;
@@ -253,6 +254,8 @@ void main() {
         {tx(t, "oglPhong_pitfalls",
           "The three classic Phong bugs: forgetting to normalize after interpolation (dim triangle centres), passing reflect() the direction TO the light instead of FROM it (the highlight appears on the wrong side), and transforming normals by the model matrix under non-uniform scale (lighting that bends as the object stretches).")}
       </Callout>
+
+      <PhongProgram t={t} />
 
       <KeyIdeas t={t} id="oglPhong" items={[
         "Diffuse is Lambert's law: the same beam spread over 1 / cos θ more area — hence max(0, n·l).",
