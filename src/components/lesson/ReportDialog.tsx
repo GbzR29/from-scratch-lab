@@ -96,7 +96,9 @@ export default function ReportDialog({ page, opened }: { page: ReportPage; opene
       aria-labelledby={`${id}-head`}
       // Keys typed here are not the lesson's shortcuts
       onKeyDown={(e) => e.stopPropagation()}
-      className="m-auto w-[min(560px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--card)] p-0 font-sans text-[14px] text-[var(--text-main)] shadow-2xl backdrop:bg-black/60"
+      // data-scroll-lock: the page behind stays still while it is open (globals.css)
+      data-scroll-lock=""
+      className="m-auto w-[min(560px,calc(100vw-24px))] max-h-[calc(100dvh-24px)] overflow-y-auto overscroll-contain rounded-xl border border-[var(--border)] bg-[var(--card)] p-0 font-sans text-[14px] text-[var(--text-main)] shadow-2xl backdrop:bg-black/60"
     >
       <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4">
         <div>
