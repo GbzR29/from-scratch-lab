@@ -6,7 +6,6 @@ import { test } from "node:test";
 import { basisFromLink, basisToLink, presetOf, type BasisState } from "@/components/lesson/figures/basis/basisLink";
 import { PRESETS, rank, rotation } from "@/components/lesson/figures/basis/basisScene";
 import { tuningFromLink, tuningToLink } from "@/components/lesson/figures/gamedev/platformerLink";
-import { pageAddress, reportHref } from "@/lib/reportIssue";
 
 const all = { v: true, shape: true, area: true };
 
@@ -36,14 +35,4 @@ test("matrix link: a mangled one still opens, inside the limits", () => {
 test("jump link: old links open the same", () => {
   const link = "h3.2_t0.35_c0.1_b0.12_a0.8_f1.6_o11";
   assert.equal(tuningToLink(tuningFromLink(link)), link);
-});
-
-test("report link: the issue carries the page, never tracking or labels", () => {
-  const url = pageAddress("https://www.fromscratchlab.com/pt/simulators/matrix-basis?utm_source=x&matrix=a1_b1&fbclid=y#arrived-here", "reading-here");
-  assert.equal(url, "https://www.fromscratchlab.com/pt/simulators/matrix-basis?matrix=a1_b1#reading-here");
-  const issue = new URL(reportHref({ place: "C++/pointers", title: "Ponteiros & memória (C/C++)", url, section: { id: "reading-here", text: "Aritmética + #2" }, lang: "pt" }));
-  assert.equal(issue.origin + issue.pathname, "https://github.com/GbzR29/from-scratch-lab/issues/new");
-  assert.deepEqual([...issue.searchParams.keys()], ["title", "body"]);
-  assert.equal(issue.searchParams.get("title"), "C++/pointers: ");
-  for (const part of ["Ponteiros & memória (C/C++)", url, "Aritmética + #2"]) assert.ok(issue.searchParams.get("body")!.includes(part), part);
 });

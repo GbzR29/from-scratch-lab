@@ -1,41 +1,30 @@
 "use client";
 
-// ── Report an error ───────────────────────────────────────────────────────────
-// Opens a GitHub issue with the page already filled in (lib/reportIssue.ts).
-// Issues need an account there, so `withContact` adds the author's contact
-// section for readers without one. The text lives here: lessons and simulators
-// share it.
+// ── Report an error: the button ───────────────────────────────────────────────
+// Opens a window (ReportDialog, downloaded on the first click) where the reader
+// writes what is wrong; it is sent as a GitHub issue by /api/report.
 
+import { lazy, Suspense, useState } from "react";
 import { Flag } from "lucide-react";
-import { LINKS } from "@/components/nav/links";
-import { pageAddress, reportHref, type Report } from "@/lib/reportIssue";
+import type { ReportPage } from "@/lib/report/issue";
 
-const TEXT = {
-  en: { report: "Report an error", hint: "Opens an issue on GitHub with this page filled in", noAccount: "no GitHub account?" },
-  pt: { report: "Reportar um erro", hint: "Abre uma issue no GitHub com esta página preenchida", noAccount: "sem conta no GitHub?" },
-};
+const ReportDialog = lazy(() => import("./ReportDialog"));
 
-const LINK = "underline-offset-4 hover:text-[var(--primary)] hover:underline";
-
-export function ReportLink({ report, withContact = false, className = "" }: { report: Report; withContact?: boolean; className?: string }) {
-  const w = TEXT[report.lang];
+export function ReportLink({ page, className = "" }: { page: ReportPage; className?: string }) {
+  // Counts the openings: the window stays mounted afterwards, so closing it keeps what was written
+  const [opened, setOpened] = useState(0);
   return (
-    <p className={`flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[12px] text-[var(--text-muted)] ${className}`}>
-      <a
-        href={reportHref(report)}
-        // The address bar knows more than the page does: a figure's shared settings
-        onClick={(e) => { e.currentTarget.href = reportHref({ ...report, url: pageAddress(window.location.href, report.section?.id) }); }}
-        target="_blank"
-        rel="noopener noreferrer"
-        title={w.hint}
-        className={`inline-flex items-center gap-1.5 ${LINK}`}
+    <div className={`flex font-mono text-[12px] text-[var(--text-muted)] ${className}`}>
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => setOpened((n) => n + 1)}
+        className="inline-flex items-center gap-1.5 underline-offset-4 hover:text-[var(--primary)] hover:underline"
       >
         <Flag size={13} aria-hidden="true" />
-        {w.report}
-      </a>
-      {withContact && (
-        <a href={LINKS.contact[report.lang]} target="_blank" rel="noopener noreferrer" className={`opacity-80 ${LINK}`}>{w.noAccount}</a>
-      )}
-    </p>
+        {page.lang === "pt" ? "Reportar um erro" : "Report an error"}
+      </button>
+      {opened > 0 && <Suspense fallback={null}><ReportDialog key={page.place} page={page} opened={opened} /></Suspense>}
+    </div>
   );
 }

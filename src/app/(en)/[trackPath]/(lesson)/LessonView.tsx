@@ -9,7 +9,7 @@ import { ChapterBoundary } from "@/components/lesson/ChapterBoundary";
 import { ChapterContent } from "@/components/lesson/ChapterContent";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useParams, usePathname, useRouter } from "next/navigation";
-import { chapterHref, decodeSegment, homeHref, langOfPath, SITE_URL, trackHref, type UrlLang } from "@/lib/tracks/urls";
+import { chapterHref, decodeSegment, homeHref, langOfPath, trackHref, type UrlLang } from "@/lib/tracks/urls";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { getTrack } from "@/lib/tracks";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -296,10 +296,9 @@ export default function LessonView() {
 
   const ui = t as unknown as Record<string, string | undefined>;
   const trackName      = trackNameOf(ui, trackPath);
-  const report         = {
+  const reportPage     = {
     place: `${trackPath}/${activeChapterId}`,
     title: `${shownChapters[openIndex]?.title ?? activeChapterId} (${trackName})`,
-    url: SITE_URL + chapterHref(trackPath, activeChapterId, urlLang),
     lang: language === "pt" ? "pt" as const : "en" as const,
   };
   const currentIndex   = track.chapters.findIndex((c) => c.id === activeChapterId);
@@ -346,7 +345,7 @@ export default function LessonView() {
           />
         }
         right={<OnThisPage headings={headings} activeId={activeTocId} label={ui.lessonOnThisPage ?? "On this page"} onJump={jumpToHeading}
-          footer={<ReportLink report={{ ...report, section: headings.find((h) => h.id === activeTocId) }} className="mt-6" />} />}
+          footer={<ReportLink page={{ ...reportPage, section: headings.find((h) => h.id === activeTocId) }} className="mt-6" />} />}
       >
         <div className={clean ? "lesson-wide" : undefined}>
         {foldCss && <style>{foldCss}</style>}
@@ -454,7 +453,7 @@ export default function LessonView() {
               undo: ui.lessonMarkUndo ?? "mark as not done",
             }}
           />
-          <ReportLink report={report} withContact />
+          <ReportLink page={reportPage} />
           </div>
         )}
 
