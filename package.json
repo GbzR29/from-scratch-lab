@@ -7,6 +7,7 @@
     "dates": "node scripts/gen-chapter-dates.mjs",
     "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./tests/resolve.mjs --test \"tests/*.test.ts\"",
     "projects": "node scripts/pack-projects.mjs",
+    "exes": "node scripts/build-exes.mjs",
     "check:pt": "node scripts/check-pt.mjs",
     "predev": "node scripts/gen-assets-manifest.mjs && node scripts/gen-chapter-dates.mjs && node scripts/pack-projects.mjs",
     "dev": "next dev --turbopack",

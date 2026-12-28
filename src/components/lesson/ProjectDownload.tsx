@@ -1,24 +1,33 @@
 "use client";
 
 // ── Project download ──────────────────────────────────────────────────────────
-// The button that downloads a whole project (projects/<name>, zipped by
-// scripts/pack-projects.mjs into public/downloads) with the lesson's code.
+// The buttons that download a whole project with the lesson's code (projects/<name>,
+// zipped by scripts/pack-projects.mjs) and, with `exe`, the same program already
+// built for Windows (scripts/build-exes.mjs). Both files are in public/downloads.
 
-import { Download } from "lucide-react";
+import { AppWindow, Download } from "lucide-react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 
-export function ProjectDownload({ name, t }: { name: string; t: TrackTranslations }) {
+const BUTTON = "inline-flex items-center gap-2 rounded-md border border-[var(--primary)] px-5 py-2 text-[14px] font-semibold !no-underline";
+
+export function ProjectDownload({ name, exe = false, t }: { name: string; exe?: boolean; t: TrackTranslations }) {
   return (
-    <p>
+    <p className="flex flex-wrap gap-3">
       <a
         href={`/downloads/${name}.zip`}
         download
-        className="inline-flex items-center gap-2 rounded-md bg-[var(--primary)] px-5 py-2 text-[14px] font-semibold !text-[var(--text-inverse)] !no-underline hover:brightness-105"
+        className={`${BUTTON} bg-[var(--primary)] !text-[var(--text-inverse)] hover:brightness-105`}
       >
         <Download size={16} aria-hidden="true" />
         {tx(t, "projectDownload", "Download the project (.zip)")}
       </a>
+      {exe && (
+        <a href={`/downloads/${name}.exe`} download className={`${BUTTON} !text-[var(--primary)] hover:bg-[var(--primary)]/10`}>
+          <AppWindow size={16} aria-hidden="true" />
+          {tx(t, "projectExe", "Just the program, for Windows (.exe)")}
+        </a>
+      )}
     </p>
   );
 }

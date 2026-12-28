@@ -20,8 +20,8 @@
 # production
 /build
 
-# zips of projects/, made by scripts/pack-projects.mjs before dev and build
-/public/downloads/
+# zips of projects/, made by scripts/pack-projects.mjs before dev and build (the .exe files are committed)
+/public/downloads/*.zip
 /projects/*/build/
 
 # misc

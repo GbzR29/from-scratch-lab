@@ -2,9 +2,10 @@
 // The project a reader downloads must hold the code the lesson shows.
 
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { inflateRawSync } from "node:zlib";
+import { EXES, sha256, sourceHash } from "../scripts/build-exes.mjs";
 import { projectFiles, zip } from "../scripts/pack-projects.mjs";
 import { chapterFiles, codeBlock, read } from "./sources";
 
@@ -20,6 +21,16 @@ test("every project a lesson offers exists", () => {
   const offered = chapterFiles().flatMap((f) => [...read(f).matchAll(/<ProjectDownload name="([^"]+)"/g)].map((m) => m[1]));
   assert.ok(offered.length > 0);
   for (const name of offered) assert.ok(existsSync(`projects/${name}/CMakeLists.txt`), name);
+});
+
+test("every .exe a lesson offers was built from the project's current code", () => {
+  const built = JSON.parse(read(EXES)) as Record<string, { source: string; exe: string }>;
+  const offered = chapterFiles().flatMap((f) => [...read(f).matchAll(/<ProjectDownload name="([^"]+)" exe/g)].map((m) => m[1]));
+  assert.ok(offered.length > 0);
+  for (const name of offered) {
+    assert.equal(built[name]?.source, sourceHash(name), `${name}: the code changed, run npm run exes`);
+    assert.equal(built[name].exe, sha256(readFileSync(`public/downloads/${name}.exe`)), `${name}: not the file that was built`);
+  }
 });
 
 test("zip: everything needed to build is inside, intact", () => {

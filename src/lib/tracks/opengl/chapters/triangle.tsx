@@ -197,7 +197,7 @@ int main() {
         {tx(t, "oglTri_dlBody",
           "If you would rather start from something that already works, download this program as a complete project: the main.cpp above, the CMake file from the Window & Context chapter and GLAD already generated. You need CMake, Git and a C++ compiler. Unzip it, open a terminal in the opengl-triangle folder and run:")}
       </p>
-      <ProjectDownload name="opengl-triangle" t={t} />
+      <ProjectDownload name="opengl-triangle" exe t={t} />
       <CodeBlock lang="bash" filename="terminal" t={t}>{`cmake -S . -B build        # configure: also downloads GLFW and GLM, the first time
 cmake --build build        # compile and link
 
@@ -208,6 +208,10 @@ build\\app.exe              # Windows, MinGW
       <p>
         {tx(t, "oglTri_dlNotes",
           "With MinGW, add -G Ninja or -G \"MinGW Makefiles\" to the first command, so CMake does not look for Visual Studio. On Linux, GLFW needs the development packages of the window system, and the README in the zip has the command that installs them. On macOS this project does not run, because Apple's OpenGL stops at 4.1.")}
+      </p>
+      <p>
+        {tx(t, "oglTri_dlExe",
+          "No compiler yet? The second button downloads this same program already built, for 64-bit Windows with an OpenGL 4.6 driver. There is nothing to install: open the file and the triangle appears. The file is not digitally signed, so Windows may show a blue warning the first time; to open it anyway, choose \"More info\" and then \"Run anyway\". If you would rather not run a downloaded program, build the project instead: it is the same code.")}
       </p>
       <p>
         {tx(t, "oglTri_runBody",
