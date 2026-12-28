@@ -8,5 +8,5 @@ import NotFoundPage from "@/components/site/NotFoundPage";
 export const metadata = rootMetadata("en");
 
 export default function GlobalNotFound() {
-  return <RootShell lang="en"><NotFoundPage /></RootShell>;
+  return <RootShell lang="en" builtInEnglish><NotFoundPage /></RootShell>;
 }

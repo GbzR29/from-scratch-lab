@@ -6,10 +6,11 @@
 // choice. Elsewhere the saved choice applies (English by default). Picking a
 // language moves to that language's copy of the page when there is one.
 
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { createContext, useContext, useState, useEffect, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { translations, Language } from "@/lib/i18n";
-import { langOfPath, pathInLang } from "@/lib/tracks/urls";
+import { langOfPath, pathInLang, type UrlLang } from "@/lib/tracks/urls";
+import { UrlLangContext } from "@/lib/i18n/useUrlLang";
 import { readingHeadingId } from "@/components/lesson/headingId";
 
 interface LanguageContextType {
@@ -20,10 +21,16 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
+const noSubscription = () => () => {};
+
+/** `builtInEnglish`: the page is one English file served at any address (the global
+    404), so the first render repeats it and the address's language comes right after. */
+export function LanguageProvider({ children, builtInEnglish = false }: { children: React.ReactNode; builtInEnglish?: boolean }) {
   const pathname = usePathname();
   const router = useRouter();
-  const urlLang: Language | null = langOfPath(pathname) === "pt" ? "pt" : null;
+  const hydrated = useSyncExternalStore(noSubscription, () => true, () => false);
+  const linkLang: UrlLang = builtInEnglish && !hydrated ? "en" : langOfPath(pathname);
+  const urlLang: Language | null = linkLang === "pt" ? "pt" : null;
   const [saved, setSaved] = useState<Language>("en");
   const language = urlLang ?? saved;
 
@@ -58,7 +65,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <LanguageContext.Provider value={{ language, setLanguage, t }}>
-      {children}
+      <UrlLangContext.Provider value={linkLang}>{children}</UrlLangContext.Provider>
     </LanguageContext.Provider>
   );
 }

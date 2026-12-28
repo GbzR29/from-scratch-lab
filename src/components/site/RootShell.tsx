@@ -63,13 +63,13 @@ export const rootMetadata = (lang: UrlLang): Metadata => ({
 });
 
 
-export function RootShell({ lang, children }: Readonly<{ lang: UrlLang; children: React.ReactNode }>) {
+export function RootShell({ lang, builtInEnglish, children }: Readonly<{ lang: UrlLang; builtInEnglish?: boolean; children: React.ReactNode }>) {
 
   return (
     <html lang={lang === "pt" ? "pt-BR" : "en"}>
       <body className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${spectral.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}>
 
-        <LanguageProvider>
+        <LanguageProvider builtInEnglish={builtInEnglish}>
           <ThemeProvider>
             {children}
           </ThemeProvider>
