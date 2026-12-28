@@ -242,7 +242,7 @@ export function TaaFigure({ t }: { t?: TrackTranslations }) {
             </label>
           ))}
           <button className={btn(vectors)} onClick={() => setVectors(v => !v)}>{vectors ? "✓ " : ""}{tx(t, "figTaa_mv", "show motion vectors")}</button>
-          <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</button>
+          <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</button>
         </div>
         <p className="text-[12px] text-[var(--text-muted)] leading-relaxed">{tx(t, notes[mode][0], notes[mode][1])}</p>
       </div>

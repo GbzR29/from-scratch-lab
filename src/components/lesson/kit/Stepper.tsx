@@ -1,6 +1,8 @@
 "use client";
 
 import { useRef, useState, useEffect, useCallback } from "react";
+import { tx } from "@/lib/tracks/tx";
+import type { TrackTranslations } from "@/lib/tracks/types";
 
 // ── Step-by-step playback for illustrated figures ─────────────────────────────
 // A figure is a function of one number, `p`, that runs from 0 to `steps`.
@@ -124,30 +126,30 @@ export type Stepper = ReturnType<typeof useStepper>;
 export const stepAmount = (p: number, i: number) => Math.max(0, Math.min(1, p - (i - 1)));
 
 // ── Controls ──────────────────────────────────────────────────────────────────
-export function StepperControls({ s, labels }: { s: Stepper; labels?: string[] }) {
+export function StepperControls({ s, labels, t }: { s: Stepper; labels?: string[]; t: TrackTranslations }) {
   const btn = "h-7 min-w-7 px-2 rounded-lg border border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--primary)] hover:border-[var(--primary)]/40 text-[11px] font-mono flex items-center justify-center transition-all disabled:opacity-35 disabled:pointer-events-none";
   const current = Math.round(s.raw);
 
   return (
     <div className="flex flex-col gap-2.5">
       <div className="flex items-center gap-1.5">
-        <button className={btn} onClick={s.restart} aria-label="Restart" title="Restart">⟲</button>
-        <button className={btn} onClick={s.prev} disabled={s.raw <= 0} aria-label="Previous step">⟨</button>
+        <button className={btn} onClick={s.restart} aria-label={tx(t, "figT_reset", "restart")} title={tx(t, "figT_reset", "restart")}>⟲</button>
+        <button className={btn} onClick={s.prev} disabled={s.raw <= 0} aria-label={tx(t, "figT_back", "step back")}>⟨</button>
         <button
           className={`${btn} min-w-[74px] ${s.playing ? "" : "!text-[var(--primary)] !border-[var(--primary)]/50 bg-[var(--primary-low)]"}`}
           onClick={s.play}
         >
-          {s.playing ? "❚❚ pause" : s.raw >= s.steps ? "▶ replay" : "▶ play"}
+          {s.playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${s.raw >= s.steps ? tx(t, "figT_replay", "replay") : tx(t, "figT_play", "play")}`}
         </button>
-        <button className={btn} onClick={s.next} disabled={s.raw >= s.steps} aria-label="Next step">⟩</button>
+        <button className={btn} onClick={s.next} disabled={s.raw >= s.steps} aria-label={tx(t, "figT_step", "one step")}>⟩</button>
         <input
           type="range" min={0} max={s.steps} step={0.01} value={s.raw}
           onChange={e => s.scrub(Number(e.target.value))}
-          aria-label="Scrub through the steps"
+          aria-label={tx(t, "figT_scrub", "position in the animation")}
           className="flex-1 ml-2 accent-[var(--primary)]"
         />
       </div>
-      <SpeedControl speed={s.speed} setSpeed={s.setSpeed} />
+      <SpeedControl t={t} speed={s.speed} setSpeed={s.setSpeed} />
       {labels && (
         <div className="flex gap-1.5 flex-wrap">
           {labels.map((l, i) => (
@@ -170,10 +172,10 @@ export function StepperControls({ s, labels }: { s: Stepper; labels?: string[] }
 }
 
 /** Speed buttons; any figure can show them, they all share one value. */
-export function SpeedControl({ speed, setSpeed, label = "speed" }: { speed: number; setSpeed: (v: number) => void; label?: string }) {
+export function SpeedControl({ speed, setSpeed, label, t }: { speed: number; setSpeed: (v: number) => void; label?: string; t?: TrackTranslations }) {
   return (
     <div className="flex items-center gap-1.5 flex-wrap">
-      <span className="text-[10px] font-mono text-[var(--text-muted)] mr-1">{label}</span>
+      <span className="text-[10px] font-mono text-[var(--text-muted)] mr-1">{label ?? tx(t, "figT_speed", "speed")}</span>
       {SPEEDS.map(v => (
         <button
           key={v}

@@ -328,7 +328,7 @@ export function CameraLookAtFigure({ t }: { t?: TrackTranslations }) {
       </div>
 
       <div className="px-4 md:px-5 pb-4 pt-1 space-y-3">
-        <StepperControls s={st} />
+        <StepperControls t={t} s={st} />
         <figcaption className="text-[12.5px] text-[var(--text-muted)] leading-relaxed border-l-2 border-[var(--primary)]/50 pl-3">
           {tx(t, "figCam_caption",
             "Push the height slider to ±89° and watch right shrink: forward is almost parallel to worldUp, so their cross product nearly vanishes. That is exactly why FPS cameras clamp pitch.")}

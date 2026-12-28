@@ -174,7 +174,7 @@ export function WindingFigure({ t }: { t?: TrackTranslations }) {
             <span className="text-[10px] font-mono text-[var(--primary)] w-9 text-right">{Math.round(angle)}°</span>
             <button className={`${btn(spin)} whitespace-nowrap`} onClick={() => setSpin(s => !s)}>{spin ? "❚❚ stop" : "▶ spin"}</button>
           </label>
-          <SpeedControl speed={speed} setSpeed={setSpeed} />
+          <SpeedControl t={t} speed={speed} setSpeed={setSpeed} />
           <div className="flex items-center gap-1.5 flex-wrap">
             <button className={btn(cull)} onClick={() => setCull(c => !c)}>{cull ? "✓ " : ""}GL_CULL_FACE</button>
           </div>

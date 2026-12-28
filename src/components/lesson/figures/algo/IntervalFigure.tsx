@@ -75,7 +75,7 @@ export function IntervalFigure({ t }: { t?: TrackTranslations }) {
         ["start", tx(t, "figIv_startRule", "earliest start")],
       ] as const} />}
       controls={<>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.green}>{tx(t, "figIv_chosen", "taken")}: {chosen}</Readout>
           <Readout>{tx(t, "figIv_best", "best possible")}: {BEST}</Readout>

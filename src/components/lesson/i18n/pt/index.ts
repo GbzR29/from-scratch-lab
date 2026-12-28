@@ -2,6 +2,7 @@
 
 import advgl from "./advgl";
 import algo from "./algo";
+import algoSort from "./algoSort";
 import ai from "./ai";
 import aiNeural from "./aiNeural";
 import aiDeep from "./aiDeep";
@@ -81,6 +82,6 @@ import vulkan from "./vulkan";
 import sdl3 from "./sdl3";
 import water from "./water";
 
-const bundle: Record<string, string> = { ...advgl, ...algo, ...ai, ...aiNeural, ...aiDeep, ...aiRl, ...asm, ...asmFlow, ...asmC, ...asmPerf, ...chemistry, ...advlighting, ...blackhole, ...basis, ...cLang, ...cppLang, ...cppOwn, ...cppObj, ...cppGen, ...cppStd, ...cppSys, ...figures, ...fire, ...fog, ...gamedev, ...gems, ...glass, ...glintro, ...glsl, ...lighting, ...markov, ...math, ...mathAlgebra, ...mathGeometry, ...mathTrig, ...mathLinAlg, ...mathCalculus, ...mathProbability, ...mathPractice, ...mathTricks, ...mathCombinatorics, ...mathLogic, ...mathDiscrete, ...mathAnalysis, ...music, ...musicScore, ...musicTuning, ...musicIntervals, ...musicScales, ...musicMinor, ...musicPlaying, ...ocean, ...pbr, ...perf, ...physics, ...physicsDyn, ...physicsCons, ...physicsWave, ...physicsHeat, ...physicsElec, ...physicsLight, ...physicsMech, ...physicsRel, ...physicsQuantum, ...physicsQuantum2, ...physicsCosmos, ...pool, ...post, ...practice, ...river, ...rt, ...sdl3, ...shatter, ...sky, ...snow, ...special, ...tech, ...underwater, ...vulkan, ...water };
+const bundle: Record<string, string> = { ...advgl, ...algo, ...algoSort, ...ai, ...aiNeural, ...aiDeep, ...aiRl, ...asm, ...asmFlow, ...asmC, ...asmPerf, ...chemistry, ...advlighting, ...blackhole, ...basis, ...cLang, ...cppLang, ...cppOwn, ...cppObj, ...cppGen, ...cppStd, ...cppSys, ...figures, ...fire, ...fog, ...gamedev, ...gems, ...glass, ...glintro, ...glsl, ...lighting, ...markov, ...math, ...mathAlgebra, ...mathGeometry, ...mathTrig, ...mathLinAlg, ...mathCalculus, ...mathProbability, ...mathPractice, ...mathTricks, ...mathCombinatorics, ...mathLogic, ...mathDiscrete, ...mathAnalysis, ...music, ...musicScore, ...musicTuning, ...musicIntervals, ...musicScales, ...musicMinor, ...musicPlaying, ...ocean, ...pbr, ...perf, ...physics, ...physicsDyn, ...physicsCons, ...physicsWave, ...physicsHeat, ...physicsElec, ...physicsLight, ...physicsMech, ...physicsRel, ...physicsQuantum, ...physicsQuantum2, ...physicsCosmos, ...pool, ...post, ...practice, ...river, ...rt, ...sdl3, ...shatter, ...sky, ...snow, ...special, ...tech, ...underwater, ...vulkan, ...water };
 
 export default bundle;

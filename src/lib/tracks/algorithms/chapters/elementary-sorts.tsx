@@ -169,7 +169,7 @@ export function ElementarySortsContent({ t }: { t: TrackTranslations }) {
       <H2>{tx(t, "alElem_stableTitle", "Stability")}</H2>
       <p>
         {tx(t, "alElem_stableBody",
-          "Stability only matters when records have more than one field. Suppose a class list is already sorted by name, and you now sort it by grade. With a stable sort, students with the same grade stay in name order, so the result is sorted by grade and, within each grade, by name. With an unstable sort, students with equal grades come out in some arbitrary order. Sorting by the secondary key first and then stably by the primary key is a standard technique; radix sort, two chapters from now, is built on it.")}
+          "Stability only matters when records have more than one field. Suppose a class list is already sorted by name, and you now sort it by grade. With a stable sort, students with the same grade stay in name order, so the result is sorted by grade and, within each grade, by name. With an unstable sort, students with equal grades come out in some arbitrary order. Sorting by the secondary key first and then stably by the primary key is a standard technique; radix sort, three chapters from now, is built on it.")}
       </p>
       <p>
         {tx(t, "alElem_stableWhich",

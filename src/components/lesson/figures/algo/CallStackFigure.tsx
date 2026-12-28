@@ -94,7 +94,7 @@ export function CallStackFigure({ t }: { t?: TrackTranslations }) {
       head={<Choice value={fn} onChange={f => { setFn(f); s.restart(); }} options={[["fact", "factorial"], ["fib", "fibonacci"], ["pow", tx(t, "figCalls_pow", "fast power")]] as const} />}
       controls={<>
         <Slider label="n" value={n} min={RANGE[fn][0]} max={RANGE[fn][1]} step={1} onChange={v => { setArgs(a => ({ ...a, [fn]: v })); s.restart(); }} fmt={v => `${v}`} />
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout>{tx(t, "figCalls_calls", "calls")}: {nodes.length}</Readout>
           <Readout>{tx(t, "figCalls_depth", "deepest stack")}: {maxDepth} {tx(t, "figCalls_frames", "frames")}</Readout>

@@ -63,7 +63,7 @@ export function WaveStringFigure({ t }: { t?: TrackTranslations }) {
           <Slider label={tx(t, "figString_damp", "damping")} value={damping} min={0.97} max={1} step={0.001} onChange={setDamping} fmt={v => v.toFixed(3)} width="w-32" />
         </Sliders>
         <Row>
-          <Btn active={playing} onClick={() => setPlaying(p => !p)}>{playing ? "❚❚ pause" : "▶ play"}</Btn>
+          <Btn active={playing} onClick={() => setPlaying(p => !p)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
           <Btn onClick={reset}>{tx(t, "figString_reset", "reset")}</Btn>
           <Readout color={c2 > 1 ? C.red : C.green}>
             {c2 > 1 ? tx(t, "figString_unstable", "unstable: C² > 1") : tx(t, "figString_stable", "stable: C² ≤ 1")}

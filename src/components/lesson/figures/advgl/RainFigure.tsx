@@ -423,7 +423,7 @@ export function RainFigure({ t }: { t?: TrackTranslations }) {
           <button className={btn(minPx)} onClick={() => setMinPx(v => !v)}>{minPx ? "✓ " : ""}{tx(t, "figRain_minpx", "at least 1 px wide")}</button>
           <button className={btn(prewarm)} onClick={() => setPrewarm(v => !v)}>{prewarm ? "✓ " : ""}{tx(t, "figRain_prewarm", "prewarm")}</button>
           <button className={btn(false)} onClick={() => setEpoch(e => e + 1)}>↻ {tx(t, "figRain_restart", "restart")}</button>
-          <button className={btn(false)} onClick={() => setPaused(p => !p)}>{paused ? "▶ play" : "❚❚ pause"}</button>
+          <button className={btn(false)} onClick={() => setPaused(p => !p)}>{paused ? `▶ ${tx(t, "figT_play", "play")}` : `❚❚ ${tx(t, "figT_pause", "pause")}`}</button>
         </div>
         <p className="text-[12px] text-[var(--text-muted)] leading-relaxed">
           {tx(t, "figRain_note", "Walk forward with the volume shown: the box moves with you, and drops leaving one side re-enter on the other, so a few thousand particles fake rain over the whole city. Set the shutter to 0 and the streaks collapse into dots: the long lines are motion blur, not the shape of a drop. Untick the 1-pixel rule and look into the distance: thin far streaks break into flickering dashes.")}

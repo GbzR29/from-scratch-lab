@@ -299,7 +299,7 @@ export function RiverLabFigure({ t }: { t?: TrackTranslations }) {
 
       <div className="p-4 md:p-5 space-y-3">
         <div className="flex gap-1.5 flex-wrap items-center">
-          <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</button>
+          <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</button>
           <button className={btn(p.paint)} onClick={() => setK("paint", !p.paint)}>{p.paint ? "✓ " : ""}{tx(t, "figRiver_paint", "paint the flow")}</button>
           <button className={btn(false)} onClick={() => { flow.current = buildFlow(p.Q, p.rocks); setFlowGen(g => g + 1); }}>{tx(t, "figRiver_reset", "reset the flow")}</button>
           <button className={btn(p.rocks)} onClick={() => setK("rocks", !p.rocks)}>{p.rocks ? "✓ " : ""}{tx(t, "figRiver_rocks", "rocks in the flow")}</button>

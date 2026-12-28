@@ -72,7 +72,7 @@ export function CountingSortFigure({ t, initial = "counting" }: { t?: TrackTrans
           <Btn active={seed === 0} onClick={() => { setSeed(0); s.restart(); }}>{tx(t, "figCount_example", "chapter example")}</Btn>
           <Btn onClick={() => { setSeed(v => v + 1); s.restart(); }}>{tx(t, "figCount_new", "new keys")}</Btn>
         </Row>}
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           {mode === "counting"
             ? <Readout>n = {input.length}, k = {K}: Θ(n + k)</Readout>

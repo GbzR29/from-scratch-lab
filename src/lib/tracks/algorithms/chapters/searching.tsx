@@ -94,7 +94,7 @@ int binarySearch(const int* a, int n, int x) {
       <H3>{tx(t, "alSrch_midTitle", "Why mid = lo + (hi − lo) / 2")}</H3>
       <p>
         {tx(t, "alSrch_midBody",
-          "The obvious (lo + hi) / 2 gives the same number in ordinary arithmetic, but an int holds at most 2³¹ − 1 = 2 147 483 647. With an array of 1.5 billion elements, lo and hi can both be above a billion, and their sum overflows into a negative number (the Memory chapter shows why), giving a negative index. hi − lo never exceeds the array size, so lo + (hi − lo) / 2 always stays in range. This exact bug sat in the Java standard library's binary search for about nine years before anyone noticed. Integer division rounds down, so when the range has an even number of elements, mid is the left one of the two middle elements.")}
+          "The obvious (lo + hi) / 2 gives the same number in ordinary arithmetic, but an int holds at most 2³¹ − 1 = 2 147 483 647. With an array of 1.5 billion elements, lo and hi can both be above a billion, and their sum overflows into a negative number (the Memory chapter gives the limits of each type), giving a negative index. hi − lo never exceeds the array size, so lo + (hi − lo) / 2 always stays in range. This exact bug sat in the Java standard library's binary search for about nine years before anyone noticed. Integer division rounds down, so when the range has an even number of elements, mid is the left one of the two middle elements.")}
       </p>
 
       <H3>{tx(t, "alSrch_costTitle", "How many comparisons?")}</H3>
@@ -110,7 +110,7 @@ int binarySearch(const int* a, int n, int x) {
           [r`+1`, tx(t, "alSrch_wPlus1", "the last round, which looks at a range of a single element")],
         ]}
         note={tx(t, "alSrch_eqBoundNote", "Check with n = 16: ⌊log₂ 16⌋ + 1 = 4 + 1 = 5, which is what the figure shows when you search for 99 or 100.")}>
-        {r`\text{rounds} \;\le\; \lfloor \log_2 n \rfloor + 1`}
+        {r`\text{${tx(t, "alSrch_texRounds", "rounds")}} \;\le\; \lfloor \log_2 n \rfloor + 1`}
       </Equation>
       <LessonTable
         headers={[tx(t, "alSrch_tN", "n"), tx(t, "alSrch_tLin", "linear search, worst case"), tx(t, "alSrch_tBin", "binary search, worst case")]}

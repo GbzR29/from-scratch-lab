@@ -81,7 +81,7 @@ export function BinarySearchFigure({ t }: { t?: TrackTranslations }) {
           <span className="text-[10px] font-mono text-[var(--text-muted)]">{tx(t, "figBsearch_notThere", "values not in the array")}:</span>
           {ABSENT.map(v => <Btn key={v} active={target === v} onClick={() => pick(v)}>{v}</Btn>)}
         </Row>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.amber}>{tx(t, "figBsearch_cmps", "comparisons")}: {k}</Readout>
           <Readout>{mode === "binary" ? `${tx(t, "figBsearch_worst", "worst case")}: ⌊log₂16⌋ + 1 = 5` : `${tx(t, "figBsearch_worst", "worst case")}: n = 16`}</Readout>

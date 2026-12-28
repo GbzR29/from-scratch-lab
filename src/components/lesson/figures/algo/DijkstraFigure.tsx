@@ -79,7 +79,7 @@ export function DijkstraFigure({ t }: { t?: TrackTranslations }) {
     <Figure
       title={tx(t, "figDij_title", "Dijkstra's algorithm from A")}
       controls={<>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.sky}>{tx(t, "figDij_heap", "heap")}: {sorted.map(([d, v]) => `(${d}, ${name(v)})${fr.done[v] ? "✗" : ""}`).join(" ") || "—"}</Readout>
           <Readout color={C.pink}>A → {name(target)}: {fr.dist[target] === Infinity ? "∞" : fr.dist[target]}</Readout>

@@ -93,7 +93,7 @@ export function PartitionFigure({ t, initial = "lomuto" }: { t?: TrackTranslatio
       head={<Choice value={scheme} onChange={v => { setScheme(v); s.restart(); }} options={[["lomuto", "Lomuto"], ["hoare", "Hoare"]] as const} />}
       controls={<>
         <Row><Btn onClick={() => { setSeed(v => v + 1); s.restart(); }}>{tx(t, "figPartn_new", "new array")}</Btn></Row>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.purple}>{tx(t, "figPartn_pivot", "pivot")}: {pivot}</Readout>
           <Readout color={C.red}>{tx(t, "figPartn_swaps", "swaps")}: {swaps}</Readout>

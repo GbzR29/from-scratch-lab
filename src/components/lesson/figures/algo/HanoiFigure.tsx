@@ -80,7 +80,7 @@ export function HanoiFigure({ t }: { t?: TrackTranslations }) {
           <Slider label={tx(t, "figHanoi_disks", "disks")} value={n} min={1} max={7} step={1} onChange={v => { setN(v); reset(v); }} fmt={v => `${v}`} />
           {mode === "play" && <Btn onClick={() => reset()}>↻</Btn>}
         </Row>
-        {mode === "watch" && <StepperControls s={s} />}
+        {mode === "watch" && <StepperControls t={t} s={s} />}
         <Row>
           <Readout>{tx(t, "figHanoi_moves", "moves")}: {mode === "watch" ? k : count}</Readout>
           <Readout color={C.green}>{tx(t, "figHanoi_min", "minimum")}: 2^{n} − 1 = {minMoves}</Readout>

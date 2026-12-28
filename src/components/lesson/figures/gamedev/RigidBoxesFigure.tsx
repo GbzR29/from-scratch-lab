@@ -95,7 +95,7 @@ export function RigidBoxesFigure({ t }: { t?: TrackTranslations }) {
       head={<Choice value={scene} onChange={reset} options={[["tower", tx(t, "figRb_tower", "tower")], ["pyramid", tx(t, "figRb_pyramid", "pyramid")], ["ramp", tx(t, "figRb_ramp", "ramp")]]} />}
       controls={<>
         <Row>
-          <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</Btn>
+          <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
           <Btn onClick={() => reset(scene)}>{tx(t, "figRb_reset", "reset")}</Btn>
           <Btn active={p.warmStart} onClick={() => set("warmStart", !p.warmStart)}>{p.warmStart ? "✓ " : ""}{tx(t, "figRb_warm", "warm starting")}</Btn>
           <Btn active={showContacts} onClick={() => setShowContacts(v => !v)}>{showContacts ? "✓ " : ""}{tx(t, "figRb_contacts", "contacts")}</Btn>

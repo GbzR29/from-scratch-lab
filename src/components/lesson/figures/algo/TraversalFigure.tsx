@@ -81,7 +81,7 @@ export function TraversalFigure({ t }: { t?: TrackTranslations }) {
         ["post", tx(t, "figTrav_post", "post-order")], ["level", tx(t, "figTrav_level", "level-order")],
       ] as const} />}
       controls={<>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row><Readout>{rule}</Readout></Row>
       </>}
       note={tx(t, "figTrav_note", "Every order visits each node exactly once, so all four are Θ(n). The three depth-first orders differ only in where the visit happens relative to the two recursive calls; in-order on a binary search tree gives the keys sorted. Level-order needs a queue because the nodes of the next level are discovered long before they are visited.")}

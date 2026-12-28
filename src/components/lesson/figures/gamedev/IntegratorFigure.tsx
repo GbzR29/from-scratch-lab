@@ -89,7 +89,7 @@ export function IntegratorFigure({ t }: { t?: TrackTranslations }) {
             </Btn>
           ))}
           <span className="w-px h-5 bg-[var(--border)] mx-1" />
-          <Btn active={playing} onClick={() => { if (!playing) setTime(0); setPlaying(v => !v); }}>{playing ? "❚❚ pause" : "▶ play"}</Btn>
+          <Btn active={playing} onClick={() => { if (!playing) setTime(0); setPlaying(v => !v); }}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
         </Row>
         <Slider label={tx(t, "figInt_h", "step h")} value={h} min={0.02} max={1} step={0.01} onChange={setH} fmt={v => `${v.toFixed(2)} s`} width="w-28" />
         <Slider label={tx(t, "figInt_periods", "periods")} value={periods} min={1} max={20} step={1} onChange={v => { setPeriods(v); setTime(1e9); }} fmt={v => String(v)} width="w-28" />

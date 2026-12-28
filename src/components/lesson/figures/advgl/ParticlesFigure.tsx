@@ -279,7 +279,7 @@ export function ParticlesFigure({ t }: { t?: TrackTranslations }) {
         <div className="flex gap-1.5 flex-wrap items-center">
           <span className="text-[10px] font-mono text-[var(--text-muted)] w-16">blend</span>
           {BLENDS.map((b, i) => <button key={b} className={btn(blend === i)} onClick={() => setBlend(i)}>{b}</button>)}
-          <button className={`${btn(paused)} ml-auto`} onClick={() => setPaused(p => !p)}>{paused ? "▶ play" : "❚❚ pause"}</button>
+          <button className={`${btn(paused)} ml-auto`} onClick={() => setPaused(p => !p)}>{paused ? `▶ ${tx(t, "figT_play", "play")}` : `❚❚ ${tx(t, "figT_pause", "pause")}`}</button>
         </div>
         <div className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2">
           {([["rate ×", rateK, setRateK, 0, 4, 0.1], ["gravity ×", gravK, setGravK, -1, 2, 0.1], ["drag ×", dragK, setDragK, 0, 4, 0.1], ["size ×", sizeK, setSizeK, 0.2, 3, 0.1]] as const).map(([label, v, set, min, max, step]) => (

@@ -95,7 +95,7 @@ void countingSort(const int* a, int* out, int n, int k) {
           [r`k`, tx(t, "alLin_wK", "the number of possible key values: clearing count and pass 2 touch each once")],
         ]}
         note={tx(t, "alLin_eqCountNote", "No comparisons at all. Memory: the output array (n) and the count array (k). Linear when k = O(n); useless when k is huge: sorting 10 numbers that can be anywhere from 0 to 2³² − 1 would need a count array of 4 billion entries.")}>
-        {r`T(n, k) = \Theta(n + k), \qquad \text{extra memory } \Theta(n + k)`}
+        {r`T(n, k) = \Theta(n + k), \qquad \text{${tx(t, "alLin_texMem", "extra memory")} } \Theta(n + k)`}
       </Equation>
 
       <H2>{tx(t, "alLin_radixTitle", "Radix sort: one digit at a time")}</H2>

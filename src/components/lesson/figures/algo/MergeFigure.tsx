@@ -79,7 +79,7 @@ export function MergeFigure({ t }: { t?: TrackTranslations }) {
       head={<Choice value={ties} onChange={v => { setTies(v); s.restart(); }} options={[["distinct", tx(t, "figMerge_distinct", "distinct")], ["ties", tx(t, "figMerge_ties", "with ties")]] as const} />}
       controls={<>
         <Row><Btn onClick={() => { setSeed(v => v + 1); s.restart(); }}>{tx(t, "figMerge_new", "new runs")}</Btn></Row>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.amber}>{tx(t, "figMerge_cmps", "comparisons")}: {cmps}</Readout>
           <Readout>{tx(t, "figMerge_max", "at most")} n − 1 = {L.length + R.length - 1}</Readout>

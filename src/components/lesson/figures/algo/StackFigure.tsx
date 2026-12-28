@@ -78,7 +78,7 @@ export function StackFigure({ t, initial = "brackets" }: { t?: TrackTranslations
         <Row>{(mode === "brackets" ? BRACKETS : POSTFIX).map((e, i) => (
           <Btn key={i} active={ex === i} onClick={() => { setEx(i); s.restart(); }}>{e}</Btn>
         ))}</Row>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row><Readout>{tx(t, "figStack_depth", "stack size")}: {f.stack.length}</Readout></Row>
       </>}
       note={tx(t, "figStack_note", "A stack only ever touches its top: push puts a value there, pop takes it back, both O(1). That is exactly what nesting needs: the bracket opened last must be closed first, and in postfix notation an operator always applies to the two most recent values. 5 1 2 + 4 * + 3 − means 5 + (1 + 2) · 4 − 3 = 14, with no brackets and no precedence rules.")}

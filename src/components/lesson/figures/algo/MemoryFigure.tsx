@@ -192,7 +192,7 @@ export function MemoryFigure({ t, initial = "array" }: { t?: TrackTranslations; 
       <Row>
         <Choice value={order} onChange={o => { setOrder(o); s.restart(); }} options={[["rows", tx(t, "figRam_rows", "row by row: a[r][c], c inner")], ["cols", tx(t, "figRam_cols", "column by column: a[r][c], r inner")]] as const} />
       </Row>
-      <StepperControls s={s} />
+      <StepperControls t={t} s={s} />
     </>;
     note = tx(t, "figRam_noteCache", "Memory is not read one int at a time: a miss brings a whole cache line (here 16 bytes, on real processors 64) into the cache. Row by row, one miss loads 4 ints and the next 3 reads are hits, so 16 misses in 64 reads. Column by column, consecutive reads are 32 bytes apart, every read lands in a different line, and by the time the walk comes back to a line it has been evicted: 64 misses. Same array, same sum, about 4 times the memory traffic, and on real hardware the gap is often 10× or more.");
   }

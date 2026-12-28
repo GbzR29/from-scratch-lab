@@ -83,7 +83,7 @@ export function HuffmanFigure({ t }: { t?: TrackTranslations }) {
         ["skewed", tx(t, "figHuff_skewed", "halving counts")],
       ] as const} />}
       controls={<>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout>{tx(t, "figHuff_merges", "merges")}: {k} / {merges}</Readout>
           {done && <Readout color={C.green}>Huffman: {total} {tx(t, "figHuff_bits", "bits")}</Readout>}

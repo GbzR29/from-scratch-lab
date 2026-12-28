@@ -1,0 +1,92 @@
+// PT text for src/lib/tracks/algorithms/chapters/searching.tsx. Keys match the tx() calls there; English is the fallback in the code.
+
+const text: Record<string, string> = {
+  alSrch_intro: "Achar alguma coisa é o que os programas mais fazem: um nome numa lista de contatos, uma palavra num dicionário, um registro pelo seu ID. Este capítulo começa com o método óbvio, olhar tudo, e depois mostra como manter os dados ordenados permite achar qualquer item entre um bilhão em 30 passos. A busca binária é curta, mas é famosa por ser fácil de errar em detalhes, então vamos escrevê-la com cuidado, provar que ela é correta e listar as suas armadilhas.",
+  alSrch_goal0: "Escrever a busca binária sem errar por um, e explicar por que ela é correta.",
+  alSrch_goal1: "Achar a primeira e a última posição de um valor com lower_bound e upper_bound.",
+  alSrch_goal2: "Usar a busca binária para achar a resposta de um problema, e não um item num array.",
+  alSrch_goal3: "Decidir se vale a pena ordenar primeiro.",
+
+  alSrch_linearTitle: "Busca linear: olhar tudo",
+  alSrch_linearBody: "O problema: dados um array a de n valores e um valor procurado x, devolva um índice i com a[i] == x, ou avise que não existe nenhum (por convenção, devolva −1, que nunca pode ser um índice válido). Sem saber nada sobre como os valores estão arrumados, o único método seguro é conferi-los um por um, a partir da esquerda. Isso é a busca linear, também chamada de busca sequencial.",
+  alSrch_linearCost: "Conte as comparações de a[i] com x, a operação que se repete. Melhor caso: x está no índice 0, uma comparação. Pior caso: x é o último ou não está lá, n comparações. Caso médio, se x está presente e tem a mesma chance de estar em qualquer das n posições: achá-lo no índice i custa i + 1 comparações, então a média é (1 + 2 + … + n)/n = (n + 1)/2. Em termos de Big-O, a busca linear é Θ(n) no pior caso e no médio: uma lista duas vezes maior leva o dobro do tempo.",
+  alSrch_eqAvg: "Média de comparações de uma busca linear que acha o valor",
+  alSrch_wN: "o número de elementos",
+  alSrch_wI1: "as comparações necessárias quando x está no índice i (os índices começam em 0)",
+  alSrch_wProb: "a probabilidade de cada posição, todas igualmente prováveis",
+  alSrch_eqAvgNote: "A soma 1 + 2 + … + n = n(n + 1)/2 é a fórmula de Gauss, do capítulo de sequências da trilha de Matemática. Para n = 1000: 500,5 comparações em média, 1000 no pior caso.",
+  alSrch_linearWhen: "A busca linear não é um algoritmo ruim. Ela não precisa de preparação, funciona com quaisquer dados (ordenados ou não, em arrays ou em listas encadeadas) e, em arrays pequenos, de até algumas dezenas de elementos, muitas vezes é a opção mais rápida na prática, porque lê a memória em ordem, e isso o cache aproveita muito bem (veja o capítulo de memória).",
+
+  alSrch_orderTitle: "O que a ordem oferece",
+  alSrch_orderBody: "Pense em procurar uma palavra num dicionário de papel. Ninguém começa na página 1. Você abre em algum ponto do meio, vê que a sua palavra vem depois na ordem alfabética e, dali em diante, ignora toda a primeira metade. Uma olhada eliminou metade do livro. Isso só funciona porque as palavras estão em ordem: uma única comparação diz de que lado a palavra tem de estar. A mesma ideia num array ordenado é a busca binária.",
+  alSrch_sortedDef: "Com precisão: um array está ordenado (em ordem não decrescente) quando a[0] ≤ a[1] ≤ … ≤ a[n − 1]. Dizemos não decrescente, e não crescente, porque valores iguais um ao lado do outro são permitidos. Tudo o que vem a seguir supõe isso; a busca binária em dados desordenados devolve absurdos sem nenhum aviso.",
+
+  alSrch_binaryTitle: "Busca binária",
+  alSrch_binaryBody: "Mantenha dois índices, lo e hi, que marcam a parte do array em que x ainda pode estar: o intervalo a[lo..hi], com as duas pontas incluídas. No começo ele é o array inteiro, lo = 0 e hi = n − 1. Repita: olhe o índice do meio do intervalo, mid. Se a[mid] == x, acabou. Se a[mid] < x, então x não pode estar em mid nem em nada à esquerda dele, porque tudo ali é ≤ a[mid] < x; então leve lo para mid + 1. Se a[mid] > x, pelo mesmo argumento, leve hi para mid − 1. Se o intervalo ficar vazio (lo > hi), x não está no array.",
+  alSrch_midTitle: "Por que mid = lo + (hi − lo) / 2",
+  alSrch_midBody: "O óbvio (lo + hi) / 2 dá o mesmo número na aritmética comum, mas um int guarda no máximo 2³¹ − 1 = 2 147 483 647. Com um array de 1,5 bilhão de elementos, lo e hi podem passar os dois de um bilhão, e a soma deles estoura e vira um número negativo (o capítulo de memória dá os limites de cada tipo), o que resulta num índice negativo. hi − lo nunca passa do tamanho do array, então lo + (hi − lo) / 2 sempre cabe. Exatamente esse erro ficou na busca binária da biblioteca padrão do Java por cerca de nove anos antes que alguém notasse. A divisão inteira arredonda para baixo, então, quando o intervalo tem um número par de elementos, mid é o da esquerda entre os dois do meio.",
+  alSrch_costTitle: "Quantas comparações?",
+  alSrch_costBody: "Cada rodada que não acha x descarta mid e tudo o que está de um lado dele, então um intervalo de tamanho s encolhe para no máximo ⌊s/2⌋ elementos (⌊·⌋, o piso, significa arredondar para baixo). Começando com n, depois de uma rodada sobram no máximo n/2, depois de duas n/4, depois de k rodadas n/2ᵏ. A busca tem de parar quando sobra menos de um elemento, o que leva cerca de log₂ n rodadas. Contando exatamente: o maior número de rodadas é ⌊log₂ n⌋ + 1.",
+  alSrch_eqBound: "Pior caso da busca binária",
+  alSrch_texRounds: "rodadas",
+  alSrch_wN2: "o número de elementos do array ordenado",
+  alSrch_wLog: "a potência de 2 que dá n: quantas vezes n pode ser dividido ao meio até chegar a 1",
+  alSrch_wFloor: "arredondar para baixo, até um número inteiro",
+  alSrch_wPlus1: "a última rodada, que olha um intervalo de um único elemento",
+  alSrch_eqBoundNote: "Confira com n = 16: ⌊log₂ 16⌋ + 1 = 4 + 1 = 5, que é o que a figura mostra quando você procura 99 ou 100.",
+  alSrch_tN: "n",
+  alSrch_tLin: "busca linear, pior caso",
+  alSrch_tBin: "busca binária, pior caso",
+  alSrch_logFeel: "Este é o significado prático de Θ(log n): multiplicar os dados por 1000 acrescenta só cerca de 10 passos, porque 2¹⁰ = 1024 ≈ 1000. O capítulo de recursão achou o mesmo custo por outro caminho: a recorrência T(n) = T(n/2) + c se desenrola em c · log₂ n.",
+
+  alSrch_proofTitle: "Por que ela é correta",
+  alSrch_proofBody: "Prova-se que um laço é correto com um invariante de laço: uma afirmação que é verdadeira antes de o laço começar e que cada rodada mantém verdadeira. Para a busca binária, o invariante é: se x está em algum lugar do array, está em a[lo..hi]. Confira as três partes. Começo: lo = 0, hi = n − 1 é o array inteiro, então vale. Cada rodada: só descartamos índices cujos valores são todos < x (tudo até mid quando a[mid] < x, porque o array está ordenado) ou todos > x, e esses índices não podem conter x; então continua valendo. Fim: se devolvemos mid, a[mid] == x, correto. Se não, o laço parou porque lo > hi, o intervalo está vazio e, pelo invariante, x não está em lugar nenhum, então −1 é correto.",
+  alSrch_termBody: "Ela também precisa parar. O tamanho do intervalo é hi − lo + 1. Toda rodada que continua leva lo para mid + 1 ou hi para mid − 1, e lo ≤ mid ≤ hi, então o tamanho diminui pelo menos 1 (na verdade, cai pela metade). Um número inteiro não negativo não pode diminuir para sempre. Os dois detalhes importam: são o + 1 e o − 1 que garantem o avanço. Escrever lo = mid pode deixar o intervalo igual para sempre, o clássico laço infinito.",
+
+  alSrch_boundsTitle: "Achando fronteiras: lower_bound e upper_bound",
+  alSrch_boundsBody: "Quando o array tem valores repetidos, \"um índice com a[i] == x\" pode não bastar: você pode querer o primeiro, o último ou quantos existem. E, quando x não está lá, muitas vezes se quer a posição em que ele entraria para o array continuar ordenado. As duas perguntas são respondidas por lower_bound(x), o primeiro índice i com a[i] ≥ x (ou n, se todos os valores forem menores), e upper_bound(x), o primeiro índice com a[i] > x. O número de cópias de x é upper_bound(x) − lower_bound(x).",
+  alSrch_halfOpen: "Elas ficam mais limpas com um intervalo semiaberto [lo, hi): lo incluído, hi excluído, começando com lo = 0, hi = n. O invariante agora diz: todo índice abaixo de lo tem a[i] < x, e todo índice de hi em diante tem a[i] ≥ x. A resposta é a fronteira entre as duas zonas, então o laço roda enquanto lo < hi e termina com lo == hi apontando para ela. A biblioteca padrão do C++ tem as duas funções em <algorithm>, como std::lower_bound e std::upper_bound; veja como elas funcionam por dentro.",
+  alSrch_hiMid: "Aqui hi = mid, e não mid − 1, é o correto: num intervalo semiaberto hi já está excluído, e a[mid] ≥ x significa que mid pode ser a resposta, então ele precisa ficar logo fora do intervalo, como a nova fronteira. O avanço continua garantido, porque mid < hi sempre, então hi = mid encolhe o intervalo, e lo = mid + 1 também.",
+
+  alSrch_answerTitle: "Busca binária na resposta",
+  alSrch_answerBody: "A busca binária nem precisa de um array. Ela precisa de uma pergunta de sim ou não sobre números inteiros cuja resposta muda uma única vez, de sim para não (ou ao contrário), conforme o número cresce; uma pergunta assim se chama monótona. Então o ponto da mudança pode ser achado dividindo ao meio um intervalo de candidatos. Exemplo: a raiz quadrada inteira de n, o maior r com r · r ≤ n. A pergunta \"r · r ≤ n?\" tem resposta sim para r = 0, 1, 2, … até a resposta procurada, e não dali em diante. O capítulo de limites da trilha de Matemática usou a mesma ideia de dividir ao meio com números reais, com o nome de bisseção.",
+  alSrch_roundUp: "Dois detalhes. Como o ramo do sim mantém mid (lo = mid), mid precisa ser arredondado para cima: com lo = 3 e hi = 4, arredondar para baixo daria mid = 3, lo = 3 de novo, e o laço nunca acabaria. Arredondar para cima dá mid = 4, e qualquer um dos ramos encolhe o intervalo. E mid * mid pode estourar para n grande, então o teste é escrito como mid ≤ n / mid, que significa o mesmo para números inteiros (aqui mid ≥ 1, já que mid é arredondado para cima a partir de lo ≥ 0 com lo < hi).",
+
+  alSrch_recTitle: "A versão recursiva",
+  alSrch_recBody: "A busca binária também é uma recursão de manual: procure no intervalo; se ele estiver vazio, falhe; se não, compare com o meio e procure numa das metades. A recorrência é T(n) = T(n/2) + c, a segunda resolvida no capítulo de recursão, que dá tempo Θ(log n). A chamada é uma chamada de cauda, então a versão com laço é o mesmo algoritmo sem os Θ(log n) frames na pilha; por isso o laço é a forma mais comum.",
+
+  alSrch_payTitle: "Vale a pena ordenar primeiro?",
+  alSrch_payBody: "A busca binária precisa de dados ordenados, e ordenar custa tempo: os próximos capítulos mostram que uma boa ordenação precisa de cerca de n log₂ n comparações. Se você procura uma vez só, uma busca linear (n comparações) sai mais barata do que ordenar. Com k buscas, a comparação é k · n para a busca linear contra n log₂ n + k log₂ n para ordenar e depois usar a busca binária. Para n = 1 000 000 (log₂ n ≈ 20): ordenar custa cerca de 20 milhões de comparações, e cada busca linear até 1 milhão. A partir de umas 20 buscas, a ordenação já se pagou, e depois de 1000 buscas é cerca de 50 vezes mais rápido.",
+
+  alSrch_workedTitle: "Exemplos resolvidos",
+  alSrch_w1: "1. Procure 23 em a = [2, 5, 8, 12, 16, 23, 38, 45, 56, 67, 72, 78, 84, 91, 95, 99] (n = 16). lo = 0, hi = 15, mid = 0 + 15/2 = 7: a[7] = 45 > 23, então hi = 6. mid = 0 + 6/2 = 3: a[3] = 12 < 23, então lo = 4. mid = 4 + 2/2 = 5: a[5] = 23, achado no índice 5 depois de 3 comparações.",
+  alSrch_w2: "2. Procure 50 no mesmo array; ele não está lá. mid = 7: 45 < 50, lo = 8. mid = 8 + 7/2 = 11: 78 > 50, hi = 10. mid = 8 + 2/2 = 9: 67 > 50, hi = 8. mid = 8: 56 > 50, hi = 7. Agora lo = 8 > hi = 7: não achado, 4 comparações. Repare que lo = 8 é exatamente onde o 50 seria inserido: depois de 45, antes de 56.",
+  alSrch_w3: "3. a = [1, 3, 3, 7, 7, 7, 9], lower_bound(7). lo = 0, hi = 7. mid = 3: a[3] = 7 não é < 7, então hi = 3. mid = 1: a[1] = 3 < 7, lo = 2. mid = 2: a[2] = 3 < 7, lo = 3. lo == hi = 3: o primeiro 7 está no índice 3. upper_bound(7) acha 6, o índice do 9, então há 6 − 3 = 3 setes.",
+  alSrch_w4: "4. isqrt(50). lo = 0, hi = 50. mid = 0 + 51/2 = 25: 25² = 625 > 50, hi = 24. mid = 12: 144 > 50, hi = 11. mid = 6: 36 ≤ 50, lo = 6. mid = 6 + 6/2 = 9: 81 > 50, hi = 8. mid = 6 + 3/2 = 7: 49 ≤ 50, lo = 7. mid = 7 + 2/2 = 8: 64 > 50, hi = 7. lo == hi = 7. A resposta é 7, depois de 6 rodadas, e de fato 7² = 49 ≤ 50 < 64 = 8².",
+
+  alSrch_mistakesTitle: "Erros comuns",
+  alSrch_tMistake: "Erro",
+  alSrch_tFix: "O que acontece, e a correção",
+  alSrch_e1: "Busca binária em dados desordenados",
+  alSrch_e1b: "nenhum erro aparece, só respostas erradas. Ordene primeiro, ou mantenha os dados ordenados a cada inserção",
+  alSrch_e2: "Misturar convenções de intervalo",
+  alSrch_e2b: "hi = n com while (lo <= hi) lê a[n], além do fim; hi = n − 1 com while (lo < hi) nunca confere o último candidato. Escolha o fechado [lo, hi] ou o semiaberto [lo, hi) e siga-o em toda parte",
+  alSrch_e3: "lo = mid ou hi = mid no lugar errado",
+  alSrch_e3b: "o intervalo pode parar de encolher: um laço infinito. Com lo = mid, arredonde mid para cima; confira à mão um intervalo de dois elementos",
+  alSrch_e4: "mid = (lo + hi) / 2 em arrays enormes",
+  alSrch_e4b: "a soma estoura o int. Escreva lo + (hi − lo) / 2",
+  alSrch_e5: "Esperar a primeira cópia de um valor repetido",
+  alSrch_e5b: "a busca binária simples devolve qualquer índice que sirva. Use lower_bound",
+  alSrch_e6: "Ordenar antes de uma única busca",
+  alSrch_e6b: "n log n de trabalho para economizar n. Ordenar só compensa para muitas buscas",
+
+  alSrch_key0: "A busca linear funciona com quaisquer dados: Θ(n) no pior caso, (n + 1)/2 comparações em média quando o valor está presente.",
+  alSrch_key1: "Em dados ordenados, uma comparação com o meio descarta metade dos candidatos: a busca binária precisa de no máximo ⌊log₂ n⌋ + 1 rodadas.",
+  alSrch_key2: "O invariante dela: se x está presente, está em a[lo..hi]. Toda rodada precisa encolher o intervalo, ou o laço nunca acaba.",
+  alSrch_key3: "Escreva mid = lo + (hi − lo) / 2 para evitar o estouro.",
+  alSrch_key4: "lower_bound e upper_bound, num intervalo semiaberto, acham o primeiro ≥ x e o primeiro > x; a diferença entre eles conta as cópias de x.",
+  alSrch_key5: "A busca binária funciona com qualquer pergunta de sim ou não monótona, como \"r² ≤ n?\".",
+  alSrch_key6: "Ordenar custa cerca de n log₂ n, então só se paga quando você procura muitas vezes.",
+};
+
+export default text;

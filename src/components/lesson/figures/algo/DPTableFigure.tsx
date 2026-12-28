@@ -157,7 +157,7 @@ export function DPTableFigure({ t, initial = "coins" }: { t?: TrackTranslations;
         ["edit", tx(t, "figDp_edit", "edit distance")],
       ] as const} />}
       controls={<>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout>{tx(t, "figDp_cells", "cells computed")}: {Math.min(k, tb.order.length)} / {tb.order.length}</Readout>
           {mode === "coins" && <Readout color={C.red}>{tx(t, "figDp_greedy", "greedy for 10")}: 4 + 4 + 1 + 1</Readout>}

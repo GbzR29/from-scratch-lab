@@ -113,7 +113,7 @@ export function ReflectFigure({ t }: { t?: TrackTranslations }) {
       </div>
 
       <div className="px-4 md:px-5 pb-4">
-        <StepperControls s={st} />
+        <StepperControls t={t} s={st} />
       </div>
     </FigureShell>
   );

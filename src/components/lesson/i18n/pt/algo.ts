@@ -57,7 +57,7 @@ const text: Record<string, string> = {
   // ── Call tree and call stack ──
   figCalls_title: "Recursão: a árvore de chamadas e a pilha de chamadas",
   figCalls_pow: "potência rápida",
-  figCalls_start: "Aperte o play ou avance um passo: main() vai fazer a primeira chamada.",
+  figCalls_start: "Aperte \"rodar\" ou avance um passo: main() vai fazer a primeira chamada.",
   figCalls_call: "chama",
   figCalls_push: "empilha um frame novo",
   figCalls_returns: "devolve",

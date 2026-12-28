@@ -12,6 +12,11 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ## Dezembro de 2026
 
+### 2026-12-28
+
+- **Algoritmos em português: seção Busca e ordenação.** As aulas "Busca linear e busca binária", "Ordenações elementares", "Merge sort", "Quicksort" e "Além das comparações: ordenações lineares" e as cinco figuras delas (busca, ordenação passo a passo, intercalação, particionamento, counting e radix sort) estão traduzidas, inclusive as palavras dentro das fórmulas. Faltam quatro seções da trilha, 16 aulas. Correções no original: o radix sort vem três capítulos depois das ordenações elementares, não dois; a aula de busca dizia que a de memória explica o estouro de int, e ela só dá os limites de cada tipo.
+- **Barra de reprodução das figuras em português.** "play", "pause", "replay", "speed" e as dicas dos botões ficavam em inglês em todas as figuras com passo a passo (`StepperControls`, que agora recebe `t`) e em 17 figuras com botão próprio (água, céu, neblina, partículas, física). A dica do botão de tela cheia também muda com o idioma. Continua em inglês só o mapa de UV da trilha GLSL (`InteractiveUV`), que tem o texto todo fixo no código.
+
 ### 2026-12-27
 
 - **Algoritmos em português: seção Fundamentos.** As aulas "Memória, arrays e ponteiros", "Contando passos: Big-O" e "Recursão e a pilha de chamadas" e as cinco figuras delas estão traduzidas, inclusive as palavras dentro das fórmulas e os textos que eram fixos em inglês no código (acerto e falta do cache, dias e anos, caso base). Faltam as outras cinco seções da trilha, 21 aulas. Correções no original: o merge sort vem três capítulos depois da recursão, não dois; dobrar n num laço triangular multiplica a contagem por um pouco mais de 4, não quase 4; 64 MB não é maior que qualquer cache.

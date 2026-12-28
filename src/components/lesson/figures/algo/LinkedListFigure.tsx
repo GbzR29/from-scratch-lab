@@ -148,7 +148,7 @@ function ReverseView({ t, head }: { t?: TrackTranslations; head: ReactNode }) {
 
   return (
     <Figure title={title(t)} head={head} note={note(t)} controls={<>
-      <StepperControls s={s} />
+      <StepperControls t={t} s={s} />
       <Row><Readout>{tx(t, "figList_rCost", "one pass, 3 pointer moves per node, O(1) extra memory")}</Readout></Row>
     </>}>
     <svg viewBox="0 0 560 170" className="w-full h-auto" role="img">

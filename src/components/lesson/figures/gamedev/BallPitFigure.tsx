@@ -66,7 +66,7 @@ export function BallPitFigure({ t }: { t?: TrackTranslations }) {
     <Figure
       title={tx(t, "figPit_title", "Impulses in a ball pit")}
       head={<>
-        <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</Btn>
+        <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
         <Btn onClick={() => { balls.current = makeBalls(16, mulberry32(Math.floor(Math.random() * 1e6))); rerender(); }}>{tx(t, "figPit_reset", "new balls")}</Btn>
         <Btn onClick={() => { for (const b of balls.current) { b.vx += (Math.random() - 0.5) * 8; b.vy += 4 + Math.random() * 4; } }}>{tx(t, "figPit_shake", "shake")}</Btn>
       </>}

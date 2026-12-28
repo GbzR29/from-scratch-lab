@@ -96,7 +96,7 @@ export function GraphSearchFigure({ t }: { t?: TrackTranslations }) {
         ["dfs", tx(t, "figGsearch_dfs", "DFS (recursion)")],
       ] as const} />}
       controls={<>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.sky}>{mode === "bfs" ? tx(t, "figGsearch_queue", "queue") : tx(t, "figGsearch_stack", "call stack")}: [{fr.front.map(name).join(", ")}]</Readout>
           <Readout>{mode === "bfs" ? tx(t, "figGsearch_orderB", "dequeued") : tx(t, "figGsearch_orderD", "discovered")}: {fr.order.map(name).join(" ") || "—"}</Readout>

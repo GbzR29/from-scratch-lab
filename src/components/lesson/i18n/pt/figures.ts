@@ -214,6 +214,9 @@ const text: Record<string, string> = {
   // Transport: the playback bar under an animated drawing (kit/Transport.tsx)
   figT_play: "rodar",
   figT_pause: "pausar",
+  figT_animate: "animar",
+  figT_replay: "rodar de novo",
+  figT_scrub: "posição na animação",
   figT_step: "um passo",
   figT_back: "voltar um passo",
   figT_reset: "recomeçar",

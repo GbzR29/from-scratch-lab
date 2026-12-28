@@ -100,7 +100,7 @@ export function FogLabFigure({ t }: { t?: TrackTranslations }) {
           {VIEWS.map((v, i) => <button key={v} className={btn(p.view === i)} onClick={() => setP(o => ({ ...o, view: i }))}>{v}</button>)}
           <span className="w-px h-5 bg-[var(--border)] mx-1" />
           {QUALITY.map(([l, q]) => <button key={l} className={btn(quality === q)} onClick={() => setQuality(q)}>{l}</button>)}
-          {p.mode === 6 && <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</button>}
+          {p.mode === 6 && <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</button>}
         </div>
         <div className="grid gap-5 md:grid-cols-2">
           <div className="space-y-1.5 min-w-0">

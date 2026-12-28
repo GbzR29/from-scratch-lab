@@ -354,7 +354,7 @@ export function PoolLabFigure({ t }: { t?: TrackTranslations }) {
 
       <div className="p-4 md:p-5 space-y-3">
         <div className="flex gap-1.5 flex-wrap items-center">
-          <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</button>
+          <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</button>
           <button className={btn(p.gravity)} onClick={() => setK("gravity", !p.gravity)}>{p.gravity ? "✓ " : ""}{tx(t, "figPoolLab_gravity", "gravity")}</button>
           <span className="w-px h-5 bg-[var(--border)] mx-1" />
           {label(tx(t, "figWater_view", "view"))}

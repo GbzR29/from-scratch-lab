@@ -15,10 +15,16 @@
 
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { STACKED, TOUCH } from "./media";
 
 const FRAME = "relative my-6 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-sm";
 const CONTROLS = "input, select, textarea, button";
+// The fullscreen button's [enter, leave] tooltip per UI language: figures need not pass their text down
+const FULLSCREEN: Record<string, [string, string]> = {
+  en: ["Fullscreen", "Exit fullscreen"],
+  pt: ["Tela cheia", "Sair da tela cheia"],
+};
 
 // ── Stage detection ───────────────────────────────────────────────────────────
 
@@ -100,6 +106,7 @@ export function FigureShell({ as = "figure", ref, className = "", fullscreen = t
     children: ReactNode;
   }) {
   const root = useRef<HTMLElement | null>(null);
+  const { language } = useLanguage();
   const [fs, setFs] = useState<null | "native" | "overlay">(null);
 
   const setRef = useCallback((el: HTMLElement | null) => {
@@ -190,12 +197,13 @@ export function FigureShell({ as = "figure", ref, className = "", fullscreen = t
     "data-fs": fs ?? undefined,
     className: `${FRAME} ${className}`,
   };
+  const fsLabel = (FULLSCREEN[language] ?? FULLSCREEN.en)[fs ? 1 : 0];
   const body = (
     <>
       {children}
       {fullscreen && (
         <button type="button" data-fs-btn onClick={fs ? exit : enter}
-          aria-label={fs ? "Exit fullscreen" : "Fullscreen"} title={fs ? "Exit fullscreen" : "Fullscreen"}>
+          aria-label={fsLabel} title={fsLabel}>
           {fs ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
         </button>
       )}

@@ -52,7 +52,7 @@ export function ImpactLineFigure({ t }: { t?: TrackTranslations }) {
       head={<Btn active={wall} onClick={() => setWall(v => !v)}>{wall ? "✓ " : ""}{tx(t, "figImp_wall", "B is a wall")}</Btn>}
       controls={<>
         <Row>
-          <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</Btn>
+          <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
           <Btn onClick={() => { setMa(1); setMb(1); setUa(3); setUb(-1); setE(1); setWall(false); }}>{tx(t, "figImp_equal", "equal masses, e = 1")}</Btn>
           <Btn onClick={() => { setMa(1); setMb(5); setUa(4); setUb(0); setE(0.8); setWall(false); }}>{tx(t, "figImp_heavy", "light hits heavy")}</Btn>
           <Btn onClick={() => { setMa(2); setMb(2); setUa(3); setUb(-3); setE(0); setWall(false); }}>{tx(t, "figImp_clay", "clay, e = 0")}</Btn>

@@ -81,7 +81,7 @@ export function MSTFigure({ t }: { t?: TrackTranslations }) {
         ["prim", "Prim"],
       ] as const} />}
       controls={<>
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.green}>{tx(t, "figMst_edges", "tree edges")}: {fr.taken.length} / {V - 1}</Readout>
           <Readout color={C.green}>{tx(t, "figMst_weight", "weight")}: {total}</Readout>

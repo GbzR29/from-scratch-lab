@@ -361,7 +361,7 @@ export function TransformOrderFigure({ t }: { t?: TrackTranslations }) {
           <LanePanel lane={sc_.b} p={st.p} t={t} badge="B" />
         </div>
 
-        <StepperControls s={st} labels={[
+        <StepperControls t={t} s={st} labels={[
           tx(t, "figOrder_step0", "start"),
           tx(t, "figOrder_step1", "1st op"),
           tx(t, "figOrder_step2", "2nd op"),

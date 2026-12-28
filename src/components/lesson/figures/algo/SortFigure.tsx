@@ -76,7 +76,7 @@ export function SortFigure({ t, algos, initial }: { t?: TrackTranslations; algos
           <Btn onClick={() => restartWith(() => setSeed(v => v + 1))}>{tx(t, "figSort_shuffle", "new data")}</Btn>
         </Row>
         <Slider label={tx(t, "figSort_n", "elements n")} value={n} min={6} max={32} step={1} onChange={v => restartWith(() => setN(v))} fmt={v => `${v}`} />
-        <StepperControls s={s} />
+        <StepperControls t={t} s={s} />
         <Row>
           <Readout color={C.amber}>{tx(t, "figSort_cmps", "comparisons")}: {f.cmp}</Readout>
           <Readout color={C.red}>{moves}: {f.mv}</Readout>

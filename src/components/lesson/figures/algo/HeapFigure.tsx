@@ -120,7 +120,7 @@ function HeapRun({ t, frames, buttons, auto }: { t?: TrackTranslations; frames: 
     <Figure title={tx(t, "figHeap_title", "A heap lives in an array")}
       controls={<>
         {buttons}
-        {frames.length > 1 && <StepperControls s={s} />}
+        {frames.length > 1 && <StepperControls t={t} s={s} />}
         <Row>
           <Readout>{tx(t, "figHeap_size", "heap size")} = {f.n}</Readout>
           {f.n > 0 && <Readout color={C.green}>max = a[0] = {f.a[0]}</Readout>}

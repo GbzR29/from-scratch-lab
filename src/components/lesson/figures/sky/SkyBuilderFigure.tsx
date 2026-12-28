@@ -122,7 +122,7 @@ export function SkyBuilderFigure({ t, part }: { t?: TrackTranslations; part: Sky
             {part === "clouds" && step >= 5 && slider("sun elevation", sky.sunEl, v => setSky(s => ({ ...s, sunEl: v })), -10, 80, 1)}
             {part === "clouds" && step >= 5 && slider("sun azimuth", sky.sunAz, v => setSky(s => ({ ...s, sunAz: v })), -180, 180, 1)}
             {(part !== "clouds" ? step === steps.length - 1 : step >= 4) && (
-              <button className={btn(animate)} onClick={() => setAnimate(v => !v)}>{animate ? "❚❚ pause" : "▶ animate"}</button>
+              <button className={btn(animate)} onClick={() => setAnimate(v => !v)}>{animate ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_animate", "animate")}`}</button>
             )}
           </div>
         </div>
