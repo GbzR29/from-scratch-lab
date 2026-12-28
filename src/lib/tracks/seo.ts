@@ -18,6 +18,7 @@ import asmPt from "./asm/i18n/pt/_track";
 import chemistryPt from "./chemistry/i18n/pt/_track";
 import cppPt from "./cpp/i18n/pt/_track";
 import gamedevPt from "./gamedev/i18n/pt/_track";
+import genaiPt from "./genai/i18n/pt/_track";
 import glslPt from "./glsl/i18n/pt/_track";
 import mathPt from "./math/i18n/pt/_track";
 import musicPt from "./music/i18n/pt/_track";
@@ -31,6 +32,7 @@ import { asmDescriptions } from "./asm/descriptions";
 import { chemistryDescriptions } from "./chemistry/descriptions";
 import { cppDescriptions } from "./cpp/descriptions";
 import { gamedevDescriptions } from "./gamedev/descriptions";
+import { genaiDescriptions } from "./genai/descriptions";
 import { glslDescriptions } from "./glsl/descriptions";
 import { mathDescriptions } from "./math/descriptions";
 import { musicDescriptions } from "./music/descriptions";
@@ -45,14 +47,14 @@ export const IN_LANGUAGE: Record<UrlLang, string> = { en: "en", pt: "pt-BR" };
 
 type TitleFile = { titles: Record<string, string>; sections: Record<string, string> };
 const PT_TITLES: Record<string, TitleFile> = {
-  ai: aiPt, algorithms: algorithmsPt, asm: asmPt, chemistry: chemistryPt, cpp: cppPt, gamedev: gamedevPt, glsl: glslPt,
+  ai: aiPt, algorithms: algorithmsPt, asm: asmPt, chemistry: chemistryPt, cpp: cppPt, gamedev: gamedevPt, genai: genaiPt, glsl: glslPt,
   math: mathPt, music: musicPt, opengl: openglPt, physics: physicsPt, sdl3: sdl3Pt, vulkan: vulkanPt,
 };
 
 // Each lesson's own search-result text; a lesson without one gets SEO_COPY's generic line
 const DESCRIPTIONS: Record<string, LessonDescriptions> = {
   ai: aiDescriptions, algorithms: algorithmsDescriptions, asm: asmDescriptions, chemistry: chemistryDescriptions, cpp: cppDescriptions,
-  gamedev: gamedevDescriptions, glsl: glslDescriptions, math: mathDescriptions, music: musicDescriptions,
+  gamedev: gamedevDescriptions, genai: genaiDescriptions, glsl: glslDescriptions, math: mathDescriptions, music: musicDescriptions,
   opengl: openglDescriptions, physics: physicsDescriptions, sdl3: sdl3Descriptions, vulkan: vulkanDescriptions,
 };
 

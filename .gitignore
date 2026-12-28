@@ -23,6 +23,9 @@
 # zips of projects/, made by scripts/pack-projects.mjs before dev and build (the .exe files are committed)
 /public/downloads/*.zip
 /projects/*/build/
+/projects/*/__pycache__/
+/projects/*/samples.png
+/projects/*/weights.bin
 
 # misc
 .DS_Store

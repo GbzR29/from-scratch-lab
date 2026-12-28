@@ -1,0 +1,72 @@
+// PT text for src/lib/tracks/genai/chapters/how-ai-makes-images.tsx. Keys match the tx() calls there; English is the fallback in the code.
+
+const text: Record<string, string> = {
+  genHow_goal0: "Descrever uma imagem como um ponto num espaço com um eixo por pixel.",
+  genHow_goal1: "Dizer por que pixels aleatórios nunca formam um desenho, com números.",
+  genHow_goal2: "Explicar o que é uma seed e por que a mesma seed dá a mesma imagem.",
+  genHow_goal3: "Diferenciar modelos autorregressivos, VAEs, GANs e modelos de difusão pelo modo como produzem uma imagem.",
+  genHow_intro: "Você digita uma frase, espera alguns segundos e aparece uma imagem que ninguém desenhou. Esta trilha desmonta essa máquina até você conseguir construir uma pequena. Começamos pela pergunta que está por trás de tudo: o que significa um programa inventar uma imagem? A resposta ainda não precisa de rede neural, só de uma ideia do que é uma imagem para o computador e do que um número aleatório consegue fazer.",
+
+  genHow_pointTitle: "Uma imagem é um ponto",
+  genHow_pointBody: "Para o computador, uma imagem cinza de 16 × 16 pixels é uma lista de 256 números, de 0 (preto) a 1 (branco). Dois números são um ponto num plano e três são um ponto numa sala. Do mesmo jeito, 256 números são um ponto num espaço com 256 eixos, um para cada pixel. Não dá para visualizar esse espaço, mas dá para fazer contas nele: distâncias, médias e linhas retas funcionam como no papel. Toda imagem desse tamanho que poderia existir é um ponto ali: cada letra, cada rosto, cada quadro de cada filme, reduzidos a 16 × 16.",
+  genHow_countBody: "Quantos pontos existem? Com 256 tons de cinza por pixel, as opções se multiplicam, um fator de 256 para cada pixel.",
+  genHow_eqCount: "Quantas imagens cinza de 16 × 16 existem",
+  genHow_wShades: "o número de tons que um pixel pode ter, com um byte por pixel",
+  genHow_wPixels: "o número de pixels; cada um multiplica a contagem por 256",
+  genHow_countWhy: "O universo observável tem cerca de 10⁸⁰ átomos, então esse número está além de qualquer comparação, e estas imagens são minúsculas. Quase todos esses pontos parecem o chiado de uma televisão antiga. Os que se parecem com alguma coisa são uma parte inimaginavelmente pequena do espaço. Mas eles não estão espalhados ao acaso: mova um planeta um pixel para a esquerda e você chega a outro ponto próximo, que também é um planeta. Os desenhos formam regiões finas e conectadas num oceano de chiado.",
+
+  genHow_randomTitle: "Pixels aleatórios contra um modelo treinado",
+  genHow_randomBody: "Este é o gerador de imagens mais simples que existe: escolher cada pixel ao acaso. Ele pode produzir qualquer imagem, então em princípio poderia desenhar um planeta. Tente conseguir um. Depois troque para o modelo treinado, uma rede neural pequena que aprendeu com desenhos de luas, planetas e estrelas.",
+  genHow_randomAfter: "Os dois modos partem dos mesmos 256 números aleatórios. A diferença é o que acontece com eles depois. O primeiro modo mostra os números como estão. O modelo move cada ponto aleatório, aos poucos, até ele parar numa região onde vivem desenhos. Essa é a definição completa de um modelo generativo de imagens: uma função que recebe números aleatórios e devolve pontos das regiões onde estão as imagens reais.",
+
+  genHow_distTitle: "Aprender onde as imagens estão",
+  genHow_distBody: "Um classificador, o tipo de rede da trilha de IA, responde a uma pergunta sobre uma imagem: isto é um gato? Um modelo generativo tem um trabalho mais difícil. Ele precisa saber, antes de tudo, quais imagens são prováveis. Na linguagem da probabilidade, ele aprende uma distribuição: uma regra que dá um valor alto aos pontos parecidos com as imagens de treino e praticamente zero ao chiado. Gerar é sortear uma amostra dessa distribuição, como se sorteia um número ao jogar um dado.",
+  genHow_eqSample: "Gerar é sortear",
+  genHow_wX: "uma imagem: todos os seus pixels, como um ponto só",
+  genHow_wC: "a condição, o que você pede: uma classe como \"planeta\", ou uma frase",
+  genHow_wP: "a distribuição aprendida: quão provável é cada imagem, dada a condição. A barra se lê \"dado\"",
+  genHow_wSim: "\"é sorteado de\"",
+  genHow_distCond: "É a condição que transforma um gerador em ferramenta. Na figura, ela é uma de três classes. No Stable Diffusion, é um texto. A condição não contém a imagem: \"um planeta\" deixa em aberto onde ele está, o tamanho e a inclinação. Os números aleatórios preenchem tudo o que a condição não diz. Por isso um único prompt pode dar mil imagens diferentes.",
+
+  genHow_seedTitle: "A seed",
+  genHow_seedBody: "Os números aleatórios de um computador saem de uma fórmula. Ela parte de um número inteiro, a seed (semente), e cada resultado alimenta o seguinte. A sequência parece aleatória e passa em testes estatísticos, mas a mesma seed sempre dá a mesma sequência. A seed é, então, um nome curto para todo o ruído inicial: seed 42 quer dizer estes 256 números, hoje e no ano que vem. Fixe o modelo, a condição, os ajustes e a seed, e a imagem também fica fixa.",
+  genHow_seedTip: "Este é o hábito mais útil do assunto inteiro: para aprender o que um ajuste faz, mantenha a seed e mude só aquele ajuste. Se a seed também muda, não dá para saber qual dos dois mudou a imagem. Modelos grandes em placas de vídeo diferentes ainda podem diferir em detalhes mínimos, porque as somas são arredondadas em outra ordem.",
+
+  genHow_famTitle: "Quatro maneiras de construir um gerador",
+  genHow_famBody: "Vários tipos de rede conseguem aprender a transformar números aleatórios em imagens. O que muda é o caminho.",
+  genHow_tFam: "Família",
+  genHow_tHow: "Como faz uma imagem",
+  genHow_tGood: "Ponto forte",
+  genHow_tBad: "Ponto fraco",
+  genHow_f1: "Autorregressivo",
+  genHow_f1a: "um pedaço por vez, cada um escolhido a partir dos anteriores, como um modelo de linguagem escreve palavras",
+  genHow_f1b: "o mesmo mecanismo serve para texto e imagem",
+  genHow_f1c: "os pedaços saem um depois do outro, então imagens grandes levam muitos passos",
+  genHow_f2: "Autoencoder variacional (VAE)",
+  genHow_f2a: "um decodificador transforma uma lista curta de números aleatórios na imagem, de uma vez",
+  genHow_f2b: "rápido, com um espaço compacto que se pode explorar",
+  genHow_f2c: "sozinho, produz imagens borradas",
+  genHow_f3: "GAN",
+  genHow_f3a: "um gerador aprende a enganar uma segunda rede, que aprende a reconhecer falsificações",
+  genHow_f3b: "imagens nítidas em um passo",
+  genHow_f3c: "o treino é instável, e ele pode aprender só alguns tipos de imagem",
+  genHow_f4: "Difusão",
+  genHow_f4a: "parte de ruído puro e o remove ao longo de muitos passos",
+  genHow_f4b: "treino estável, imagens variadas e detalhadas, fácil de guiar com texto",
+  genHow_f4c: "a rede roda uma ou duas vezes por passo, então gerar é mais lento",
+  genHow_famAfter: "Esta trilha segue a difusão, o método por trás do Stable Diffusion e do modelo da figura. As famílias também se misturam: o Stable Diffusion faz a difusão dentro do espaço compacto de um VAE, como mostra a terceira aula.",
+
+  genHow_copyTitle: "Ele copia?",
+  genHow_copyBody: "O modelo da figura tem 83.072 parâmetros e viu cerca de um milhão de desenhos no treino, cada um feito na hora com posição, tamanho e inclinação sorteados. Não há espaço nele para guardá-los, e nenhuma imagem foi mostrada duas vezes. O que ficou é o que elas têm em comum. Modelos grandes funcionam do mesmo jeito em geral, com uma exceção importante: uma imagem que aparece muitas vezes nos dados de treino pode ser memorizada, e pesquisadores já recuperaram cópias quase exatas de imagens assim do Stable Diffusion. Portanto, \"nunca copia\" está errado, e \"só cola pedaços\" também. De onde vieram as imagens de treino, e quem concordou com isso, é outra pergunta, que volta na terceira aula.",
+
+  genHow_key0: "Uma imagem com n números é um ponto num espaço com n eixos. As imagens que se parecem com algo ocupam uma parte minúscula desse espaço.",
+  genHow_key1: "Um modelo generativo transforma números aleatórios em pontos das regiões onde vivem as imagens de treino.",
+  genHow_key2: "A condição diz o que você quer; os números aleatórios decidem tudo o que a condição deixa em aberto.",
+  genHow_key3: "A seed dá nome ao ruído inicial. Com todo o resto fixo, a mesma seed dá a mesma imagem.",
+  genHow_rel1: "Modelos de difusão, explicados visualmente",
+  genHow_rel1b: "como o modelo leva um ponto aleatório até um desenho, passo a passo.",
+  genHow_rel2: "O que é IA? Aprender com dados",
+  genHow_rel2b: "o que significa treinar um modelo, se esta é a sua primeira aula sobre o assunto.",
+};
+
+export default text;

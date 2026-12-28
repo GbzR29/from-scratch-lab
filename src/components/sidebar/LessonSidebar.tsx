@@ -6,7 +6,7 @@
 // hollow = not read, filled = read, accent ring = open now. Sections fold.
 // Styles: .lc-side in src/styles/lessonChrome.css.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Chapter, Track } from "@/lib/tracks/types";
@@ -81,6 +81,16 @@ export function LessonSidebar({
     });
   }, [activeSection]);
 
+  // The rail opens at the active chapter, not at the first ones
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = root.current?.querySelector<HTMLElement>('[aria-current="page"]');
+    const rail = root.current?.closest<HTMLElement>(".overflow-y-auto");
+    if (!row || !rail || !rail.clientHeight) return;
+    const at = row.getBoundingClientRect(), box = rail.getBoundingClientRect();
+    if (at.top < box.top || at.bottom > box.bottom) rail.scrollTop += at.top - box.top - box.height / 3;
+  }, [activeId]);
+
   const toggle = (name: string) =>
     setCollapsed((prev) => {
       const next = new Set(prev);
@@ -90,7 +100,7 @@ export function LessonSidebar({
     });
 
   return (
-    <div className="lc-side">
+    <div className="lc-side" ref={root}>
 
       {/* ── Track: glyph, name, progress ──────────────────────────────── */}
       <div className="lc-track">

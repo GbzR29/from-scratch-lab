@@ -30,6 +30,11 @@ export const SIMULATOR_WIDGETS: Record<string, Widget[]> = {
   "periodic-table": [named(() => import("@/components/lesson/figures/chemistry/PeriodicTrendsFigure"), "PeriodicTrendsFigure")],
   perceptron: [named(() => import("@/components/lesson/figures/ai/PerceptronFigure"), "PerceptronFigure")],
   "neural-network": [named(() => import("@/components/lesson/figures/ai/MlpXorFigure"), "MlpXorFigure")],
+  "diffusion-model": [
+    named(() => import("@/components/lesson/figures/genai/DenoiseFigure"), "DenoiseFigure"),
+    named(() => import("@/components/lesson/figures/genai/CfgFigure"), "CfgFigure"),
+  ],
+  "prompt-laboratory": [named(() => import("@/components/lesson/figures/genai/PromptLabFigure"), "PromptLabFigure")],
   "platformer-jump": [named(() => import("@/components/lesson/figures/gamedev/PlatformerFigure"), "PlatformerFigure")],
   "collision-response": [
     named(() => import("@/components/lesson/figures/gamedev/BallPitFigure"), "BallPitFigure"),

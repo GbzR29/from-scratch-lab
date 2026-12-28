@@ -36,6 +36,7 @@ const TRACKS: Record<string, Loader<LessonText>> = {
   algorithms: { pt: () => import("@/lib/tracks/algorithms/i18n/pt").then((m) => m.default) },
   vulkan:  { pt: () => import("@/lib/tracks/vulkan/i18n/pt").then((m) => m.default) },
   ai:      { pt: () => import("@/lib/tracks/ai/i18n/pt").then((m) => m.default) },
+  genai:   { pt: () => import("@/lib/tracks/genai/i18n/pt").then((m) => m.default) },
   music:   { pt: () => import("@/lib/tracks/music/i18n/pt").then((m) => m.default) },
   physics: { pt: () => import("@/lib/tracks/physics/i18n/pt").then((m) => m.default) },
   chemistry: { pt: () => import("@/lib/tracks/chemistry/i18n/pt").then((m) => m.default) },

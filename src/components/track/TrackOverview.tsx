@@ -21,7 +21,7 @@ import { getTrack } from "@/lib/tracks";
 import { TRACK_CATALOG, trackCode } from "@/lib/tracks/catalog";
 import { LEARNING_PATHS } from "@/lib/tracks/paths";
 import { trackName } from "@/lib/tracks/crumbs";
-import { readDone, readLastLesson, readVisited } from "@/lib/tracks/progress";
+import { lastLessonHref, readDone, readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
 import { getReference, referenceHref } from "@/lib/reference";
 import { chapterHref, homeHref, trackHref } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
@@ -62,13 +62,13 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
 
   const [visited, setVisited] = useState<Set<string>>(new Set());
   const [done, setDone] = useState<Set<string>>(new Set());
-  const [lastId, setLastId] = useState<string | null>(null);
+  const [last, setLast] = useState<LastLesson | null>(null);
   useEffect(() => {
     if (!track) return;
     setVisited(readVisited(track.id));
     setDone(readDone(track.id));
-    const last = readLastLesson();
-    setLastId(last && last.track === trackPath && track.chapters.some((c) => c.id === last.chapter) ? last.chapter : null);
+    const stored = readLastLesson();
+    setLast(stored && stored.track === trackPath && track.chapters.some((c) => c.id === stored.chapter) ? stored : null);
   }, [track, trackPath]);
 
   if (!track || !info) return null;
@@ -85,6 +85,7 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
   const about = trackAbout(info.id, language);
 
   // Continue where the reader stopped, else the first unfinished chapter, else start
+  const lastId = last?.chapter ?? null;
   const resume = lastId ?? (read > 0 ? chapters.find((c) => !done.has(c.id))?.id ?? null : null);
   const resumeIndex = resume ? chapters.findIndex((c) => c.id === resume) : 0;
   const target = chapters[resumeIndex] ?? chapters[0];

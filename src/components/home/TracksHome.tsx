@@ -18,8 +18,8 @@ import PathsSection from "@/components/home/PathsSection";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { getTrack } from "@/lib/tracks";
 import { TRACK_CATALOG } from "@/lib/tracks/catalog";
-import { readDone, readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
-import { chapterHref, simulatorsHref } from "@/lib/tracks/urls";
+import { lastLessonHref, readDone, readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
+import { simulatorsHref } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 
 type Strings = Record<string, string | undefined>;
@@ -71,16 +71,17 @@ export default function TracksHome() {
             <p className="hm-tagline">{ui.homeTagline}</p>
             <p className="hm-lead">{ui.learnLead}</p>
             <div className="hm-actions">
-              <a className="hm-btn" href="#tracks">{ui.homeChoose ?? "Choose a track"} →</a>
               {last && lastInfo && (
-                <Link className="hm-resume" href={chapterHref(last.track, last.chapter, urlLang)}>
+                <Link className="hm-resume" href={lastLessonHref(last, urlLang)}>
                   <TrackGlyph id={lastInfo.id} size={30} />
                   <span>
                     <small>{ui.homeContinue ?? "Continue"}{last.number ? ` · ${last.number}` : ""}</small>
                     <span>{last.title ?? lastInfo.title}</span>
+                    {last.section && last.sectionTitle && <em>{last.sectionTitle}</em>}
                   </span>
                 </Link>
               )}
+              <a className="hm-btn" href="#tracks">{ui.homeChoose ?? "Choose a track"} →</a>
             </div>
           </div>
           <HeroFigure index={hero.index} onNext={hero.next} />

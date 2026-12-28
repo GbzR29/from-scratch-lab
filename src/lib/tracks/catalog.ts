@@ -75,6 +75,11 @@ export const TRACK_CATALOG: TrackInfo[] = [
     descKey: "trackAiDesc", descFallback: "Artificial intelligence from scratch in C++: data and features, regression and gradient descent, classic machine learning, neural networks and backpropagation, deep learning, reinforcement learning and game AI — every formula derived, every model trained by hand.",
   },
   {
+    id: "genai", path: "GenerativeAI", title: "Generative AI", accentColor: "#d946ef", status: "available", area: "computing", plannedLessons: 6,
+    levelKey: "begAdv", levelFallback: "Beginner → Advanced",
+    descKey: "trackGenaiDesc", descFallback: "How AI makes images, with real models running in the page: diffusion step by step, Stable Diffusion and its latent space, ComfyUI node by node, a prompt laboratory, and your own diffusion model in Python and NumPy.",
+  },
+  {
     id: "physics", path: "Physics", title: "Physics", accentColor: "#0ea5e9", status: "available", area: "science", plannedLessons: 48,
     levelKey: "begAdv", levelFallback: "Beginner → Advanced",
     descKey: "trackPhysicsDesc", descFallback: "Physics from the ground up: motion, forces, energy and momentum, rotation, gravity and orbits, oscillations and waves, fluids and heat, electromagnetism and light, then analytical mechanics, relativity, quantum mechanics, particles and cosmology — every law derived, every idea simulated.",

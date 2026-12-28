@@ -29,6 +29,11 @@ export const LEARNING_PATHS: LearningPath[] = [
     goalKey: "pathMachineGoal", goalFallback: "What the computer does with your code, one instruction at a time.",
   },
   {
+    id: "images", tracks: ["math", "ai", "genai"],
+    nameKey: "pathImagesName", nameFallback: "AI that makes images",
+    goalKey: "pathImagesGoal", goalFallback: "From one neuron to a diffusion model you trained yourself.",
+  },
+  {
     id: "science", tracks: ["math", "physics", "chemistry"],
     nameKey: "pathScienceName", nameFallback: "Science from scratch",
     goalKey: "pathScienceGoal", goalFallback: "The maths, physics and chemistry that explain the world around you.",

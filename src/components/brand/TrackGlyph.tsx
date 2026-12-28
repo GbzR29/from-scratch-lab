@@ -53,6 +53,14 @@ const glyphs = (A: string, B: string): Record<string, ReactNode> => ({
       <circle cx="40" cy="24" r="4" fill={A} />
     </g>
   ),
+  genai: (
+    <g>
+      <path d="M8 11h.01 M14 8h.01 M6 19h.01 M13 16h.01 M19 13h.01 M9 26h.01 M16 23h.01 M6 33h.01 M13 31h.01 M19 29h.01 M9 40h.01 M16 38h.01" strokeWidth="2.6" />
+      <path d="M21 24 H27 M24.5 21.5 L27 24 L24.5 26.5" />
+      <ellipse cx="37" cy="24" rx="9" ry="3" transform="rotate(-22 37 24)" />
+      <circle cx="37" cy="24" r="5" fill={A} stroke="none" />
+    </g>
+  ),
   opengl: (
     <g>
       <path d="M24 7 L42 39 H6 Z" fill={A} fillOpacity=".14" />

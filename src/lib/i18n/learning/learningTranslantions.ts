@@ -29,6 +29,8 @@ export const learningTranslations = {
       "Algorithms and data structures built from scratch in C++: memory and Big-O, recursion, sorting and searching, lists, hash tables, trees, heaps and graphs — every step traced in an interactive figure.",
     trackAiDesc:
       "Artificial intelligence from scratch in C++: data and features, regression and gradient descent, classic machine learning, neural networks and backpropagation, deep learning, reinforcement learning and game AI — every formula derived, every model trained by hand.",
+    trackGenaiDesc:
+      "How AI makes images, with real models running in the page: diffusion step by step, Stable Diffusion and its latent space, ComfyUI node by node, a prompt laboratory, and your own diffusion model in Python and NumPy.",
 
     // AI banner
 
@@ -54,6 +56,7 @@ export const learningTranslations = {
     trackName_algorithms: "Algorithms",
     trackName_vulkan: "Vulkan",
     trackName_ai: "AI",
+    trackName_genai: "Generative AI",
     trackName_physics: "Physics",
     trackName_chemistry: "Chemistry",
     trackName_music: "Music",
@@ -178,6 +181,8 @@ export const learningTranslations = {
       "Algoritmos e estruturas de dados construídos do zero em C++: memória e Big-O, recursão, ordenação e busca, listas, tabelas hash, árvores, heaps e grafos — cada passo acompanhado numa figura interativa.",
     trackAiDesc:
       "Inteligência artificial do zero em C++: dados e atributos, regressão e descida do gradiente, machine learning clássico, redes neurais e backpropagation, deep learning, aprendizado por reforço e IA para jogos — cada fórmula deduzida, cada modelo treinado à mão.",
+    trackGenaiDesc:
+      "Como a IA cria imagens, com modelos de verdade rodando na página: difusão passo a passo, o Stable Diffusion e o seu espaço latente, o ComfyUI nó por nó, um laboratório de prompts e o seu próprio modelo de difusão em Python e NumPy.",
 
 
     // ── Lesson page ─────────────────────────────────────────────────────────
@@ -202,6 +207,7 @@ export const learningTranslations = {
     trackName_algorithms: "Algoritmos",
     trackName_vulkan: "Vulkan",
     trackName_ai: "IA",
+    trackName_genai: "IA generativa",
     trackName_physics: "Física",
     trackName_chemistry: "Química",
     trackName_music: "Música",

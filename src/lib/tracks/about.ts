@@ -5,6 +5,7 @@
 // registered here by track id. EN + PT; other languages show English.
 
 import { asmAbout } from "./asm/about";
+import { genaiAbout } from "./genai/about";
 import { openglAbout } from "./opengl/about";
 import { vulkanAbout } from "./vulkan/about";
 
@@ -15,6 +16,7 @@ export type TrackAbout = { en: AboutText; pt: AboutText };
 
 const ABOUT: Record<string, TrackAbout> = {
   asm: asmAbout,
+  genai: genaiAbout,
   opengl: openglAbout,
   vulkan: vulkanAbout,
 };

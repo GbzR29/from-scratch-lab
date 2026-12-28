@@ -34,10 +34,18 @@ for (const [name, chapter] of [["cube", "cube"], ["camera", "camera"], ["lightin
   });
 }
 
+test("diffusion project: the listings of the lesson, joined, are the program", () => {
+  const lesson = read("src/lib/tracks/genai/chapters/build-a-diffusion-model.tsx");
+  const listings = [...lesson.matchAll(/filename=\{FILE\} t=\{t\}>\{r`([^`]*)`\}/g)].map((m) => m[1]);
+  assert.equal(listings.length, 6);
+  const lines = (s: string) => s.split("\n").filter(Boolean).join("\n");   // the lesson leaves out blank lines between listings
+  assert.equal(lines(listings.join("\n")), lines(read("projects/diffusion-numpy/diffusion.py")));
+});
+
 test("every project a lesson offers exists", () => {
   const offered = chapterFiles().flatMap((f) => [...read(f).matchAll(/<ProjectDownload name="([^"]+)"/g)].map((m) => m[1]));
   assert.ok(offered.length > 0);
-  for (const name of offered) assert.ok(existsSync(`projects/${name}/CMakeLists.txt`), name);
+  for (const name of offered) assert.ok(["CMakeLists.txt", "diffusion.py"].some((f) => existsSync(`projects/${name}/${f}`)), name);
 });
 
 test("the OpenGL page lists every project the lessons offer", () => {
@@ -47,7 +55,7 @@ test("the OpenGL page lists every project the lessons offer", () => {
     assert.ok(links?.short.startsWith(`${offered.length} `), links?.short);
   }
   // the links end at this section, so each of those lessons must have it
-  const titled = chapterFiles().filter((f) => read(f).includes("<ProjectDownload"));
+  const titled = chapterFiles().filter((f) => read(f).includes('<ProjectDownload name="opengl-'));
   for (const f of titled) assert.ok(read(f).includes('"The whole project, ready to build")}</H3>'), f);
   assert.equal(slug("The whole project, ready to build"), "the-whole-project-ready-to-build");
 });

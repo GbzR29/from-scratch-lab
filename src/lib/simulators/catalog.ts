@@ -79,6 +79,54 @@ export const SIMULATORS: Simulator[] = [
     },
   },
   {
+    id: "diffusion-model",
+    track: "GenerativeAI", chapter: "diffusion-models", trackId: "genai",
+    name: { en: "Diffusion model", pt: "Modelo de difusão" },
+    title: { en: "Diffusion model simulator: turn noise into an image, step by step", pt: "Simulador de modelo de difusão: do ruído à imagem, passo a passo" },
+    summary: {
+      en: "A real diffusion model, small enough to run in your browser. Start from pure noise and follow each step: the image so far, the clean image the network believes is hidden in it, and where the walk ends. Change the class, the seed and the number of steps, then the guidance scale, and see what each one does to the result.",
+      pt: "Um modelo de difusão de verdade, pequeno o bastante para rodar no navegador. Comece com ruído puro e acompanhe cada passo: a imagem até ali, a imagem limpa que a rede acredita estar escondida nela e onde a caminhada termina. Mude a classe, a seed e o número de passos, depois a escala de guidance, e veja o que cada um faz com o resultado.",
+    },
+    tryThis: {
+      en: [
+        "Press play with the planet and watch the network's guess: a blur at step 0, sharper at each step.",
+        "Set the number of steps to 1: the result is that first blur, the average of many planets.",
+        "Keep everything and change only the seed: another planet, in another place.",
+        "In the guidance figure, go from w = 0 to w = 8: first the class appears, then the drawings are damaged.",
+      ],
+      pt: [
+        "Aperte play com o planeta e observe o palpite da rede: um borrão no passo 0, mais nítido a cada passo.",
+        "Ponha o número de passos em 1: o resultado é aquele primeiro borrão, a média de muitos planetas.",
+        "Mantenha tudo e mude só a seed: outro planeta, em outro lugar.",
+        "Na figura do guidance, vá de w = 0 a w = 8: primeiro a classe aparece, depois os desenhos se estragam.",
+      ],
+    },
+  },
+  {
+    id: "prompt-laboratory",
+    track: "GenerativeAI", chapter: "prompt-engineering", trackId: "genai",
+    name: { en: "Prompt laboratory", pt: "Laboratório de prompts" },
+    title: { en: "Prompt laboratory: a text-to-image model you can test word by word", pt: "Laboratório de prompts: um modelo de texto para imagem para testar palavra por palavra" },
+    summary: {
+      en: "A text-to-image diffusion model with a vocabulary of 15 words, running in your browser. Write a prompt and a negative prompt, change the guidance, and see eight images whose noise never changes, so every difference comes from your words. It is made for learning how prompts work, not for making finished pictures.",
+      pt: "Um modelo de difusão de texto para imagem com um vocabulário de 15 palavras, rodando no navegador. Escreva um prompt e um prompt negativo, mude o guidance e veja oito imagens cujo ruído nunca muda, então toda diferença vem das suas palavras. Ele serve para aprender como os prompts funcionam, não para fazer imagens prontas.",
+    },
+    tryThis: {
+      en: [
+        "Clear the prompt, then add one word at a time: \"moon\", \"red moon\", \"small red moon\".",
+        "Write \"a heart without red\": the model does not know \"without\", and the hearts turn red.",
+        "Write \"a heart\" with \"red\" as the negative prompt, and raise the guidance to 4.",
+        "Ask for \"a red and blue star\", which no training image had.",
+      ],
+      pt: [
+        "Apague o prompt e acrescente uma palavra por vez: \"lua\", \"lua vermelha\", \"lua vermelha pequena\".",
+        "Escreva \"um coração sem vermelho\": o modelo não conhece \"sem\", e os corações ficam vermelhos.",
+        "Escreva \"um coração\" com \"vermelho\" no prompt negativo e suba o guidance para 4.",
+        "Peça \"uma estrela vermelha e azul\", que nenhuma imagem de treino tinha.",
+      ],
+    },
+  },
+  {
     id: "platformer-jump",
     track: "GameDev", chapter: "platformer", trackId: "gamedev",
     name: { en: "Platformer jump", pt: "Pulo de plataforma" },

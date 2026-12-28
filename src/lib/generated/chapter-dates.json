@@ -455,6 +455,30 @@
     "created": "2026-09-25",
     "updated": "2026-10-08"
   },
+  "genai/how-ai-makes-images": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "genai/diffusion-models": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "genai/stable-diffusion": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "genai/comfyui": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "genai/prompt-engineering": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "genai/build-a-diffusion-model": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
   "glsl/types": {
     "created": "2026-05-30",
     "updated": "2026-10-08"

@@ -16,6 +16,7 @@ import { mathChapters }   from "./math";
 import { algorithmsChapters } from "./algorithms";
 import { vulkanChapters } from "./vulkan";
 import { aiChapters }     from "./ai";
+import { genaiChapters }  from "./genai";
 import { musicChapters }  from "./music";
 import { physicsChapters } from "./physics";
 import { chemistryChapters } from "./chemistry";
@@ -32,6 +33,7 @@ const CHAPTERS: Record<string, Chapter[]> = {
   algorithms: algorithmsChapters,
   vulkan:  vulkanChapters,
   ai:      aiChapters,
+  genai:   genaiChapters,
   music:   musicChapters,
   physics: physicsChapters,
   chemistry: chemistryChapters,

@@ -24,7 +24,7 @@ import { DocsLayout } from "@/components/lesson/DocsLayout";
 import { OnThisPage, type TocHeading } from "@/components/lesson/OnThisPage";
 import { ChapterPager } from "@/components/lesson/ChapterPager";
 import { LessonComplete } from "@/components/lesson/LessonComplete";
-import { findHeading, noteJump } from "@/components/lesson/headingId";
+import { findHeading, noteJump, readingHeadingId } from "@/components/lesson/headingId";
 import { LessonLookContext } from "@/components/lesson/look";
 import { ReportLink } from "@/components/lesson/ReportLink";
 import { SupportNote } from "@/components/lesson/SupportNote";
@@ -48,6 +48,12 @@ function readStepParam(): number {
   if (typeof window === "undefined") return 0;
   const n = Number(new URLSearchParams(window.location.search).get("step"));
   return Number.isInteger(n) && n > 0 ? n - 1 : 0;
+}
+
+/** The section this history entry was left at: a reload or back / forward returns there ("" = the start). */
+function sectionInHistory(): string | null {
+  const s = (window.history.state as { lessonSection?: unknown } | null)?.lessonSection;
+  return typeof s === "string" ? s : null;
 }
 
 /** Scrolls so the top of `el` sits just under the sticky top bar. */
@@ -128,7 +134,7 @@ export default function LessonView() {
     if (!activeChapterId || !track) return;
     markVisited(activeChapterId);
     const arrived = urlShows(trackPath, activeChapterId, urlLang);
-    pendingHash.current = arrived ? decodeSegment(window.location.hash.slice(1)) : "";
+    pendingHash.current = arrived ? sectionInHistory() ?? decodeSegment(window.location.hash.slice(1)) : "";
     noteJump(pendingHash.current);
     if (!arrived) router.push(chapterHref(trackPath, activeChapterId, urlLang), { scroll: false });
     if (!pendingHash.current) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -209,6 +215,9 @@ export default function LessonView() {
   const nextChapter = shownChapters[openIndex + 1];
   const moveTo = useCallback((i: number) => {
     setStep(i);
+    // The section in the URL is no longer the one shown, and on load it would win over ?step=
+    const url = new URL(window.location.href);
+    if (url.hash) { url.hash = ""; window.history.replaceState(window.history.state, "", url); }
     requestAnimationFrame(() => scrollBelowBar(stepAnchorRef.current));
   }, []);
   const go = useCallback((delta: 1 | -1) => {
@@ -217,6 +226,43 @@ export default function LessonView() {
     if (target >= steps.length) { if (nextChapter) setActiveChapterId(nextChapter.id); return; }
     moveTo(target);
   }, [step, steps.length, nextChapter, moveTo]);
+
+  // ── Where the reader is, for "continue" ────────────────────────────────────
+  // Nothing is saved until the reader leaves the start of the chapter: opening it
+  // must not replace the section stored by the last visit.
+  const placeChapter = useRef("");
+  const moved = useRef(false);
+  const savePlace = useCallback((section: string, sectionTitle: string) => {
+    if (!section && !moved.current) return;
+    if (openIndex < 0 || !urlShows(trackPath, activeChapterId, urlLang)) return;
+    moved.current = true;
+    rememberLastLesson({ track: trackPath, chapter: activeChapterId, title: openTitle, number: openIndex + 1, section, sectionTitle });
+    if (sectionInHistory() !== section) window.history.replaceState({ ...window.history.state, lessonSection: section }, "");
+  }, [trackPath, activeChapterId, urlLang, openTitle, openIndex]);
+
+  useEffect(() => {
+    // On the render that changes chapter, `step` and `steps` are still the previous chapter's
+    if (placeChapter.current !== activeChapterId) {
+      placeChapter.current = activeChapterId;
+      moved.current = false;
+      return;
+    }
+    if (!focus || !steps[step]) return;
+    savePlace(step > 0 ? steps[step].id ?? "" : "", step > 0 ? steps[step].title ?? "" : "");
+  }, [activeChapterId, focus, step, steps, savePlace]);
+
+  useEffect(() => {
+    if (focus) return;
+    let timer = 0;
+    const save = () => {
+      timer = 0;
+      const id = pendingHash.current ? null : readingHeadingId();
+      if (id !== null) savePlace(id, id ? document.getElementById(id)?.textContent ?? "" : "");
+    };
+    const onScroll = () => { timer ||= window.setTimeout(save, 300); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { clearTimeout(timer); window.removeEventListener("scroll", onScroll); };
+  }, [focus, savePlace]);
 
   useFocusView({ rootRef: contentRef, enabled: focus, step, count: steps.length, go });
 

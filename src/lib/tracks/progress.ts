@@ -2,11 +2,12 @@
 // Reading progress, kept in this browser only:
 //   lesson:<trackId>:progress   the chapters opened in a track (JSON array of ids): "started"
 //   lesson:<trackId>:done       the chapters finished: read to the end, or marked by hand
-//   lesson:last                 the last chapter opened anywhere ({ track, chapter })
+//   lesson:last                 the last chapter opened anywhere, and the section being read in it
 // Counts and progress bars use the finished list; opening a lesson only starts it.
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { chapterHref, type UrlLang } from "@/lib/tracks/urls";
 
 const progressKey = (trackId: string) => `lesson:${trackId}:progress`;
 const doneKey = (trackId: string) => `lesson:${trackId}:done`;
@@ -19,6 +20,10 @@ export interface LastLesson {
   /** Chapter title in the language it was read in, and its 1-based number. */
   title?: string;
   number?: number;
+  /** Heading id of the section being read (the same in every language); "" = before the first one. */
+  section?: string;
+  /** That section's title, in the language it was read in. */
+  sectionTitle?: string;
 }
 
 function readSet(key: string): Set<string> {
@@ -55,9 +60,22 @@ export function readLastLesson(): LastLesson | null {
   }
 }
 
-/** Remembers the open chapter for "resume where you left off" on the home page. */
+/** What to store when `next` is open. Opening a chapter says nothing about the section,
+ *  so the one stored for that same chapter stays until the reader moves. */
+export function mergeLastLesson(prev: LastLesson | null, next: LastLesson): LastLesson {
+  if (next.section !== undefined || !prev || prev.track !== next.track || prev.chapter !== next.chapter) return next;
+  return { ...next, section: prev.section, sectionTitle: prev.sectionTitle };
+}
+
+/** The address that reopens a lesson at the section it was left in. If that section is
+ *  gone from the lesson, the reader ignores the #fragment and opens at the start. */
+export function lastLessonHref(last: LastLesson, lang?: UrlLang): string {
+  return chapterHref(last.track, last.chapter, lang) + (last.section ? `#${last.section}` : "");
+}
+
+/** Remembers the open chapter (and section, once known) for "continue" on the home and track pages. */
 export function rememberLastLesson(last: LastLesson) {
-  try { localStorage.setItem(LAST_KEY, JSON.stringify(last)); } catch { /* storage blocked */ }
+  try { localStorage.setItem(LAST_KEY, JSON.stringify(mergeLastLesson(readLastLesson(), last))); } catch { /* storage blocked */ }
 }
 
 export function useLessonProgress(trackId: string) {

@@ -49,6 +49,10 @@ const SEO_TEXT: Record<string, Record<UrlLang, Wording>> = {
     en: { title: "AI from Scratch in C++: Machine Learning and Neural Networks", short: "AI from Scratch" },
     pt: { title: "IA do zero em C++: machine learning e redes neurais", short: "IA do zero" },
   },
+  genai: {
+    en: { title: "Generative AI Tutorial: Diffusion Models, Stable Diffusion and ComfyUI", short: "Generative AI Tutorial" },
+    pt: { title: "Tutorial de IA generativa: difusão, Stable Diffusion e ComfyUI", short: "Tutorial de IA generativa" },
+  },
   physics: {
     en: { title: "Physics from Scratch: Mechanics, Waves, Electromagnetism, Relativity and Quantum", short: "Physics from Scratch" },
     pt: { title: "Física do zero: mecânica, ondas, eletromagnetismo, relatividade e quântica", short: "Física do zero" },
@@ -76,7 +80,7 @@ export const SEO_COPY = {
       "Every step explained, with live figures you can play with.",
     learnTitle: "Free interactive courses: OpenGL, GLSL, Vulkan, C++, math and AI",
     learnDesc:
-      "Free interactive courses in graphics programming and the math behind it: OpenGL, GLSL shaders, Vulkan, modern C++, x86-64 assembly, SDL3, game dev, algorithms, AI and music theory. Every step explained, with live figures.",
+      "Free interactive courses in graphics programming and the math behind it: OpenGL, GLSL shaders, Vulkan, modern C++, x86-64 assembly, SDL3, game dev, algorithms, AI, image generation and music theory. Every step explained, with live figures.",
   },
   pt: {
     free: "(grátis e interativo)",
@@ -85,6 +89,6 @@ export const SEO_COPY = {
       "Cada passo explicado, com figuras interativas para explorar.",
     learnTitle: "Cursos interativos e gratuitos: OpenGL, GLSL, Vulkan, C++, matemática e IA",
     learnDesc:
-      "Cursos interativos e gratuitos de programação gráfica e da matemática por trás dela: OpenGL, shaders GLSL, Vulkan, C++ moderno, Assembly x86-64, SDL3, desenvolvimento de jogos, algoritmos, IA e teoria musical. Cada passo explicado, com figuras interativas.",
+      "Cursos interativos e gratuitos de programação gráfica e da matemática por trás dela: OpenGL, shaders GLSL, Vulkan, C++ moderno, Assembly x86-64, SDL3, desenvolvimento de jogos, algoritmos, IA, geração de imagens e teoria musical. Cada passo explicado, com figuras interativas.",
   },
 } as const;
