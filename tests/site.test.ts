@@ -48,12 +48,9 @@ test("links to other lessons point to lessons that exist", () => {
   assert.ok(seen > 100, `only ${seen} links found: did their format change?`);
 });
 
-// Translated section by section; shrink this list as the sections are done, and never grow it
-const NOT_YET = /\/(algorithms\/chapters|figures\/algo)\//;
-
-test("every text has Portuguese, except what is still being translated", () => {
+test("every text has Portuguese", () => {
   const { stdout } = spawnSync(process.execPath, ["scripts/check-pt.mjs"], { encoding: "utf8" });
-  const missing = stdout.split("\n").filter((l) => /^\s*\d+\s+src\//.test(l) && !NOT_YET.test(l));
+  const missing = stdout.split("\n").filter((l) => /^\s*\d+\s+src\//.test(l));
   assert.deepEqual(missing, []);
   assert.doesNotMatch(stdout, /two texts/);
 });

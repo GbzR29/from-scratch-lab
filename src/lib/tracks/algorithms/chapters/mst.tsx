@@ -22,7 +22,7 @@ export function MstContent({ t }: { t: TrackTranslations }) {
     <Article>
       <Lead>
         {tx(t, "alMst_intro",
-          "A company must connect eight towns with fibre-optic cable. Any two towns can be joined, at a cost given by the edge weight, and a town counts as connected if it can reach every other one through some chain of cables. Which cables should be laid to connect everything at the lowest total cost? The answer is a minimum spanning tree, and two short greedy algorithms find it: Kruskal's, which needs a new data structure, union-find, and Prim's, which is Dijkstra's algorithm with one line changed. This is the last chapter of the track.")}
+          "A company must connect eight towns with fibre-optic cable. Some pairs of towns can be joined directly, at a cost given by the edge weight, and a town counts as connected if it can reach every other one through some chain of cables. Which cables should be laid to connect everything at the lowest total cost? The answer is a minimum spanning tree, and two short greedy algorithms find it: Kruskal's, which needs a new data structure, union-find, and Prim's, which is Dijkstra's algorithm with one line changed. This is the last chapter of the track.")}
       </Lead>
 
       <Goals t={t} id="alMst" items={[

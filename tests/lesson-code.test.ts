@@ -77,3 +77,22 @@ int main() {
 }`);
   assert.deepEqual(out, [4, -1, 1.5, -1, 5]);
 });
+
+test("Dijkstra: the sample graph, and the negative weight the printed code repairs", { skip }, () => {
+  const dir = "src/lib/tracks/algorithms/chapters";
+  const out = run(`${HEAD}${codeBlock(`${dir}/graphs.tsx`, "graph.cpp")}
+${codeBlock(`${dir}/shortest-paths.tsx`, "dijkstra.cpp")}
+int main() {
+    std::vector<long long> dist; std::vector<int> parent;
+    Graph s(8);
+    const int e[][3] = {{0,1,4},{0,4,7},{1,2,5},{1,5,3},{4,5,5},{2,5,1},{2,3,7},{2,6,4},{5,6,4},{3,7,3},{6,7,5},{3,6,8}};
+    for (auto& x : e) s.addEdge(x[0], x[1], x[2]);
+    dijkstra(s, 0, dist, parent);
+    for (long long d : dist) printf("%lld ", d);
+    Graph g(3);
+    g.addArc(0, 1, 2); g.addArc(0, 2, 3); g.addArc(2, 1, -2);
+    dijkstra(g, 0, dist, parent);
+    printf("%lld %lld", dist[1], dist[2]);
+}`);
+  assert.deepEqual(out, [0, 4, 8, 15, 7, 7, 11, 16, 1, 3]);
+});

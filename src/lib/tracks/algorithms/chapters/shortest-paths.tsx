@@ -55,7 +55,7 @@ export function ShortestPathsContent({ t }: { t: TrackTranslations }) {
           [r`\text{parent}[v] \leftarrow u`, tx(t, "alSp_wParent", "remember that the best path to v now arrives from u, to rebuild it later")],
         ]}
         note={tx(t, "alSp_eqRelaxNote", "When every estimate is exact, no edge can be relaxed any more: δ(v) ≤ δ(u) + w(u, v) holds for every edge, the triangle inequality of shortest paths. The algorithms differ only in which edges they relax, and in what order.")}>
-        {r`\text{if } \text{dist}[u] + w(u, v) < \text{dist}[v]: \quad \text{dist}[v] \leftarrow \text{dist}[u] + w(u, v),\;\; \text{parent}[v] \leftarrow u`}
+        {r`\text{${tx(t, "alSp_texIf", "if")} } \text{dist}[u] + w(u, v) < \text{dist}[v]: \quad \text{dist}[v] \leftarrow \text{dist}[u] + w(u, v),\;\; \text{parent}[v] \leftarrow u`}
       </Equation>
 
       <H2>{tx(t, "alSp_dijTitle", "Dijkstra's algorithm")}</H2>
@@ -125,6 +125,10 @@ void dijkstra(const Graph& g, int s, std::vector<long long>& dist, std::vector<i
       <p>
         {tx(t, "alSp_negBody",
           "Weights can be negative: a road with a toll refund, a transaction that earns money, energy regained going downhill. Then Dijkstra can fail. Take arcs A → B weight 2, A → C weight 3 and C → B weight −2. Dijkstra finishes B first with 2, then C with 3, and only then finds A → C → B with weight 1, too late: B was declared final and anything computed from it is wrong. The proof breaks at δ(y) ≤ δ(u): with a negative edge, a path can get lighter after leaving the finished set.")}
+      </p>
+      <p>
+        {tx(t, "alSp_negCode",
+          "If you run the code above on this example, it still answers B = 1. It keeps no set of finished vertices, so it pushes B again with the better value and repairs it. But the proof and the cost are gone: a vertex can now be processed many times, exponentially many in the worst case, and a negative cycle that can be reached from s keeps the loop going indefinitely. A version that marks vertices as finished, like the one in the figure, simply returns the wrong 2.")}
       </p>
       <Callout type="warn" t={t}>
         {tx(t, "alSp_shiftWarn", "Adding the same constant to every weight to make them all nonnegative does not work. A path with k edges gets k times the constant added, so paths with many edges are punished more, and the shortest path can change. In the example, adding 2 gives A → B 4, A → C 5, C → B 0: now A → B (4) beats A → C → B (5), although originally it was the other way round.")}
@@ -235,7 +239,7 @@ void floydWarshall(std::vector<std::vector<long long>>& d) {
       </p>
       <p>
         {tx(t, "alSp_w2",
-          "2. Bellman–Ford on the negative example, arcs in the order A → B (2), A → C (3), C → B (−2). Round 1: B = 2, C = 3, then B = 3 − 2 = 1. Round 2 changes nothing and the algorithm stops early: B = 1, C = 3, the correct answer that Dijkstra missed. Add an arc B → C of weight 0: now C → B → C weighs −2, a negative cycle, and the check after V − 1 = 2 rounds still finds improvements and returns false.")}
+          "2. Bellman–Ford on the negative example, arcs in the order A → B (2), A → C (3), C → B (−2). Round 1: B = 2, C = 3, then B = 3 − 2 = 1. Round 2 changes nothing and the algorithm stops early: B = 1, C = 3, the correct distances, although Dijkstra had finished B with 2. Add an arc B → C of weight 0: now C → B → C weighs −2, a negative cycle, and the check after V − 1 = 2 rounds still finds improvements and returns false.")}
       </p>
       <p>
         {tx(t, "alSp_w3",
@@ -246,7 +250,7 @@ void floydWarshall(std::vector<std::vector<long long>>& d) {
       <LessonTable
         headers={[tx(t, "alSp_tMistake", "Mistake"), tx(t, "alSp_tFix", "What happens, and the fix")]}
         rows={[
-          [tx(t, "alSp_e1", "Dijkstra with negative weights"), tx(t, "alSp_e1b", "vertices are finished too early with wrong distances; use Bellman–Ford, or a DAG pass if there are no cycles")],
+          [tx(t, "alSp_e1", "Dijkstra with negative weights"), tx(t, "alSp_e1b", "vertices are finished too early with wrong distances or, without a finished set, processed again and again; use Bellman–Ford, or a DAG pass if there are no cycles")],
           [tx(t, "alSp_e2", "Forgetting the stale-entry check"), tx(t, "alSp_e2b", "a finished vertex is expanded again from an old, larger estimate; with nonnegative weights it wastes time, and in variations it gives wrong answers")],
           [tx(t, "alSp_e3", "INF + w overflowing"), tx(t, "alSp_e3b", "INT_MAX + 1 wraps to a negative number that looks like a great path; test for INF before adding, and use long long for sums")],
           [tx(t, "alSp_e4", "Floyd–Warshall with k as an inner loop"), tx(t, "alSp_e4b", "entries are combined before they are final and the result is wrong; k is always the outermost loop")],

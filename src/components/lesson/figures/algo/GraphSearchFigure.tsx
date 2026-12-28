@@ -31,7 +31,7 @@ type Frame = {
 const ADJ = adjacency();
 const V = NODES.length;
 
-function bfs(s: number): Frame[] {
+function bfs(s: number, t?: TrackTranslations): Frame[] {
   const dist = new Array<number>(V).fill(-1);
   const state = new Array<number>(V).fill(0);
   const tree: number[] = [], order: number[] = [];
@@ -39,7 +39,7 @@ function bfs(s: number): Frame[] {
   dist[s] = 0; state[s] = 1;
   const snap = (cur: number, msg: string): Frame =>
     ({ cur, front: q.slice(), state: state.slice(), note: dist.map(d => (d < 0 ? undefined : String(d))), tree: tree.slice(), order: order.slice(), msg });
-  const frames = [snap(-1, `queue = [${name(s)}], dist(${name(s)}) = 0`)];
+  const frames = [snap(-1, `${tx(t, "figGsearch_queue", "queue")} = [${name(s)}], dist(${name(s)}) = 0`)];
   while (q.length) {
     const u = q.shift()!;
     order.push(u);
@@ -83,7 +83,7 @@ function dfs(s: number, t?: TrackTranslations): Frame[] {
 export function GraphSearchFigure({ t }: { t?: TrackTranslations }) {
   const [mode, setMode] = useState<Mode>("bfs");
   const [start, setStart] = useState(0);
-  const frames = useMemo(() => (mode === "bfs" ? bfs(start) : dfs(start, t)), [mode, start, t]);
+  const frames = useMemo(() => (mode === "bfs" ? bfs(start, t) : dfs(start, t)), [mode, start, t]);
   const s = useStepper(frames.length - 1, mode === "bfs" ? 1200 : 800, 250);
   const fr = frames[Math.min(frames.length - 1, Math.floor(s.raw + 1e-9))];
   const tree = new Set(fr.tree);
