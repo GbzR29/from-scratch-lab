@@ -7,7 +7,8 @@
 // and a camera circling them; step 2, walking with WASD and delta time;
 // step 3, looking around with the mouse (yaw/pitch from two triangles, the
 // callback, the first-event guard, the pitch clamp); step 4, zoom with the
-// scroll wheel; the code-along checkpoint; tidying up into a Camera class;
+// scroll wheel; the code-along checkpoint and the project to download
+// (projects/opengl-camera, same code: a test compares them); tidying up into a Camera class;
 // mistakes. The numbers in the worked examples were checked with GLM 1.0.1.
 
 import { CodeBlock, Callout, H2, H3, IC, LessonTable } from "@/components/lesson/LessonComponents";
@@ -16,6 +17,7 @@ import { Derivation } from "@/components/lesson/Derivation";
 import { LiveFormula } from "@/components/lesson/LiveFormula";
 import { directionNumbers, lookAtNumbers } from "../live/camera";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { BuildCommands, ProjectDownload } from "@/components/lesson/ProjectDownload";
 import { CameraLookAtFigure } from "@/components/lesson/figures/CameraLookAtFigure";
 import { YawPitchFigure } from "@/components/lesson/figures/YawPitchFigure";
 import { tx } from "@/lib/tracks/tx";
@@ -639,6 +641,18 @@ int main() {
         {tx(t, "oglCam_try",
           "Try it: make it walk like a first-person game, where looking up does not lift you off the ground. In processInput, use a flat front for W and S: glm::normalize(glm::vec3(cameraFront.x, 0.0f, cameraFront.z)). Then add Space to go up (move += cameraUp) and Left Ctrl to go down. Finally hold Left Shift to run: multiply the 2.5f by 3.")}
       </Callout>
+
+      <H3>{tx(t, "oglCam_dlTitle", "The whole project, ready to build")}</H3>
+      <p>
+        {tx(t, "oglCam_dlBody",
+          "Download this program as a complete project and fly around right away. It has the main.cpp above, with the helpers and the cube's vertices written out, plus the CMake file, stb_image.h, GLAD and the brick image. Unzip it, open a terminal in the opengl-camera folder and run:")}
+      </p>
+      <ProjectDownload name="opengl-camera" exe t={t} />
+      <BuildCommands t={t} />
+      <p>
+        {tx(t, "oglCam_dlNotes",
+          "The second button downloads only the program, already built for 64-bit Windows with an OpenGL 4.6 driver. The cursor disappears when it opens, because the mouse turns the camera: press Esc to close it. The file is not digitally signed, so Windows may show a warning the first time. The Drawing the Triangle chapter explains that warning, and the options for MinGW and Linux.")}
+      </p>
 
       {/* ── CAMERA CLASS ────────────────────────────────────────────────── */}
       <H2>{tx(t, "oglCam_classTitle", "Tidying up: a Camera class")}</H2>

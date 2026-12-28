@@ -1,4 +1,8 @@
 {
+  "opengl-camera": {
+    "source": "1e1fbaa07ee5bbc1f4323cfa877df6841ce2699be17440fd205b17b48f497ded",
+    "exe": "cbb00004649a38da376fede8eb1b1a72357f04fac063c0a0bfe1b991a462b60f"
+  },
   "opengl-cube": {
     "source": "bf051f6ebc7084720748bfce70c6b437b3d5f99e5c51fb6d8139f03116a5ce38",
     "exe": "dafb01c0f517ec77c589a3c865de5b2712c5a35e8d582d032f38d122254c31bc"

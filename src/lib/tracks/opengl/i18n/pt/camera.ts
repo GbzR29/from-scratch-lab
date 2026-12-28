@@ -145,6 +145,10 @@ const text: Record<string, string> = {
   oglCam_try: "Experimente: faça andar como num jogo em primeira pessoa, em que olhar para cima não tira você do chão. No processInput, use um front achatado para W e S: glm::normalize(glm::vec3(cameraFront.x, 0.0f, cameraFront.z)). Depois acrescente Espaço para subir (move += cameraUp) e Ctrl esquerdo para descer. Por fim, segure Shift esquerdo para correr: multiplique o 2.5f por 3.",
 
   // ── Classe Camera ──
+  oglCam_dlTitle: "O projeto inteiro, pronto para compilar",
+  oglCam_dlBody: "Baixe este programa como um projeto completo e já saia voando pela cena. Ele traz o main.cpp acima, com os helpers e os vértices do cubo escritos por inteiro, mais o arquivo CMake, a stb_image.h, o GLAD e a imagem de tijolos. Descompacte, abra um terminal na pasta opengl-camera e rode:",
+  oglCam_dlNotes: "O segundo botão baixa só o programa, já compilado para Windows de 64 bits com driver OpenGL 4.6. O cursor some quando ele abre, porque o mouse vira a câmera: aperte Esc para fechar. O arquivo não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez. O capítulo Desenhando o triângulo explica esse aviso e as opções para MinGW e Linux.",
+
   oglCam_classTitle: "Organizando: uma classe Camera",
   oglCam_class1: "Nove variáveis no escopo do arquivo funcionam, mas elas crescem a cada recurso, e uma segunda câmera precisaria de mais nove. Uma classe as mantém juntas, com as fórmulas acima como suas funções. Isto é opcional; os próximos capítulos mantêm o arquivo como está, então troque só se quiser.",
   oglCam_class2: "No main.cpp, um global Camera camera; substitui o estado da câmera, exceto lastX, lastY e firstMouse, que pertencem ao mouse e ficam. As funções encolhem para chamadas:",
