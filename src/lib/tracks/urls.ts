@@ -46,6 +46,12 @@ export function simulatorHref(id: string, lang?: UrlLang): string {
   return `${simulatorsHref(lang)}/${encodeURIComponent(id)}`;
 }
 
+// ── Full-screen experiences (/explore/<id>) ────────────────────────────────
+
+export function exploreHref(id: string, lang?: UrlLang): string {
+  return `${prefix(lang)}/explore/${encodeURIComponent(id)}`;
+}
+
 // ── Moving between the language copies ────────────────────────────────────
 
 /** The URL language of a pathname: "pt" under /pt, else "en". */

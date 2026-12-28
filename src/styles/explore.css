@@ -1,0 +1,105 @@
+/* =========================================================
+   FULL-SCREEN EXPERIENCES (/explore/<id>)
+   Always night, in both themes: the drawing is made of light.
+   The colours are the site's dusk (home.css), a little darker.
+========================================================= */
+
+html:has(.xp), html:has(.xp) body { background: #14151f; }
+
+.xp {
+  --xp-ink: #e7e3ef;
+  --xp-soft: #c5c1d3;
+  --xp-line: #55587a;
+  --xp-accent: #f1b39c;
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: #14151f;
+  color: var(--xp-ink);
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.xp :focus-visible { outline: 2px solid var(--xp-accent); outline-offset: 3px; }
+.xp-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xp-arms:focus-visible { outline-offset: -4px; }
+.xp[data-phase="aim"] .xp-arms { cursor: grab; touch-action: none; }
+.xp[data-phase="aim"] .xp-arms:active { cursor: grabbing; }
+
+/* ── Bar ────────────────────────────────────────────────── */
+
+.xp-bar { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 12px clamp(14px, 3vw, 32px); pointer-events: none; }
+.xp-bar > div { display: flex; gap: 2px; }
+.xp-bar a, .xp-bar button { pointer-events: auto; }
+.xp-bar button { min-width: 40px; height: 40px; display: grid; place-items: center; font-family: var(--font-plex-mono), monospace; font-size: 13px; color: var(--xp-soft); cursor: pointer; }
+.xp-bar button:hover { color: var(--xp-ink); }
+.xp-bar button[lang][aria-pressed="true"] { color: var(--xp-ink); text-decoration: underline; text-underline-offset: 5px; }
+.xp-bar button[aria-pressed="true"]:not([lang]) { color: var(--xp-accent); }
+
+/* ── Words and numbers ──────────────────────────────────── */
+
+.xp-side {
+  position: absolute;
+  inset: 64px auto 0 0;
+  z-index: 1;
+  width: min(37rem, 42vw);
+  padding: 0 0 5vh clamp(20px, 5vw, 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  pointer-events: none;
+}
+.xp-side :is(button, a) { pointer-events: auto; }
+.xp-words { outline: none !important; animation: xp-in 0.5s ease-out; }
+@keyframes xp-in { from { opacity: 0; } }
+.xp-words p { margin: 0 0 14px; color: var(--xp-soft); max-width: 31rem; }
+.xp-words :is(h1, h2) { margin: 0 0 14px; font-family: var(--font-spectral), Georgia, serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.08; text-wrap: balance; }
+.xp-words .xp-ask { font-family: var(--font-spectral), Georgia, serif; font-size: 23px; line-height: 1.3; color: var(--xp-ink); }
+.xp-words .xp-aside { font-family: var(--font-spectral), Georgia, serif; font-size: 22px; line-height: 1.4; }
+.xp-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.xp-btns > * { min-height: 46px; display: inline-flex; align-items: center; padding: 8px 18px; border: 1.5px solid var(--xp-line); background: #14151fcc; font-size: 16px; font-weight: 500; cursor: pointer; }
+.xp-btns > *:hover { border-color: var(--xp-accent); color: var(--xp-accent); }
+.xp-btns > .main { background: var(--xp-ink); border-color: var(--xp-ink); color: #14151f; }
+.xp-btns > .main:hover { background: var(--xp-accent); border-color: var(--xp-accent); }
+
+.xp-clock { display: grid; font-variant-numeric: tabular-nums; }
+.xp-clock b { font-family: var(--font-plex-mono), monospace; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1; letter-spacing: -0.04em; }
+.xp-clock small { font-size: 0.4em; letter-spacing: 0; color: var(--xp-soft); }
+.xp-clock span { margin-top: 8px; color: var(--xp-soft); font-size: 15px; }
+.xp-clock i { font-style: normal; font-family: var(--font-plex-mono), monospace; color: var(--xp-ink); }
+/* The time parted is the headline by then */
+.xp[data-phase="parted"] .xp-clock:has(~ .xp-words h2), .xp[data-phase="calm"] .xp-clock { display: none; }
+
+.xp-graph { margin: 0; max-width: 340px; }
+.xp-graph figcaption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.xp-graph svg { display: block; width: 100%; height: auto; overflow: visible; }
+.xp-graph text { font-family: var(--font-plex-mono), monospace; font-size: 10.5px; fill: #a5a2ba; }
+.xp-graph .rule { stroke: var(--xp-line); stroke-width: 0.6; stroke-dasharray: 2 4; }
+.xp-graph path { fill: none; stroke-linejoin: round; stroke-width: 1.8; stroke: var(--xp-accent); }
+.xp-graph .before { stroke: #8f8ca6; stroke-width: 1.3; }
+
+/* ── Tall windows: words under the drawing ──────────────── */
+
+@media (max-width: 859px) and (max-aspect-ratio: 13/10) {
+  .xp { font-size: 16px; line-height: 1.5; }
+  .xp-side { inset: auto 0 0; width: auto; padding: 0 18px max(18px, env(safe-area-inset-bottom)); justify-content: flex-end; gap: 12px; }
+  .xp-words :is(h1, h2) { font-size: 28px; margin-bottom: 8px; }
+  .xp-words p { margin-bottom: 10px; }
+  .xp-words .xp-ask { font-size: 19px; }
+  .xp-words .xp-aside { font-size: 18px; margin-bottom: 0; }
+  .xp-clock b { font-size: 46px; }
+  .xp-graph { max-width: 230px; }
+  .xp-btns > * { min-height: 44px; padding: 6px 13px; font-size: 15px; }
+}
+/* Low windows (a phone on its side): no room for the graph */
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) {
+  .xp { font-size: 15px; line-height: 1.45; }
+  .xp-side { inset-block-start: 44px; padding-bottom: 12px; gap: 10px; }
+  .xp-graph, .xp-graphnote { display: none; }
+  .xp-words :is(h1, h2) { font-size: 25px; margin-bottom: 6px; }
+  .xp-words p { margin-bottom: 8px; }
+  .xp-words .xp-ask, .xp-words .xp-aside { font-size: 17px; }
+  .xp-btns > * { min-height: 40px; padding: 4px 11px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .xp-words { animation: none; } }

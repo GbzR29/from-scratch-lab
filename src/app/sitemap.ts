@@ -6,7 +6,7 @@
 import type { MetadataRoute } from "next";
 import { ALL_TRACKS } from "@/lib/tracks";
 import { chapterDates } from "@/lib/tracks/dates";
-import { SITE_URL, chapterHref, homeHref, pathInLang, simulatorHref, simulatorsHref, trackHref } from "@/lib/tracks/urls";
+import { SITE_URL, chapterHref, exploreHref, homeHref, pathInLang, simulatorHref, simulatorsHref, trackHref } from "@/lib/tracks/urls";
 import { SIMULATORS } from "@/lib/simulators/catalog";
 import { getReference, referenceHref } from "@/lib/reference";
 
@@ -26,6 +26,7 @@ function bothLanguages(enPath: string, extra: Extra): Entry[] {
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = [
     ...bothLanguages(homeHref(), { changeFrequency: "weekly", priority: 1 }),
+    ...bothLanguages(exploreHref("chaos"), { changeFrequency: "monthly", priority: 0.8 }),
     ...bothLanguages(simulatorsHref(), { changeFrequency: "weekly", priority: 0.8 }),
     ...SIMULATORS.flatMap((s) => bothLanguages(simulatorHref(s.id), { changeFrequency: "monthly", priority: 0.7 })),
   ];

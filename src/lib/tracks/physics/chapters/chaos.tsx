@@ -16,6 +16,7 @@ import { LiveFormula } from "@/components/lesson/LiveFormula";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { ChaosCard } from "@/components/explore/ExploreCard";
 import { DoublePendulumFigure } from "@/components/lesson/figures/physics/DoublePendulumFigure";
 import { LogisticMapFigure } from "@/components/lesson/figures/physics/LogisticMapFigure";
 
@@ -47,6 +48,8 @@ export function ChaosContent({ t }: { t: TrackTranslations }) {
         "Say what a system needs to be chaotic, and why a single pendulum is not.",
         "Follow the logistic map from a fixed point through period doubling to chaos.",
       ]} />
+
+      <ChaosCard />
 
       <H2>{tx(t, "phChaos_detTitle", "Determinism is not predictability")}</H2>
       <p>

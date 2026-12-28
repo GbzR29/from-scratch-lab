@@ -14,12 +14,14 @@ import HomeFooter from "@/components/home/HomeFooter";
 import HeroFigure, { useHeroDeck } from "@/components/home/hero/HeroFigure";
 import TrackCatalog from "@/components/home/TrackCatalog";
 import FigureGallery from "@/components/home/FigureGallery";
+import { ChaosCard } from "@/components/explore/ExploreCard";
 import PathsSection from "@/components/home/PathsSection";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { getTrack } from "@/lib/tracks";
 import { TRACK_CATALOG } from "@/lib/tracks/catalog";
 import { lastLessonHref, readDone, readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
-import { simulatorsHref } from "@/lib/tracks/urls";
+import { CHAOS_TEXT } from "@/lib/explore/chaosText";
+import { exploreHref, simulatorsHref } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 
 type Strings = Record<string, string | undefined>;
@@ -35,7 +37,7 @@ const TOTAL_LESSONS = AVAILABLE.reduce((n, info) => n + (getTrack(info.path)?.ch
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function TracksHome() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const urlLang = useUrlLang();
   const ui = t as unknown as Strings;
   const sheet = ui.homeSheet ?? "Sheet";
@@ -82,6 +84,7 @@ export default function TracksHome() {
                 </Link>
               )}
               <a className={last && lastInfo ? "hm-btn quiet" : "hm-btn"} href="#tracks">{ui.homeChoose ?? "Choose a track"} →</a>
+              <Link className="hm-btn quiet" href={exploreHref("chaos", urlLang)}>{CHAOS_TEXT[language === "pt" ? "pt" : "en"].heroLink}</Link>
             </div>
           </div>
           <HeroFigure index={hero.index} onNext={hero.next} />
@@ -116,6 +119,7 @@ export default function TracksHome() {
             <div className="hm-kicker hm-label">{sheet} 04 · {ui.homeGallery ?? "figures"}</div>
             <h2>{ui.homeGalleryTitle ?? "Figures you can move"}</h2>
             <p className="hm-sec-lead">{ui.homeGalleryLead}</p>
+            <ChaosCard />
             <FigureGallery heroIndex={hero.index} sheet={4} lang={urlLang} />
             <Link className="hm-gal-more" href={simulatorsHref(urlLang)}>{ui.homeGallerySims ?? "Simulators you can open on their own"} →</Link>
           </div>
