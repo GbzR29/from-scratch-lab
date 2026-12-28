@@ -14,6 +14,10 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-28
 
+- **Testes de regressão (`npm test`).** Treze testes, sem dependência nova: a conta por trás das figuras de matriz, colisão frontal e eixo separador; o C++ impresso nas aulas de molas e de picking, compilado e executado como o leitor o vê; endereços de seção sem repetição e iguais em todos os idiomas; links entre aulas; e textos sem português fora do que ainda está sendo traduzido em Algoritmos.
+- **Correção: seção lida ao trocar de idioma em janelas muito baixas.** O site reabria a aula na seção anterior.
+- **32 notas do playground de shaders em português,** em dez aulas de GLSL e OpenGL. O `npm run check:pt` agora também confere essas notas.
+- **Picking:** a explicação do raio contra a esfera inclui a tangência (h = 0, um ponto só), e em português "erro" virou "não acerta" onde o raio passa longe do objeto.
 - **Correções de conteúdo apontadas por uma revisão externa do site**, conferidas no código e com contas, em EN e PT:
   - **Matriz como vetores da base:** a figura chamava de "achatada, sem inversa" qualquer matriz de determinante pequeno, como a identidade vezes 0,1. Agora ela olha o ângulo entre î e ĵ e separa plano, reta e ponto (a matriz zero achata num ponto, não numa reta).
   - **Molas:** o limite de estabilidade ignorava o amortecimento. A aula agora traz a fórmula ω·h < 2(√(1 + ζ²) − ζ), com cada termo explicado, e um código que divide o frame em subpassos conforme f e ζ. O resumo da aula de integradores diz que o limite 2 vale para a mola sem amortecimento.

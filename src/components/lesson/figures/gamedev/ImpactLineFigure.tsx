@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn, C, Figure, Readout, Row, Slider, Sliders, T, Vec, f2, useRaf } from "@/components/lesson/kit/figure";
+import { impact } from "./impact";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // Two balls on a line collide head on. The impulse j along the normal is
@@ -26,17 +27,7 @@ export function ImpactLineFigure({ t }: { t?: TrackTranslations }) {
   const [playing, setPlaying] = useState(true);
 
   const ra = 0.25 * Math.cbrt(ma) + 0.15, rb = wall ? 0.4 : 0.25 * Math.cbrt(mb) + 0.15;
-  const invA = 1 / ma, invB = wall ? 0 : 1 / mb;
-  const vbIn = wall ? 0 : ub;
-  // Normal from A to B is +x; the relative velocity of B with respect to A along it
-  const vn = vbIn - ua;
-  const approaching = vn < 0;
-  const j = approaching ? (-(1 + e) * vn) / (invA + invB) : 0;
-  const va = ua - j * invA, vb = vbIn + j * invB;
-
-  const pBefore = ma * ua + (wall ? 0 : mb * vbIn), pAfter = ma * va + (wall ? 0 : mb * vb);
-  const kBefore = 0.5 * ma * ua ** 2 + (wall ? 0 : 0.5 * mb * vbIn ** 2);
-  const kAfter = 0.5 * ma * va ** 2 + (wall ? 0 : 0.5 * mb * vb ** 2);
+  const { vbIn, approaching, j, va, vb, pBefore, pAfter, kBefore, kAfter } = impact({ ma, mb, ua, ub, e, wall });
 
   // They touch at t = 0 with the contact point at x = 0
   const tRef = useRef(time); tRef.current = time;

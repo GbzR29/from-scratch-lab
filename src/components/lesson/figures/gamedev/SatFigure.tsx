@@ -4,6 +4,7 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Choice, Row, Readout, Slider, Sliders, C, T, Vec, useDrag, clamp, type Pt } from "@/components/lesson/kit/figure";
+import { candidateAxes, normals, verts, type Poly } from "./sat";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // The Separating Axis Theorem for two convex polygons. The candidate axes are
@@ -14,20 +15,6 @@ import { Figure, Btn, Choice, Row, Readout, Slider, Sliders, C, T, Vec, useDrag,
 // minimum translation vector. Pick an axis to see its projection.
 
 const W = 560, H = 320;
-type Poly = { c: Pt; rot: number; sides: number; r: number };
-
-function verts(p: Poly): Pt[] {
-  return Array.from({ length: p.sides }, (_, i) => {
-    const a = p.rot + (i / p.sides) * Math.PI * 2;
-    return { x: p.c.x + Math.cos(a) * p.r, y: p.c.y + Math.sin(a) * p.r };
-  });
-}
-function normals(vs: Pt[]): Pt[] {
-  return vs.map((v, i) => {
-    const w = vs[(i + 1) % vs.length], ex = w.x - v.x, ey = w.y - v.y, l = Math.hypot(ex, ey) || 1;
-    return { x: ey / l, y: -ex / l };          // perpendicular to the edge
-  });
-}
 const project = (vs: Pt[], n: Pt) => {
   let lo = Infinity, hi = -Infinity, iLo = 0, iHi = 0;
   vs.forEach((v, i) => { const s = v.x * n.x + v.y * n.y; if (s < lo) { lo = s; iLo = i; } if (s > hi) { hi = s; iHi = i; } });
@@ -40,13 +27,7 @@ export function SatFigure({ t }: { t?: TrackTranslations }) {
   const [pick, setPick] = useState<number | null>(null);
 
   const va = verts(A), vb = verts(B);
-  // Candidate axes: every edge normal of A, then of B (parallel duplicates removed)
-  const axes: { n: Pt; from: "A" | "B"; edge: number }[] = [];
-  const addAxes = (ns: Pt[], from: "A" | "B") => ns.forEach((n, edge) => {
-    if (!axes.some(a => Math.abs(a.n.x * n.y - a.n.y * n.x) < 1e-6)) axes.push({ n, from, edge });
-  });
-  addAxes(normals(va), "A");
-  addAxes(normals(vb), "B");
+  const axes = candidateAxes(va, vb);
   const results = axes.map(a => {
     const pa = project(va, a.n), pb = project(vb, a.n);
     const overlap = Math.min(pa.hi, pb.hi) - Math.max(pa.lo, pb.lo);

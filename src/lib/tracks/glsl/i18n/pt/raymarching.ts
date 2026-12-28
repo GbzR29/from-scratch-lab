@@ -48,6 +48,11 @@ const text: Record<string, string> = {
   glslRm_key2: "SDFs 3D se combinam com min/max/smin e se repetem com mod, exatamente como em 2D.",
   glslRm_key3: "Normal = gradiente de map; sombras suaves = min(k·h/t) ao longo de um raio de sombra; AO = algumas amostras ao longo de n.",
   glslRm_key4: "O custo escala com pixels × passos × cena: limite-o e observe o mapa de calor dos passos.",
+
+  // playground preset notes
+  glslRm_basic_note: "O menor raymarcher completo: um raio de câmera por pixel, sphere tracing contra map(), a normal pelo gradiente e luz difusa. Ligue o mapa de calor para colorir cada pixel pelo número de passos. É nas silhuetas e no chão visto de raspão que os passos se acumulam.",
+  glslRm_scene_note: "Várias primitivas SDF misturadas com smin, iluminadas com sombras suaves (uma segunda marcha em direção à luz, que registra quão perto ela passa da geometria) e oclusão ambiente (algumas amostras ao longo da normal). Arraste para girar.",
+  glslRm_repeat_note: "Uma única forma de esfera e caixa, repetida para sempre com mod() na posição antes de avaliá-la. Um campo infinito custa o mesmo que um objeto, o mesmo truque dos ladrilhos em 2D. A neblina esconde onde a marcha desiste.",
 };
 
 export default text;

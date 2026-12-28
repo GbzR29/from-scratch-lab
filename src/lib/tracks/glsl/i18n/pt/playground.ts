@@ -55,6 +55,13 @@ const text: Record<string, string> = {
   glslPg_key1: "Embutidos: uResolution, uTime, uMouse (semântica do ShaderToy), texturas uTex0..3, FragColor.",
   glslPg_key2: "// @slider, @color e @toggle depois de um uniform criam controles automaticamente.",
   glslPg_key3: "Presets de malha acrescentam um vertex shader editável e uma câmera orbital.",
+
+  // playground preset notes
+  glslPgIntro_hello_note: "Uma função, executada uma vez por pixel. O uv vai de 0 a 1 pela tela; o cosseno transforma o uv (e o tempo) em cor.",
+  glslPgIntro_controls_note: "Os comentários depois dos uniforms criam os controles acima. Clique e arraste na tela para mover o círculo (uMouse.xy, em pixels).",
+  glslPgIntro_texture_note: "O uTex0 está ligado a uma textura da biblioteca (escolha outra acima). Dois senos deslocam o UV antes da amostragem.",
+  glslPgIntro_shadertoy_note: "Código copiado do shadertoy.com funciona sem alterações: mainImage(), iTime, iResolution, iMouse e iChannel0..3 são ligados aos uniforms do playground.",
+  glslPgIntro_mesh_note: "Modo mesh: um vertex shader de verdade (aba 'vertex') alimenta este fragment shader com vWorld, vNormal, vUV e vTangent. Arraste para girar, role para dar zoom.",
 };
 
 export default text;

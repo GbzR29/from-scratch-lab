@@ -59,6 +59,9 @@ const text: Record<string, string> = {
   glsl01_key2: "1 é um int, 1.0 é um float; converta explicitamente para o shader compilar também no GLSL ES estrito.",
   glsl01_key3: "highp para posições, UVs e tempo; mediump serve para cores.",
   glsl01_key4: "Arrays de tamanho fixo, structs como em C, parâmetros in/out/inout, sem recursão.",
+
+  // playground preset notes
+  glsl01Swz_swizzle_note: "Cada faixa aplica um swizzle diferente à mesma cor da textura: .rgb, .bgr, .grb, .rrr, .ggg, vec3(c.b), c.rgb * c.a.",
 };
 
 export default text;

@@ -1,7 +1,8 @@
 // Lists the texts that still have no Portuguese: every tx(t, "key", …) in the lessons
 // and widgets whose key is missing from the i18n/pt files. `npm run check:pt`, or
 // `npm run check:pt -- algorithms` for the paths that contain a word. Exits 1 when
-// something is missing. Keys built at run time (tx(t, step.key, …)) are not seen.
+// something is missing. The notes of the shader playground presets are checked too;
+// other keys built at run time (tx(t, step.key, …)) are not seen.
 //
 // It also lists keys that stand for two different texts in the same bundle (a track's
 // chapters plus every widget): there, one Portuguese text silently replaces the other.
@@ -23,9 +24,22 @@ for (const f of all.filter((f) => f.includes("/i18n/"))) {
   for (const m of readFileSync(f, "utf8").matchAll(/^\s*["']?([\w-]+)["']?\s*:/gm)) translated.add(m[1]);
 }
 
+// The playground builds its note keys as <id>_<preset>_note: find each preset list
+// (presets/*.ts) and the <ShaderPlayground presets={LIST} id="…"> that shows it
+const presetsWithNote = new Map();   // LIST → preset ids
+for (const f of all.filter((f) => f.includes("/presets/"))) {
+  for (const [, list, body] of readFileSync(f, "utf8").matchAll(/^export const (\w+)[^=]*=([\s\S]*?)(?=^export |$(?![\s\S]))/gm)) {
+    const ids = [...body.matchAll(/\bid:\s*"([\w-]+)"/g)];
+    presetsWithNote.set(list, ids.filter((m, i) => /^\s*note:/m.test(body.slice(m.index, ids[i + 1]?.index))).map((m) => m[1]));
+  }
+}
+const noteKeys = (src) => [...src.matchAll(/<ShaderPlayground presets=\{\[?(\w+)\]?\}[^>]*?\bid="([\w-]+)"/g)]
+  .flatMap(([, list, id]) => (presetsWithNote.get(list) ?? []).map((preset) => `${id}_${preset}_note`));
+
 let missing = 0;
 for (const f of all.filter((f) => !f.includes("/i18n/") && f.includes(only))) {
-  const keys = new Set([...readFileSync(f, "utf8").matchAll(/\btx\(\s*\w+,\s*"([\w-]+)"/g)].map((m) => m[1]));
+  const src = readFileSync(f, "utf8");
+  const keys = new Set([...[...src.matchAll(/\btx\(\s*\w+,\s*"([\w-]+)"/g)].map((m) => m[1]), ...noteKeys(src)]);
   const gone = [...keys].filter((k) => !translated.has(k));
   if (gone.length === 0) continue;
   missing += gone.length;

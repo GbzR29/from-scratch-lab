@@ -114,6 +114,15 @@ const text: Record<string, string> = {
   glslCol_key1: "O HSV transforma a rotação de matiz e as mudanças de saturação em uma linha; converta sem desvios.",
   glslCol_key2: "Misture, borre e ilumine em espaço linear; codifique em sRGB só para exibir.",
   glslCol_key3: "Cada modo de mesclagem é uma linha: multiply escurece, screen clareia, overlay acrescenta contraste.",
+
+  // playground preset notes
+  glslPat_tiling_note: "fract() dá a cada ladrilho as suas próprias coordenadas locais; floor() dá a ele um id inteiro. O hash do id dá a cada ladrilho cor, tamanho e giro próprios, com as mesmas poucas linhas.",
+  glslPat_kaleido_note: "Converta para polares (ângulo, raio), dobre o ângulo numa única fatia com mod, espelhe-a com abs e converta de volta. Qualquer textura vira um caleidoscópio.",
+  glslPat_truchet_note: "Cada ladrilho tem dois arcos de um quarto de círculo; um espelhamento aleatório por ladrilho escolhe uma de duas orientações. Os arcos sempre encontram os vizinhos, então escolhas aleatórias ainda formam curvas contínuas.",
+  glslCol_palette_note: "Uma paleta de cossenos indexada pela distância e pelo tempo, em camadas sobre um espaço repetido com fract() (inspirado em kishimisu). Mude os quatro vetores em palette() para trocar todo o estilo.",
+  glslCol_hsv_note: "Esquerda: a roda de cores HSV (ângulo = matiz, raio = saturação). Direita: a textura convertida para HSV, com o matiz girado e a saturação escalada, e convertida de volta.",
+  glslCol_gamma_note: "Em cima: vermelho→verde misturados direto nos valores sRGB, o que dá um meio escuro e sujo. No meio: convertidos para luz linear, misturados e convertidos de volta. Embaixo: um xadrez preto e branco de 1 pixel, 0,5 liso e 0,73 liso. De longe, o xadrez (50% da luz) combina com 0,73, não com 0,5.",
+  glslCol_blend_note: "As mesmas duas camadas combinadas com os modos de mesclagem dos editores de imagem. Modos 0–5: normal, multiply, screen, overlay, soft light, add. Cada um é uma linha de GLSL.",
 };
 
 export default text;

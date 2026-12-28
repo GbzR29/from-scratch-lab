@@ -56,6 +56,11 @@ const text: Record<string, string> = {
   glsl04_key1: "|d| é o raio do maior círculo vazio em volta do ponto.",
   glsl04_key2: "Arredonde com d − r, esvazie com |d| − w, combine com min/max, misture com smin.",
   glsl04_key3: "Antisserrilhe qualquer SDF com smoothstep(−w, w, d), w = fwidth(d).",
+
+  // playground preset notes
+  glsl04Sdf_field_note: "Clique e arraste: o círculo amarelo tem raio |d| no ponteiro, o maior círculo que não toca nenhuma superfície. Shape 0–4: círculo, caixa, segmento, triângulo, estrela. O arredondamento e o onion funcionam em todas.",
+  glsl04Sdf_ops_note: "Contorno verde: o círculo a, que se move. Rosa: a caixa b. uOp 0–4: união min(a,b), interseção max(a,b), subtração max(b,−a), subtração suave, união suave. O uK é o raio da mistura.",
+  glsl04Sdf_icon_note: "Um botão arredondado com sombra, brilho e um símbolo de play. Todas as bordas têm antisserrilhado com fwidth, então ficam nítidas em qualquer tamanho. É assim que funcionam os renderizadores de interface e de texto baseados em SDF.",
 };
 
 export default text;

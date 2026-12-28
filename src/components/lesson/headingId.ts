@@ -24,9 +24,20 @@ export function findHeading(root: HTMLElement, hash: string): HTMLElement | null
   return all.find((h) => h.id === hash) ?? all.find((h) => slug(h.textContent ?? "") === hash) ?? null;
 }
 
-/** The section being read: the last heading above the upper third of the window ("" = before the first one, null = not a lesson). */
+/**
+ * The section being read: the last heading above the upper third of the window.
+ * A jump leaves its heading "rest" pixels down, under the sticky bar, which in a
+ * very short window is already past that third, so the line is never above it.
+ */
+export function readingIndex(tops: number[], windowHeight: number, rest: number): number {
+  const line = Math.max(windowHeight / 3, rest + 8);
+  return tops.findLastIndex((top) => top < line);
+}
+
+/** id of the section being read ("" = before the first one, null = not a lesson). */
 export function readingHeadingId(): string | null {
   const all = Array.from(document.querySelectorAll<HTMLElement>(".lesson-body article :is(h2, h3)[id]")).filter((h) => h.offsetParent);
   if (all.length === 0) return null;
-  return all.filter((h) => h.getBoundingClientRect().top < window.innerHeight / 3).at(-1)?.id ?? "";
+  const rest = parseFloat(getComputedStyle(all[0]).scrollMarginTop) || 0;
+  return all[readingIndex(all.map((h) => h.getBoundingClientRect().top), window.innerHeight, rest)]?.id ?? "";
 }

@@ -294,6 +294,18 @@ const text: Record<string, string> = {
   glslSty_rel3b: "outro jeito de desenhar um contorno, em volta da silhueta do objeto.",
   glslSty_rel4: "OpenGL: Blinn-Phong",
   glslSty_rel4b: "os termos N·L e N·H que o toon transforma em faixas.",
+
+  // playground preset notes
+  glslFog_fog_note: "Um campo de pilares feito com raymarching. uFog: 0 nenhuma, 1 linear, 2 exponencial, 3 exp², 4 neblina por altura (integral analítica). A cor da neblina puxa para a do sol quando se olha na direção dele, um truque barato que parece espalhamento de luz.",
+  glslSty_toon_note: "Luz difusa quantizada em faixas, um brilho especular de borda dura, uma luz de contorno e um traço onde a superfície se vira para longe da câmera (N·V perto de 0). Todas as bordas têm antisserrilhado com fwidth, então as faixas ficam limpas em qualquer zoom.",
+  glslSty_dissolve_note: "Ruído 3D amostrado na posição do mundo; todo fragmento cujo ruído está abaixo do limiar é descartado. Uma faixa fina logo acima do limiar brilha. Pelos buracos dá para ver as faces de trás, escurecidas.",
+  glslSty_hologram_note: "Blending aditivo com a escrita de profundidade desligada, então as faces da frente e de trás se somam como luz. O Fresnel faz a silhueta brilhar, linhas de varredura rolam no espaço do mundo, uma faixa clara sobe e tudo pisca num tempo aleatório.",
+  glslTex_sampling_note: "Esquerda: texelFetch com coordenadas inteiras (o texel mais próximo, sem filtro). Meio: texture(), bilinear + mipmaps escolhidos pelo hardware. Direita: textureLod com um nível de mip que você escolhe. Afaste o zoom (uZoom pequeno) para ver aliasing à esquerda e mips à direita.",
+  glslTex_distort_note: "Uma segunda textura (uTex1, ruído suave) rola em duas direções e desloca o UV da primeira. O mesmo truque faz o ar quente tremer, a ondulação debaixo da água, campos de força e lava escorrendo.",
+  glslTex_triplanar_note: "Sem UVs: a textura é projetada ao longo de X, Y e Z no espaço do mundo, e as três amostras são misturadas pela normal. Não há emendas em nenhuma forma, e é por isso que terrenos e rochas usam isso. Ligue os pesos para ver qual projeção vence em cada lugar.",
+  glslTex_normalmap_note: "Albedo (uTex0), normal map em espaço tangente (uTex1) e rugosidade (uTex2) de um conjunto de materiais reais. A matriz TBN leva as normais do mapa para o espaço do mundo. Ponha a intensidade em 0 para ver como a geometria é plana de verdade.",
+  glslWater_ripples_note: "Cada gota é um pacote de ondas que viaja: um anel cujo raio cresce com a idade e cuja altura se apaga. As alturas são somadas, o gradiente dá a normal da superfície, e a normal entorta a visão dos azulejos abaixo (refração) e acrescenta um brilho.",
+  glslWater_ocean_note: "Quatro ondas de Gerstner deslocam a malha no vertex shader (veja a aba 'vertex'), que também monta a normal exata a partir das tangentes analíticas. O fragment shader mistura um reflexo do céu e o corpo da água com o Fresnel de Schlick (R₀ ≈ 0,02 para a água). Desligue o Gerstner para ter senos simples.",
 };
 
 export default text;

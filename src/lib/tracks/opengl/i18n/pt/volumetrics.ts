@@ -85,6 +85,11 @@ const text: Record<string, string> = {
   oglVol_godWords: "De cada pixel, dê N passos em direção ao sol na tela e some quanto céu aberto a máscara mostra em cada passo, contando menos os passos mais distantes. Pixels cujo caminho até o sol cruza céu aberto acendem em faixas.",
   oglVol_liveBeerMeter: "fração da luz da superfície que chega ao olho",
   oglVol_liveSunMeter: "azul que sobrevive, em relação ao vermelho",
+
+  // playground preset notes
+  oglVol_sky_note: "Espalhamento simples, integrado numericamente: 16 amostras ao longo do raio de visão e, de cada uma, 8 amostras em direção ao sol, para medir quanta luz solar sobrevive até ali. O céu azul, a névoa branca em volta do sol e o pôr do sol vermelho saem todos das mesmas equações. Baixe o sol para menos de 0,1 rad e veja o caminho da luz pela atmosfera ficar longo o bastante para tirar o azul.",
+  oglVol_shafts_note: "Uma sala cheia de uma neblina fina, com uma parede ensolarada de três janelas. Cada raio de visão marcha pela neblina. Em cada amostra, um teste de forma fechada pergunta se o sol é visível dali por uma janela; se for, soma a luz solar espalhada em direção ao olho (fase de Henyey–Greenstein), atenuada pela neblina no caminho (Beer–Lambert). Aumente g para ver como o espalhamento para a frente faz os feixes brilharem quando você olha na direção da luz.",
+  oglVol_godrays_note: "A versão em pós-processamento (Mitchell, GPU Gems 3). Cada pixel caminha em direção à posição do sol na tela, somando o brilho do céu desobstruído por onde passa, com cada amostra perdendo peso. Os objetos na frente cortam cunhas escuras no brilho. Custa um único passe e só funciona enquanto o sol está na tela. Clique e arraste para mover o sol.",
 };
 
 export default text;
