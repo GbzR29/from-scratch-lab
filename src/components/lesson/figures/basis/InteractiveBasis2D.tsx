@@ -14,6 +14,7 @@ import {
 } from "./basisScene";
 import { Basis2dPlot } from "./Basis2dPlot";
 import { MATRIX_LINK, basisFromLink, basisToLink, presetOf } from "./basisLink";
+import { cppFloat } from "@/components/lesson/kit/cppFloat";
 import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 
@@ -62,6 +63,9 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
     setTarget(m);
     setShown(m);
   }, []);
+
+  // The matrix as GLM code: one column per line, aligned
+  const columns = [[target.a, target.c], [target.b, target.d]].map(c => c.map(n => cppFloat(n).padStart(10)).join(", "));
 
   /** Animates from whatever is on screen to `to`. */
   const animateTo = useCallback((to: Mat, from: Mat = shownRef.current, ms = 900) => {
@@ -478,11 +482,11 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
           <pre className="text-[9.5px] font-mono bg-[var(--code-bg)] border border-[var(--code-border)] rounded-lg p-3 text-[var(--code-text)] overflow-auto leading-relaxed whitespace-pre">
 {`// ${L("glmCols", "GLM is column-major: the constructor takes columns")}
 glm::mat2 M(
-    ${fmt(target.a)}f, ${fmt(target.c)}f,   // ${L("col0", "column 0")} → î
-    ${fmt(target.b)}f, ${fmt(target.d)}f    // ${L("col1", "column 1")} → ĵ
+    ${columns[0]},   // ${L("col0", "column 0")} → î
+    ${columns[1]}    // ${L("col1", "column 1")} → ĵ
 );
-glm::vec2 r = M * glm::vec2(${fmt(vec.x)}f, ${fmt(vec.y)}f);
-// r = (${fmt(Mv.x)}, ${fmt(Mv.y)})`}
+glm::vec2 r = M * glm::vec2(${cppFloat(vec.x)}, ${cppFloat(vec.y)});
+// r ≈ (${fmt(mul(target, vec).x)}, ${fmt(mul(target, vec).y)})`}
           </pre>
 
           {/* Toggles + help */}

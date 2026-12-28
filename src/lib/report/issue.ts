@@ -34,11 +34,12 @@ export const MAX_TEXT = 4000;
 /**
  * The address to report: a figure's shared settings stay (they show the problem)
  * and tracking parameters go. The #section is the one chosen, not the one the
- * reader arrived at.
+ * reader arrived at. `settings`: what the figures have now, to put in the address too.
  */
-export function pagePath(href: string, sectionId = ""): string {
+export function pagePath(href: string, sectionId = "", settings: Record<string, string> = {}): string {
   const url = new URL(href);
   for (const key of [...url.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/.test(key)) url.searchParams.delete(key);
+  for (const [id, value] of Object.entries(settings)) url.searchParams.set(id, value);
   url.hash = sectionId;
   return url.pathname + url.search + url.hash;
 }

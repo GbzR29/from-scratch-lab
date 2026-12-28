@@ -10,6 +10,7 @@ import {
   type Pt, type Axis,
 } from "./ndc2dScene";
 import { Ndc2dPlot } from "./Ndc2dPlot";
+import { cppFloat } from "@/components/lesson/kit/cppFloat";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -329,7 +330,7 @@ export function InteractiveNDC2D({ t }: { t?: TrackTranslations }) {
 
   // ── Generated code ───────────────────────────────────────────────────────
   const code = `float vertices[] = {\n${
-    verts.map(v => `    ${fmt(v.x)}f, ${fmt(v.y)}f, 0.0f`).join(",\n")
+    verts.map(v => `    ${cppFloat(v.x)}, ${cppFloat(v.y)}, 0.0f`).join(",\n")
   }\n};`;
 
   const handleCopy = () => {

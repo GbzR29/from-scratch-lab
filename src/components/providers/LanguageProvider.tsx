@@ -12,6 +12,7 @@ import { translations, Language } from "@/lib/i18n";
 import { langOfPath, pathInLang, type UrlLang } from "@/lib/tracks/urls";
 import { UrlLangContext } from "@/lib/i18n/useUrlLang";
 import { readingHeadingId } from "@/components/lesson/headingId";
+import { carrySettings } from "@/components/lesson/kit/liveSettings";
 
 interface LanguageContextType {
   language: Language;
@@ -55,7 +56,8 @@ export function LanguageProvider({ children, builtInEnglish = false }: { childre
     // Move to this page's copy in the new language, if it has one
     const target = lang === "pt" || lang === "en" ? pathInLang(pathname, lang) : pathInLang(pathname, "en");
     if (!target || target === pathname) return;
-    // In a lesson, reopen at the section being read
+    // The figures keep their settings; a lesson reopens at the section being read
+    carrySettings(target, window.location.search);
     const reading = readingHeadingId();
     const hash = reading === null ? window.location.hash : reading && `#${reading}`;
     router.push(target + window.location.search + hash);

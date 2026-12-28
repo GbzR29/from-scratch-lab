@@ -8,6 +8,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { LINKS } from "@/components/nav/links";
+import { changedSettings } from "@/components/lesson/kit/liveSettings";
 import { MAX_TEXT, newIssueHref, pagePath, type Report, type ReportPage } from "@/lib/report/issue";
 import { toIssue } from "@/lib/report/write";
 
@@ -17,6 +18,7 @@ const TEXT = {
     wrong: "What is wrong?", wrongHint: "A wrong formula, a figure that does not respond, a confusing sentence…",
     right: "What should it be?", optional: "optional",
     browser: "Include my browser and system (helps with figures)",
+    settings: "Include the figure's current settings (helps to repeat the problem)",
     notice: "The text may become public on the project's GitHub: do not write personal data.",
     send: "Send", sending: "Sending…",
     thanks: "Thank you! The report was sent.", again: "Report something else",
@@ -29,6 +31,7 @@ const TEXT = {
     wrong: "O que está errado?", wrongHint: "Uma fórmula errada, uma figura que não responde, uma frase confusa…",
     right: "Como deveria ser?", optional: "opcional",
     browser: "Incluir meu navegador e sistema (ajuda com figuras)",
+    settings: "Incluir os ajustes atuais da figura (ajuda a repetir o problema)",
     notice: "O texto pode ficar público no GitHub do projeto: não escreva dados pessoais.",
     send: "Enviar", sending: "Enviando…",
     thanks: "Obrigado! O relato foi enviado.", again: "Reportar outra coisa",
@@ -51,6 +54,9 @@ export default function ReportDialog({ page, opened }: { page: ReportPage; opene
   const [wrong, setWrong] = useState("");
   const [right, setRight] = useState("");
   const [browser, setBrowser] = useState(true);
+  // What the reader changed in the figures of this page, as it was when the window opened
+  const [settings, setSettings] = useState<Record<string, string>>({});
+  const [withSettings, setWithSettings] = useState(true);
   const [trap, setTrap] = useState("");
   const [state, setState] = useState<State>("writing");
 
@@ -60,13 +66,14 @@ export default function ReportDialog({ page, opened }: { page: ReportPage; opene
     const heads = Array.from(document.querySelectorAll<HTMLElement>(".lesson-body article :is(h2, h3)[id]"));
     setSections(heads.map((h) => ({ id: h.id, text: h.textContent ?? "" })));
     setSection(now.current.section?.id ?? "");
+    setSettings(changedSettings(window.location.search));
     setState((s) => (s === "sent" ? "writing" : s));
     if (!dialog.current?.open) dialog.current?.showModal();
   }, [opened]);
 
   const report = (): Report => ({
     place: page.place, title: page.title, lang: page.lang,
-    path: pagePath(window.location.href, section),
+    path: pagePath(window.location.href, section, withSettings ? settings : {}),
     section: sections.find((s) => s.id === section)?.text ?? "",
     wrong, right, trap, browser: browser ? navigator.userAgent : "",
   });
@@ -137,6 +144,12 @@ export default function ReportDialog({ page, opened }: { page: ReportPage; opene
             <input type="checkbox" checked={browser} onChange={(e) => setBrowser(e.target.checked)} className="accent-[var(--primary)]" />
             {w.browser}
           </label>
+          {Object.keys(settings).length > 0 && (
+            <label className="flex items-center gap-2 text-[13px]">
+              <input type="checkbox" checked={withSettings} onChange={(e) => setWithSettings(e.target.checked)} className="accent-[var(--primary)]" />
+              {w.settings}
+            </label>
+          )}
 
           {(state === "failed" || state === "limit") && (
             <p role="alert" className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-2 text-[13px] leading-relaxed">

@@ -14,19 +14,23 @@ import { useEffect, useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn } from "./figure";
+import { registerSettings, takeCarried } from "./liveSettings";
 
 /**
  * Calls `apply` once, after the first render, when the page was opened with
- * ?<id>=…, and scrolls the element marked data-share-for="<id>" into view.
+ * ?<id>=…, and scrolls the element marked data-share-for="<id>" into view. After a
+ * change of language it gets the settings the figure had, and a lesson stays at its section.
  * After the first render, so the server HTML and the first client render agree.
  */
 export function useFromLink(id: string, apply: (value: string) => void) {
   const applyRef = useRef(apply);
   applyRef.current = apply;
   useEffect(() => {
-    const value = new URLSearchParams(window.location.search).get(id);
+    const linked = new URLSearchParams(window.location.search).get(id), carried = takeCarried(id);
+    const value = carried ?? linked;
     if (value === null) return;
     applyRef.current(value);
+    if (linked === null || (carried !== null && window.location.hash)) return;
     const el = document.querySelector<HTMLElement>(`[data-share-for="${id}"]`);
     if (!el) return;
     // Centred when it fits; a figure taller than the window (phones) starts under the sticky bar
@@ -39,6 +43,9 @@ export function useFromLink(id: string, apply: (value: string) => void) {
 /** "copy a link" for the figure's head: this page's address with ?<id>=<value()>. */
 export function ShareLinkBtn({ id, value, t }: { id: string; value: () => string; t?: TrackTranslations }) {
   const [copied, setCopied] = useState(false);
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  useEffect(() => registerSettings(id, () => valueRef.current()), [id]);
   const copy = () => {
     const url = new URL(window.location.href);
     url.searchParams.set(id, value());

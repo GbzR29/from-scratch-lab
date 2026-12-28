@@ -9,6 +9,7 @@ import {
   type Vec3, type Pt, type Axis,
 } from "./ndc3dScene";
 import { drawNdc3d } from "./ndc3dDraw";
+import { cppFloat } from "@/components/lesson/kit/cppFloat";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -325,7 +326,7 @@ export function InteractiveNDC3D({ t }: { t?: TrackTranslations }) {
   };
 
   const code = `float vertices[] = {\n${
-    verts.map(([x,y,z]) => `    ${fmt(x)}f, ${fmt(y)}f, ${fmt(z)}f`).join(",\n")
+    verts.map(([x,y,z]) => `    ${cppFloat(x)}, ${cppFloat(y)}, ${cppFloat(z)}`).join(",\n")
   }\n};`;
 
   const handleCopy = () => {

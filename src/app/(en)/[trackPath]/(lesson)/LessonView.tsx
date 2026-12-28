@@ -24,7 +24,7 @@ import { DocsLayout } from "@/components/lesson/DocsLayout";
 import { OnThisPage, type TocHeading } from "@/components/lesson/OnThisPage";
 import { ChapterPager } from "@/components/lesson/ChapterPager";
 import { LessonComplete } from "@/components/lesson/LessonComplete";
-import { findHeading } from "@/components/lesson/headingId";
+import { findHeading, noteJump } from "@/components/lesson/headingId";
 import { LessonLookContext } from "@/components/lesson/look";
 import { ReportLink } from "@/components/lesson/ReportLink";
 import { SupportNote } from "@/components/lesson/SupportNote";
@@ -129,6 +129,7 @@ export default function LessonView() {
     markVisited(activeChapterId);
     const arrived = urlShows(trackPath, activeChapterId, urlLang);
     pendingHash.current = arrived ? decodeSegment(window.location.hash.slice(1)) : "";
+    noteJump(pendingHash.current);
     if (!arrived) router.push(chapterHref(trackPath, activeChapterId, urlLang), { scroll: false });
     if (!pendingHash.current) window.scrollTo({ top: 0, behavior: "smooth" });
   }, [activeChapterId, markVisited, track, trackPath, router, urlLang]);
@@ -260,6 +261,7 @@ export default function LessonView() {
   }, [focus, steps, folded, toggleFold]);
   // The URL follows the jump, so copying it links to the section
   const jumpToHeading = useCallback((id: string, behavior?: ScrollBehavior) => {
+    noteJump(id);
     jumpTo(document.getElementById(id), behavior);
     window.history.replaceState(window.history.state, "", `#${id}`);
   }, [jumpTo]);
