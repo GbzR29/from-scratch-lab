@@ -11,6 +11,8 @@ Commands: `npm run dev`, `npm run build`, `npx tsc --noEmit -p .`, `npx eslint <
 and `src/lib/generated/chapter-dates.json` (lesson created/updated dates from git, shown in the lesson header;
 `npm run dates`; committed, since the deploy's shallow clone has no history).
 `npm run check:pt [-- <path word>]` lists the texts without PT, and the keys that stand for two different texts.
+`projects/<name>` = complete C++ projects offered for download, same code as the lesson (tests/projects.test.ts compares them: change both);
+`scripts/pack-projects.mjs` zips them into `public/downloads` (not committed) in `predev`/`prebuild` (`npm run projects`); button = components/lesson/ProjectDownload.tsx.
 `npm test` (tests/, about 2 s) checks the maths behind some figures, compiles C++ printed in lessons (needs g++), and checks section
 addresses, links between lessons and missing PT. A content error found and fixed gets a test there; look for the same concept in the other tracks too.
 Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newest first).

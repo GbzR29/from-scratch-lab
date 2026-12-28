@@ -1,7 +1,9 @@
 "use client";
 
 // OpenGL track — "Drawing the Triangle": the three draw calls line by line and
-// where they go; the complete program (the code-along file, finished); what you
+// where they go; the complete program (the code-along file, finished) and the
+// whole project to download (projects/opengl-triangle, same code: a test compares
+// them), with the commands that build it; what you
 // see when you run it; a map of which part does what; one frame in order, with
 // the fragment count worked out; the "Hello Triangle debugger" (figure) and the
 // black-screen checklist; reading GL errors (glGetError, the debug callback,
@@ -11,6 +13,7 @@ import { CodeBlock, Callout, H2, H3, LessonTable } from "@/components/lesson/Les
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { ProjectDownload } from "@/components/lesson/ProjectDownload";
 import { TriangleDebugFigure } from "@/components/lesson/figures/glintro/TriangleDebugFigure";
 
 export function TriangleContent({ t }: { t: TrackTranslations }) {
@@ -188,6 +191,24 @@ int main() {
     glfwTerminate();
     return 0;
 }`}</CodeBlock>
+
+      <H3>{tx(t, "oglTri_dlTitle", "The whole project, ready to build")}</H3>
+      <p>
+        {tx(t, "oglTri_dlBody",
+          "If you would rather start from something that already works, download this program as a complete project: the main.cpp above, the CMake file from the Window & Context chapter and GLAD already generated. You need CMake, Git and a C++ compiler. Unzip it, open a terminal in the opengl-triangle folder and run:")}
+      </p>
+      <ProjectDownload name="opengl-triangle" t={t} />
+      <CodeBlock lang="bash" filename="terminal" t={t}>{`cmake -S . -B build        # configure: also downloads GLFW and GLM, the first time
+cmake --build build        # compile and link
+
+# Run it, from the same folder:
+build\\Debug\\app.exe        # Windows, Visual Studio
+build\\app.exe              # Windows, MinGW
+./build/app                # Linux`}</CodeBlock>
+      <p>
+        {tx(t, "oglTri_dlNotes",
+          "With MinGW, add -G Ninja or -G \"MinGW Makefiles\" to the first command, so CMake does not look for Visual Studio. On Linux, GLFW needs the development packages of the window system, and the README in the zip has the command that installs them. On macOS this project does not run, because Apple's OpenGL stops at 4.1.")}
+      </p>
       <p>
         {tx(t, "oglTri_runBody",
           "Run it. On the dark clear colour you should see the triangle: red at the bottom left, green at the bottom right, blue at the top, and smooth blends in between. Those blends are the interpolation from the First Shaders chapter.")}

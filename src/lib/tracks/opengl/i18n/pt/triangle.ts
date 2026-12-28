@@ -19,6 +19,9 @@ const text: Record<string, string> = {
 
   oglTri_programTitle: "O programa completo",
   oglTri_programBody: "Aqui está o arquivo inteiro: o main.cpp do fim de Primeiros shaders, mais as três linhas, marcadas NEW. Se você vem programando junto, o seu deve bater com ele linha por linha. Se está começando aqui, este arquivo compila sozinho com o arquivo CMake do capítulo Janela e contexto.",
+  oglTri_dlTitle: "O projeto inteiro, pronto para compilar",
+  oglTri_dlBody: "Se você prefere partir de algo que já funciona, baixe este programa como um projeto completo: o main.cpp acima, o arquivo CMake do capítulo Janela e contexto e o GLAD já gerado. É preciso ter o CMake, o Git e um compilador C++. Descompacte, abra um terminal na pasta opengl-triangle e rode:",
+  oglTri_dlNotes: "Com o MinGW, acrescente -G Ninja ou -G \"MinGW Makefiles\" ao primeiro comando, para o CMake não procurar o Visual Studio. No Linux, a GLFW precisa dos pacotes de desenvolvimento do sistema de janelas, e o LEIA-ME do zip traz o comando que os instala. No macOS este projeto não roda, porque o OpenGL da Apple para na versão 4.1.",
   oglTri_runBody: "Rode. Sobre a cor de limpeza escura você deve ver o triângulo: vermelho embaixo à esquerda, verde embaixo à direita, azul em cima, e misturas suaves no meio. Essas misturas são a interpolação do capítulo Primeiros shaders.",
   oglTri_runResize: "Agora redimensione a janela. O triângulo estica junto, porque o NDC sempre cobre o viewport inteiro, qualquer que seja o tamanho dele (capítulo do Pipeline). Impedir que as formas estiquem precisa de uma matriz de projeção, na seção de Transformações. Esc fecha a janela.",
 
