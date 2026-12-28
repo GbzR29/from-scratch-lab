@@ -142,7 +142,7 @@ function ReverseView({ t, head }: { t?: TrackTranslations; head: ReactNode }) {
     advance: tx(t, "figList_rAdv", "prev = cur; cur = next  (move one node on)"),
     done: tx(t, "figList_rDone", "cur is nullptr: head = prev, the list is reversed"),
   }[f.msg];
-  const px = (i: number) => (i < 0 ? 20 : i >= n ? nodeX(n) + 14 : nodeX(i) + NW / 2);
+  const px = (i: number) => (i < 0 ? 28 : i >= n ? nodeX(n) + 14 : nodeX(i) + NW / 2);
   const label = (i: number | null, text: string, color: string, dy: number) =>
     i === null ? null : <T x={px(i)} y={Y + 58 + dy} size={9} anchor="middle" color={color} bold>{i < 0 || i >= n ? `${text}=null` : text}</T>;
 

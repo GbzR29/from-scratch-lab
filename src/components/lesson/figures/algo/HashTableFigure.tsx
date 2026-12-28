@@ -89,7 +89,7 @@ export function HashTableFigure({ t, initial = "chaining" }: { t?: TrackTranslat
 
   const cw = (W - 24) / m, x0 = 12;
   const lastMsg = last && (last.kind === "insert"
-    ? `insert ${last.k}: h = ${last.k} mod ${m} = ${last.k % m}${mode === "probing" && last.path.length > 1 ? `, ${tx(t, "figHash_taken", "taken, moved on")} ${last.path.length - 1}×` : ""}`
+    ? `${tx(t, "figHash_ins", "insert")} ${last.k}: h = ${last.k} mod ${m} = ${last.k % m}${mode === "probing" && last.path.length > 1 ? `, ${tx(t, "figHash_taken", "taken, moved on")} ${last.path.length - 1}×` : ""}`
     : `${tx(t, "figHash_find", "look up")} ${last.k}: h = ${last.k % m}, ${last.cmps} ${tx(t, "figHash_cmps", "comparisons")}, ${last.kind === "hit" ? tx(t, "figHash_hit", "found") : tx(t, "figHash_miss", "not there")}`);
 
   return (

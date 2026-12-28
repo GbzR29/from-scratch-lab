@@ -99,7 +99,7 @@ export function DynamicArrayContent({ t }: { t: TrackTranslations }) {
           [r`1 + 2 + \dots + 2^k`, tx(t, "alDyn_wSum", "the elements copied by all the growths together")],
         ]}
         note={tx(t, "alDyn_eqTotalNote", "Divide by n: fewer than 3 steps per push_back on average, however large n gets. The average over a whole sequence of operations is called the amortised cost, and here it is O(1).")}>
-        {r`\text{work} = \underbrace{n}_{\text{writes}} + \underbrace{(2^{k+1} - 1)}_{\text{copies}} \;<\; n + 2n = 3n`}
+        {r`\text{${tx(t, "alDyn_texWork", "work")}} = \underbrace{n}_{\text{${tx(t, "alDyn_texWrites", "writes")}}} + \underbrace{(2^{k+1} - 1)}_{\text{${tx(t, "alDyn_texCopies", "copies")}}} \;<\; n + 2n = 3n`}
       </Equation>
       <p>
         {tx(t, "alDyn_amortMeaning",

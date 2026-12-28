@@ -13,7 +13,7 @@ import { Figure, Btn, Row, Readout, C, T } from "@/components/lesson/kit/figure"
 // (right), which is how the wrap-around feels from the queue's point of view.
 
 const CAP = 8;
-type Q = { buf: (number | null)[]; head: number; size: number; next: number; msg: string };
+type Q = { buf: (number | null)[]; head: number; size: number; next: number; msg: string; refused?: boolean };
 const START: Q = { buf: Array(CAP).fill(null), head: 0, size: 0, next: 1, msg: "" };
 
 const W = 560, H = 224, CW = 34, AX = 20, AY = 90, RX = 440, RY = 118, RR = 68;
@@ -23,16 +23,16 @@ export function RingBufferFigure({ t }: { t?: TrackTranslations }) {
   const tail = (q.head + q.size) % CAP;
 
   const push = () => setQ(p => {
-    if (p.size === CAP) return { ...p, msg: tx(t, "figRing_full", "full: size == capacity") };
+    if (p.size === CAP) return { ...p, refused: true, msg: tx(t, "figRing_full", "full: size == capacity") };
     const tl = (p.head + p.size) % CAP, buf = [...p.buf];
     buf[tl] = p.next;
     return { buf, head: p.head, size: p.size + 1, next: p.next + 1, msg: `push ${p.next}: buf[${tl}] = ${p.next}, tail = (${tl} + 1) % 8 = ${(tl + 1) % CAP}` };
   });
   const pop = () => setQ(p => {
-    if (p.size === 0) return { ...p, msg: tx(t, "figRing_empty", "empty: nothing to pop") };
+    if (p.size === 0) return { ...p, refused: true, msg: tx(t, "figRing_empty", "empty: nothing to pop") };
     const buf = [...p.buf], v = buf[p.head];
     buf[p.head] = null;
-    return { ...p, buf, head: (p.head + 1) % CAP, size: p.size - 1, msg: `pop → ${v}: head = (${p.head} + 1) % 8 = ${(p.head + 1) % CAP}` };
+    return { ...p, refused: false, buf, head: (p.head + 1) % CAP, size: p.size - 1, msg: `pop → ${v}: head = (${p.head} + 1) % 8 = ${(p.head + 1) % CAP}` };
   });
 
   const slotColor = (i: number) => (q.buf[i] === null ? C.bg : i === q.head ? C.green : C.sky);
@@ -56,7 +56,7 @@ export function RingBufferFigure({ t }: { t?: TrackTranslations }) {
       note={tx(t, "figRing_note", "First in, first out: values leave in the order they arrived. Removing from the front of a plain array would shift every element left, O(n). The circular buffer never moves anything: head and tail just advance and wrap around with % capacity, so push and pop are both O(1). Push a few, pop a few, and keep going until tail wraps past slot 7 back to slot 0. When all 8 slots are full, a growable queue would allocate a bigger buffer and copy the elements across, oldest first.")}
     >
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img">
-        <T x={AX} y={20} size={10} color={q.msg.includes("full") || q.msg.includes("empty") ? C.red : C.fg} bold>{q.msg || tx(t, "figRing_start", "empty queue: head = tail = 0")}</T>
+        <T x={AX} y={20} size={10} color={q.refused ? C.red : C.fg} bold>{q.msg || tx(t, "figRing_start", "empty queue: head = tail = 0")}</T>
         {q.buf.map((v, i) => (
           <g key={i}>
             <rect x={AX + i * CW + 1} y={AY} width={CW - 2} height={30} rx={4} fill={slotColor(i)} fillOpacity={v === null ? 1 : 0.35} stroke={C.axis} />

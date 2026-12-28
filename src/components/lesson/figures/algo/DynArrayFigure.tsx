@@ -83,7 +83,7 @@ export function DynArrayFigure({ t }: { t?: TrackTranslations }) {
         <rect x={20} y={210} width={W - 40} height={1} fill={C.axis} />
         <T x={20} y={224} size={8}>1</T>
         <T x={W - 20} y={224} size={8} anchor="end">{MAXN}</T>
-        <T x={W - 20} y={116} size={8.5} anchor="end">max {maxCost}</T>
+        <T x={W - 20} y={116} size={8.5} anchor="end">{tx(t, "figDyn_max", "max")} {maxCost}</T>
       </svg>
     </Figure>
   );

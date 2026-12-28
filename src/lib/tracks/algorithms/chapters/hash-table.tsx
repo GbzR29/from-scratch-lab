@@ -66,7 +66,7 @@ export function HashTableContent({ t }: { t: TrackTranslations }) {
           [r`1 - \tfrac{i}{m}`, tx(t, "alHash_wFree", "the chance that key i + 1 misses the i buckets already used")],
         ]}
         note={tx(t, "alHash_eqBdayNote", "For m = 365 and n = 23 the product is 0.493, so a collision has probability 0.507. For n = 50 it is 0.030: a collision is almost certain with the table less than 14% full.")}>
-        {r`P(\text{no collision}) = 1 \cdot \left(1-\tfrac{1}{m}\right)\left(1-\tfrac{2}{m}\right)\cdots\left(1-\tfrac{n-1}{m}\right)`}
+        {r`P(\text{${tx(t, "alHash_texNoColl", "no collision")}}) = 1 \cdot \left(1-\tfrac{1}{m}\right)\left(1-\tfrac{2}{m}\right)\cdots\left(1-\tfrac{n-1}{m}\right)`}
       </Equation>
 
       <H2>{tx(t, "alHash_chainTitle", "Separate chaining")}</H2>
@@ -147,7 +147,7 @@ struct ChainedMap {
           [r`1 + \alpha/2`, tx(t, "alHash_wHit", "entries examined in a successful search, on average")],
           [r`\alpha`, tx(t, "alHash_wMiss", "entries examined in an unsuccessful search, on average (plus computing h)")],
         ]}>
-        {r`\alpha = \frac{n}{m}, \qquad \text{hit} \approx 1 + \frac{\alpha}{2}, \qquad \text{miss} \approx \alpha`}
+        {r`\alpha = \frac{n}{m}, \qquad \text{${tx(t, "alHash_texHit", "hit")}} \approx 1 + \frac{\alpha}{2}, \qquad \text{${tx(t, "alHash_texMiss", "miss")}} \approx \alpha`}
       </Equation>
       <H3>{tx(t, "alHash_rehashTitle", "Growing: rehashing")}</H3>
       <p>
@@ -245,7 +245,7 @@ struct ProbingSet {
           [r`\alpha`, tx(t, "alHash_wAlpha2", "the load factor n/m, which must stay below 1")],
           [r`\tfrac{1}{1-\alpha}`, tx(t, "alHash_wBlow", "grows without bound as the table fills: this is the price of clustering")],
         ]}>
-        {r`\text{hit} \approx \frac{1}{2}\left(1 + \frac{1}{1-\alpha}\right), \qquad \text{miss} \approx \frac{1}{2}\left(1 + \frac{1}{(1-\alpha)^2}\right)`}
+        {r`\text{${tx(t, "alHash_texHit", "hit")}} \approx \frac{1}{2}\left(1 + \frac{1}{1-\alpha}\right), \qquad \text{${tx(t, "alHash_texMiss", "miss")}} \approx \frac{1}{2}\left(1 + \frac{1}{(1-\alpha)^2}\right)`}
       </Equation>
       <LessonTable
         headers={[tx(t, "alHash_tAlpha", "load factor α"), tx(t, "alHash_tChainHit", "chaining, hit"), tx(t, "alHash_tProbeHit", "probing, hit"), tx(t, "alHash_tProbeMiss", "probing, miss")]}
@@ -273,7 +273,7 @@ struct ProbingSet {
       <H2>{tx(t, "alHash_workedTitle", "Worked examples")}</H2>
       <p>
         {tx(t, "alHash_w1",
-          "1. Insert 22, 15, 37, 4, 58 into m = 11 buckets with chaining. 22 mod 11 = 0, 15 mod 11 = 4, 37 mod 11 = 4, 4 mod 11 = 4, 58 mod 11 = 3. Bucket 4 holds a chain of three keys; buckets 0 and 3 hold one each; seven buckets are empty. α = 5/11 ≈ 0.45. A search for 15 walks bucket 4's chain; a search for 26 (26 mod 11 = 4) walks all three entries and fails.")}
+          "1. Insert 22, 15, 37, 4, 58 into m = 11 buckets with chaining. 22 mod 11 = 0, 15 mod 11 = 4, 37 mod 11 = 4, 4 mod 11 = 4, 58 mod 11 = 3. Bucket 4 holds a chain of three keys; buckets 0 and 3 hold one each; eight buckets are empty. α = 5/11 ≈ 0.45. A search for 15 walks bucket 4's chain; a search for 26 (26 mod 11 = 4) walks all three entries and fails.")}
       </p>
       <p>
         {tx(t, "alHash_w2",

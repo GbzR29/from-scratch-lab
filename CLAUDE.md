@@ -140,7 +140,7 @@ from the `chapters` array — never hand-write them.
 ## Still to do (agreed, one small step at a time)
 
 - Translations: PT is complete except the Algorithms track, translated section by section: Foundations
-  (2026-12-27) and Searching & Sorting (2026-12-28) are done, next is Linear Structures. `InteractiveUV` (GLSL) still has
+  (2026-12-27), Searching & Sorting and Linear Structures (2026-12-28) are done, next is Trees. `InteractiveUV` (GLSL) still has
   all its text fixed in English, without `tx`. ES/ZH exist only for OpenGL and GLSL lessons; no ES/ZH widget text yet.
 
 <!-- BEGIN:nextjs-agent-rules -->
