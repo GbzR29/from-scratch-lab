@@ -13,7 +13,7 @@ import { CodeBlock, Callout, H2, H3, LessonTable } from "@/components/lesson/Les
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
-import { ProjectDownload } from "@/components/lesson/ProjectDownload";
+import { BuildCommands, ProjectDownload } from "@/components/lesson/ProjectDownload";
 import { TriangleDebugFigure } from "@/components/lesson/figures/glintro/TriangleDebugFigure";
 
 export function TriangleContent({ t }: { t: TrackTranslations }) {
@@ -198,13 +198,7 @@ int main() {
           "If you would rather start from something that already works, download this program as a complete project: the main.cpp above, the CMake file from the Window & Context chapter and GLAD already generated. You need CMake, Git and a C++ compiler. Unzip it, open a terminal in the opengl-triangle folder and run:")}
       </p>
       <ProjectDownload name="opengl-triangle" exe t={t} />
-      <CodeBlock lang="bash" filename="terminal" t={t}>{`cmake -S . -B build        # configure: also downloads GLFW and GLM, the first time
-cmake --build build        # compile and link
-
-# Run it, from the same folder:
-build\\Debug\\app.exe        # Windows, Visual Studio
-build\\app.exe              # Windows, MinGW
-./build/app                # Linux`}</CodeBlock>
+      <BuildCommands t={t} />
       <p>
         {tx(t, "oglTri_dlNotes",
           "With MinGW, add -G Ninja or -G \"MinGW Makefiles\" to the first command, so CMake does not look for Visual Studio. On Linux, GLFW needs the development packages of the window system, and the README in the zip has the command that installs them. On macOS this project does not run, because Apple's OpenGL stops at 4.1.")}

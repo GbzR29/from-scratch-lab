@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { inflateRawSync } from "node:zlib";
 import { EXES, sha256, sourceHash } from "../scripts/build-exes.mjs";
 import { projectFiles, zip } from "../scripts/pack-projects.mjs";
-import { chapterFiles, codeBlock, read } from "./sources";
+import { chapterFiles, codeBlock, read, withHelpers } from "./sources";
 
 const chapters = "src/lib/tracks/opengl/chapters";
 
@@ -15,6 +15,17 @@ test("triangle project: same code as in the lessons", () => {
   const project = "projects/opengl-triangle";
   assert.equal(read(`${project}/src/main.cpp`), `${codeBlock(`${chapters}/triangle.tsx`, "src/main.cpp")}\n`);
   assert.equal(read(`${project}/CMakeLists.txt`), `${codeBlock(`${chapters}/setup.tsx`, "CMakeLists.txt")}\n`);
+});
+
+test("cube project: same code as in the lessons, with the helpers in full", () => {
+  const project = "projects/opengl-cube";
+  const main = (chapter: string) => codeBlock(`${chapters}/${chapter}.tsx`, "src/main.cpp");
+  assert.equal(read(`${project}/src/main.cpp`), `${withHelpers(main("cube"), main("triangle"), main("textures"))}\n`);
+  assert.equal(read(`${project}/src/stb_image.cpp`), `${codeBlock(`${chapters}/textures.tsx`, "src/stb_image.cpp")}\n`);
+  // The Textures lesson replaces the last lines of the CMake file, from add_executable on
+  const cmake = codeBlock(`${chapters}/setup.tsx`, "CMakeLists.txt");
+  const textures = codeBlock(`${chapters}/textures.tsx`, "CMakeLists.txt");
+  assert.equal(read(`${project}/CMakeLists.txt`), `${cmake.slice(0, cmake.indexOf("add_executable"))}${textures}\n`);
 });
 
 test("every project a lesson offers exists", () => {
@@ -49,5 +60,7 @@ test("zip: everything needed to build is inside, intact", () => {
     assert.ok(found.has(`opengl-triangle/${path}`), path);
   }
   assert.equal(found.get("opengl-triangle/src/main.cpp"), read("projects/opengl-triangle/src/main.cpp"));
+  const image = projectFiles("opengl-cube").find(([path]) => path === "opengl-cube/assets/wall.jpg")?.[1] as Buffer;
+  assert.deepEqual(image, readFileSync("projects/opengl-cube/assets/wall.jpg"));
   assert.ok([...found.values()].every((s) => !s.includes("\r")));
 });

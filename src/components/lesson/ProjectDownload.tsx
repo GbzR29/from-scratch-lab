@@ -4,8 +4,10 @@
 // The buttons that download a whole project with the lesson's code (projects/<name>,
 // zipped by scripts/pack-projects.mjs) and, with `exe`, the same program already
 // built for Windows (scripts/build-exes.mjs). Both files are in public/downloads.
+// BuildCommands: how to build and run any of these projects in a terminal.
 
 import { AppWindow, Download } from "lucide-react";
+import { CodeBlock } from "@/components/lesson/LessonComponents";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 
@@ -29,5 +31,17 @@ export function ProjectDownload({ name, exe = false, t }: { name: string; exe?: 
         </a>
       )}
     </p>
+  );
+}
+
+export function BuildCommands({ t }: { t: TrackTranslations }) {
+  return (
+    <CodeBlock lang="bash" filename="terminal" t={t}>{`cmake -S . -B build        # configure: also downloads GLFW and GLM, the first time
+cmake --build build        # compile and link
+
+# Run it, from the same folder:
+build\\Debug\\app.exe        # Windows, Visual Studio
+build\\app.exe              # Windows, MinGW
+./build/app                # Linux`}</CodeBlock>
   );
 }

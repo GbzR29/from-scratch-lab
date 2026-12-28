@@ -6,11 +6,13 @@
 // 36 corners (glDrawArrays with 36 vertices, an EBO with 8, an EBO with 24) and
 // what a vertex really is (figure); step 1, a colour cube from 8 vertices;
 // step 2, the depth test; step 3, the textured cube from 24 vertices; the same
-// cube with glDrawArrays (the LearnOpenGL layout); the code-along checkpoint;
+// cube with glDrawArrays (the LearnOpenGL layout); the code-along checkpoint and
+// the project to download (projects/opengl-cube, same code: a test compares them);
 // what you see and why; mistakes.
 
 import { CodeBlock, Callout, H2, H3, IC, LessonTable } from "@/components/lesson/LessonComponents";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { BuildCommands, ProjectDownload } from "@/components/lesson/ProjectDownload";
 import { CubeBuildFigure } from "@/components/lesson/figures/glintro/CubeBuildFigure";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -504,6 +506,18 @@ int main() {
     glfwTerminate();
     return 0;
 }`}</CodeBlock>
+
+      <H3>{tx(t, "oglCube_dlTitle", "The whole project, ready to build")}</H3>
+      <p>
+        {tx(t, "oglCube_dlBody",
+          "To compare with yours, or to start from here, download the cube as a complete project. It has the main.cpp above with every helper written out, the CMake file with the lines the Textures chapter adds, stb_image.h, GLAD and a brick image. It builds like the project in Drawing the Triangle: unzip it, open a terminal in the opengl-cube folder and run:")}
+      </p>
+      <ProjectDownload name="opengl-cube" exe t={t} />
+      <BuildCommands t={t} />
+      <p>
+        {tx(t, "oglCube_dlNotes",
+          "The second button downloads only the program, already built for 64-bit Windows with an OpenGL 4.6 driver, with the image inside the file. It is not digitally signed, so Windows may show a warning the first time. The Drawing the Triangle chapter explains that warning, and the options for MinGW and Linux.")}
+      </p>
 
       {/* ── WHAT YOU SEE ────────────────────────────────────────────────── */}
       <H2>{tx(t, "oglCube_seeTitle", "If it does not look right")}</H2>

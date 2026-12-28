@@ -129,6 +129,9 @@ const text: Record<string, string> = {
   oglCube_soFarBody: "O arquivo inteiro depois do passo 3. Comparado com a versão de Transformações + GLM, as mudanças estão marcadas NEW: os 24 vértices e 36 índices do cubo, o teste de profundidade, a matriz model girando e o 36 no draw call. Os helpers estão abreviados porque não mudaram.",
 
   // ── What you see ──
+  oglCube_dlTitle: "O projeto inteiro, pronto para compilar",
+  oglCube_dlBody: "Para comparar com o seu, ou para começar daqui, baixe o cubo como um projeto completo. Ele traz o main.cpp acima com todos os helpers escritos por inteiro, o arquivo CMake com as linhas que o capítulo Texturas acrescenta, a stb_image.h, o GLAD e uma imagem de tijolos. Ele compila como o projeto de Desenhando o triângulo: descompacte, abra um terminal na pasta opengl-cube e rode:",
+  oglCube_dlNotes: "O segundo botão baixa só o programa, já compilado para Windows de 64 bits com driver OpenGL 4.6, com a imagem dentro do arquivo. Ele não tem assinatura digital, então o Windows pode mostrar um aviso na primeira vez. O capítulo Desenhando o triângulo explica esse aviso e as opções para MinGW e Linux.",
   oglCube_seeTitle: "Se não ficar certo",
   oglCube_tSee: "O que você vê",
   oglCube_tCause: "Causa provável",

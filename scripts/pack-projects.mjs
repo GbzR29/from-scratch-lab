@@ -1,13 +1,15 @@
 // ── Downloadable projects ─────────────────────────────────────────────────────
 // Packs every folder of projects/ into public/downloads/<folder>.zip, with the
 // site's LICENSE inside. The zips are not committed: this runs before `dev` and
-// `build`. Text goes in with LF line ends, and the same files always give the
+// `build`. Text goes in with LF line ends, images as they are, and the same files always give the
 // same zip (fixed date, sorted names).
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { crc32, deflateRawSync } from "node:zlib";
+
+const BINARY = /\.(jpg|png)$/;
 
 /** The files of projects/<name>: [path inside the zip, bytes], sorted by path. */
 export function projectFiles(name) {
@@ -19,7 +21,10 @@ export function projectFiles(name) {
   // A build made in place must not end up in the download
   const kept = inside.filter(([path]) => !path.startsWith("build/"));
   return [...kept, ["LICENSE", "LICENSE"]]
-    .map(([path, file]) => [`${name}/${path}`, Buffer.from(readFileSync(file, "utf8").replaceAll("\r\n", "\n"))])
+    .map(([path, file]) => [
+      `${name}/${path}`,
+      BINARY.test(path) ? readFileSync(file) : Buffer.from(readFileSync(file, "utf8").replaceAll("\r\n", "\n")),
+    ])
     .sort(([a], [b]) => (a < b ? -1 : 1));
 }
 

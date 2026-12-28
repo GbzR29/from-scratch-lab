@@ -13,6 +13,15 @@ export const files = (dir: string) =>
 /** Lesson chapters: src/lib/tracks/<track>/chapters/**. */
 export const chapterFiles = () => files("src/lib/tracks").filter((f) => f.includes("/chapters/"));
 
+/** A listing whose helpers are shortened to a comment, with them written out as in `sources`. */
+export const withHelpers = (code: string, ...sources: string[]) =>
+  code.replace(/^(\w+ (\w+)\([^\n]*\)) \{ \/\* \.\.\. \*\/ \}$/gm, (short, head: string) => {
+    const source = sources.find((s) => s.includes(`${head} {\n`));
+    if (!source) throw new Error(`no full version of ${short}`);
+    const at = source.indexOf(`${head} {\n`);
+    return `${source.slice(at, source.indexOf("\n}\n", at) + 2)}\n`;
+  }).replace(/\n{3,}/g, "\n\n");
+
 /** The code of the first CodeBlock with this filename, exactly as readers see it. */
 export function codeBlock(file: string, filename: string): string {
   const s = read(file);
