@@ -60,7 +60,7 @@ function titleSize(title: string, mono: boolean): number {
 
 export async function renderOgCard(card: OgCard): Promise<ImageResponse> {
   const { spectral, mono } = await loadAssets();
-  const glyphColors = { accent: PENCIL, bg: SHEET, font: "Plex Mono" };
+  const glyphColors = { accent: PENCIL, bg: SHEET };
   return new ImageResponse(
     (
       <div

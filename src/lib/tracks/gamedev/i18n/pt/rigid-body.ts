@@ -83,6 +83,13 @@ const text: Record<string, string> = {
   gdRb_k4: "O impulso de contato divide por K = 1/m_A + 1/m_B + (r_A × n)²/I_A + (r_B × n)²/I_B: parte do empurrão vai para a rotação.",
   gdRb_k5: "Os contatos entre caixas vêm do SAT mais o recorte da aresta incidente contra a face de referência: até dois pontos em 2D.",
   gdRb_k6: "O warm starting reaproveita os impulsos do passo anterior, e uma velocidade de viés remove a sobreposição pelo mesmo solver: juntos eles deixam as pilhas estáveis.",
+
+  gdRb_rel1: "Resposta a colisão e impulsos",
+  gdRb_rel1b: "o impulso, o atrito e a correção de posição usados aqui, primeiro sem rotação.",
+  gdRb_rel2: "Teorema do eixo separador",
+  gdRb_rel2b: "o teste que diz se duas caixas se tocam, e ao longo de qual normal.",
+  gdRb_rel3: "Física: Rotação, torque e inércia",
+  gdRb_rel3b: "de onde vêm o torque e o momento de inércia, com uma tabela de formas.",
 };
 
 export default text;

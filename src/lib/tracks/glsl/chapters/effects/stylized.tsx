@@ -6,6 +6,7 @@ import { Equation } from "@/components/lesson/Tex";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { ShaderPlayground } from "@/components/lesson/glsl/ShaderPlayground";
 import { STYLE_PRESETS } from "../../presets/stylized";
 
@@ -93,6 +94,13 @@ export function StylizedContent({ t }: { t: TrackTranslations }) {
         "Dissolve: discard where noise < threshold; a thin band above it glows.",
         "Hologram: additive blending, no depth writes, Fresnel + scanlines + flicker.",
         "discard disables early-Z: use it sparingly.",
+      ]} />
+
+      <Related t={t} links={[
+        { track: "GLSL", id: "noise", title: tx(t, "glslSty_rel1", "Noise & Procedural Patterns"), why: tx(t, "glslSty_rel1b", "how to build the noise that the dissolve effect cuts against a threshold.") },
+        { track: "GLSL", id: "derivatives", title: tx(t, "glslSty_rel2", "Derivatives & Anti-aliasing"), why: tx(t, "glslSty_rel2b", "fwidth, which softens the edges of the toon bands over about one pixel.") },
+        { track: "OpenGL", id: "stencil-testing", title: tx(t, "glslSty_rel3", "OpenGL: Stencil Testing"), why: tx(t, "glslSty_rel3b", "another way to draw an outline, around the silhouette of the object.") },
+        { track: "OpenGL", id: "advanced-lighting", title: tx(t, "glslSty_rel4", "OpenGL: Blinn-Phong"), why: tx(t, "glslSty_rel4b", "the N·L and N·H terms that toon shading turns into bands.") },
       ]} />
     </Article>
   );

@@ -413,11 +413,11 @@
   },
   "gamedev/easing": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "gamedev/springs": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "gamedev/random": {
     "created": "2026-09-25",
@@ -429,11 +429,11 @@
   },
   "gamedev/collision": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "gamedev/sat": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "gamedev/integration": {
     "created": "2026-09-29",
@@ -441,11 +441,11 @@
   },
   "gamedev/collision-response": {
     "created": "2026-09-29",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "gamedev/rigid-body": {
     "created": "2026-09-29",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "gamedev/platformer": {
     "created": "2026-09-29",
@@ -561,7 +561,7 @@
   },
   "glsl/stylized": {
     "created": "2026-09-24",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "glsl/raymarching": {
     "created": "2026-09-24",
@@ -1181,7 +1181,7 @@
   },
   "opengl/global-illumination": {
     "created": "2026-09-25",
-    "updated": "2026-10-09"
+    "updated": "2026-12-28"
   },
   "opengl/pbr-theory": {
     "created": "2026-09-24",
@@ -1273,7 +1273,7 @@
   },
   "opengl/picking": {
     "created": "2026-09-24",
-    "updated": "2026-10-10"
+    "updated": "2026-12-28"
   },
   "opengl/oit": {
     "created": "2026-09-24",
@@ -1365,7 +1365,7 @@
   },
   "physics/circular-motion": {
     "created": "2026-10-17",
-    "updated": "2026-10-17"
+    "updated": "2026-12-28"
   },
   "physics/work-energy": {
     "created": "2026-10-17",

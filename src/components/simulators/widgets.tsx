@@ -31,6 +31,17 @@ export const SIMULATOR_WIDGETS: Record<string, Widget[]> = {
   perceptron: [named(() => import("@/components/lesson/figures/ai/PerceptronFigure"), "PerceptronFigure")],
   "neural-network": [named(() => import("@/components/lesson/figures/ai/MlpXorFigure"), "MlpXorFigure")],
   "platformer-jump": [named(() => import("@/components/lesson/figures/gamedev/PlatformerFigure"), "PlatformerFigure")],
+  "collision-response": [
+    named(() => import("@/components/lesson/figures/gamedev/BallPitFigure"), "BallPitFigure"),
+    named(() => import("@/components/lesson/figures/gamedev/ImpactLineFigure"), "ImpactLineFigure"),
+  ],
+  "separating-axis-theorem": [named(() => import("@/components/lesson/figures/gamedev/SatFigure"), "SatFigure")],
+  "rigid-body": [
+    named(() => import("@/components/lesson/figures/gamedev/RigidBoxesFigure"), "RigidBoxesFigure"),
+    named(() => import("@/components/lesson/figures/gamedev/ImpulsePointFigure"), "ImpulsePointFigure"),
+  ],
+  "damped-spring": [named(() => import("@/components/lesson/figures/gamedev/SpringFigure"), "SpringFigure")],
+  "circular-motion": [named(() => import("@/components/lesson/figures/physics/CircularMotionFigure"), "CircularMotionFigure")],
   pendulum: [named(() => import("@/components/lesson/figures/physics/BigSwingFigure"), "BigSwingFigure")],
   "matrix-basis": [named(() => import("@/components/lesson/figures/basis/InteractiveBasis2D"), "InteractiveBasis2D")],
   "black-hole": [named(() => import("@/components/lesson/figures/blackhole/BlackHoleLabFigure"), "BlackHoleLabFigure")],

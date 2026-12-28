@@ -73,6 +73,13 @@ const text: Record<string, string> = {
   oglPick_liveMiss: "erro",
   oglPick_liveIn: "dentro: acerto",
   oglPick_liveOut: "fora: erro",
+
+  oglPick_rel1: "Câmera e matriz de visão",
+  oglPick_rel1b: "a matriz de visão que o raio de seleção desfaz.",
+  oglPick_rel2: "GLSL: Ray tracing",
+  oglPick_rel2b: "o mesmo teste entre raio e esfera, feito uma vez por pixel para desenhar a cena inteira.",
+  oglPick_rel3: "Streaming de buffers e sincronização",
+  oglPick_rel3b: "as fences explicadas: como ler o buffer de IDs de volta sem travar a CPU.",
 };
 
 export default text;

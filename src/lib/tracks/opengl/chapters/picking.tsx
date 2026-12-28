@@ -10,6 +10,7 @@ import { ndcNumbers, sphereNumbers, mtNumbers } from "@/lib/tracks/opengl/live/p
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { SlabFigure } from "@/components/lesson/figures/tech/SlabFigure";
 import { PickingFigure } from "@/components/lesson/figures/tech/PickingFigure";
 
@@ -184,6 +185,12 @@ GLsync fence = glFenceSync(GL_SYNC_GPU_COMMANDS_COMPLETE, 0);   // map it next f
         "Transform the ray into object space with the inverse model matrix to handle any rotation and scale.",
         "An ID buffer (GL_R32UI) picks pixel-exactly; read it back asynchronously with a PBO and a fence.",
         "Combine: bounding volumes to reject, exact tests or the ID buffer to decide.",
+      ]} />
+
+      <Related t={t} links={[
+        { track: "OpenGL", id: "camera", title: tx(t, "oglPick_rel1", "Camera & View Matrix"), why: tx(t, "oglPick_rel1b", "the view matrix that the pick ray undoes.") },
+        { track: "GLSL", id: "raytracing", title: tx(t, "oglPick_rel2", "GLSL: Ray Tracing"), why: tx(t, "oglPick_rel2b", "the same ray and sphere test, run once for every pixel to draw a whole scene.") },
+        { track: "OpenGL", id: "streaming", title: tx(t, "oglPick_rel3", "Buffer Streaming & Sync"), why: tx(t, "oglPick_rel3b", "fences explained: how to read the ID buffer back without stalling the CPU.") },
       ]} />
     </Article>
   );

@@ -8,6 +8,7 @@ import { Equation } from "@/components/lesson/Tex";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { EasingFigure } from "@/components/lesson/figures/gamedev/EasingFigure";
 import { SmoothingFigure } from "@/components/lesson/figures/gamedev/SmoothingFigure";
 import { SpringFigure } from "@/components/lesson/figures/gamedev/SpringFigure";
@@ -366,6 +367,12 @@ view = cameraMatrix * translate(offset) * rotateZ(angle);`}</CodeBlock>
         "Step it with semi-implicit Euler (velocity, then position), at a fixed step, keeping ω·h well below 2.",
         "Springs carry velocity: they keep up with moving targets and can overshoot; smoothing cannot.",
         "Shake: trauma adds up and drains linearly; offset = max × trauma² × smooth noise.",
+      ]} />
+
+      <Related t={t} links={[
+        { track: "Physics", id: "damping-resonance", title: tx(t, "gdSpring_rel1", "Physics: Damping & Resonance"), why: tx(t, "gdSpring_rel1b", "the three regimes (under-, critically and over-damped) derived from the equation of motion.") },
+        { track: "GameDev", id: "integration", title: tx(t, "gdSpring_rel2", "Integrators: Euler, Verlet & RK4"), why: tx(t, "gdSpring_rel2b", "why the step must stay small next to ω, and what each integrator does to the energy.") },
+        { track: "GameDev", id: "platformer", title: tx(t, "gdSpring_rel3", "Platformer Feel: Jumps, Coyote Time & Buffering"), why: tx(t, "gdSpring_rel3b", "the coyote time and jump buffer of the table above, in a level you can play.") },
       ]} />
     </Article>
   );

@@ -95,7 +95,7 @@ export function SatFigure({ t }: { t?: TrackTranslations }) {
           <span className="text-[10px] text-[var(--text-muted)]">{tx(t, "figSat_axes", "axes")}:</span>
           {results.map((r, i) => (
             <Btn key={i} active={i === shown} onClick={() => setPick(i === pick ? null : i)}>
-              <span style={{ color: r.overlap <= 0 ? C.green : undefined }}>{r.from}{r.edge + 1}: {r.overlap <= 0 ? "gap" : r.overlap.toFixed(0)}</span>
+              <span style={{ color: r.overlap <= 0 ? C.green : undefined }}>{r.from}{r.edge + 1}: {r.overlap <= 0 ? tx(t, "figSat_gap", "gap") : r.overlap.toFixed(0)}</span>
             </Btn>
           ))}
         </Row>
@@ -138,7 +138,7 @@ export function SatFigure({ t }: { t?: TrackTranslations }) {
         })}
         {R.overlap > 0
           ? (() => { const a = along(Math.max(R.pa.lo, R.pb.lo)), b = along(Math.min(R.pa.hi, R.pb.hi)); return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={C.fg} strokeWidth={2} />; })()
-          : (() => { const a = along(Math.min(R.pa.hi, R.pb.hi)), b = along(Math.max(R.pa.lo, R.pb.lo)); const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; return <g><circle cx={m.x} cy={m.y} r={9} fill="none" stroke={C.green} strokeWidth={2} /><T x={m.x + 12} y={m.y + 4} size={9} bold color={C.green}>gap</T></g>; })()}
+          : (() => { const a = along(Math.min(R.pa.hi, R.pb.hi)), b = along(Math.max(R.pa.lo, R.pb.lo)); const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; return <g><circle cx={m.x} cy={m.y} r={9} fill="none" stroke={C.green} strokeWidth={2} /><T x={m.x + 12} y={m.y + 4} size={9} bold color={C.green}>{tx(t, "figSat_gap", "gap")}</T></g>; })()}
         {hit && mtv && shown === minI && <Vec a={B.c} b={{ x: B.c.x + mtv.x, y: B.c.y + mtv.y }} color={C.amber} w={3} head={9} />}
       </svg>
     </Figure>

@@ -10,6 +10,7 @@ import { Equation } from "@/components/lesson/Tex";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { ImpactLineFigure } from "@/components/lesson/figures/gamedev/ImpactLineFigure";
 import { BallPitFigure } from "@/components/lesson/figures/gamedev/BallPitFigure";
 
@@ -204,6 +205,13 @@ void correctPositions(Contact& c, float percent = 0.8f, float slop = 0.01f) {
         tx(t, "gdResp_k4", "Friction is a tangential impulse that tries to stop sliding, clamped to μ times the normal impulse (Coulomb)."),
         tx(t, "gdResp_k5", "Positional correction removes a share of the overlap beyond a slop; a restitution threshold stops resting contacts from buzzing."),
         tx(t, "gdResp_k6", "Piles are solved by sequential impulses: several sweeps over all contacts, accumulating each contact's impulse and clamping the total at zero."),
+      ]} />
+
+      <Related t={t} links={[
+        { track: "GameDev", id: "sat", title: tx(t, "gdResp_rel1", "Separating Axis Theorem"), why: tx(t, "gdResp_rel1b", "how to get the normal and the depth this chapter starts from when the shapes are polygons.") },
+        { track: "GameDev", id: "rigid-body", title: tx(t, "gdResp_rel2", "2D Rigid Bodies: Rotation & Torque"), why: tx(t, "gdResp_rel2b", "the same impulses applied off-centre, so boxes tip, spin and stack.") },
+        { track: "Physics", id: "momentum-collisions", title: tx(t, "gdResp_rel3", "Physics: Momentum & Collisions"), why: tx(t, "gdResp_rel3b", "where conservation of momentum and the coefficient of restitution come from, with collisions worked by hand.") },
+        { track: "GameDev", id: "integration", title: tx(t, "gdResp_rel4", "Integrators: Euler, Verlet & RK4"), why: tx(t, "gdResp_rel4b", "how positions and velocities advance between one collision and the next.") },
       ]} />
     </Article>
   );

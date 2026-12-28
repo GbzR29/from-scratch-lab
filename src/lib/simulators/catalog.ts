@@ -103,6 +103,130 @@ export const SIMULATORS: Simulator[] = [
     },
   },
   {
+    id: "collision-response",
+    track: "GameDev", chapter: "collision-response", trackId: "gamedev",
+    name: { en: "Collision response", pt: "Resposta a colisões" },
+    title: { en: "2D collision response simulator: impulses, restitution and friction", pt: "Simulador de resposta a colisões 2D: impulsos, restituição e atrito" },
+    summary: {
+      en: "Sixteen balls fall into a box and push each other apart with impulses, the method 2D physics engines use. Change the bounciness, the friction and how many times per step the contacts are solved, or switch off the position correction and watch the pile sink into itself. The second figure takes one head-on collision apart: the impulse, the velocities after it, the momentum and the kinetic energy.",
+      pt: "Dezesseis bolas caem numa caixa e se empurram com impulsos, o método que os motores de física 2D usam. Mude a elasticidade, o atrito e quantas vezes por passo os contatos são resolvidos, ou desligue a correção de posição e veja a pilha afundar em si mesma. A segunda figura desmonta uma única colisão frontal: o impulso, as velocidades depois dele, a quantidade de movimento e a energia cinética.",
+    },
+    tryThis: {
+      en: [
+        "Let the pile settle, then switch off positional correction: the deepest overlap, about 1 cm before, keeps growing for as long as you watch.",
+        "Press defaults and set iterations to 1: the pile never quite comes to rest.",
+        "Drag a ball and let go while moving to throw it at the others.",
+        "In the head-on collision, equal masses with e = 1 swap velocities: 3 and −1 m/s become −1 and 3 m/s.",
+        "Press clay, e = 0: two equal lumps at 3 m/s stop dead, and all 18 J of kinetic energy are gone while the momentum stays at 0.",
+      ],
+      pt: [
+        "Deixe a pilha se acomodar e desligue a correção de posição: a maior sobreposição, antes de cerca de 1 cm, continua crescendo enquanto você olhar.",
+        "Aperte padrões e ponha as iterações em 1: a pilha nunca chega a parar de todo.",
+        "Arraste uma bola e solte em movimento para arremessá-la nas outras.",
+        "Na colisão frontal, massas iguais com e = 1 trocam de velocidade: 3 e −1 m/s viram −1 e 3 m/s.",
+        "Escolha a massinha, e = 0: dois pedaços iguais a 3 m/s param na hora, e os 18 J de energia cinética somem, enquanto a quantidade de movimento continua 0.",
+      ],
+    },
+  },
+  {
+    id: "separating-axis-theorem",
+    track: "GameDev", chapter: "sat", trackId: "gamedev",
+    name: { en: "Separating axis theorem", pt: "Teorema do eixo separador" },
+    title: { en: "Separating Axis Theorem (SAT) visualizer: convex polygon collision", pt: "Visualizador do teorema do eixo separador (SAT): colisão entre polígonos convexos" },
+    summary: {
+      en: "Drag and rotate two convex polygons and see the test that decides whether they touch. Both shapes are projected onto each candidate axis: one gap between the shadows proves they are apart, and with no gap the smallest overlap gives the shortest push that separates them, the minimum translation vector (MTV).",
+      pt: "Arraste e gire dois polígonos convexos e veja o teste que decide se eles se tocam. As duas formas são projetadas em cada eixo candidato: um vão entre as sombras prova que estão separadas e, sem vão nenhum, a menor sobreposição dá o menor empurrão que as separa, o vetor de translação mínima (MTV).",
+    },
+    tryThis: {
+      en: [
+        "At the start the shapes are apart: three of the eight axes show a gap, and any one of them is enough.",
+        "Drag B onto A until every gap is gone: the amber arrow is the MTV, the shortest way to push B out.",
+        "Click different axes to compare the overlaps; the MTV always uses the smallest.",
+        "Change B to a square: its opposite edges share a normal, so there are 7 axes to test instead of 8.",
+      ],
+      pt: [
+        "No começo as formas estão separadas: três dos oito eixos mostram um vão, e um só já basta.",
+        "Arraste B para cima de A até sumirem todos os vãos: a seta âmbar é o MTV, o caminho mais curto para tirar B de lá.",
+        "Clique em eixos diferentes para comparar as sobreposições; o MTV sempre usa a menor.",
+        "Troque B por um quadrado: os lados opostos têm a mesma normal, então são 7 eixos a testar, e não 8.",
+      ],
+    },
+  },
+  {
+    id: "rigid-body",
+    track: "GameDev", chapter: "rigid-body", trackId: "gamedev",
+    name: { en: "2D rigid bodies", pt: "Corpos rígidos 2D" },
+    title: { en: "2D rigid body physics simulator: stacking boxes, friction and torque", pt: "Simulador de corpos rígidos 2D: pilhas de caixas, atrito e torque" },
+    summary: {
+      en: "Boxes that fall, tip, slide and stack, moved by the same kind of solver as Box2D, with every contact point drawn. Build a tower, a pyramid or a ramp, drop and throw boxes, and change the solver until the stack collapses. The second figure strikes a floating box at a point you choose and shows how much of the blow becomes motion and how much becomes spin.",
+      pt: "Caixas que caem, tombam, deslizam e se empilham, movidas pelo mesmo tipo de solver do Box2D, com cada ponto de contato desenhado. Monte uma torre, uma pirâmide ou uma rampa, solte e arremesse caixas e mude o solver até a pilha desabar. A segunda figura golpeia uma caixa flutuante no ponto que você escolher e mostra quanto do golpe vira movimento e quanto vira giro.",
+    },
+    tryThis: {
+      en: [
+        "Drag a box out of the bottom of the tower.",
+        "Set iterations to 1, switch warm starting off and press reset: the tower leans and falls within seconds.",
+        "Press defaults, choose ramp and lower the friction μ to 0.3: the boxes slide off. The ramp is at 20°, so they can only hold while μ is above tan 20° ≈ 0.36.",
+        "In the second figure, strike through the centre and then at a corner with the same J: the centre moves at 0.80 m/s both times, but at the corner the box also spins.",
+      ],
+      pt: [
+        "Arraste uma caixa para fora da base da torre.",
+        "Ponha as iterações em 1, desligue o warm starting e aperte reiniciar: a torre se inclina e cai em poucos segundos.",
+        "Aperte padrões, escolha a rampa e baixe o atrito μ para 0,3: as caixas escorregam. A rampa está a 20°, então elas só se seguram com μ acima de tan 20° ≈ 0,36.",
+        "Na segunda figura, golpeie pelo centro e depois numa quina com o mesmo J: o centro anda a 0,80 m/s nas duas vezes, mas na quina a caixa também gira.",
+      ],
+    },
+  },
+  {
+    id: "damped-spring",
+    track: "GameDev", chapter: "springs", trackId: "gamedev",
+    name: { en: "Damped spring", pt: "Mola amortecida" },
+    title: { en: "Damped spring simulator: frequency, damping ratio and overshoot", pt: "Simulador de mola amortecida: frequência, razão de amortecimento e overshoot" },
+    summary: {
+      en: "A block follows a target through a spring, the way game cameras and menus are animated. Two sliders control everything: the frequency f sets how fast it reacts, the damping ratio ζ how much it bounces. Drag the target and compare the motion with the exact response curve below.",
+      pt: "Um bloco segue um alvo por uma mola, do jeito que se animam câmeras e menus de jogos. Dois sliders controlam tudo: a frequência f define a rapidez da reação, e a razão de amortecimento ζ, o quanto ela balança. Arraste o alvo e compare o movimento com a curva exata da resposta, embaixo.",
+    },
+    tryThis: {
+      en: [
+        "Pick ζ = 0.15 and drag the target: the block overshoots by 62 % and rings.",
+        "Pick ζ = 0.5: the overshoot drops to 16 %.",
+        "Pick ζ = 1, critical damping: the fastest arrival with no overshoot. With ζ = 2 it creeps.",
+        "Keep ζ and change f: the curve gets narrower or wider, but the overshoot stays the same.",
+      ],
+      pt: [
+        "Escolha ζ = 0.15 e arraste o alvo: o bloco passa 62 % do ponto e fica oscilando.",
+        "Escolha ζ = 0.5: o overshoot cai para 16 %.",
+        "Escolha ζ = 1, o amortecimento crítico: a chegada mais rápida sem passar do ponto. Com ζ = 2 o bloco se arrasta.",
+        "Mantenha ζ e mude f: a curva fica mais estreita ou mais larga, mas o overshoot continua igual.",
+      ],
+    },
+  },
+  {
+    id: "circular-motion",
+    track: "Physics", chapter: "circular-motion", trackId: "physics",
+    name: { en: "Circular motion", pt: "Movimento circular" },
+    title: { en: "Circular motion simulator: centripetal acceleration, tension and skidding", pt: "Simulador de movimento circular: aceleração centrípeta, tração e derrapagem" },
+    summary: {
+      en: "Whirl a ball on a string at constant speed and see its velocity along the tangent and its acceleration towards the centre, with the period and the tension beside them; then cut the string. The second scene puts a car on a flat curve, where only friction can turn it, and compares the grip it needs with the grip it has.",
+      pt: "Gire uma bola presa a uma corda com velocidade constante e veja a velocidade ao longo da tangente e a aceleração em direção ao centro, com o período e a tração ao lado; depois corte a corda. A segunda cena põe um carro numa curva plana, onde só o atrito consegue virá-lo, e compara a aderência de que ele precisa com a que ele tem.",
+    },
+    tryThis: {
+      en: [
+        "Press play, then cut the string: the ball leaves along the tangent, not outwards.",
+        "Double the speed from 4 to 8 m/s: the tension goes from 4 N to 16 N, four times as much.",
+        "Halve the radius from 1.2 to 0.6 m at the same speed: the acceleration doubles.",
+        "Switch to the car on a curve: with R = 50 m and μ = 0.7 it holds at 65 km/h and skids at 68.",
+        "Lower μ to 0.4, a wet road, at 54 km/h: the car slides off.",
+      ],
+      pt: [
+        "Aperte rodar e depois corte a corda: a bola sai pela tangente, não para fora.",
+        "Dobre a velocidade de 4 para 8 m/s: a tração vai de 4 N para 16 N, quatro vezes mais.",
+        "Reduza o raio à metade, de 1,2 para 0,6 m, com a mesma velocidade: a aceleração dobra.",
+        "Troque para o carro na curva: com R = 50 m e μ = 0,7 ele se segura a 65 km/h e derrapa a 68.",
+        "Baixe μ para 0,4, pista molhada, a 54 km/h: o carro sai da pista.",
+      ],
+    },
+  },
+  {
     id: "pendulum",
     track: "Physics", chapter: "simple-harmonic", trackId: "physics",
     name: { en: "Pendulum: big swings", pt: "Pêndulo: grandes amplitudes" },

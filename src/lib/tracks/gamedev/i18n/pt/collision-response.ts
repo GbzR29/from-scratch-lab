@@ -85,6 +85,15 @@ const text: Record<string, string> = {
   gdResp_k4: "O atrito é um impulso tangencial que tenta parar o deslizamento, limitado a μ vezes o impulso normal (Coulomb).",
   gdResp_k5: "A correção de posição remove uma parte da sobreposição além de uma folga; um limiar de restituição impede que contatos em repouso vibrem.",
   gdResp_k6: "Pilhas são resolvidas por impulsos sequenciais: várias varreduras sobre todos os contatos, acumulando o impulso de cada um e limitando o total em zero.",
+
+  gdResp_rel1: "Teorema do eixo separador",
+  gdResp_rel1b: "como obter a normal e a profundidade de que esta aula parte quando as formas são polígonos.",
+  gdResp_rel2: "Corpos rígidos 2D: rotação e torque",
+  gdResp_rel2b: "os mesmos impulsos aplicados fora do centro, para que caixas tombem, girem e se empilhem.",
+  gdResp_rel3: "Física: Quantidade de movimento e colisões",
+  gdResp_rel3b: "de onde vêm a conservação da quantidade de movimento e o coeficiente de restituição, com colisões resolvidas à mão.",
+  gdResp_rel4: "Integradores: Euler, Verlet e RK4",
+  gdResp_rel4b: "como posições e velocidades avançam entre uma colisão e a seguinte.",
 };
 
 export default text;

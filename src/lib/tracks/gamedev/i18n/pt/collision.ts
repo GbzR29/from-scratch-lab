@@ -124,6 +124,13 @@ const text: Record<string, string> = {
   gdSat_key2: "Sombra num eixo = [mín, máx] de vértice · eixo.",
   gdSat_key3: "Uma folga = nenhuma colisão (saída antecipada). Nenhuma folga = colisão; a menor sobreposição é o MTV.",
   gdSat_key4: "Formas côncavas: divida em partes convexas. Muitos vértices ou 3D: considere GJK + EPA.",
+
+  gdSat_rel1: "Resposta a colisão e impulsos",
+  gdSat_rel1b: "o que fazer com a normal e a profundidade depois que o SAT as encontrou.",
+  gdSat_rel2: "Corpos rígidos 2D: rotação e torque",
+  gdSat_rel2b: "SAT mais recorte, para achar os pontos de contato de que um motor de física precisa.",
+  gdSat_rel3: "Matemática: O produto escalar",
+  gdSat_rel3b: "por que vértice · eixo é o comprimento de uma sombra, o passo que o SAT repete em cada eixo.",
 };
 
 export default text;

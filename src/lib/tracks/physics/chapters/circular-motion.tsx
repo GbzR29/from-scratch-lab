@@ -13,6 +13,7 @@ import { LiveFormula } from "@/components/lesson/LiveFormula";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { CircularMotionFigure } from "@/components/lesson/figures/physics/CircularMotionFigure";
 
 const r = String.raw;
@@ -196,6 +197,12 @@ export function CircularMotionContent({ t }: { t: TrackTranslations }) {
         "If the inward force vanishes, the object leaves along the tangent; centrifugal force exists only in rotating frames.",
         "Flat curve: v_max = √(μs g R). Banked curve with no friction: tan θ = v²/(g R).",
         "Top of a loop: v ≥ √(g r). At the bottom the seat pushes with m (g + v²/r).",
+      ]} />
+
+      <Related t={t} links={[
+        { track: "Physics", id: "forces", title: tx(t, "phCirc_rel1", "Forces You Meet Every Day"), why: tx(t, "phCirc_rel1b", "friction, tension and the normal force: the real forces that play the centripetal role.") },
+        { track: "Physics", id: "gravity-orbits", title: tx(t, "phCirc_rel2", "Gravity & Orbits"), why: tx(t, "phCirc_rel2b", "circular motion with gravity as the only inward force: satellites and the Moon.") },
+        { track: "Physics", id: "rotation", title: tx(t, "phCirc_rel3", "Rotation, Torque & Inertia"), why: tx(t, "phCirc_rel3b", "the same ω for a whole body that turns, and what makes it turn faster.") },
       ]} />
     </Article>
   );

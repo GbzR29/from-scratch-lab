@@ -10,6 +10,7 @@ import { Equation } from "@/components/lesson/Tex";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { ImpulsePointFigure } from "@/components/lesson/figures/gamedev/ImpulsePointFigure";
 import { RigidBoxesFigure } from "@/components/lesson/figures/gamedev/RigidBoxesFigure";
 
@@ -211,6 +212,12 @@ void solve(ContactPoint& c, RigidBody& A, RigidBody& B, float mu) {
         tx(t, "gdRb_k4", "The contact impulse divides by K = 1/m_A + 1/m_B + (r_A × n)²/I_A + (r_B × n)²/I_B: part of the push goes into rotation."),
         tx(t, "gdRb_k5", "Box contacts come from SAT plus clipping the incident edge against the reference face: up to two points in 2D."),
         tx(t, "gdRb_k6", "Warm starting reuses last step's impulses, and a bias velocity removes overlap through the same solver: together they make stacks stable."),
+      ]} />
+
+      <Related t={t} links={[
+        { track: "GameDev", id: "collision-response", title: tx(t, "gdRb_rel1", "Collision Response & Impulses"), why: tx(t, "gdRb_rel1b", "the impulse, friction and position correction used here, first without rotation.") },
+        { track: "GameDev", id: "sat", title: tx(t, "gdRb_rel2", "Separating Axis Theorem"), why: tx(t, "gdRb_rel2b", "the test that says whether two boxes touch, and along which normal.") },
+        { track: "Physics", id: "rotation", title: tx(t, "gdRb_rel3", "Physics: Rotation, Torque & Inertia"), why: tx(t, "gdRb_rel3b", "where torque and the moment of inertia come from, with a table of shapes.") },
       ]} />
     </Article>
   );

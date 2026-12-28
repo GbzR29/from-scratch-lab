@@ -7,10 +7,10 @@
 
 import type { ReactNode } from "react";
 
-/** A = accent fill, B = hollow fill, F = font of the one glyph with text.
+/** A = accent fill, B = hollow fill.
  *  Each glyph is a <g>, not a fragment: the preview images' renderer only
- *  accepts real SVG elements inside <svg>. */
-const glyphs = (A: string, B: string, F: string): Record<string, ReactNode> => ({
+ *  accepts real SVG elements inside <svg>, and no <text>: draw letters as paths. */
+const glyphs = (A: string, B: string): Record<string, ReactNode> => ({
   cpp: (
     <g>
       <rect x="3" y="15" width="16" height="18" />
@@ -100,9 +100,8 @@ const glyphs = (A: string, B: string, F: string): Record<string, ReactNode> => (
       <path d="M38 24 A14 14 0 1 1 33.9 14.1" />
       <path d="M33 8.5 L34.2 14.4 L28.3 15" />
       <circle cx="38" cy="24" r="2.6" fill={A} stroke="none" />
-      <text x="24" y="28" textAnchor="middle" fontFamily={F} fontSize="11" fill="currentColor" stroke="none">
-        dt
-      </text>
+      {/* "dt" in IBM Plex Mono, as outlines: the link-preview renderer (src/lib/og) rejects <text> */}
+      <path d="M22.07 27.08L22.03 27.08Q21.48 28.13 20.28 28.13Q19.24 28.13 18.65 27.35Q18.06 26.57 18.06 25.16Q18.06 23.75 18.65 22.97Q19.24 22.19 20.28 22.19Q21.48 22.19 22.03 23.25L22.07 23.25L22.07 19.86L22.95 19.86L22.95 28L22.07 28ZM20.62 27.35Q20.92 27.35 21.18 27.27Q21.45 27.2 21.65 27.05Q21.84 26.9 21.96 26.69Q22.07 26.47 22.07 26.18L22.07 24.14Q22.07 23.85 21.96 23.64Q21.84 23.42 21.65 23.28Q21.45 23.13 21.18 23.05Q20.92 22.97 20.62 22.97Q19.85 22.97 19.43 23.44Q19.01 23.91 19.01 24.68L19.01 25.65Q19.01 26.42 19.43 26.88Q19.85 27.35 20.62 27.35ZM27.57 28Q26.93 28 26.62 27.64Q26.32 27.27 26.32 26.7L26.32 23.07L24.43 23.07L24.43 22.32L25.84 22.32Q26.12 22.32 26.24 22.21Q26.35 22.09 26.35 21.81L26.35 20.32L27.2 20.32L27.2 22.32L29.79 22.32L29.79 23.07L27.2 23.07L27.2 27.25L29.79 27.25L29.79 28Z" fill="currentColor" stroke="none" />
     </g>
   ),
   math: (
@@ -137,15 +136,15 @@ const glyphs = (A: string, B: string, F: string): Record<string, ReactNode> => (
   ),
 });
 
-const PAGE = glyphs("var(--glyph-accent, #d9541e)", "var(--glyph-bg, #f7f6f0)", "var(--font-plex-mono), monospace");
+const PAGE = glyphs("var(--glyph-accent, #d9541e)", "var(--glyph-bg, #f7f6f0)");
 
 export function TrackGlyph({ id, size = 48, colors }: {
   id: string;
   size?: number;
-  /** Fixed colours and font instead of the CSS variables (preview images). */
-  colors?: { accent: string; bg: string; font: string };
+  /** Fixed colours instead of the CSS variables (preview images). */
+  colors?: { accent: string; bg: string };
 }) {
-  const glyph = (colors ? glyphs(colors.accent, colors.bg, colors.font) : PAGE)[id];
+  const glyph = (colors ? glyphs(colors.accent, colors.bg) : PAGE)[id];
   if (!glyph) return null;
   return (
     <svg

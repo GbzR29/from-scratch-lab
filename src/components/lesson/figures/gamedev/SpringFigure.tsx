@@ -91,7 +91,7 @@ export function SpringFigure({ t }: { t?: TrackTranslations }) {
           <rect x={blockX - 13} y={49} width={26} height={26} rx={5} fill={C.sky} />
           <line x1={tX} x2={tX} y1={20} y2={96} stroke={C.fg} strokeWidth={2} />
           <circle cx={tX} cy={20} r={6} fill={C.fg} />
-          <T x={tX + 9} y={23} size={8.5}>target</T>
+          <T x={tX + 9} y={23} size={8.5}>{tx(t, "figSpring_target", "target")}</T>
         </svg>
         <svg viewBox={`0 0 ${W} 160`} className="w-full h-auto border-t border-[var(--border)]">
           <Grid p={pl} step={0.25} major={1} labels={false} />

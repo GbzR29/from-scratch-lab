@@ -111,6 +111,13 @@ const text: Record<string, string> = {
   phCirc_key3: "Se a força para dentro some, o objeto sai pela tangente; a força centrífuga só existe em referenciais girando.",
   phCirc_key4: "Curva plana: v_max = √(μs g R). Curva inclinada sem atrito: tg θ = v²/(g R).",
   phCirc_key5: "Alto de um loop: v ≥ √(g r). No fundo o assento empurra com m (g + v²/r).",
+
+  phCirc_rel1: "As forças do dia a dia",
+  phCirc_rel1b: "atrito, tração e força normal: as forças reais que fazem o papel de centrípeta.",
+  phCirc_rel2: "Gravitação e órbitas",
+  phCirc_rel2b: "movimento circular com a gravidade como única força para dentro: satélites e a Lua.",
+  phCirc_rel3: "Rotação, torque e inércia",
+  phCirc_rel3b: "o mesmo ω para um corpo inteiro que gira, e o que o faz girar mais depressa.",
 };
 
 export default text;

@@ -60,6 +60,13 @@ const text: Record<string, string> = {
   oglGi_wNz: "a componente para cima da normal da superfície: 1 virada para o céu, −1 virada para o chão",
   oglGi_liveShNote: "Um céu claro em cima e escuro embaixo ilumina pisos (n_z = 1) mais que tetos (n_z = −1). Passe L₁₀ de cerca de 0,87 × L₀₀ e o teto fica negativo. Céus reais fazem isso: um sol sozinho bem em cima dá L₁₀ = 1,73 × L₀₀. Poucos coeficientes não conseguem descrever um céu tão nítido, o erro aparece como ringing, e os shaders limitam E em 0.",
   oglGi_liveNeg: "negativo: ringing, limite a 0",
+
+  oglGi_rel1: "IBL: irradiância difusa",
+  oglGi_rel1b: "a irradiância de novo, calculada a partir de um mapa de ambiente em vez de sondas.",
+  oglGi_rel2: "SSAO",
+  oglGi_rel2b: "o escurecimento barato, em espaço de tela, que os jogos somam às sondas e aos lightmaps.",
+  oglGi_rel3: "GLSL: Path tracing",
+  oglGi_rel3b: "luz indireta seguindo caminhos aleatórios, a referência que os métodos daqui aproximam.",
 };
 
 export default text;

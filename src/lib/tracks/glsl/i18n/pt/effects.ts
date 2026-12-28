@@ -285,6 +285,15 @@ const text: Record<string, string> = {
   glslSty_key1: "Dissolve: descarte onde ruído < limiar; uma faixa fina acima dele brilha.",
   glslSty_key2: "Holograma: blending aditivo, sem escrita de profundidade, Fresnel + linhas de varredura + cintilação.",
   glslSty_key3: "discard desativa o early-Z: use com moderação.",
+
+  glslSty_rel1: "Ruído e padrões procedurais",
+  glslSty_rel1b: "como construir o ruído que o dissolve compara com um limiar.",
+  glslSty_rel2: "Derivadas e antisserrilhado",
+  glslSty_rel2b: "o fwidth, que suaviza as bordas das faixas do toon em cerca de um pixel.",
+  glslSty_rel3: "OpenGL: Teste de stencil",
+  glslSty_rel3b: "outro jeito de desenhar um contorno, em volta da silhueta do objeto.",
+  glslSty_rel4: "OpenGL: Blinn-Phong",
+  glslSty_rel4b: "os termos N·L e N·H que o toon transforma em faixas.",
 };
 
 export default text;

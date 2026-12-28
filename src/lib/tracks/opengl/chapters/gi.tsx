@@ -11,6 +11,7 @@ import { shNumbers } from "../live/gi";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { ShProbeFigure } from "@/components/lesson/figures/advlighting/ShProbeFigure";
 
 const r = String.raw;
@@ -125,6 +126,12 @@ void main() {
         "Light probes store irradiance at points in space; spherical harmonics fit it into 9 coefficients per channel.",
         "Irradiance from SH: scale bands 0, 1, 2 by π, 2π/3, π/4 and sum the basis functions; about 1% error.",
         "Dynamic GI: SSGI, voxel cone tracing, DDGI probes, Lumen, path tracing — traded against cost and leaking.",
+      ]} />
+
+      <Related t={t} links={[
+        { track: "OpenGL", id: "ibl-diffuse", title: tx(t, "oglGi_rel1", "IBL: Diffuse Irradiance"), why: tx(t, "oglGi_rel1b", "irradiance again, computed from an environment map instead of probes.") },
+        { track: "OpenGL", id: "ssao", title: tx(t, "oglGi_rel2", "SSAO"), why: tx(t, "oglGi_rel2b", "the cheap screen-space darkening that games add on top of probes and lightmaps.") },
+        { track: "GLSL", id: "pathtracing", title: tx(t, "oglGi_rel3", "GLSL: Path Tracing"), why: tx(t, "oglGi_rel3b", "indirect light by following random paths, the reference the methods here approximate.") },
       ]} />
     </Article>
   );

@@ -150,6 +150,13 @@ const text: Record<string, string> = {
   gdSpring_key2: "Avance-a com Euler semi-implícito (velocidade, depois posição), num passo fixo, mantendo ω·h bem abaixo de 2.",
   gdSpring_key3: "Molas carregam velocidade: acompanham alvos em movimento e podem passar do ponto; a suavização não.",
   gdSpring_key4: "Tremor: o trauma se soma e escoa linearmente; deslocamento = máx × trauma² × ruído suave.",
+
+  gdSpring_rel1: "Física: Amortecimento e ressonância",
+  gdSpring_rel1b: "os três regimes (subamortecido, crítico e superamortecido) deduzidos da equação de movimento.",
+  gdSpring_rel2: "Integradores: Euler, Verlet e RK4",
+  gdSpring_rel2b: "por que o passo precisa ser pequeno em relação a ω, e o que cada integrador faz com a energia.",
+  gdSpring_rel3: "Game feel de plataforma: pulos, coyote time e buffer",
+  gdSpring_rel3b: "o coyote time e o jump buffer da tabela acima, numa fase que dá para jogar.",
 };
 
 export default text;

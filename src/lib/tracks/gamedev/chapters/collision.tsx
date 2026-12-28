@@ -9,6 +9,7 @@ import { Equation } from "@/components/lesson/Tex";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { Related } from "@/components/lesson/Related";
 import { OverlapFigure } from "@/components/lesson/figures/gamedev/OverlapFigure";
 import { TunnelFigure } from "@/components/lesson/figures/gamedev/TunnelFigure";
 import { SatFigure } from "@/components/lesson/figures/gamedev/SatFigure";
@@ -304,6 +305,12 @@ bool satCollide(const std::vector<Vec2>& a, const std::vector<Vec2>& b, Vec2& no
         "Shadow on an axis = [min, max] of vertex · axis.",
         "One gap = no collision (early out). No gaps = collision; the smallest overlap is the MTV.",
         "Concave shapes: split into convex parts. Many vertices or 3D: consider GJK + EPA.",
+      ]} />
+
+      <Related t={t} links={[
+        { track: "GameDev", id: "collision-response", title: tx(t, "gdSat_rel1", "Collision Response & Impulses"), why: tx(t, "gdSat_rel1b", "what to do with the normal and the depth once SAT has found them.") },
+        { track: "GameDev", id: "rigid-body", title: tx(t, "gdSat_rel2", "2D Rigid Bodies: Rotation & Torque"), why: tx(t, "gdSat_rel2b", "SAT plus clipping, to find the contact points a physics engine needs.") },
+        { track: "Math", id: "dot", title: tx(t, "gdSat_rel3", "Math: The Dot Product"), why: tx(t, "gdSat_rel3b", "why vertex · axis is the length of a shadow, the step SAT repeats for every axis.") },
       ]} />
     </Article>
   );
