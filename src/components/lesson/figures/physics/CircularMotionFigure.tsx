@@ -4,7 +4,9 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Choice, Row, Readout, Slider, Sliders, C, T, Vec, useFrame, useVisible, f2, type Pt } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
 import { Transport } from "@/components/lesson/kit/Transport";
+import { CIRCULAR_LINK, CIRCULAR_START as START, circularFromLink, circularToLink } from "./physicsLinks";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // Two scenes, both seen from above.
@@ -25,17 +27,22 @@ const CX = 190, CY = 150;
 type Mode = "string" | "curve";
 
 export function CircularMotionFigure({ t }: { t?: TrackTranslations }) {
-  const [mode, setMode] = useState<Mode>("string");
-  const [r, setR] = useState(1.2);
-  const [v, setV] = useState(4);
-  const [m, setM] = useState(0.3);
-  const [R, setRc] = useState(50);
-  const [vc, setVc] = useState(15);
-  const [mu, setMu] = useState(0.7);
+  const [mode, setMode] = useState<Mode>(START.mode);
+  const [r, setR] = useState(START.r);
+  const [v, setV] = useState(START.v);
+  const [m, setM] = useState(START.m);
+  const [R, setRc] = useState(START.R);
+  const [vc, setVc] = useState(START.vc);
+  const [mu, setMu] = useState(START.mu);
   const [cutAt, setCutAt] = useState<number | null>(null);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const vis = useVisible<HTMLDivElement>();
+  useFromLink(CIRCULAR_LINK, value => {
+    const s = circularFromLink(value);
+    setMode(s.mode); setR(s.r); setV(s.v); setM(s.m);
+    setRc(s.R); setVc(s.vc); setMu(s.mu);
+  });
 
   const stop = () => setPlaying(false);
   const reset = () => { stop(); setTime(0); setCutAt(null); };
@@ -182,9 +189,12 @@ export function CircularMotionFigure({ t }: { t?: TrackTranslations }) {
 
   return (
     <Figure title={tx(t, "figPhCirc_title", "Going round in circles")}
-      head={<Choice value={mode} onChange={x => changed(() => setMode(x))} options={[["string", tx(t, "figPhCirc_string", "ball on a string")], ["curve", tx(t, "figPhCirc_curve", "car on a curve")]] as const} />}
+      head={<>
+        <Choice value={mode} onChange={x => changed(() => setMode(x))} options={[["string", tx(t, "figPhCirc_string", "ball on a string")], ["curve", tx(t, "figPhCirc_curve", "car on a curve")]] as const} />
+        <ShareLinkBtn id={CIRCULAR_LINK} value={() => circularToLink({ mode, r, v, m, R, vc, mu })} t={t} />
+      </>}
       controls={controls} note={note}>
-      <div ref={vis.ref}>
+      <div ref={vis.ref} data-share-for={CIRCULAR_LINK}>
         {view}
         <Transport t={t} playing={playing} onPlay={() => { if (ballGone || carGone) reset(); setPlaying(p => !p); }}
           onReset={reset}

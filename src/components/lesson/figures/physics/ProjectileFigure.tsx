@@ -4,8 +4,10 @@ import { useMemo, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Choice, Row, Readout, Slider, Sliders, C, T, Vec, useFrame, useVisible, f2 } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
 import { Transport } from "@/components/lesson/kit/Transport";
 import { planetName } from "./PendulumDimensionsFigure";
+import { PROJECTILE_LINK, PROJECTILE_START as START, projectileFromLink, projectileToLink, type Planet } from "./physicsLinks";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // A launcher fires a ball at speed v₀ and angle θ from a height h. Playing
@@ -22,7 +24,6 @@ import { planetName } from "./PendulumDimensionsFigure";
 
 const W = 560, H = 300, PADL = 34, PADB = 26, PADT = 14, PADR = 14;
 const PLANETS = [["earth", 9.81], ["moon", 1.62], ["mars", 3.71]] as const;
-type Planet = (typeof PLANETS)[number][0];
 const K_DRAG = 0.02;                                  // tennis ball: ρ C_d A / (2m), per metre
 const DT = 0.002;
 
@@ -66,17 +67,22 @@ const at = (path: Sample[], t: number) => {
 };
 
 export function ProjectileFigure({ t }: { t?: TrackTranslations }) {
-  const [deg, setDeg] = useState(45);
-  const [v0, setV0] = useState(20);
-  const [h, setH] = useState(0);
-  const [planet, setPlanet] = useState<Planet>("earth");
-  const [drag, setDrag] = useState(false);
-  const [shadows, setShadows] = useState(true);
-  const [comps, setComps] = useState(true);
+  const [deg, setDeg] = useState(START.deg);
+  const [v0, setV0] = useState(START.v0);
+  const [h, setH] = useState(START.h);
+  const [planet, setPlanet] = useState<Planet>(START.planet);
+  const [drag, setDrag] = useState(START.drag);
+  const [shadows, setShadows] = useState(START.shadows);
+  const [comps, setComps] = useState(START.comps);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [trails, setTrails] = useState<Sample[][]>([]);
   const vis = useVisible<HTMLDivElement>();
+  useFromLink(PROJECTILE_LINK, value => {
+    const s = projectileFromLink(value);
+    setDeg(s.deg); setV0(s.v0); setH(s.h); setPlanet(s.planet);
+    setDrag(s.drag); setShadows(s.shadows); setComps(s.comps);
+  });
 
   const g = PLANETS.find(p => p[0] === planet)![1];
   const ideal = useMemo(() => fly(v0, deg, h, g, false), [v0, deg, h, g]);
@@ -163,7 +169,10 @@ export function ProjectileFigure({ t }: { t?: TrackTranslations }) {
 
   return (
     <Figure title={tx(t, "figPhProj_title", "Projectile launcher")}
-      head={<Choice value={planet} onChange={p => changed(() => setPlanet(p))()} options={PLANETS.map(([k]) => [k, planetName(t, k)] as const)} />}
+      head={<>
+        <Choice value={planet} onChange={p => changed(() => setPlanet(p))()} options={PLANETS.map(([k]) => [k, planetName(t, k)] as const)} />
+        <ShareLinkBtn id={PROJECTILE_LINK} value={() => projectileToLink({ deg, v0, h, planet, shadows, comps, drag })} t={t} />
+      </>}
       controls={<>
         <Sliders>
           <Slider label={tx(t, "figPhProj_angle", "angle θ")} value={deg} min={0} max={90} step={1} onChange={v => changed(() => setDeg(v))()} fmt={v => `${v}°`} />
@@ -185,7 +194,7 @@ export function ProjectileFigure({ t }: { t?: TrackTranslations }) {
         </Row>
       </>}
       note={tx(t, "figPhProj_note", "Set the angle and speed, then press play to fire. The green ball on the left wall copies only the height, the blue one on the ground only the horizontal position: the green one rises and falls exactly like a ball thrown straight up, the blue one slides at constant speed. That is the whole secret of projectiles: two independent one-dimensional motions. Fire at 30°, 45° and 60° and compare the trails: 45° goes farthest from the ground, and 30° and 60° land together. Then switch on air drag: the real path is shorter and falls more steeply than it rose, and the best angle drops below 45°.")}>
-      <div ref={vis.ref}>
+      <div ref={vis.ref} data-share-for={PROJECTILE_LINK}>
         {view}
         <Transport t={t} playing={playing} onPlay={fire} playLabel={tx(t, "figPhProj_fire", "fire")}
           onStep={() => { stop(); setTime(v => Math.min(T_END, +(v + 0.1).toFixed(3))); }}

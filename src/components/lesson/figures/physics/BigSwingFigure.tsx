@@ -4,7 +4,9 @@ import { useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Readout, Row, Slider, C, T, useFrame, useVisible, f2 } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
 import { Transport } from "@/components/lesson/kit/Transport";
+import { PENDULUM_LINK, PENDULUM_START, pendulumFromLink, pendulumToLink } from "./physicsLinks";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // A 1 m pendulum released from rest at the angle θ₀ (slider). The pink bob
@@ -40,11 +42,12 @@ function rk4(th: number, w: number, h: number): [number, number] {
 }
 
 export function BigSwingFigure({ t }: { t?: TrackTranslations }) {
-  const [deg, setDeg] = useState(20);
+  const [deg, setDeg] = useState(PENDULUM_START);
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
-  const state = useRef<[number, number]>([(20 * Math.PI) / 180, 0]);
+  const state = useRef<[number, number]>([(PENDULUM_START * Math.PI) / 180, 0]);
   const vis = useVisible<HTMLDivElement>();
+  useFromLink(PENDULUM_LINK, value => { const d = pendulumFromLink(value); setDeg(d); reset(d); });
 
   const th0 = (deg * Math.PI) / 180;
   const w0 = Math.sqrt(G / L), T0 = (2 * Math.PI) / w0, Tx = T0 * ratio(th0);
@@ -101,6 +104,7 @@ export function BigSwingFigure({ t }: { t?: TrackTranslations }) {
 
   return (
     <Figure title={tx(t, "figPhSwing_title", "Big swings take longer")}
+      head={<ShareLinkBtn id={PENDULUM_LINK} value={() => pendulumToLink(deg)} t={t} />}
       controls={<>
         <Slider label={tx(t, "figPhSwing_th0", "release angle θ₀")} value={deg} min={5} max={175} step={1} onChange={v => { setDeg(v); reset(v); }} fmt={v => `${v}°`} width="w-48" />
         <Row>
@@ -110,7 +114,7 @@ export function BigSwingFigure({ t }: { t?: TrackTranslations }) {
         </Row>
       </>}
       note={tx(t, "figPhSwing_note", "Start at 20° and press play: the real pendulum and the small-angle model swing together, since the true period is only 0.8% longer. Raise the angle to 60°: the model gains on the real bob, a little each swing (7% per period). At 120° the real period is 37% longer, and near 175° the pendulum hangs almost upside down, barely moving at first, and takes almost three times as long. The graph on the right shows the whole story: flat near zero, which is why clocks use small swings, and climbing steeply as θ₀ nears 180°, where the bob balances on top and never falls.")}>
-      <div ref={vis.ref}>
+      <div ref={vis.ref} data-share-for={PENDULUM_LINK}>
         {view}
         <Transport t={t} playing={playing} onPlay={() => setPlaying(p => !p)} onReset={() => reset()}
           onStep={() => { setPlaying(false); advance(0.05); }}

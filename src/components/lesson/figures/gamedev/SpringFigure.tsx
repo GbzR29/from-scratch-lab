@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Slider, Sliders, Row, Readout, Btn, C, T, plot, Grid, fnPath, useRaf, useRerender, useDrag, clamp } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
+import { SPRING_LINK, SPRING_START, springFromLink, springToLink } from "./springLink";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // A damped spring x″ = −ω²(x − target) − 2ζω·x′, parameterised the way game
@@ -27,11 +29,15 @@ function stepResponse(tt: number, w: number, z: number) {
 }
 
 export function SpringFigure({ t }: { t?: TrackTranslations }) {
-  const [f, setF] = useState(2);
-  const [z, setZ] = useState(0.35);
-  const target = useRef(0.75);
+  const [f, setF] = useState(SPRING_START.f);
+  const [z, setZ] = useState(SPRING_START.z);
+  const target = useRef(SPRING_START.target);
   const st = useRef({ x: 0.25, v: 0, acc: 0, trail: [] as number[] });
   const rerender = useRerender();
+  useFromLink(SPRING_LINK, value => {
+    const s = springFromLink(value);
+    setF(s.f); setZ(s.z); target.current = s.target;
+  });
   const w = 2 * Math.PI * f;
 
   const ref = useRaf(true, dt => {
@@ -66,6 +72,7 @@ export function SpringFigure({ t }: { t?: TrackTranslations }) {
   return (
     <Figure
       title={tx(t, "figSpring_title", "Damped spring: frequency and damping ratio")}
+      head={<ShareLinkBtn id={SPRING_LINK} value={() => springToLink({ f, z, target: target.current })} t={t} />}
       controls={<>
         <Sliders>
           <Slider label={tx(t, "figSpring_f", "frequency f")} value={f} min={0.3} max={6} step={0.1} onChange={setF} fmt={v => `${v.toFixed(1)} Hz`} />
@@ -83,7 +90,7 @@ export function SpringFigure({ t }: { t?: TrackTranslations }) {
       </>}
       note={<>{regime}. {tx(t, "figSpring_note", "Drag the white target. f sets how quickly the spring reacts (the time scale), ζ sets the character. The two are independent, which is the point of this parameterisation: you can make a camera snappier by raising f without making it bouncier. The curve below is the exact solution for a jump of the target from 0 to 1; its first peak is the overshoot, e^(−πζ/√(1−ζ²)).")}</>}
     >
-      <div ref={ref}>
+      <div ref={ref} data-share-for={SPRING_LINK}>
         <svg ref={drag.ref} {...drag.handlers} viewBox={`0 0 ${W} 110`} className="w-full h-auto cursor-ew-resize">
           <line x1={X0} x2={X1} y1={84} y2={84} stroke="var(--code-border)" strokeWidth={3} />
           {s.trail.map((x, i) => i % 4 === 0 && <circle key={i} cx={LX(x)} cy={98} r={1.4} fill={C.sky} opacity={i / s.trail.length} />)}
