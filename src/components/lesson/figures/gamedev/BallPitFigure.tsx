@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn, C, Figure, Readout, Row, Slider, Sliders, T, f2, mulberry32, svgPoint, useRaf, useRerender } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
+import { PIT_LINK, PIT_SEED, PIT_SEEDS, PIT_START, pitFromLink, pitToLink } from "./collisionLinks";
 import { PIT_H, PIT_W, makeBalls, stepPit, type Ball, type PitParams } from "./ballPit";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -16,17 +18,19 @@ import { PIT_H, PIT_W, makeBalls, stepPit, type Ball, type PitParams } from "./b
 // Drag a ball to throw it.
 
 const S = 80, W = PIT_W * S, H = PIT_H * S, STEP = 1 / 120;
-const DEFAULT: PitParams = { gravity: 9.8, e: 0.5, mu: 0.3, iterations: 8, correction: true, percent: 0.8, slop: 0.01, restThreshold: 0.5 };
 
 export function BallPitFigure({ t }: { t?: TrackTranslations }) {
-  const [p, setP] = useState<PitParams>(DEFAULT);
+  const [p, setP] = useState<PitParams>(PIT_START);
   const [playing, setPlaying] = useState(true);
-  const balls = useRef<Ball[]>(makeBalls(16, mulberry32(3)));
+  const seed = useRef(PIT_SEED);
+  const balls = useRef<Ball[]>(makeBalls(16, mulberry32(PIT_SEED)));
   const acc = useRef(0);
   const worst = useRef(0);
   const grab = useRef<{ i: number; x: number; y: number; t: number } | null>(null);
   const svg = useRef<SVGSVGElement>(null);
   const rerender = useRerender();
+  const deal = (s: number) => { seed.current = s; balls.current = makeBalls(16, mulberry32(s)); rerender(); };
+  useFromLink(PIT_LINK, value => { const s = pitFromLink(value); setP(s.p); deal(s.seed); });
   const set = <K extends keyof PitParams>(k: K, v: PitParams[K]) => setP(o => ({ ...o, [k]: v }));
 
   const rafRef = useRaf(playing, dt => {
@@ -67,14 +71,15 @@ export function BallPitFigure({ t }: { t?: TrackTranslations }) {
       title={tx(t, "figPit_title", "Impulses in a ball pit")}
       head={<>
         <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
-        <Btn onClick={() => { balls.current = makeBalls(16, mulberry32(Math.floor(Math.random() * 1e6))); rerender(); }}>{tx(t, "figPit_reset", "new balls")}</Btn>
+        <Btn onClick={() => deal(Math.floor(Math.random() * PIT_SEEDS))}>{tx(t, "figPit_reset", "new balls")}</Btn>
         <Btn onClick={() => { for (const b of balls.current) { b.vx += (Math.random() - 0.5) * 8; b.vy += 4 + Math.random() * 4; } }}>{tx(t, "figPit_shake", "shake")}</Btn>
+        <ShareLinkBtn id={PIT_LINK} value={() => pitToLink(p, seed.current)} t={t} />
       </>}
       controls={<>
         <Row>
           <Btn active={p.correction} onClick={() => set("correction", !p.correction)}>{p.correction ? "✓ " : ""}{tx(t, "figPit_corr", "positional correction")}</Btn>
           <Btn active={p.gravity > 0} onClick={() => set("gravity", p.gravity > 0 ? 0 : 9.8)}>{p.gravity > 0 ? "✓ " : ""}{tx(t, "figPit_grav", "gravity")}</Btn>
-          <Btn onClick={() => setP(DEFAULT)}>{tx(t, "figPit_defaults", "defaults")}</Btn>
+          <Btn onClick={() => setP(PIT_START)}>{tx(t, "figPit_defaults", "defaults")}</Btn>
         </Row>
         <Sliders>
           <Slider label={tx(t, "figPit_e", "restitution e")} value={p.e} min={0} max={1} step={0.05} onChange={v => set("e", v)} width="w-28" />
@@ -89,7 +94,7 @@ export function BallPitFigure({ t }: { t?: TrackTranslations }) {
       </>}
       note={tx(t, "figPit_note", "Every step finds all contacts, then sweeps over them several times, each time applying the impulse that fixes that one contact with the latest velocities. A contact can only push, so the accumulated normal impulse is clamped at zero, and friction can remove at most μ times it along the surface. Try 1 iteration: the bottom balls cannot hold the weight above them in a single sweep, and the pile squashes. Turn positional correction off: gravity pulls a little into the floor every step and nothing pushes back, so the pile slowly sinks. Contacts slower than 0.5 m/s get e = 0, otherwise resting balls would buzz on the floor.")}
     >
-      <div ref={rafRef}>
+      <div ref={rafRef} data-share-for={PIT_LINK}>
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="w-full block cursor-grab" style={{ touchAction: "none" }}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           <rect x={0} y={0} width={W} height={H} fill="none" stroke={C.axis} strokeWidth={2} />

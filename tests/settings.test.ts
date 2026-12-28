@@ -7,6 +7,7 @@ import { cppFloat } from "@/components/lesson/kit/cppFloat";
 import { changedSettings, registerSettings } from "@/components/lesson/kit/liveSettings";
 import { pagePath } from "@/lib/report/issue";
 import { springFromLink, springToLink, SPRING_START } from "@/components/lesson/figures/gamedev/springLink";
+import * as hits from "@/components/lesson/figures/gamedev/collisionLinks";
 import * as physics from "@/components/lesson/figures/physics/physicsLinks";
 import { files, read } from "./sources";
 
@@ -36,9 +37,38 @@ test("physics and spring links: the format, the way back, and mangled links", ()
   assert.equal(projectileFromLink("v-4_g9").planet, "mars");
 });
 
+test("collision links: the format, the way back, and mangled links", () => {
+  const pit = { p: { ...hits.PIT_START, e: 0.85, mu: 0, iterations: 1, percent: 0.25, correction: false, gravity: 0 }, seed: 482913 };
+  assert.equal(hits.pitToLink(pit.p, pit.seed), "e0.85_f0_i1_p0.25_o0_s482913");
+  assert.deepEqual(hits.pitFromLink("e0.85_f0_i1_p0.25_o0_s482913"), pit);
+  const crash = { ma: 2.5, mb: 0.7, ua: -1.2, ub: -4.9, e: 0.35, wall: true };
+  assert.equal(hits.impactToLink(crash), "a2.5_b0.7_u-1.2_w-4.9_e0.35_o1");
+  assert.deepEqual(hits.impactFromLink("a2.5_b0.7_u-1.2_w-4.9_e0.35_o1"), crash);
+  const { A, B } = hits.SAT_START;
+  const sat = { A: { ...A, c: { x: 120.25, y: 80 }, rot: 1.234567 }, B: { ...B, c: { x: 400, y: 299.5 }, rot: 3, sides: 6 }, pick: 4 };
+  assert.equal(hits.satToLink(sat), "ax120.25_ay80_ar1.234567_bx400_by299.5_br3_n6_k5");
+  assert.deepEqual(hits.satFromLink("ax120.25_ay80_ar1.234567_bx400_by299.5_br3_n6_k5"), sat);
+  const boxes = { p: { ...hits.BOXES_START, iterations: 2, mu: 1.1, e: 0.4, beta: 0, warmStart: false }, scene: "ramp", showContacts: true } as const;
+  assert.equal(hits.boxesToLink(boxes), "k2_i2_f1.1_e0.4_b0_o2");
+  assert.deepEqual(hits.boxesFromLink("k2_i2_f1.1_e0.4_b0_o2"), boxes);
+  const push = { r: { x: 1.2, y: -0.6 }, J: { x: -0.5, y: 2.25 } };
+  assert.equal(hits.pushToLink(push), "x1.2_y-0.6_u-0.5_w2.25");
+  assert.deepEqual(hits.pushFromLink("x1.2_y-0.6_u-0.5_w2.25"), push);
+
+  for (const junk of ["", "junk", "a_b_", "eNaN"]) {
+    assert.deepEqual(hits.pitFromLink(junk), { p: hits.PIT_START, seed: hits.PIT_SEED });
+    assert.deepEqual(hits.impactFromLink(junk), hits.IMPACT_START);
+    assert.deepEqual(hits.satFromLink(junk), hits.SAT_START);
+    assert.deepEqual(hits.boxesFromLink(junk), { p: hits.BOXES_START, scene: "tower", showContacts: true });
+    assert.deepEqual(hits.pushFromLink(junk), hits.PUSH_START);
+  }
+  assert.equal(hits.pitFromLink("i9999").p.iterations, 20, "a link cannot make the solver crawl");
+  assert.equal(hits.satFromLink("n5000").B.sides, 3);
+});
+
 test("every shared figure has its own name in the address", () => {
   const ids = files("src/components/lesson/figures").flatMap((f) => [...read(f).matchAll(/export const [A-Z]+_LINK = "([^"]+)"/g)].map((m) => m[1]));
-  assert.ok(ids.length >= 6);
+  assert.ok(ids.length >= 11);
   assert.equal(new Set(ids).size, ids.length);
 });
 

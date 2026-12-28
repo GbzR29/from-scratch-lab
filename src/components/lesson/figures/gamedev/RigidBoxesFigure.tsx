@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn, C, Choice, Figure, Readout, Row, Slider, Sliders, T, svgPoint, useRaf, useRerender } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
+import { BOXES_LINK, BOXES_START, boxesFromLink, boxesToLink, type Scene } from "./collisionLinks";
 import { corners, makeBox, stepWorld, type Body, type Contact, type WorldParams } from "./rigid2d";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -18,9 +20,7 @@ const WW = 12, WH = 7, S = 55, W = WW * S, H = WH * S, STEP = 1 / 120;
 // The view shows y from −FLOOR to WH − FLOOR, so a strip of the ground stays visible
 const FLOOR = 0.5;
 const sy = (y: number) => H - (y + FLOOR) * S;
-const DEFAULT: WorldParams = { gravity: 9.8, e: 0.1, mu: 0.6, iterations: 10, warmStart: true, beta: 0.2, slop: 0.005, restThreshold: 1 };
 const COLS = [C.orange, C.sky, C.green, C.pink, C.purple, C.amber, C.teal];
-type Scene = "tower" | "ramp" | "pyramid";
 
 function build(scene: Scene): Body[] {
   const out = [makeBox(WW / 2, -0.5, WW + 4, 1, 0)];                      // the ground, static
@@ -37,7 +37,7 @@ function build(scene: Scene): Body[] {
 }
 
 export function RigidBoxesFigure({ t }: { t?: TrackTranslations }) {
-  const [p, setP] = useState<WorldParams>(DEFAULT);
+  const [p, setP] = useState<WorldParams>(BOXES_START);
   const [scene, setScene] = useState<Scene>("tower");
   const [playing, setPlaying] = useState(true);
   const [showContacts, setShowContacts] = useState(true);
@@ -50,6 +50,10 @@ export function RigidBoxesFigure({ t }: { t?: TrackTranslations }) {
   const rerender = useRerender();
   const set = <K extends keyof WorldParams>(k: K, v: WorldParams[K]) => setP(o => ({ ...o, [k]: v }));
   const reset = (s: Scene) => { setScene(s); bodies.current = build(s); prev.current.clear(); rerender(); };
+  useFromLink(BOXES_LINK, value => {
+    const s = boxesFromLink(value);
+    setP(s.p); setShowContacts(s.showContacts); reset(s.scene);
+  });
 
   const rafRef = useRaf(playing, dt => {
     acc.current += Math.min(dt, 0.05);
@@ -92,14 +96,17 @@ export function RigidBoxesFigure({ t }: { t?: TrackTranslations }) {
   return (
     <Figure
       title={tx(t, "figRb_title", "Rigid boxes with sequential impulses")}
-      head={<Choice value={scene} onChange={reset} options={[["tower", tx(t, "figRb_tower", "tower")], ["pyramid", tx(t, "figRb_pyramid", "pyramid")], ["ramp", tx(t, "figRb_ramp", "ramp")]]} />}
+      head={<>
+        <Choice value={scene} onChange={reset} options={[["tower", tx(t, "figRb_tower", "tower")], ["pyramid", tx(t, "figRb_pyramid", "pyramid")], ["ramp", tx(t, "figRb_ramp", "ramp")]]} />
+        <ShareLinkBtn id={BOXES_LINK} value={() => boxesToLink({ p, scene, showContacts })} t={t} />
+      </>}
       controls={<>
         <Row>
           <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
           <Btn onClick={() => reset(scene)}>{tx(t, "figRb_reset", "reset")}</Btn>
           <Btn active={p.warmStart} onClick={() => set("warmStart", !p.warmStart)}>{p.warmStart ? "✓ " : ""}{tx(t, "figRb_warm", "warm starting")}</Btn>
           <Btn active={showContacts} onClick={() => setShowContacts(v => !v)}>{showContacts ? "✓ " : ""}{tx(t, "figRb_contacts", "contacts")}</Btn>
-          <Btn onClick={() => setP(DEFAULT)}>{tx(t, "figPit_defaults", "defaults")}</Btn>
+          <Btn onClick={() => setP(BOXES_START)}>{tx(t, "figPit_defaults", "defaults")}</Btn>
         </Row>
         <Sliders>
           <Slider label={tx(t, "figPit_iter", "iterations")} value={p.iterations} min={1} max={30} step={1} onChange={v => set("iterations", v)} fmt={v => String(v)} width="w-28" />
@@ -115,7 +122,7 @@ export function RigidBoxesFigure({ t }: { t?: TrackTranslations }) {
       </>}
       note={tx(t, "figRb_note", "Each contact point gets its own normal and friction impulse, applied at that point, so it both pushes the box and turns it. A box resting flat has two contact points; if only one corner touches, the impulse there makes the box tip. Warm starting begins each step with last step's impulses, so a tower that needed large impulses last step starts close to the answer; without it the solver has to rebuild them from zero every step and the tower sways. β is the share of the overlap removed per step by an extra push-out velocity: 0 lets boxes sink into each other, too much makes them jump.")}
     >
-      <div ref={rafRef}>
+      <div ref={rafRef} data-share-for={BOXES_LINK}>
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="w-full block cursor-crosshair" style={{ touchAction: "none" }}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           {bodies.current.map((b, i) => (

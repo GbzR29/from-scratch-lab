@@ -13,6 +13,9 @@ export function registerSettings(id: string, value: () => string): () => void {
   return () => { if (live.get(id) === entry) live.delete(id); };
 }
 
+/** The figures with a share button on this page, by their names in the address. */
+export const liveIds = (): string[] => [...live.keys()];
+
 /** Settings that are not the figure's initial ones, or that replace some in the address (`search`). */
 export function changedSettings(search: string): Record<string, string> {
   const inUrl = new URLSearchParams(search);

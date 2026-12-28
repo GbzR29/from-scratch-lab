@@ -4,6 +4,8 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Choice, Row, Readout, Slider, Sliders, C, T, Vec, useDrag, clamp, type Pt } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
+import { SAT_H as H, SAT_LINK, SAT_MARGIN as EDGE, SAT_START, SAT_W as W, satFromLink, satToLink } from "./collisionLinks";
 import { candidateAxes, normals, verts, type Poly } from "./sat";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -14,7 +16,6 @@ import { candidateAxes, normals, verts, type Poly } from "./sat";
 // axis does, they overlap, and the axis with the smallest overlap gives the
 // minimum translation vector. Pick an axis to see its projection.
 
-const W = 560, H = 320;
 const project = (vs: Pt[], n: Pt) => {
   let lo = Infinity, hi = -Infinity, iLo = 0, iHi = 0;
   vs.forEach((v, i) => { const s = v.x * n.x + v.y * n.y; if (s < lo) { lo = s; iLo = i; } if (s > hi) { hi = s; iHi = i; } });
@@ -22,9 +23,10 @@ const project = (vs: Pt[], n: Pt) => {
 };
 
 export function SatFigure({ t }: { t?: TrackTranslations }) {
-  const [A, setA] = useState<Poly>({ c: { x: 200, y: 150 }, rot: 0.2, sides: 5, r: 70 });
-  const [B, setB] = useState<Poly>({ c: { x: 330, y: 170 }, rot: 0.6, sides: 3, r: 62 });
-  const [pick, setPick] = useState<number | null>(null);
+  const [A, setA] = useState<Poly>(SAT_START.A);
+  const [B, setB] = useState<Poly>(SAT_START.B);
+  const [pick, setPick] = useState<number | null>(SAT_START.pick);
+  useFromLink(SAT_LINK, value => { const s = satFromLink(value); setA(s.A); setB(s.B); setPick(s.pick); });
 
   const va = verts(A), vb = verts(B);
   const axes = candidateAxes(va, vb);
@@ -44,7 +46,7 @@ export function SatFigure({ t }: { t?: TrackTranslations }) {
     (id, p, s) => {
       const dx = p.x - s.p0.x, dy = p.y - s.p0.y;
       s.p0.x = p.x; s.p0.y = p.y;
-      (id === "A" ? setA : setB)(o => ({ ...o, c: { x: clamp(o.c.x + dx, 20, W - 20), y: clamp(o.c.y + dy, 20, H - 20) } }));
+      (id === "A" ? setA : setB)(o => ({ ...o, c: { x: clamp(o.c.x + dx, EDGE, W - EDGE), y: clamp(o.c.y + dy, EDGE, H - EDGE) } }));
     });
 
   // Draw the axis as a line through a fixed origin near the top-left; projections are measured from there
@@ -66,6 +68,7 @@ export function SatFigure({ t }: { t?: TrackTranslations }) {
       head={<>
         <span className="text-[10px] text-[var(--text-muted)] self-center">B:</span>
         <Choice value={String(B.sides)} onChange={v => setB(o => ({ ...o, sides: Number(v) }))} options={[["3", "▲"], ["4", "■"], ["6", "⬢"]] as const} />
+        <ShareLinkBtn id={SAT_LINK} value={() => satToLink({ A, B, pick })} t={t} />
       </>}
       controls={<>
         <Sliders>
@@ -88,7 +91,7 @@ export function SatFigure({ t }: { t?: TrackTranslations }) {
       </>}
       note={tx(t, "figSat_note", "Drag the shapes, rotate them, and click an axis to see it. The shapes are \"shadowed\" onto the axis: each shadow is the interval from the smallest to the largest vertex·axis value. Two convex shapes are apart exactly when some line fits between them, and such a line is always parallel to one of their edges, so only the edge normals need testing: {n} axes for the shapes on screen. Parallel edges share one, so a square adds only 2 and a hexagon 3. The first gap ends the test early. If every axis overlaps, the smallest overlap is the shortest way out, and the axis it came from is the collision normal.").replace("{n}", String(results.length))}
     >
-      <svg ref={drag.ref} {...drag.handlers} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto cursor-grab">
+      <svg ref={drag.ref} data-share-for={SAT_LINK} {...drag.handlers} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto cursor-grab">
         <polygon points={P(va)} fill={colA} fillOpacity={0.16} stroke={colA} strokeWidth={2} />
         <polygon points={P(vb)} fill={colB} fillOpacity={0.16} stroke={colB} strokeWidth={2} />
         <T x={A.c.x - 4} y={A.c.y + 4} size={11} bold color={C.fg}>A</T>

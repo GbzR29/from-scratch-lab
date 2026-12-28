@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn, C, Figure, Readout, Row, Slider, Sliders, T, Vec, f2, useRaf } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
+import { IMPACT_LINK, IMPACT_START as START, impactFromLink, impactToLink } from "./collisionLinks";
 import { impact } from "./impact";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -17,14 +19,19 @@ import { impact } from "./impact";
 const W = 660, H = 170, Y = 95, SCALE = 42;   // pixels per metre
 
 export function ImpactLineFigure({ t }: { t?: TrackTranslations }) {
-  const [ma, setMa] = useState(1);
-  const [mb, setMb] = useState(1);
-  const [ua, setUa] = useState(3);
-  const [ub, setUb] = useState(-1);
-  const [e, setE] = useState(1);
-  const [wall, setWall] = useState(false);
+  const [ma, setMa] = useState(START.ma);
+  const [mb, setMb] = useState(START.mb);
+  const [ua, setUa] = useState(START.ua);
+  const [ub, setUb] = useState(START.ub);
+  const [e, setE] = useState(START.e);
+  const [wall, setWall] = useState(START.wall);
   const [time, setTime] = useState(-1.5);
   const [playing, setPlaying] = useState(true);
+  useFromLink(IMPACT_LINK, value => {
+    const s = impactFromLink(value);
+    setMa(s.ma); setMb(s.mb); setUa(s.ua); setUb(s.ub);
+    setE(s.e); setWall(s.wall); setTime(-1.5);
+  });
 
   const ra = 0.25 * Math.cbrt(ma) + 0.15, rb = wall ? 0.4 : 0.25 * Math.cbrt(mb) + 0.15;
   const { vbIn, approaching, j, va, vb, pBefore, pAfter, kBefore, kAfter } = impact({ ma, mb, ua, ub, e, wall });
@@ -40,7 +47,10 @@ export function ImpactLineFigure({ t }: { t?: TrackTranslations }) {
   return (
     <Figure
       title={tx(t, "figImp_title", "A head-on collision and its impulse")}
-      head={<Btn active={wall} onClick={() => setWall(v => !v)}>{wall ? "✓ " : ""}{tx(t, "figImp_wall", "B is a wall")}</Btn>}
+      head={<>
+        <Btn active={wall} onClick={() => setWall(v => !v)}>{wall ? "✓ " : ""}{tx(t, "figImp_wall", "B is a wall")}</Btn>
+        <ShareLinkBtn id={IMPACT_LINK} value={() => impactToLink({ ma, mb, ua, ub, e, wall })} t={t} />
+      </>}
       controls={<>
         <Row>
           <Btn active={playing} onClick={() => setPlaying(v => !v)}>{playing ? `❚❚ ${tx(t, "figT_pause", "pause")}` : `▶ ${tx(t, "figT_play", "play")}`}</Btn>
@@ -66,7 +76,7 @@ export function ImpactLineFigure({ t }: { t?: TrackTranslations }) {
       </>}
       note={tx(t, "figImp_note", "The impulse is equal and opposite: A loses j/m_A of speed, B gains j/m_B. The total momentum of the two (p) is therefore always conserved, whatever e is. Kinetic energy (KE) is conserved only at e = 1; with e = 0 the two stick together and move at their common speed, and the missing energy went into heat, sound and dents. With equal masses and e = 1 the balls swap velocities, which is how Newton's cradle works. Make B a wall (its mass and speed no longer matter) and A simply bounces back at e times its speed: the rule from the Collision Shapes chapter.")}
     >
-      <div ref={rafRef}>
+      <div ref={rafRef} data-share-for={IMPACT_LINK}>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full block">
           <line x1={10} x2={W - 10} y1={Y + 45} y2={Y + 45} stroke={C.axis} />
           <line x1={X(0)} x2={X(0)} y1={Y - 60} y2={Y + 50} stroke={C.grid} strokeDasharray="3 4" />

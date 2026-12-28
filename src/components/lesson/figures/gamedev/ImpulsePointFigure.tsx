@@ -4,6 +4,8 @@ import { useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn, C, Figure, Readout, Row, T, Vec, f2, svgPoint, useRaf } from "@/components/lesson/kit/figure";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
+import { BOX_HH as HH, BOX_HW as HW, PUSH_LINK, PUSH_START, pushFromLink, pushToLink, type Hit } from "./collisionLinks";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // A box floating in space (no gravity) is struck by an impulse J at a point.
@@ -15,17 +17,16 @@ import { Btn, C, Figure, Readout, Row, T, Vec, f2, svgPoint, useRaf } from "@/co
 // the centre moves at exactly the same velocity.
 
 const W = 660, H = 300, S = 50;                       // pixels per metre
-const HW = 1.2, HH = 0.6, M = 2;                      // half extents (m) and mass (kg)
+const M = 2;                                          // mass (kg)
 const I = (M * ((2 * HW) ** 2 + (2 * HH) ** 2)) / 12; // m(w² + h²)/12
 const X0 = 2.2, Y0 = 3;                               // start of the centre (m)
 const JSCALE = 0.02;                                  // N·s per pixel of drag
 
-type Hit = { r: { x: number; y: number }; J: { x: number; y: number } };
-
 export function ImpulsePointFigure({ t }: { t?: TrackTranslations }) {
-  const [hit, setHit] = useState<Hit>({ r: { x: -0.9, y: 0.5 }, J: { x: 1.6, y: 0.4 } });
+  const [hit, setHit] = useState<Hit>(PUSH_START);
   const [aim, setAim] = useState<{ from: { x: number; y: number }; to: { x: number; y: number } } | null>(null);
   const [time, setTime] = useState(0);
+  useFromLink(PUSH_LINK, value => { setHit(pushFromLink(value)); setTime(0); });
   const svg = useRef<SVGSVGElement>(null);
   const tRef = useRef(time); tRef.current = time;
   const rafRef = useRaf(aim === null, dt => setTime(tRef.current + dt > 4 ? 0 : tRef.current + dt));
@@ -73,6 +74,7 @@ export function ImpulsePointFigure({ t }: { t?: TrackTranslations }) {
   return (
     <Figure
       title={tx(t, "figImpPt_title", "An impulse at a point: push and spin")}
+      head={<ShareLinkBtn id={PUSH_LINK} value={() => pushToLink(hit)} t={t} />}
       controls={<>
         <Row>
           <Btn onClick={() => { setHit({ r: { x: 0, y: 0 }, J: { x: 1.6, y: 0 } }); setTime(0); }}>{tx(t, "figImpPt_centre", "through the centre")}</Btn>
@@ -88,7 +90,7 @@ export function ImpulsePointFigure({ t }: { t?: TrackTranslations }) {
       </>}
       note={tx(t, "figImpPt_note", "Press on the box and drag to aim an impulse; release to strike. The centre of mass always moves off at J/m, wherever you hit. Where you hit only decides the spin: ω = (r × J)/I, the 2D cross product of the lever arm with the impulse, divided by the moment of inertia (here m(w² + h²)/12 = 2 · (2.4² + 1.2²)/12 = 1.2 kg·m²). The same impulse at a corner therefore gives the box more total kinetic energy than at the centre: the extra goes into the rotation. That is why a contact impulse in a rigid-body solver has the terms (r × n)²/I in its denominator: part of the push is spent turning the body.")}
     >
-      <div ref={rafRef}>
+      <div ref={rafRef} data-share-for={PUSH_LINK}>
         <svg ref={svg} viewBox={`0 0 ${W} ${H}`} className="w-full block cursor-crosshair" style={{ touchAction: "none" }}
           onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
           {aim === null && [0.9, 1.8, 2.7, 3.6].filter(s => s < time).map(s => (

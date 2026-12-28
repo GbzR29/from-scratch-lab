@@ -14,7 +14,7 @@ import { useEffect, useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn } from "./figure";
-import { registerSettings, takeCarried } from "./liveSettings";
+import { liveIds, registerSettings, takeCarried } from "./liveSettings";
 
 /**
  * Calls `apply` once, after the first render, when the page was opened with
@@ -48,6 +48,8 @@ export function ShareLinkBtn({ id, value, t }: { id: string; value: () => string
   useEffect(() => registerSettings(id, () => valueRef.current()), [id]);
   const copy = () => {
     const url = new URL(window.location.href);
+    // Only this figure's settings: with another figure's too, the page could open at the other one
+    for (const other of liveIds()) url.searchParams.delete(other);
     url.searchParams.set(id, value());
     url.hash = "";
     // writeText rejects when the page may not use the clipboard; say "copied" only when it worked
