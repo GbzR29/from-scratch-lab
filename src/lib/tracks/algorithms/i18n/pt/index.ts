@@ -1,12 +1,15 @@
 // PT text for this track, loaded on demand by src/lib/i18n/lessons.ts.
-// Lesson text so far: the Foundations, Searching & Sorting and Linear Structures sections; the other lessons fall back to English.
+// Lesson text so far: the Foundations, Searching & Sorting, Linear Structures and Trees sections; the other lessons fall back to English.
 
 import type { LessonText } from "@/lib/i18n/lessons";
 import track from "./_track";
+import balancedTrees from "./balanced-trees";
+import bst from "./bst";
 import complexity from "./complexity";
 import dynamicArray from "./dynamic-array";
 import elementarySorts from "./elementary-sorts";
 import hashTable from "./hash-table";
+import heaps from "./heaps";
 import linearSorts from "./linear-sorts";
 import linkedList from "./linked-list";
 import memory from "./memory";
@@ -16,11 +19,13 @@ import quicksort from "./quicksort";
 import recursion from "./recursion";
 import searching from "./searching";
 import stacks from "./stacks";
+import trees from "./trees";
+import tries from "./tries";
 
 const bundle: LessonText = {
   strings: {
-    ...complexity, ...dynamicArray, ...elementarySorts, ...hashTable, ...linearSorts, ...linkedList, ...memory,
-    ...mergeSort, ...queues, ...quicksort, ...recursion, ...searching, ...stacks,
+    ...balancedTrees, ...bst, ...complexity, ...dynamicArray, ...elementarySorts, ...hashTable, ...heaps, ...linearSorts,
+    ...linkedList, ...memory, ...mergeSort, ...queues, ...quicksort, ...recursion, ...searching, ...stacks, ...trees, ...tries,
   },
   titles: track.titles,
   sections: track.sections,

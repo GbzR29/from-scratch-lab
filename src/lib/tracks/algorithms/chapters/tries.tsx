@@ -223,7 +223,7 @@ unsigned bestXorWith(const BitNode* root, unsigned x) {   // the trie must be no
       </p>
       <p>
         {tx(t, "alTrie_w3",
-          "3. erase(\"card\"): the pass counts on c, ca, car, card drop by one; card loses its end mark and has no children, so it is freed; back at car, which is still a word end, pruning stops. erase(\"do\") only clears the mark on do, which still has the children g and t.")}
+          "3. erase(\"card\"): the pass counts on c, ca, car, card drop by one; card loses its end mark and has no children, so it is freed; back at car, which is still a word end, pruning stops. erase(\"do\") frees no node: it only clears the mark on do, which still has the children g and t.")}
       </p>
       <p>
         {tx(t, "alTrie_w4",

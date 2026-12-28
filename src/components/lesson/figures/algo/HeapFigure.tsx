@@ -70,7 +70,7 @@ function run(op: Op, base: number[], say: Tx): Frame[] {
     if (op === "sort") {
       for (let n = a.length - 1; n > 0; --n) {
         [a[0], a[n]] = [a[n], a[0]];
-        out.push({ a: [...a], n, hi: [0, n], swap: true, msg: `${say("figHeap_sortSwap", "swap the maximum to the end; it is final:")} ${a[n]}` });
+        out.push({ a: [...a], n, hi: [0, n], swap: true, msg: `${say("figHeap_sortSwap", "swap the maximum to the end; final position of")} ${a[n]}` });
         siftDown(a, n, 0, out, say);
       }
       out.push({ a: [...a], n: 0, hi: [], swap: false, msg: say("figHeap_sorted", "sorted, in place, with no extra array") });
@@ -123,7 +123,7 @@ function HeapRun({ t, frames, buttons, auto }: { t?: TrackTranslations; frames: 
         {frames.length > 1 && <StepperControls t={t} s={s} />}
         <Row>
           <Readout>{tx(t, "figHeap_size", "heap size")} = {f.n}</Readout>
-          {f.n > 0 && <Readout color={C.green}>max = a[0] = {f.a[0]}</Readout>}
+          {f.n > 0 && <Readout color={C.green}>{tx(t, "figHeap_max2", "max")} = a[0] = {f.a[0]}</Readout>}
           <Readout>{tx(t, "figHeap_levels", "levels")} = {levels}</Readout>
         </Row>
       </>}

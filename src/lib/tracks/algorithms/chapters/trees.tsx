@@ -65,7 +65,7 @@ export function TreesContent({ t }: { t: TrackTranslations }) {
       <H2>{tx(t, "alTree_binTitle", "Binary trees")}</H2>
       <p>
         {tx(t, "alTree_binBody",
-          "In a binary tree every node has at most two children, and they are distinguished: a left child and a right child. A node with only a right child is different from one with only a left child. Binary trees are by far the most common kind in algorithms because two choices match a comparison: smaller goes left, bigger goes right. Three special shapes have names:")}
+          "In a binary tree every node has at most two children, and they are distinguished: a left child and a right child. A node with only a right child is different from one with only a left child. Binary trees are by far the most common kind in algorithms because two choices match a comparison: smaller goes left, bigger goes right. Four special shapes have names:")}
       </p>
       <LessonTable
         headers={[tx(t, "alTree_tShape", "Shape"), tx(t, "alTree_tRule", "Rule")]}
@@ -130,7 +130,7 @@ Node* example() {
 }`}</CodeBlock>
       <p>
         {tx(t, "alTree_generalBody",
-          "A node of a general tree can have any number of children. One option is an array of child pointers in each node. A neat alternative stores just two pointers per node: first child and next sibling. The children of a node then form a linked list, and the structure is again a binary tree in memory, just read differently. Some algorithms also need to go up, and add a parent pointer to every node. Complete binary trees need no pointers at all: they can be stored level by level in an array, which is how heaps work two chapters from now.")}
+          "A node of a general tree can have any number of children. One option is an array of child pointers in each node. A neat alternative stores just two pointers per node: first child and next sibling. The children of a node then form a linked list, and the structure is again a binary tree in memory, just read differently. Some algorithms also need to go up, and add a parent pointer to every node. Complete binary trees need no pointers at all: they can be stored level by level in an array, which is how heaps work three chapters from now.")}
       </p>
 
       <H2>{tx(t, "alTree_recTitle", "Recursive algorithms follow the definition")}</H2>
@@ -157,7 +157,7 @@ void destroy(Node* n) {                                  // free every node
 }`}</CodeBlock>
       <p>
         {tx(t, "alTree_recCost",
-          "Each of these makes exactly one call per node plus one per empty subtree (there are n + 1 nullptr children in a binary tree with n nodes: 2n child slots, n − 1 of them used by edges). Each call does constant work besides its recursive calls, so all three are Θ(n). The recursion depth is the height plus one, which is small for a bushy tree but can reach n for a degenerate one; a million-node chain would overflow the call stack.")}
+          "Each of these makes exactly one call per node plus one per empty subtree (there are n + 1 nullptr children in a binary tree with n nodes: 2n child slots, n − 1 of them used by edges). Each call does constant work besides its recursive calls, so all three are Θ(n). The recursion depth is the height plus one or two, which is small for a bushy tree but can reach about n for a degenerate one; a million-node chain would overflow the call stack.")}
       </p>
       <Callout type="warn" t={t}>
         {tx(t, "alTree_destroyWarn", "destroy must free the children before the node. Deleting n first and then reading n->left reads freed memory, which is undefined behaviour. The order \"children, then the node\" has a name: post-order.")}

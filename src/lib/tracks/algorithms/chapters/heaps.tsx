@@ -22,7 +22,7 @@ export function HeapsContent({ t }: { t: TrackTranslations }) {
     <Article>
       <Lead>
         {tx(t, "alHeap_intro",
-          "A queue serves the oldest element first. Often that is not what we want: a hospital treats the most urgent patient first, an operating system runs the most important task, a game processes the event with the earliest time stamp, and the shortest-path algorithm of the Graphs section always extends the closest unfinished place. A priority queue serves the element with the highest priority first. The binary heap implements it in a plain array with no pointers at all, O(log n) per change and O(1) to look at the top, and as a bonus gives a sorting algorithm that never needs extra memory.")}
+          "A queue serves the oldest element first. Often that is not what we want: a hospital treats the most urgent patient first, an operating system runs the most important task, a game processes the event with the earliest time stamp, and the shortest-path algorithm of the Graphs section always extends the closest unfinished place. A priority queue serves the element with the highest priority first. The binary heap implements it in a plain array with no pointers at all, O(log n) per change and O(1) to look at the top, and as a bonus gives a sorting algorithm that never needs extra memory. (This heap has nothing to do with the heap in memory; they only share the name.)")}
       </Lead>
 
       <Goals t={t} id="alHeap" items={[
@@ -67,7 +67,7 @@ export function HeapsContent({ t }: { t: TrackTranslations }) {
           [r`\lfloor\,\cdot\,\rfloor`, tx(t, "alHeap_wFloor", "rounding down, which integer division (i − 1) / 2 does in C++ for i ≥ 1")],
         ]}
         note={tx(t, "alHeap_eqIdxNote", "Check: node 4's children are 9 and 10, and both have parent ⌊8/2⌋ = ⌊9/2⌋ = 4. A child index 2i + 1 ≥ n means the node has no such child.")}>
-        {r`\text{left}(i) = 2i+1,\qquad \text{right}(i) = 2i+2,\qquad \text{parent}(i) = \left\lfloor \tfrac{i-1}{2} \right\rfloor`}
+        {r`\text{${tx(t, "alHeap_texLeft", "left")}}(i) = 2i+1,\qquad \text{${tx(t, "alHeap_texRight", "right")}}(i) = 2i+2,\qquad \text{${tx(t, "alHeap_texParent", "parent")}}(i) = \left\lfloor \tfrac{i-1}{2} \right\rfloor`}
       </Equation>
       <p>
         {tx(t, "alHeap_heightBody",
@@ -77,7 +77,7 @@ export function HeapsContent({ t }: { t: TrackTranslations }) {
       <H2>{tx(t, "alHeap_pushTitle", "push: add at the end, sift up")}</H2>
       <p>
         {tx(t, "alHeap_pushBody",
-          "The only place a new node can go without breaking the shape is the next free slot, a[n]. That may break the order if the new key is bigger than its parent. Fix it by sifting up: while the key is bigger than its parent's, swap the two and continue from the parent's position. Each swap is safe, because the parent that moves down is bigger than its other child already (it was the parent before), and the new key moving up is bigger than the old parent. The key stops when its parent is at least as big or it reaches the root: at most ⌊log₂ n⌋ swaps.")}
+          "The only place a new node can go without breaking the shape is the next free slot, a[n]. That may break the order if the new key is bigger than its parent. Fix it by sifting up: while the key is bigger than its parent's, swap the two and continue from the parent's position. Each swap is safe, because the parent that moves down is already at least as big as its other child (it was the parent before), and the new key moving up is bigger than the old parent. The key stops when its parent is at least as big or it reaches the root: at most ⌊log₂ n⌋ swaps.")}
       </p>
       <CodeBlock lang="cpp" filename="max_heap.cpp" t={t}>{`struct MaxHeap {
     IntVector a;                                   // from the Dynamic Array chapter; a[0] is the max
@@ -148,12 +148,12 @@ void buildHeap(int* a, int n) {
 }`}</CodeBlock>
       <p>
         {tx(t, "alHeap_buildWhy",
-          "Why is this O(n) and not O(n log n)? A node sifts down at most as many levels as its height, and most nodes are near the bottom where the height is small. Half the nodes are leaves (height 0, no work), a quarter have height 1 (at most one swap), an eighth have height 2, and so on. In general at most n/2ᵏ⁺¹ nodes have height k. Adding up:")}
+          "Why is this O(n) and not O(n log n)? A node sifts down at most as many levels as its height, and most nodes are near the bottom where the height is small. Half the nodes are leaves (height 0, no work), a quarter have height 1 (at most one swap), an eighth have height 2, and so on. In general about n/2ᵏ⁺¹ nodes have height k. Adding up:")}
       </p>
       <Equation label={tx(t, "alHeap_eqBuild", "The total work of buildHeap")}
         where={[
           [r`k`, tx(t, "alHeap_wK", "a height: the most levels a node at that height can sift down")],
-          [r`n/2^{k+1}`, tx(t, "alHeap_wCount", "the most nodes of height k in a heap of n nodes")],
+          [r`n/2^{k+1}`, tx(t, "alHeap_wCount", "about how many nodes have height k in a heap of n nodes")],
           [r`\sum k/2^k = 2`, tx(t, "alHeap_wSum", "S = 1/2 + 2/4 + 3/8 + … = 2: subtracting S/2 = 1/4 + 2/8 + … term by term leaves 1/2 + 1/4 + 1/8 + … = 1, so S/2 = 1")],
         ]}
         note={tx(t, "alHeap_eqBuildNote", "So buildHeap does at most n swaps (and 2n comparisons), whatever the input. The expensive sift-downs, from near the root, are few; the many cheap ones are near the bottom.")}>
@@ -193,7 +193,7 @@ void buildHeap(int* a, int n) {
         ]}
       />
       <Callout type="tip" t={t}>
-        {tx(t, "alHeap_topkTip", "The top-k trick uses the opposite kind of heap on purpose. To keep the k largest you need to know the smallest of them quickly, because that is the one to throw out when something better arrives, so the heap is a min-heap. It never holds more than k elements, so each step is O(log k), and for k = 10 out of a billion values that is about 3 comparisons per value.")}
+        {tx(t, "alHeap_topkTip", "The top-k trick uses the opposite kind of heap on purpose. To keep the k largest you need to know the smallest of them quickly, because that is the one to throw out when something better arrives, so the heap is a min-heap. It never holds more than k elements, so each step is O(log k), and for k = 10 out of a billion values that is about 3 levels per value at worst.")}
       </Callout>
 
       <H2>{tx(t, "alHeap_workedTitle", "Worked examples")}</H2>

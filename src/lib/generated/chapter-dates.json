@@ -109,11 +109,11 @@
   },
   "algorithms/searching": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/elementary-sorts": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/merge-sort": {
     "created": "2026-09-26",
@@ -125,11 +125,11 @@
   },
   "algorithms/linear-sorts": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/dynamic-array": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/linked-list": {
     "created": "2026-09-26",
@@ -145,27 +145,27 @@
   },
   "algorithms/hash-table": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/trees": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/bst": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/balanced-trees": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/heaps": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/tries": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "algorithms/greedy": {
     "created": "2026-09-26",

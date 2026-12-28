@@ -93,7 +93,7 @@ Node* rotateLeft(Node* x) {
       </p>
       <p>
         {tx(t, "alBal_boundSharp",
-          "The Fibonacci connection gives the exact constant. F(k) grows like φᵏ/√5, with the golden ratio φ ≈ 1.618 (Math track, Eigenvalues, derived this formula). So n ≥ N(h) ≈ φʰ⁺³/√5, and solving for h gives h ≈ log_φ n = log₂ n / log₂ φ ≈ 1.44 log₂ n. An AVL tree is never more than 44% taller than a perfect one; a million keys give height at most 28, instead of the minimum 19.")}
+          "The Fibonacci connection gives the exact constant. F(k) grows like φᵏ/√5, with the golden ratio φ ≈ 1.618 (Math track, Eigenvalues, derived this formula). So n ≥ N(h) ≈ φʰ⁺³/√5, and solving for h gives h ≈ log_φ n = log₂ n / log₂ φ ≈ 1.44 log₂ n. A large AVL tree is never more than about 44% taller than a perfect one; a million keys give height at most 27, instead of the minimum 19.")}
       </p>
       <LessonTable
         headers={[tx(t, "alBal_tH", "height h"), "0", "1", "2", "3", "4", "5", "6", "7", "8"]}
@@ -212,14 +212,14 @@ AvlNode* insert(AvlNode* n, int x) {
       <LessonTable
         headers={[tx(t, "alBal_tTree", "Tree"), tx(t, "alBal_tHeight", "height at most"), tx(t, "alBal_tRot", "rotations per update"), tx(t, "alBal_tGood", "best when")]}
         rows={[
-          ["AVL", "≈ 1.44 log₂ n", tx(t, "alBal_avlRot", "≤ 2 insert, O(log n) delete"), tx(t, "alBal_avlGood", "lookups dominate: shorter tree, fewer comparisons")],
+          ["AVL", tx(t, "alBal_avlH", "≈ 1.44 log₂ n"), tx(t, "alBal_avlRot", "≤ 2 insert, O(log n) delete"), tx(t, "alBal_avlGood", "lookups dominate: shorter tree, fewer comparisons")],
           [tx(t, "alBal_rb", "red-black"), "2 log₂(n + 1)", tx(t, "alBal_rbRot", "≤ 2 insert, ≤ 3 delete"), tx(t, "alBal_rbGood", "many insertions and deletions; the usual library choice")],
           [tx(t, "alBal_bt", "B-tree"), tx(t, "alBal_btH", "log_B n, B = keys per node"), tx(t, "alBal_btRot", "splits and merges of nodes"), tx(t, "alBal_btGood", "data on disk or when cache misses dominate: databases, file systems")],
         ]}
       />
       <p>
         {tx(t, "alBal_stdBody",
-          "std::set, std::map, std::multiset and std::multimap in C++ are balanced search trees; the major standard libraries implement them as red-black trees. They keep keys sorted, give O(log n) insert, erase and find, and offer lower_bound (the first key ≥ x) and upper_bound (the first key > x), which are the floor and successor queries of the BST chapter. A B-tree packs many keys into each node so that one node fills a disk block or a few cache lines; with 100 keys per node, a billion keys fit in 5 levels, and a lookup reads 5 blocks.")}
+          "std::set, std::map, std::multiset and std::multimap in C++ are balanced search trees; the major standard libraries implement them as red-black trees. They keep keys sorted, give O(log n) insert, erase and find, and offer lower_bound (the first key ≥ x) and upper_bound (the first key > x), close relatives of the floor and successor queries of the BST chapter. A B-tree packs many keys into each node so that one node fills a disk block or a few cache lines; with 100 keys per node, a billion keys fit in 5 levels, and a lookup reads 5 blocks.")}
       </p>
 
       <H2>{tx(t, "alBal_workedTitle", "Worked examples")}</H2>

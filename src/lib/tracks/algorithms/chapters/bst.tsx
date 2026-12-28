@@ -157,7 +157,7 @@ void range(Node* n, int lo, int hi) {
 }`}</CodeBlock>
       <p>
         {tx(t, "alBst_rangeCost",
-          "The range walk costs O(h + k), where k is the number of keys reported: it goes down the two boundary paths (toward lo and toward hi), which is O(h), and every other node it enters lies between them and is reported. Printing 10 keys out of a million costs about 20 + 10 steps, not a million.")}
+          "The range walk costs O(h + k), where k is the number of keys reported: it goes down the two boundary paths (toward lo and toward hi), which is O(h), and every other node it enters lies between them and is reported. Printing 10 keys out of a million costs, in a bushy tree, about 20 + 10 steps, not a million.")}
       </p>
       <H3>{tx(t, "alBst_rankTitle", "The k-th smallest key")}</H3>
       <p>
@@ -178,10 +178,10 @@ void range(Node* n, int lo, int hi) {
         where={[
           [r`n`, tx(t, "alBst_wN", "the number of keys, inserted in a uniformly random order")],
           [r`2\ln n`, tx(t, "alBst_wQuick", "quicksort's average comparisons per element, from the Quicksort chapter")],
-          [r`1.39`, tx(t, "alBst_wConst", "2 ln 2 ≈ 1.386, because ln n = ln 2 · log₂ n")],
+          [tx(t, "alBst_texConst", "1.39"), tx(t, "alBst_wConst", "2 ln 2 ≈ 1.386, because ln n = ln 2 · log₂ n")],
         ]}
         note={tx(t, "alBst_eqDepthNote", "The comparisons made while inserting a key equal its final depth, so total comparisons / n = average depth. The height (the deepest node) is larger, about 4.3 ln n ≈ 3 log₂ n on average, but still logarithmic.")}>
-        {r`\text{average depth} \;\approx\; 2\ln n \;=\; 2\ln 2\cdot\log_2 n \;\approx\; 1.39\,\log_2 n`}
+        {r`\text{${tx(t, "alBst_texDepth", "average depth")}} \;\approx\; 2\ln n \;=\; 2\ln 2\cdot\log_2 n \;\approx\; ${tx(t, "alBst_texConst", "1.39")}\,\log_2 n`}
       </Equation>
       <p>
         {tx(t, "alBst_randomCaveat",
