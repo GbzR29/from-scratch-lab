@@ -14,6 +14,7 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-28
 
+- **Simulador de matriz com link para compartilhar.** O botão "compartilhar estes ajustes" copia o endereço com a matriz, o vetor v e o que está visível (`?matrix=…`), na página do simulador e na aula de matrizes para 3D. Quem abre vê a transformação acontecer a partir da identidade.
 - **Testes de regressão (`npm test`).** Treze testes, sem dependência nova: a conta por trás das figuras de matriz, colisão frontal e eixo separador; o C++ impresso nas aulas de molas e de picking, compilado e executado como o leitor o vê; endereços de seção sem repetição e iguais em todos os idiomas; links entre aulas; e textos sem português fora do que ainda está sendo traduzido em Algoritmos.
 - **Correção: seção lida ao trocar de idioma em janelas muito baixas.** O site reabria a aula na seção anterior.
 - **32 notas do playground de shaders em português,** em dez aulas de GLSL e OpenGL. O `npm run check:pt` agora também confere essas notas.

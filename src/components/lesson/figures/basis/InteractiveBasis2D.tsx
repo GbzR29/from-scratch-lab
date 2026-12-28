@@ -13,6 +13,8 @@ import {
   type Pt, type Mat, type Handle, type View,
 } from "./basisScene";
 import { Basis2dPlot } from "./Basis2dPlot";
+import { MATRIX_LINK, basisFromLink, basisToLink, presetOf } from "./basisLink";
+import { ShareLinkBtn, useFromLink } from "@/components/lesson/kit/shareLink";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -92,6 +94,16 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
     if (p.id === "rotate") { setAngle(45); animateTo(rotation(45)); }
     else animateTo(p.m);
   };
+
+  // Opened from a shared link: show the transform happen, starting from the identity
+  useFromLink(MATRIX_LINK, value => {
+    const s = basisFromLink(value), preset = presetOf(s.m);
+    setVec(s.vec);
+    setShow(s.show);
+    setPresetId(preset?.id ?? null);
+    if (preset?.angle !== undefined) setAngle(preset.angle);
+    animateTo(s.m, IDENTITY, 1200);
+  });
 
   // ── View (zoom / pan) ────────────────────────────────────────────────────
   const applyZoom = useCallback((factor: number, cursor: Pt | null, extraPan?: Pt) => {
@@ -305,18 +317,21 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
   const hint = preset && L(`h_${preset.id}`, preset.hint);
 
   return (
-    <FigureShell as="div">
+    <FigureShell as="div" data-share-for={MATRIX_LINK}>
 
       {/* Header */}
       <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3">
         <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
           {L("title", "Matrix = Basis Vectors — Interactive")}
         </span>
-        <span className="text-[9px] text-[var(--text-muted)] font-mono text-right">
-          {L("drag", "drag î, ĵ or v · drag empty space to pan")}
-          <span data-mouse-only>{L("scroll", " · scroll to zoom")}</span>
-          <span data-touch-only>{L("pinch", " · pinch to zoom")}</span>
-        </span>
+        <div className="flex items-center justify-end gap-x-3 gap-y-1.5 flex-wrap">
+          <span className="text-[9px] text-[var(--text-muted)] font-mono text-right">
+            {L("drag", "drag î, ĵ or v · drag empty space to pan")}
+            <span data-mouse-only>{L("scroll", " · scroll to zoom")}</span>
+            <span data-touch-only>{L("pinch", " · pinch to zoom")}</span>
+          </span>
+          <ShareLinkBtn id={MATRIX_LINK} value={() => basisToLink({ m: target, vec, show })} t={t} />
+        </div>
       </div>
 
       <div className="flex flex-col md:flex-row">

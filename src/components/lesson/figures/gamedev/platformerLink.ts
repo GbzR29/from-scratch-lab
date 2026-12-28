@@ -5,7 +5,7 @@
 // people have sent: never rename one; a new setting gets a new letter.
 // Ranges match the sliders in PlatformerFigure.
 
-import { fromLink, packNumbers, unpackNumbers } from "@/components/lesson/kit/shareLink";
+import { fromLink, packNumbers, unpackNumbers } from "@/components/lesson/kit/linkNumbers";
 import { DEFAULT_TUNING, type Tuning } from "./platformer";
 
 export const JUMP_LINK = "jump";

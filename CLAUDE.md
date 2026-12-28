@@ -83,7 +83,7 @@ src/components/lesson/kit/             widget INFRASTRUCTURE (no lesson content)
                   summary, review of mistakes, best score in localStorage), ChoiceButtons.tsx, sounds.ts (chime/bonk);
                   styles in src/styles/practice.css; a widget gives make/prompt/stage/solution; model: figures/music/NoteQuizFigure
   shareLink.tsx   a figure's settings in a link (?<id>=…, read once on load, "share these settings" button, packNumbers);
-                  model: figures/gamedev/PlatformerFigure + platformerLink.ts (?jump=…); the id and format live in sent links
+                  models: figures/gamedev/PlatformerFigure + platformerLink.ts (?jump=…), figures/basis + basisLink.ts (?matrix=…); the id and format live in sent links
   lab/Lab.tsx     a figure's full-screen guided "lab": steps with self-ticking goals, hints, quizzes, insights, closing recap
                   (styles in src/styles/lab.css); lab/useLab.ts: ?lab=<id> URL + back button + saved progress; model: figures/markov/
   gl/GLView.tsx   WebGL2 host: context, resize, look/orbit, context loss; useAnimationTime

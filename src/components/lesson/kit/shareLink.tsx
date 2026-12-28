@@ -3,7 +3,7 @@
 // ── A figure's settings in a link ─────────────────────────────────────────────
 // A figure that can be shared keeps its settings in one query parameter,
 // ?<id>=<value>, on whatever page shows it: the lesson or its simulator page.
-// The figure encodes and decodes its own value (packNumbers below covers the
+// The figure encodes and decodes its own value (packNumbers in linkNumbers.ts covers the
 // usual case, a handful of slider values); this file reads the value once on
 // load, scrolls the figure into view and copies the link. The id and the value
 // format are in links people have sent: keep both stable.
@@ -14,25 +14,6 @@ import { useEffect, useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn } from "./figure";
-
-/** { h: 3.2, t: 0.35 } → "h3.2_t0.35". Keys are lowercase letters; values are rounded to 3 decimals. */
-export function packNumbers(values: Record<string, number>): string {
-  return Object.entries(values).map(([k, n]) => `${k}${+n.toFixed(3)}`).join("_");
-}
-
-/** "h3.2_t0.35" → { h: 3.2, t: 0.35 }. Pieces that do not parse are dropped, so a mangled link still opens. */
-export function unpackNumbers(text: string): Record<string, number> {
-  const out: Record<string, number> = {};
-  for (const piece of text.split("_")) {
-    const m = /^([a-z]+)(-?\d+(?:\.\d+)?)$/.exec(piece);
-    if (m) out[m[1]] = Number(m[2]);
-  }
-  return out;
-}
-
-/** A number from a link, kept inside the slider's range; the default when it is missing. */
-export const fromLink = (v: number | undefined, min: number, max: number, fallback: number) =>
-  v === undefined || !Number.isFinite(v) ? fallback : Math.min(max, Math.max(min, v));
 
 /**
  * Calls `apply` once, after the first render, when the page was opened with
@@ -46,7 +27,12 @@ export function useFromLink(id: string, apply: (value: string) => void) {
     const value = new URLSearchParams(window.location.search).get(id);
     if (value === null) return;
     applyRef.current(value);
-    document.querySelector(`[data-share-for="${id}"]`)?.scrollIntoView({ block: "center" });
+    const el = document.querySelector<HTMLElement>(`[data-share-for="${id}"]`);
+    if (!el) return;
+    // Centred when it fits; a figure taller than the window (phones) starts under the sticky bar
+    const bar = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 49;
+    const box = el.getBoundingClientRect(), spare = window.innerHeight - bar - box.height;
+    window.scrollTo({ top: window.scrollY + box.top - bar - Math.max(12, spare / 2), behavior: "instant" });
   }, [id]);
 }
 
