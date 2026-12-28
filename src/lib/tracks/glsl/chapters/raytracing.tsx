@@ -46,7 +46,7 @@ export function RayTracingContent({ t }: { t: TrackTranslations }) {
           [r`c = \lVert \mathbf o - \mathbf c\rVert^2 - R^2`, tx(t, "glslRt_wC", "positive when the ray starts outside the sphere, negative when it starts inside")],
           [r`h = b^2 - c`, tx(t, "glslRt_wH", "a quarter of the discriminant. h < 0: the ray misses. h = 0: it grazes. h > 0: two hits, entering at −b − √h and leaving at −b + √h")],
         ]}
-        note={tx(t, "glslRt_sphNote", "Take the near root. If it is behind the ray origin (t ≤ ε), the origin is inside the sphere and the far root is the exit point, which is exactly what a refracted ray inside a glass ball needs. The normal at the hit is (p − c)/R.")}
+        note={tx(t, "glslRt_sphNote", "Take the near root. If it is behind the ray origin (t ≤ ε), try the far root. If that one is in front, the origin is inside the sphere and it is the exit point, which is exactly what a refracted ray inside a glass ball needs; if it is behind too, the whole sphere is behind the ray and there is no hit. The normal at the hit is (p − c)/R.")}
         glsl={`float sphere(vec3 o, vec3 d, vec4 s) {\n    vec3 oc = o - s.xyz;\n    float b = dot(oc, d), c = dot(oc, oc) - s.w * s.w;\n    float h = b * b - c;\n    if (h < 0.0) return -1.0;         // miss\n    h = sqrt(h);\n    float t = -b - h;\n    return t > 1e-3 ? t : -b + h;     // from inside: the far root\n}`}>
         {r`t^2 + 2b\,t + c = 0 \quad\Longrightarrow\quad t = -b \pm \sqrt{b^2 - c}`}
       </Equation>

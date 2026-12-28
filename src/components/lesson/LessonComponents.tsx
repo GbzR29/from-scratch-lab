@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { headingId } from "./headingId";
 import { useLessonLook } from "./look";
 import { markCode } from "./proseCode";
 import { Prism as SyntaxHighlighter, createElement } from "react-syntax-highlighter";
@@ -346,17 +347,9 @@ export function IC({ children }: { children: string }) {
 // ─── H2 / H3 ─────────────────────────────────────────────────────────────────
 // scroll-margin offsets the sticky top bar so headings aren't hidden when jumped to.
 
-function slug(text: React.ReactNode): string {
-  return String(text)
-    .toLowerCase()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .trim();
-}
-
 export function H2({ children }: { children: React.ReactNode }) {
   const look = useLessonLook();
-  const id = slug(children);
+  const id = useMemo(() => headingId(children), [children]);
   const folded = look.folded.has(id);
   return (
     <h2
@@ -389,9 +382,10 @@ export function H2({ children }: { children: React.ReactNode }) {
 }
 
 export function H3({ children }: { children: React.ReactNode }) {
+  const id = useMemo(() => headingId(children), [children]);
   return (
     <h3
-      id={slug(children)}
+      id={id}
       className="font-display text-[1.3rem] font-medium text-[var(--text-main)] !mt-10 scroll-mt-[calc(var(--nav-h,81px)+24px)]"
     >
       {children}

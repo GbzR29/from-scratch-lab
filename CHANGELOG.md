@@ -14,6 +14,14 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-28
 
+- **Correções de conteúdo apontadas por uma revisão externa do site**, conferidas no código e com contas, em EN e PT:
+  - **Matriz como vetores da base:** a figura chamava de "achatada, sem inversa" qualquer matriz de determinante pequeno, como a identidade vezes 0,1. Agora ela olha o ângulo entre î e ĵ e separa plano, reta e ponto (a matriz zero achata num ponto, não numa reta).
+  - **Molas:** o limite de estabilidade ignorava o amortecimento. A aula agora traz a fórmula ω·h < 2(√(1 + ζ²) − ζ), com cada termo explicado, e um código que divide o frame em subpassos conforme f e ζ. O resumo da aula de integradores diz que o limite 2 vale para a mola sem amortecimento.
+  - **Raio contra esfera (Picking e Ray Tracing):** faltava o caso em que as duas raízes são negativas, com a esfera inteira atrás do raio. A aula de picking ganhou a função completa em C++.
+  - **Colisão frontal com "B é uma parede":** a leitura passou a se chamar "p de A", um texto explica para onde vai o resto do momento, e os controles de B ficam desligados.
+  - **Teorema do eixo separador:** o texto dizia sempre 8 eixos; agora acompanha as formas na tela (com o quadrado são 7).
+- **Links para seções iguais em todos os idiomas.** O endereço de uma seção (`#friction`) vem sempre do título em inglês; os antigos em português (`#atrito`) continuam funcionando. Abrir um link com seção leva até ela (antes a página voltava ao topo), clicar em "Nesta página" atualiza o endereço, e trocar entre inglês e português reabre a aula na seção que estava sendo lida.
+- **Figuras sem WebGL2:** a mensagem aparece em português ou inglês, uma vez só no desenho, com o que verificar e um botão "Tentar de novo". Os controles que não teriam efeito somem ou ficam desligados; no playground o código continua visível.
 - **Correção: imagens de prévia de link de Game Dev.** Todas davam erro 500 (a trilha, as aulas e o simulador de pulo): o ícone da trilha tinha um `<text>`, que o gerador de imagens não aceita. O "dt" agora é um traçado, com o contorno da mesma fonte.
 - **Cinco simuladores novos.** Resposta a colisões, teorema do eixo separador, corpos rígidos 2D, mola amortecida e movimento circular ganharam página própria em `/simulators` e `/pt/simulators` (agora são 15). Motivo: são aulas, ou vizinhas de aulas, que já recebem visitas diretas. Os números dos passos de "Para experimentar" foram conferidos com as fórmulas das figuras ou rodando a própria simulação.
 - **"Aulas relacionadas" em mais oito aulas:** resposta a colisão, eixo separador, molas, corpos rígidos 2D, movimento circular, iluminação global, picking e toon/dissolve/holograma, com três ou quatro links cada e uma linha dizendo o porquê, em EN e PT.

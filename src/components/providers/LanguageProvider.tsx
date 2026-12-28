@@ -10,6 +10,7 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { translations, Language } from "@/lib/i18n";
 import { langOfPath, pathInLang } from "@/lib/tracks/urls";
+import { readingHeadingId } from "@/components/lesson/headingId";
 
 interface LanguageContextType {
   language: Language;
@@ -46,7 +47,11 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem("lang", lang);
     // Move to this page's copy in the new language, if it has one
     const target = lang === "pt" || lang === "en" ? pathInLang(pathname, lang) : pathInLang(pathname, "en");
-    if (target && target !== pathname) router.push(target + window.location.search + window.location.hash);
+    if (!target || target === pathname) return;
+    // In a lesson, reopen at the section being read
+    const reading = readingHeadingId();
+    const hash = reading === null ? window.location.hash : reading && `#${reading}`;
+    router.push(target + window.location.search + hash);
   };
 
   const t = translations[language] as typeof translations.en;

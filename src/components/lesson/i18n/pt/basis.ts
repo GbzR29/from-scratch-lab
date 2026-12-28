@@ -31,6 +31,7 @@ const text: Record<string, string> = {
   figBasis_nudge: "movem o selecionado",
   figBasis_bigger: "passo maior",
   figBasis_dashed: "setas tracejadas = onde î e ĵ começaram",
+  figBasis_point: "det = 0 · o plano achatou num único ponto",
   figBasis_collapsed: "det = 0 · o plano achatou numa reta",
   figBasis_nearFlat: "î e ĵ quase paralelos · espaço quase achatado",
 

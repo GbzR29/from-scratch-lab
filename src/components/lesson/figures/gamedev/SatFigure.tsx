@@ -105,7 +105,7 @@ export function SatFigure({ t }: { t?: TrackTranslations }) {
           <Readout>{tx(t, "figSat_tests", "axes to test")}: {results.length}</Readout>
         </Row>
       </>}
-      note={tx(t, "figSat_note", "Drag the shapes, rotate them, and click an axis to see it. The shapes are \"shadowed\" onto the axis: each shadow is the interval from the smallest to the largest vertex·axis value. Two convex shapes are apart exactly when some line fits between them, and such a line is always parallel to one of their edges, so only the edge normals need testing: the pentagon and the triangle give 8 axes. The first gap ends the test early. If every axis overlaps, the smallest overlap is the shortest way out, and the axis it came from is the collision normal.")}
+      note={tx(t, "figSat_note", "Drag the shapes, rotate them, and click an axis to see it. The shapes are \"shadowed\" onto the axis: each shadow is the interval from the smallest to the largest vertex·axis value. Two convex shapes are apart exactly when some line fits between them, and such a line is always parallel to one of their edges, so only the edge normals need testing: {n} axes for the shapes on screen. Parallel edges share one, so a square adds only 2 and a hexagon 3. The first gap ends the test early. If every axis overlaps, the smallest overlap is the shortest way out, and the axis it came from is the collision normal.").replace("{n}", String(results.length))}
     >
       <svg ref={drag.ref} {...drag.handlers} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto cursor-grab">
         <polygon points={P(va)} fill={colA} fillOpacity={0.16} stroke={colA} strokeWidth={2} />

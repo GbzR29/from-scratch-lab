@@ -64,6 +64,7 @@ src/components/lesson/Prose.tsx        Article, Lead, KeyIdeas — chapter page 
 src/components/lesson/look.tsx         "clean look" of every lesson: wide stage, text as wide as figures (learn.css .lesson-wide, --prose-w;
                                        wide blocks carry data-figure/data-wide); info/tip Callouts = chip + popover, warn = always-open card;
                                        long code folds; h2 folds its section; code names in prose become <IC> (proseCode.tsx)
+src/components/lesson/headingId.ts     ids of the h2/h3 sections: always from the English heading (tx.ts remembers it), so #links work in every language
 src/components/lesson/Tex.tsx          Equation (KaTeX); \sym{id}{…} links a symbol to its "where" line and colours it (ids in "where" get auto colours; \sym{a b}{…} = several groups); `words` = "in words" toggle
 src/components/lesson/Derivation.tsx   step-by-step derivation (lines + reasons, Transport bar); LiveFormula.tsx: formula with sliders, numbers plugged in live
 src/components/lesson/texLink.ts       autoLink: finds each "where" symbol inside the formula and adds the \sym links itself (cards with a hand-written \sym are left alone)
@@ -84,6 +85,7 @@ src/components/lesson/kit/             widget INFRASTRUCTURE (no lesson content)
   lab/Lab.tsx     a figure's full-screen guided "lab": steps with self-ticking goals, hints, quizzes, insights, closing recap
                   (styles in src/styles/lab.css); lab/useLab.ts: ?lab=<id> URL + back button + saved progress; model: figures/markov/
   gl/GLView.tsx   WebGL2 host: context, resize, look/orbit, context loss; useAnimationTime
+  gl/GLFallback.tsx  what a WebGL figure shows when it cannot draw (no WebGL2, context lost, error), EN/PT, with "try again"
   gl/gl.ts, gl/glx.ts, gl/context.ts   mat4, shaders, meshes, render targets, context release
   audio/          Web Audio: context.ts (one AudioContext + master volume; call startAudio() in the click handler),
                   notes.ts (MIDI ↔ Hz, names), piano.ts (Salamander samples in public/sounds/piano, lazy),

@@ -45,6 +45,7 @@ const text: Record<string, string> = {
   figMarch_steps: "passos",
   figMarch_result: "resultado",
   pg_title: "Shader Playground",
+  pg_off: "não compilado: o navegador não forneceu o WebGL2",
   pg_ok: "compilado ✓ — as edições recompilam automaticamente",
 
   // ── DialectFigure (2026-10-25) ──

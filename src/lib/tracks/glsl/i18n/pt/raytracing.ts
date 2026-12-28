@@ -18,7 +18,7 @@ const text: Record<string, string> = {
   glslRt_wB: "metade do coeficiente linear: a que distância ao longo do raio fica a maior aproximação do centro (com sinal negativo)",
   glslRt_wC: "positivo quando o raio começa fora da esfera, negativo quando começa dentro",
   glslRt_wH: "um quarto do discriminante. h < 0: o raio erra. h = 0: ele raspa. h > 0: dois acertos, entrando em −b − √h e saindo em −b + √h",
-  glslRt_sphNote: "Pegue a raiz mais próxima. Se ela estiver atrás da origem do raio (t ≤ ε), a origem está dentro da esfera e a raiz distante é o ponto de saída, que é exatamente o que um raio refratado dentro de uma bola de vidro precisa. A normal no acerto é (p − c)/R.",
+  glslRt_sphNote: "Pegue a raiz mais próxima. Se ela estiver atrás da origem do raio (t ≤ ε), tente a raiz distante. Se essa estiver à frente, a origem está dentro da esfera e ela é o ponto de saída, que é exatamente o que um raio refratado dentro de uma bola de vidro precisa; se ela também estiver atrás, a esfera inteira está atrás do raio e não há acerto. A normal no acerto é (p − c)/R.",
   glslRt_planeLabel: "Raio–plano e raio–triângulo",
   glslRt_wPlane: "um plano: todos os pontos cuja projeção sobre a normal unitária n vale k. Substituir o raio dá uma única equação linear. Se n·d = 0, o raio é paralelo e nunca acerta",
   glslRt_wUV: "coordenadas baricêntricas do acerto dentro do triângulo (a, b, c): o ponto é a + u(b − a) + v(c − a). Ele está dentro quando u ≥ 0, v ≥ 0 e u + v ≤ 1",

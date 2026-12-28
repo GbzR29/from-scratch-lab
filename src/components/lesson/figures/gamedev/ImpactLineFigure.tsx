@@ -59,20 +59,21 @@ export function ImpactLineFigure({ t }: { t?: TrackTranslations }) {
         </Row>
         <Sliders>
           <Slider label={tx(t, "figImp_ma", "mass A")} value={ma} min={0.5} max={5} step={0.1} onChange={setMa} fmt={v => `${v.toFixed(1)} kg`} width="w-24" />
-          <Slider label={tx(t, "figImp_mb", "mass B")} value={mb} min={0.5} max={5} step={0.1} onChange={setMb} fmt={v => `${v.toFixed(1)} kg`} width="w-24" />
+          <Slider label={tx(t, "figImp_mb", "mass B")} value={mb} disabled={wall} min={0.5} max={5} step={0.1} onChange={setMb} fmt={v => `${v.toFixed(1)} kg`} width="w-24" />
           <Slider label={tx(t, "figImp_ua", "speed A")} value={ua} min={-5} max={5} step={0.1} onChange={setUa} fmt={v => `${v.toFixed(1)} m/s`} width="w-24" />
-          <Slider label={tx(t, "figImp_ub", "speed B")} value={ub} min={-5} max={5} step={0.1} onChange={setUb} fmt={v => `${v.toFixed(1)} m/s`} width="w-24" />
+          <Slider label={tx(t, "figImp_ub", "speed B")} value={ub} disabled={wall} min={-5} max={5} step={0.1} onChange={setUb} fmt={v => `${v.toFixed(1)} m/s`} width="w-24" />
           <Slider label={tx(t, "figImp_e", "restitution e")} value={e} min={0} max={1} step={0.05} onChange={setE} width="w-24" />
         </Sliders>
         <Row>
           <Readout color={C.amber}>j = {f2(j)} N·s</Readout>
           <Readout>{tx(t, "figImp_after", "after")}: v_A = {f2(va)}, v_B = {f2(vb)} m/s</Readout>
-          <Readout color={C.green}>p: {f2(pBefore)} → {f2(pAfter)}</Readout>
+          <Readout color={wall ? undefined : C.green}>{wall ? tx(t, "figImp_pA", "p of A") : "p"}: {f2(pBefore)} → {f2(pAfter)}</Readout>
           <Readout color={kAfter < kBefore - 1e-6 ? C.red : C.green}>KE: {f2(kBefore)} → {f2(kAfter)} J</Readout>
         </Row>
+        {wall && approaching && <p className="text-[11px] font-mono text-[var(--text-muted)]">{tx(t, "figImp_wallP", "A alone does not keep its momentum: the wall, and the Earth it is fixed to, takes the missing {j} kg·m/s. Their mass is so large that their speed does not visibly change.").replace("{j}", f2(j))}</p>}
         {!approaching && <p className="text-[11px] font-mono text-[var(--text-muted)]">{tx(t, "figImp_apart", "v_rel · n ≥ 0: they are not approaching, so no impulse is applied")}</p>}
       </>}
-      note={tx(t, "figImp_note", "The impulse is equal and opposite: A loses j/m_A of speed, B gains j/m_B. Momentum (p) is therefore always conserved, whatever e is. Kinetic energy (KE) is conserved only at e = 1; with e = 0 the two stick together and move at their common speed, and the missing energy went into heat, sound and dents. With equal masses and e = 1 the balls swap velocities, which is how Newton's cradle works. Make B a wall and A simply bounces back at e times its speed: the rule from the Collision Shapes chapter.")}
+      note={tx(t, "figImp_note", "The impulse is equal and opposite: A loses j/m_A of speed, B gains j/m_B. The total momentum of the two (p) is therefore always conserved, whatever e is. Kinetic energy (KE) is conserved only at e = 1; with e = 0 the two stick together and move at their common speed, and the missing energy went into heat, sound and dents. With equal masses and e = 1 the balls swap velocities, which is how Newton's cradle works. Make B a wall (its mass and speed no longer matter) and A simply bounces back at e times its speed: the rule from the Collision Shapes chapter.")}
     >
       <div ref={rafRef}>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full block">

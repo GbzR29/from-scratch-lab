@@ -89,7 +89,7 @@ const text: Record<string, string> = {
   gdInt_k3: "O Euler semi-implícito (primeiro a velocidade, depois a posição) é simplético: mesmo custo, energia limitada. É o padrão para jogos.",
   gdInt_k4: "O Verlet de velocidade é de segunda ordem e simplético; o Verlet de posição guarda a posição anterior no lugar da velocidade e serve bem para restrições.",
   gdInt_k5: "O RK4 é de quarta ordem mas custa quatro avaliações de força e perde energia devagar.",
-  gdInt_k6: "O Euler simplético e o Verlet só são estáveis enquanto ω·h ≤ 2: limite a rigidez ou diminua o passo.",
+  gdInt_k6: "Numa mola sem amortecimento, o Euler simplético e o Verlet só são estáveis enquanto ω·h ≤ 2 (o amortecimento baixa o limite do Euler simplético): limite a rigidez ou diminua o passo.",
 };
 
 export default text;

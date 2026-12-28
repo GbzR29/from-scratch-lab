@@ -101,7 +101,7 @@ const text: Record<string, string> = {
   figSat_sep: "eixo separador encontrado → separados",
   figSat_axis: "eixo",
   figSat_tests: "eixos a testar",
-  figSat_note: "Arraste as formas, gire-as e clique num eixo para vê-lo. As formas projetam uma \"sombra\" no eixo: cada sombra é o intervalo do menor ao maior valor de vértice·eixo. Duas formas convexas estão separadas exatamente quando alguma reta cabe entre elas, e essa reta é sempre paralela a uma das suas arestas, então só as normais das arestas precisam ser testadas: o pentágono e o triângulo dão 8 eixos. O primeiro vão encerra o teste mais cedo. Se todo eixo se sobrepõe, a menor sobreposição é o caminho mais curto para sair, e o eixo de onde ela veio é a normal da colisão.",
+  figSat_note: "Arraste as formas, gire-as e clique num eixo para vê-lo. As formas projetam uma \"sombra\" no eixo: cada sombra é o intervalo do menor ao maior valor de vértice·eixo. Duas formas convexas estão separadas exatamente quando alguma reta cabe entre elas, e essa reta é sempre paralela a uma das suas arestas, então só as normais das arestas precisam ser testadas: {n} eixos para as formas na tela. Arestas paralelas dividem o mesmo eixo, então um quadrado acrescenta só 2 e um hexágono, 3. O primeiro vão encerra o teste mais cedo. Se todo eixo se sobrepõe, a menor sobreposição é o caminho mais curto para sair, e o eixo de onde ela veio é a normal da colisão.",
   figScatter_title: "Espalhando objetos: ruído branco vs ruído azul",
   figScatter_uni: "aleatório uniforme",
   figScatter_jit: "grade com jitter",
@@ -201,6 +201,8 @@ const text: Record<string, string> = {
   // ImpactLineFigure
   figImp_title: "Uma colisão frontal e o seu impulso",
   figImp_wall: "B é uma parede",
+  figImp_pA: "p de A",
+  figImp_wallP: "Sozinha, A não conserva o seu momento: a parede, junto com a Terra em que está presa, recebe os {j} kg·m/s que faltam. A massa delas é tão grande que a velocidade não muda de forma visível.",
   figImp_equal: "massas iguais, e = 1",
   figImp_heavy: "leve bate em pesado",
   figImp_clay: "massinha, e = 0",
@@ -213,7 +215,7 @@ const text: Record<string, string> = {
   figImp_apart: "v_rel · n ≥ 0: eles não estão se aproximando, então nenhum impulso é aplicado",
   figImp_before: "antes",
   figImp_afterW: "depois",
-  figImp_note: "O impulso é igual e oposto: A perde j/m_A de velocidade, B ganha j/m_B. Por isso o momento (p) sempre se conserva, qualquer que seja e. A energia cinética (KE) só se conserva com e = 1; com e = 0 os dois grudam e andam juntos na mesma velocidade, e a energia que falta virou calor, som e amassados. Com massas iguais e e = 1 as bolas trocam de velocidade, que é como funciona o pêndulo de Newton. Faça B virar uma parede e A simplesmente volta com e vezes a sua velocidade: a regra do capítulo de formas de colisão.",
+  figImp_note: "O impulso é igual e oposto: A perde j/m_A de velocidade, B ganha j/m_B. Por isso o momento total dos dois (p) sempre se conserva, qualquer que seja e. A energia cinética (KE) só se conserva com e = 1; com e = 0 os dois grudam e andam juntos na mesma velocidade, e a energia que falta virou calor, som e amassados. Com massas iguais e e = 1 as bolas trocam de velocidade, que é como funciona o pêndulo de Newton. Faça B virar uma parede (a massa e a velocidade dela deixam de importar) e A simplesmente volta com e vezes a sua velocidade: a regra do capítulo de formas de colisão.",
   // BallPitFigure
   figPit_title: "Impulsos numa piscina de bolinhas",
   figPit_reset: "novas bolas",

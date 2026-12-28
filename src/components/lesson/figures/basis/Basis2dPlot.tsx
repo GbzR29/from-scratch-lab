@@ -5,7 +5,7 @@
 
 import {
   SZ, CTR, NEAR_FLAT, SHAPE, PALETTES, COL_I, COL_J, COL_V,
-  mul, det, fmt, toScreen, toWorld, gridStep, transformedGrid, baseGridValues,
+  mul, det, rank, flatness, fmtDet, toScreen, toWorld, gridStep, transformedGrid, baseGridValues,
   type Pt, type Mat, type Handle, type View,
 } from "./basisScene";
 
@@ -44,7 +44,7 @@ export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme, st
   selected: Handle | null;
   theme: keyof typeof PALETTES;
   /** The warning at the bottom, in the reader's language. */
-  status: { collapsed: string; nearFlat: string };
+  status: { point: string; collapsed: string; nearFlat: string };
 }) {
   const P = PALETTES[theme];
   const S = toScreen(view);
@@ -56,8 +56,9 @@ export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme, st
   const Mv = mul(m, vec);
   const xi = { x: iH.x * vec.x, y: iH.y * vec.x };      // x·î
   const D  = det(m);
-  const collapsed = Math.abs(D) < 0.02;
-  const nearFlat  = !collapsed && Math.abs(D) < NEAR_FLAT;
+  const rk = rank(m);
+  const collapsed = rk < 2;
+  const nearFlat  = !collapsed && flatness(m) < NEAR_FLAT;
 
   const gridLines = transformedGrid(m, view);
   const step = gridStep(view.zoom);
@@ -68,7 +69,7 @@ export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme, st
   const poly = (pts: Pt[]) => pts.map(p => { const s = S(p); return `${s.x},${s.y}`; }).join(" ");
   const unitSquare = [{ x: 0, y: 0 }, iH, { x: iH.x + jH.x, y: iH.y + jH.y }, jH];
 
-  const statusText = collapsed ? status.collapsed : nearFlat ? status.nearFlat : null;
+  const statusText = rk === 0 ? status.point : collapsed ? status.collapsed : nearFlat ? status.nearFlat : null;
 
   return (
     <>
@@ -151,7 +152,7 @@ export function Basis2dPlot({ shown, vec, view, show, hover, selected, theme, st
           <rect x={6} y={6} width={74} height={17} rx={4} fill={P.chip} />
           <text x={12} y={18} fill={D < 0 || collapsed ? COL_I : P.text} fontSize="9.5"
             fontFamily="monospace" fontWeight="bold">
-            det = {fmt(D)}
+            det = {fmtDet(m)}
           </text>
         </g>
       )}

@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { forwardFrom, norm, cross, type Vec3 } from "./gl";
 import { claimContext, releaseContext } from "./context";
+import { GLFallback } from "./GLFallback";
 import { useMediaQuery, PHONE } from "../media";
 import { skyboxSets } from "../protoTexture";
 import { proceduralFace, proceduralEquirect, crossToFaces, equirectToFaces, facesToEquirect, loadImage, makeCubemap, type TexImage } from "./gl";
@@ -60,7 +61,7 @@ export function GLView<R>({
   const glRef = useRef<WebGL2RenderingContext | null>(null);
   const res = useRef<R | null>(null);
   const [ready, setReady] = useState(0);
-  const [failed, setFailed] = useState<string | null>(null);
+  const [failed, setFailed] = useState<{ kind: "unsupported" | "error"; detail?: string } | null>(null);
   // `gen` names the canvas: bumping it mounts a fresh canvas with a new context
   const [gen, setGen] = useState(0);
   const [lost, setLost] = useState(false);
@@ -79,7 +80,7 @@ export function GLView<R>({
     if (!c) return;
     claimContext(c);
     const gl = c.getContext("webgl2", { antialias: true, preserveDrawingBuffer: false });
-    if (!gl) { setFailed("WebGL2 is not available in this browser."); return; }
+    if (!gl) { setFailed({ kind: "unsupported" }); return; }
     glRef.current = gl;
     let alive = true;
 
@@ -94,7 +95,7 @@ export function GLView<R>({
     Promise.resolve()
       .then(() => init(gl))
       .then(r => { if (alive) { res.current = r; setReady(n => n + 1); } })
-      .catch(e => { if (alive) setFailed(String(e?.message ?? e)); });
+      .catch(e => { if (alive) setFailed({ kind: "error", detail: String(e?.message ?? e) }); });
     return () => {
       alive = false;
       c.removeEventListener("webglcontextlost", onLost);
@@ -134,7 +135,7 @@ export function GLView<R>({
     if (lock.current) { dirty.current = true; return; }
     const gl = glRef.current, r = res.current;
     if (!gl || r === null) return;
-    try { drawRef.current(gl, r, sizeRef.current); } catch (e) { setFailed(String((e as Error).message)); return; }
+    try { drawRef.current(gl, r, sizeRef.current); } catch (e) { setFailed({ kind: "error", detail: String((e as Error).message) }); return; }
     lock.current = requestAnimationFrame(() => {
       lock.current = 0;
       if (dirty.current) { dirty.current = false; kick.current(); }
@@ -173,6 +174,7 @@ export function GLView<R>({
     const [a, b] = [...touches.current.values()];
     return Math.max(1, Math.hypot(a.x - b.x, a.y - b.y));
   };
+  const retry = () => { setFailed(null); setLost(false); setGen(g => g + 1); };
   const release = (e: React.PointerEvent) => {
     touches.current.delete(e.pointerId);
     pinch.current = null;
@@ -180,7 +182,7 @@ export function GLView<R>({
   };
 
   return (
-    <div className={`relative ${className}`} style={{ aspectRatio: String(aspect) }}>
+    <div data-off={failed ? "" : undefined} className={`relative ${className}`} style={{ aspectRatio: String(aspect) }}>
       <canvas
         key={gen}
         ref={canvas}
@@ -219,21 +221,8 @@ export function GLView<R>({
         onPointerLeave={() => onHover?.(null)}
         onContextMenu={e => e.preventDefault()}
       />
-      {lost && !failed && (
-        <button
-          type="button"
-          onClick={() => { setLost(false); setGen(g => g + 1); }}
-          className="absolute inset-0 flex items-center justify-center p-6 text-center text-[11px] font-mono text-[var(--text-muted)] hover:text-[var(--primary)] bg-[var(--code-bg)] rounded"
-        >
-          The browser paused this figure (WebGL context lost) — click to reload it
-        </button>
-      )}
-      {failed && (
-        <div className="absolute inset-0 flex items-center justify-center p-6 text-center text-[11px] font-mono text-red-400 bg-[var(--code-bg)] rounded">
-          {failed}
-        </div>
-      )}
       {children}
+      {(failed || lost) && <GLFallback kind={failed?.kind ?? "lost"} detail={failed?.detail} onRetry={retry} />}
     </div>
   );
 }

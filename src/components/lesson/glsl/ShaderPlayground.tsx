@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useVisible } from "../kit/figure";
 import { claimContext, releaseContext } from "../kit/gl/context";
+import { GLFallback } from "../kit/gl/GLFallback";
 import { useMediaQuery, PHONE } from "../kit/media";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
@@ -71,6 +72,8 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
   const [mesh, setMesh] = useState<MeshKind>(first.mesh ?? "sphere");
   const [channels, setChannels] = useState<string[]>(() => DEFAULT_CHANNELS.map((d, i) => first.channels?.[i] ?? d));
   const [errors, setErrors] = useState<ShaderError[]>([]);
+  const [noGL, setNoGL] = useState(false);
+  const [gen, setGen] = useState(0);       // bumped to try again on a fresh canvas
   const [playing, setPlaying] = useState(true);
   const [showEditor, setShowEditor] = useState(editorOpen);
   const [values, setValues] = useState<Record<string, number | number[]>>({});
@@ -106,14 +109,14 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
     if (!c) return;
     claimContext(c);
     const gl = c.getContext("webgl2", { antialias: true, preserveDrawingBuffer: true });
-    if (!gl) { setErrors([{ stage: "link", line: null, message: "WebGL2 is not available in this browser." }]); return; }
+    if (!gl) { setNoGL(true); return; }
     const black = gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, black);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
     glRef.current = { gl, program: null, mode, meshes: null, empty: gl.createVertexArray()!, black, tex: [null, null, null, null], locs: new Map() };
-    return () => releaseContext(c, gl);
+    return () => { glRef.current = null; releaseContext(c, gl); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [gen]);
 
   // ── Compile (debounced while typing) ──
   useEffect(() => {
@@ -129,7 +132,7 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
       }
     }, 280);
     return () => clearTimeout(id);
-  }, [frag, vert, mode]);
+  }, [frag, vert, mode, gen]);
 
   // ── Textures ──
   useEffect(() => {
@@ -141,7 +144,7 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
       loadOption(S.gl, idc).then(tex => { if (alive) S.tex[i] = tex; }).catch(() => { if (alive) S.tex[i] = null; });
     });
     return () => { alive = false; };
-  }, [channels, used]);
+  }, [channels, used, gen]);
 
   // ── Default values for new controls ──
   useEffect(() => {
@@ -290,7 +293,7 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
     };
     c.addEventListener("wheel", wheel, { passive: false });
     return () => c.removeEventListener("wheel", wheel);
-  }, [mode]);
+  }, [mode, gen]);
 
   // ── Editor helpers ──
   const code = tab === "frag" ? frag : vert;
@@ -327,8 +330,8 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
               {presets.map(p => <option key={p.id} value={p.id}>{p.label}</option>)}
             </select>
           )}
-          <button className={btn(false)} onClick={() => setPlaying(p => !p)}>{playing ? "❚❚" : "▶"}</button>
-          <button className={btn(false)} onClick={() => { time.current.t = 0; time.current.frame = 0; }} title="restart time">⟲</button>
+          <button className={btn(false)} disabled={noGL} onClick={() => setPlaying(p => !p)}>{playing ? "❚❚" : "▶"}</button>
+          <button className={btn(false)} disabled={noGL} onClick={() => { time.current.t = 0; time.current.frame = 0; }} title="restart time">⟲</button>
           <button className={btn(false)} onClick={() => choose(presetId)} title="reset code">reset</button>
           <button className={btn(showEditor)} onClick={() => setShowEditor(s => !s)}>code</button>
           <button className={btn(full)} onClick={toggleFull} title="fullscreen">⛶</button>
@@ -338,11 +341,12 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
       <div className={`${full ? "flex-1 min-h-0 grid md:grid-cols-2" : ""}`}>
         <div className={`bg-[var(--code-bg)] ${full ? "relative min-h-0" : "border-b border-[var(--border)] p-2"}`}>
           <div className="relative" style={full ? { position: "absolute", inset: 0 } : { aspectRatio: String(shownAspect) }}>
-            <canvas ref={canvasRef} className={`absolute inset-0 w-full h-full rounded ${mode === "mesh" ? "cursor-grab active:cursor-grabbing" : "cursor-crosshair"}`}
+            <canvas key={gen} ref={canvasRef} className={`absolute inset-0 w-full h-full rounded ${mode === "mesh" ? "cursor-grab active:cursor-grabbing" : "cursor-crosshair"}`}
               style={{ touchAction: "none" }} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
             <div className="absolute top-2 right-2 font-mono text-[10px] text-white/80 bg-black/45 rounded px-1.5 py-0.5 pointer-events-none">
               {fps ? `${fps.toFixed(0)} fps` : ""} · t = {time.current.t.toFixed(1)}s
             </div>
+            {noGL && <GLFallback kind="unsupported" onRetry={() => { setNoGL(false); setGen(g => g + 1); }} />}
             {errors.length > 0 && (
               <div className="absolute bottom-2 left-2 right-2 font-mono text-[10.5px] text-red-300 bg-black/70 rounded px-2 py-1 pointer-events-none max-h-[40%] overflow-hidden">
                 {errors.slice(0, 3).map((e, i) => <div key={i}>{e.stage}{e.line ? `:${e.line}` : ""} — {e.message}</div>)}
@@ -353,7 +357,7 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
 
         <div className={`${full ? "min-h-0 overflow-auto" : ""} p-3 md:p-4 space-y-3`}>
           {(controls.length > 0 || mode === "mesh" || used.length > 0) && (
-            <div className="space-y-2">
+            <fieldset disabled={noGL} className="min-w-0 space-y-2 disabled:opacity-45">
               {mode === "mesh" && (
                 <div className="flex gap-1.5 flex-wrap items-center">
                   <span className="text-[10px] font-mono text-[var(--text-muted)] w-20">mesh</span>
@@ -401,7 +405,7 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
                   ))}
                 </div>
               )}
-            </div>
+            </fieldset>
           )}
 
           {note && <p className="text-[12px] text-[var(--text-muted)] leading-relaxed">{note}</p>}
@@ -429,8 +433,8 @@ export function ShaderPlayground({ presets, t, title, aspect = 16 / 9, initialPr
                   className="flex-1 min-w-0 resize-none bg-transparent font-mono text-[11.5px] leading-[1.55] py-2 px-3 text-[var(--code-text)] outline-none whitespace-pre overflow-hidden"
                   style={{ height: `${nLines * 1.55 * 11.5 + 18}px`, tabSize: 4 }} wrap="off" />
               </div>
-              <div className={`px-3 py-1.5 border-t border-[var(--code-border)] font-mono text-[10px] ${errors.length ? "text-red-400" : "text-[#22c55e]"}`}>
-                {errors.length
+              <div className={`px-3 py-1.5 border-t border-[var(--code-border)] font-mono text-[10px] ${errors.length ? "text-red-400" : noGL ? "text-[var(--text-muted)]" : "text-[#22c55e]"}`}>
+                {noGL ? tx(t, "pg_off", "not compiled: the browser gave no WebGL2") : errors.length
                   ? errors.map((e, i) => <div key={i}>{e.stage}{e.line ? ` line ${e.line}` : ""}: {e.message}</div>)
                   : tx(t, "pg_ok", "compiled ✓ — edits recompile automatically")}
               </div>

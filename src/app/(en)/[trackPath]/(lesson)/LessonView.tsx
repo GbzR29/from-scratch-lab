@@ -24,6 +24,7 @@ import { DocsLayout } from "@/components/lesson/DocsLayout";
 import { OnThisPage, type TocHeading } from "@/components/lesson/OnThisPage";
 import { ChapterPager } from "@/components/lesson/ChapterPager";
 import { LessonComplete } from "@/components/lesson/LessonComplete";
+import { findHeading } from "@/components/lesson/headingId";
 import { LessonLookContext } from "@/components/lesson/look";
 import { SupportNote } from "@/components/lesson/SupportNote";
 import { FigureMark } from "@/components/lesson/FigureMark";
@@ -117,14 +118,18 @@ export default function LessonView() {
     setActiveChapterId(valid ? chapterParam : track.chapters[0].id);
   }, [track, chapterParam]);
 
-  // On chapter change: mark visited, move the URL to the chapter, scroll to top.
+  // The section named in the URL (#…), until its heading is on the page
+  const pendingHash = useRef("");
+
+  // On chapter change: mark visited, move the URL to the chapter, scroll to top
+  // (or leave the scroll to the URL's section, once it has rendered).
   useEffect(() => {
     if (!activeChapterId || !track) return;
     markVisited(activeChapterId);
-    if (!urlShows(trackPath, activeChapterId, urlLang)) {
-      router.push(chapterHref(trackPath, activeChapterId, urlLang), { scroll: false });
-    }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const arrived = urlShows(trackPath, activeChapterId, urlLang);
+    pendingHash.current = arrived ? decodeSegment(window.location.hash.slice(1)) : "";
+    if (!arrived) router.push(chapterHref(trackPath, activeChapterId, urlLang), { scroll: false });
+    if (!pendingHash.current) window.scrollTo({ top: 0, behavior: "smooth" });
   }, [activeChapterId, markVisited, track, trackPath, router, urlLang]);
 
   // Remember this chapter (with its title in the reading language) for the home page's "resume"
@@ -140,10 +145,11 @@ export default function LessonView() {
   useEffect(() => {
     const root = contentRef.current;
     if (!root) return;
-    let last = "";
+    let last = "", lastIds = "";
     const read = () => {
       const nodes = Array.from(root.querySelectorAll("h2, h3")).filter((h) => h.id);
-      const key = nodes.map((h) => h.id).join("|");
+      const ids = nodes.map((h) => h.id).join("|");
+      const key = ids + nodes.map((h) => h.textContent).join("|");   // the text changes with the language, the ids do not
       if (key === last) return;
       last = key;
       setHeadings(nodes.map((h) => ({
@@ -151,7 +157,8 @@ export default function LessonView() {
         text: h.textContent ?? "",
         level: (h.tagName === "H2" ? 2 : 3) as 2 | 3,
       })));
-      setActiveTocId(nodes[0]?.id ?? "");
+      if (ids !== lastIds) setActiveTocId(nodes[0]?.id ?? "");
+      lastIds = ids;
     };
     let id = setTimeout(read, 60);
     const mo = new MutationObserver(() => { clearTimeout(id); id = setTimeout(read, 60); });
@@ -233,7 +240,7 @@ export default function LessonView() {
 
   // "On this page" and the header's figure count: in focus mode open the
   // element's step; in reading mode unfold its section if it is folded; then scroll to it
-  const jumpTo = useCallback((el: HTMLElement | null) => {
+  const jumpTo = useCallback((el: HTMLElement | null, behavior: ScrollBehavior = "smooth") => {
     if (!el) return;
     const owner = el.closest<HTMLElement>("article > [data-step]");
     const s = Number(owner?.dataset.step ?? 0);
@@ -245,12 +252,23 @@ export default function LessonView() {
     const section = steps[s]?.id;
     if (section && folded.has(section) && el.tagName !== "H2") {
       toggleFold(section);
-      requestAnimationFrame(() => requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth", block: "start" })));
+      requestAnimationFrame(() => requestAnimationFrame(() => el.scrollIntoView({ behavior, block: "start" })));
       return;
     }
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.scrollIntoView({ behavior, block: "start" });
   }, [focus, steps, folded, toggleFold]);
-  const jumpToHeading = useCallback((id: string) => jumpTo(document.getElementById(id)), [jumpTo]);
+  // The URL follows the jump, so copying it links to the section
+  const jumpToHeading = useCallback((id: string, behavior?: ScrollBehavior) => {
+    jumpTo(document.getElementById(id), behavior);
+    window.history.replaceState(window.history.state, "", `#${id}`);
+  }, [jumpTo]);
+  useEffect(() => {
+    if (!pendingHash.current || !contentRef.current || headings.length === 0) return;
+    const el = findHeading(contentRef.current, pendingHash.current);
+    if (!el) return;                       // perhaps a translated heading whose text is still loading
+    pendingHash.current = "";
+    jumpToHeading(el.id, "instant");
+  }, [headings, jumpToHeading]);
   const jumpToFigure = () => jumpTo(contentRef.current?.querySelector<HTMLElement>("[data-figure]") ?? null);
 
   // Scroll spy — highlights ToC item as user scrolls

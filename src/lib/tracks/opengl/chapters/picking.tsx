@@ -58,7 +58,7 @@ export function PickingContent({ t }: { t: TrackTranslations }) {
       <Equation label={tx(t, "oglPick_sphereLabel", "Ray vs sphere")}
         where={[[r`\mathbf o,\ \mathbf d`, tx(t, "oglPick_wOD", "ray origin and unit direction")], [r`\mathbf c,\ \rho`, tx(t, "oglPick_wC", "sphere centre and radius")]]}
         words={tx(t, "oglPick_sphereWords", "Ask for which distances t along the ray the point is exactly ρ from the centre. That is a quadratic equation: no real solution means a miss, and the smaller solution is where the ray enters.")}
-        note={tx(t, "oglPick_sphereNote", "Substitute the ray into |p − c|² = ρ² and you get a quadratic in t. Negative h: the ray misses. Otherwise the smaller root is the entry point (if it is negative, the origin is inside the sphere and the larger root is the exit).")}>
+        note={tx(t, "oglPick_sphereNote", "Substitute the ray into |p − c|² = ρ² and you get a quadratic in t. Negative h: the ray misses. Otherwise the line crosses the sphere twice, at t₀ = −b − √h and t₁ = −b + √h, and the signs tell where. Both positive: the ray enters at t₀. Only t₀ negative: the origin is inside the sphere and t₁ is the exit. Both negative: the whole sphere is behind the origin, which is a miss.")}>
         {r`\begin{gathered} \mathbf{oc} = \mathbf o - \mathbf c \qquad b = \mathbf{oc}\cdot\mathbf d \\[4pt] h = b^2 - (\mathbf{oc}\cdot\mathbf{oc} - \rho^2) \qquad t = -b - \sqrt{h} \end{gathered}`}
       </Equation>
       <Derivation t={t} label={tx(t, "oglPick_sphDer", "Where the quadratic comes from")}
@@ -86,6 +86,17 @@ export function PickingContent({ t }: { t: TrackTranslations }) {
         ]}
         compute={sphereNumbers(t)}
         note={tx(t, "oglPick_sphLiveNote", "Here h works out to ρ² − c_y²: the ray hits when the centre is less than one radius off its line. With c_y = 1 and ρ = 2 the hit is at t = 5 − √3 ≈ 3.27. Push c_y past ρ and h turns negative: a miss. At c_y = ±ρ exactly, h = 0 and the ray only grazes the sphere.")} />
+      <CodeBlock lang="cpp" filename="ray_sphere.cpp" t={t}>{`// dir must have length 1. Returns the first hit in front of the origin.
+std::optional<float> raySphere(const Ray& ray, glm::vec3 center, float radius) {
+    glm::vec3 oc = ray.origin - center;
+    float b = glm::dot(oc, ray.dir);
+    float h = b * b - (glm::dot(oc, oc) - radius * radius);
+    if (h < 0.0f) return std::nullopt;          // the line misses the sphere
+    float s  = std::sqrt(h);
+    float t0 = -b - s, t1 = -b + s;             // t0 <= t1
+    if (t1 < 0.0f) return std::nullopt;         // both behind: the sphere is behind the ray
+    return t0 >= 0.0f ? t0 : t1;                // t0 < 0 <= t1: the origin is inside, take the exit
+}`}</CodeBlock>
       <Equation label={tx(t, "oglPick_slabLabel", "Ray vs axis-aligned box (slab test, Kay–Kajiya)")}
         where={[[r`\mathbf b_{min},\ \mathbf b_{max}`, tx(t, "oglPick_wB", "the box corners")], [r`\mathbf d^{-1}`, tx(t, "oglPick_wInv", "1 / d per component; ±∞ for axis-parallel rays is fine in IEEE floats")]]}
         words={tx(t, "oglPick_slabWords", "For each axis, find when the ray crosses the box's two walls on that axis. The ray is inside the box only while it is between the walls on every axis at once: after the last entry and before the first exit.")}>
@@ -131,7 +142,7 @@ export function PickingContent({ t }: { t: TrackTranslations }) {
 std::optional<Hit> pick(const Ray& ray, const std::vector<Object>& objects) {
     std::optional<Hit> best;
     for (const Object& o : objects) {
-        if (!raySphere(ray, o.worldBoundingSphere)) continue;          // cheap rejection first
+        if (!raySphere(ray, o.boundCenter, o.boundRadius)) continue;          // cheap rejection first
         glm::mat4 inv = glm::inverse(o.model);
         Ray local = { glm::vec3(inv * glm::vec4(ray.origin, 1.0f)),
                       glm::vec3(inv * glm::vec4(ray.dir,    0.0f)) };  // not normalised: t stays in world units

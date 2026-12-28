@@ -83,14 +83,16 @@ export function Choice<T extends string>({ value, options, onChange }: {
   return <>{options.map(([k, label]) => <Btn key={k} active={value === k} onClick={() => onChange(k)}>{label}</Btn>)}</>;
 }
 
-export function Slider({ label, value, min, max, step = 0.01, onChange, fmt, width = "w-24" }: {
+export function Slider({ label, value, min, max, step = 0.01, onChange, fmt, width = "w-24", disabled }: {
   label: ReactNode; value: number; min: number; max: number; step?: number;
   onChange: (v: number) => void; fmt?: (v: number) => string; width?: string;
+  /** The value has no effect in the figure's current mode. */
+  disabled?: boolean;
 }) {
   return (
-    <label className="flex items-center gap-2 min-w-0">
+    <label className={`flex items-center gap-2 min-w-0 ${disabled ? "opacity-40" : ""}`}>
       <span className={`text-[10px] font-mono text-[var(--text-muted)] ${width} flex-shrink-0`}>{label}</span>
-      <input type="range" min={min} max={max} step={step} value={value}
+      <input type="range" disabled={disabled} min={min} max={max} step={step} value={value}
         onChange={e => onChange(Number(e.target.value))} className="flex-1 min-w-0 accent-[var(--primary)]" />
       <span className="text-[10px] font-mono text-[var(--primary)] w-14 text-right flex-shrink-0">{fmt ? fmt(value) : f2(value)}</span>
     </label>

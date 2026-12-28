@@ -13,7 +13,7 @@ export const LIMIT    = 5;            // how far a handle may be dragged
 export const HIT_R    = 14;           // handle grab radius, in viewBox units
 export const SNAP     = 0.1;          // drags land on tenths unless Alt is held
 export const MAX_LINES = 160;         // cap for the transformed grid on extreme matrices
-export const NEAR_FLAT = 0.3;         // |det| below this gets the "almost flat" warning
+export const NEAR_FLAT = 0.3;         // sine of the angle between î and ĵ: below this gets the "almost flat" warning
 
 export type Pt     = { x: number; y: number };
 export type Mat    = { a: number; b: number; c: number; d: number };   // [a b; c d]
@@ -23,9 +23,23 @@ export type View   = { zoom: number; pan: Pt };
 // ── Math ──────────────────────────────────────────────────────────────────────
 export const mul  = (m: Mat, p: Pt): Pt => ({ x: m.a * p.x + m.b * p.y, y: m.c * p.x + m.d * p.y });
 export const det  = (m: Mat) => m.a * m.d - m.b * m.c;
+/**
+ * How many directions survive: 2 (the plane), 1 (a line) or 0 (a point). Judged
+ * by the angle between î and ĵ, not by the size of det: scaling by 0.1 gives
+ * det = 0.01 and still has an inverse.
+ */
+export const flatness = (m: Mat): number => {
+  const len = Math.hypot(m.a, m.c) * Math.hypot(m.b, m.d);
+  return len === 0 ? 0 : Math.abs(det(m)) / len;     // |sin| of the angle between them
+};
+const TINY = 1e-9;                                    // rounding noise, far below any value that can be typed
+export const rank = (m: Mat): 0 | 1 | 2 => {
+  if (Math.max(Math.abs(m.a), Math.abs(m.b), Math.abs(m.c), Math.abs(m.d)) < TINY) return 0;
+  return flatness(m) < TINY || Math.min(Math.hypot(m.a, m.c), Math.hypot(m.b, m.d)) < TINY ? 1 : 2;
+};
 export const inv  = (m: Mat): Mat | null => {
   const D = det(m);
-  if (Math.abs(D) < 1e-6) return null;
+  if (rank(m) < 2) return null;
   return { a: m.d / D, b: -m.b / D, c: -m.c / D, d: m.a / D };
 };
 export const lerp  = (p: number, q: number, t: number) => p + (q - p) * t;
@@ -47,6 +61,8 @@ export const rotAngle = (m: Mat): number | null =>
 export const clampN = (v: number) => Math.max(-LIMIT, Math.min(LIMIT, v));
 export const snapTo = (v: number) => Math.round(v / SNAP) * SNAP;
 export const fmt    = (n: number) => (Math.abs(n) < 0.005 ? 0 : n).toFixed(2);
+/** det with enough digits not to read 0.00 while there is an inverse. */
+export const fmtDet = (m: Mat, D = det(m)) => (rank(m) === 2 && Math.abs(D) < 0.01 ? String(Number(D.toPrecision(2))) : fmt(D));
 
 // World ↔ screen (viewBox) for a given view. Y is flipped on screen.
 export const toScreen = (v: View) => (p: Pt): Pt =>

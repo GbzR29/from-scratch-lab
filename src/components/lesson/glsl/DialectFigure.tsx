@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useGLText } from "../kit/gl/GLFallback";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Row, C } from "@/components/lesson/kit/figure";
@@ -20,6 +21,7 @@ export function DialectFigure({ t }: { t?: TrackTranslations }) {
   const [dialect, setDialect] = useState<DialectId>("gl330");
   const [stage, setStage] = useState<Stage>("vert");
   const [result, setResult] = useState<Record<Stage, Result> | null>(null);
+  const glText = useGLText();
   const ctx = useRef<{ canvas: HTMLCanvasElement; gl: WebGL2RenderingContext } | null>(null);
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export function DialectFigure({ t }: { t?: TrackTranslations }) {
     if (!ctx.current) {
       const canvas = document.createElement("canvas");
       const gl = canvas.getContext("webgl2");
-      if (!gl) { setResult({ vert: { ok: false, log: "WebGL2 is not available in this browser." }, frag: { ok: false, log: "" } }); return; }
+      if (!gl) { setResult({ vert: { ok: false, log: glText.unsupported }, frag: { ok: false, log: "" } }); return; }
       ctx.current = { canvas, gl };
     }
     const gl = ctx.current.gl;

@@ -16,7 +16,7 @@ const text: Record<string, string> = {
   oglPick_sphereLabel: "Raio vs esfera",
   oglPick_wOD: "origem do raio e direção unitária",
   oglPick_wC: "centro e raio da esfera",
-  oglPick_sphereNote: "Substitua o raio em |p − c|² = ρ² e você obtém uma quadrática em t. h negativo: o raio erra. Caso contrário, a raiz menor é o ponto de entrada (se ela for negativa, a origem está dentro da esfera e a raiz maior é a saída).",
+  oglPick_sphereNote: "Substitua o raio em |p − c|² = ρ² e você obtém uma quadrática em t. h negativo: o raio erra. Caso contrário, a reta cruza a esfera duas vezes, em t₀ = −b − √h e t₁ = −b + √h, e os sinais dizem onde. As duas positivas: o raio entra em t₀. Só t₀ negativa: a origem está dentro da esfera e t₁ é a saída. As duas negativas: a esfera inteira está atrás da origem, o que é um erro.",
   oglPick_slabLabel: "Raio vs caixa alinhada aos eixos (slab test, Kay–Kajiya)",
   oglPick_wB: "os cantos da caixa",
   oglPick_wInv: "1 / d por componente; ±∞ para raios paralelos a um eixo não tem problema em floats IEEE",

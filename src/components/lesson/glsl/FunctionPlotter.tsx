@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useVisible } from "../kit/figure";
 import { claimContext, releaseContext } from "../kit/gl/context";
+import { GLFallback } from "../kit/gl/GLFallback";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { buildProgram, type ShaderError } from "./engine";
@@ -85,6 +86,7 @@ export function FunctionPlotter({ t }: { t?: TrackTranslations }) {
   const [on, setOn] = useState([true, true, true]);
   const [range, setRange] = useState(PRESETS[0].range);
   const [errors, setErrors] = useState<ShaderError[]>([]);
+  const [noGL, setNoGL] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const state = useRef<{ gl: WebGL2RenderingContext; prog: WebGLProgram | null; vao: WebGLVertexArrayObject; t0: number } | null>(null);
   const live = useRef({ range, on }); live.current = { range, on };
@@ -94,7 +96,7 @@ export function FunctionPlotter({ t }: { t?: TrackTranslations }) {
     if (!c) return;
     claimContext(c);
     const gl = c.getContext("webgl2", { antialias: false });
-    if (!gl) return;
+    if (!gl) { setNoGL(true); return; }
     state.current = { gl, prog: null, vao: gl.createVertexArray()!, t0: performance.now() };
     return () => releaseContext(c, gl);
   }, []);
@@ -157,8 +159,9 @@ export function FunctionPlotter({ t }: { t?: TrackTranslations }) {
         </select>
       </div>
       <div className="bg-[var(--code-bg)] border-b border-[var(--border)] p-2 relative">
-        <div className="relative" style={{ aspectRatio: "16 / 9" }}>
+        <div data-off={noGL ? "" : undefined} className="relative" style={{ aspectRatio: "16 / 9" }}>
           <canvas ref={canvas} className="absolute inset-0 w-full h-full rounded" />
+          {noGL && <GLFallback kind="unsupported" />}
           <span className="absolute left-1 bottom-1 font-mono text-[9px] text-white/60">x ∈ [{xmin.toFixed(2)}, {xmax.toFixed(2)}] · y ∈ [{ymin.toFixed(2)}, {ymax.toFixed(2)}]</span>
         </div>
       </div>

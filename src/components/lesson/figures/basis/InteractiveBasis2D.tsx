@@ -9,7 +9,7 @@ import { useFigureSpeed, SpeedControl, scaledMs } from "@/components/lesson/kit/
 
 import {
   SZ, RANGE, LIMIT, HIT_R, SNAP, IDENTITY, PRESETS, SHAPE, COL_I, COL_J, COL_V,
-  mul, det, inv, lerpM, ease, rotation, rotAngle, clampN, snapTo, fmt, toScreen, toWorld, zoomAbout,
+  mul, det, rank, flatness, inv, lerpM, ease, rotation, rotAngle, clampN, snapTo, fmt, fmtDet, toScreen, toWorld, zoomAbout,
   type Pt, type Mat, type Handle, type View,
 } from "./basisScene";
 import { Basis2dPlot } from "./Basis2dPlot";
@@ -170,7 +170,7 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
     else {
       // v is stored before the transform, so undo M to find it
       const mi = inv(m);
-      if (!mi || Math.abs(det(m)) < 0.05) return;
+      if (!mi || flatness(m) < 0.05) return;
       const pre = mul(mi, w);
       setVec({ x: q(pre.x), y: q(pre.y) });
     }
@@ -274,7 +274,7 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
   const m  = shown;
   const Mv = mul(m, vec);
   const D  = det(m);
-  const collapsed = Math.abs(D) < 0.02;
+  const collapsed = rank(m) < 2;
 
   const inputCls = `w-14 bg-transparent border rounded px-1.5 py-0.5 text-right font-mono text-[11px]
     focus:outline-none transition-colors
@@ -343,6 +343,7 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
             <Basis2dPlot shown={shown} vec={vec} view={view} show={show}
               hover={hover} selected={selected} theme={theme}
               status={{
+                point: L("point", "det = 0 · the plane collapsed onto a single point"),
                 collapsed: L("collapsed", "det = 0 · the plane collapsed onto a line"),
                 nearFlat: L("nearFlat", "î and ĵ almost parallel · space nearly flattened"),
               }} />
@@ -449,12 +450,12 @@ export function InteractiveBasis2D({ t }: { t?: TrackTranslations }) {
           <div className="font-mono text-[10.5px] leading-relaxed">
             <span className="text-[var(--text-muted)]">det(M) = ad − bc = </span>
             <span className="font-bold" style={{ color: collapsed || D < 0 ? COL_I : "var(--text-main)" }}>
-              {fmt(D)}
+              {fmtDet(m)}
             </span>
             <span className="text-[var(--text-muted)]">
               {collapsed ? ` → ${L("noInverse", "collapsed, no inverse")}`
-                : D < 0 ? ` → ${L("areasMirrored", "areas ×{k}, mirrored").replace("{k}", fmt(Math.abs(D)))}`
-                : ` → ${L("areas", "areas ×{k}").replace("{k}", fmt(D))}`}
+                : D < 0 ? ` → ${L("areasMirrored", "areas ×{k}, mirrored").replace("{k}", fmtDet(m, Math.abs(D)))}`
+                : ` → ${L("areas", "areas ×{k}").replace("{k}", fmtDet(m))}`}
             </span>
           </div>
 

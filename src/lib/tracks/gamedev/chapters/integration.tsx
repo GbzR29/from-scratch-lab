@@ -197,7 +197,7 @@ void integratePositionVerlet(Particle& p, Vec2 acc, float h) {
         tx(t, "gdInt_k3", "Semi-implicit Euler (velocity first, then position) is symplectic: same cost, bounded energy. It is the default for games."),
         tx(t, "gdInt_k4", "Velocity Verlet is second order and symplectic; position Verlet stores the previous position instead of the velocity and suits constraints."),
         tx(t, "gdInt_k5", "RK4 is fourth order but costs four force evaluations and slowly loses energy."),
-        tx(t, "gdInt_k6", "Symplectic Euler and Verlet are stable only while ω·h ≤ 2: limit stiffness or shrink the step."),
+        tx(t, "gdInt_k6", "On a spring without damping, symplectic Euler and Verlet are stable only while ω·h ≤ 2 (damping lowers symplectic Euler's limit): limit stiffness or shrink the step."),
       ]} />
     </Article>
   );

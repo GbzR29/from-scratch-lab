@@ -437,7 +437,7 @@
   },
   "gamedev/integration": {
     "created": "2026-09-29",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "gamedev/collision-response": {
     "created": "2026-09-29",
@@ -573,15 +573,15 @@
   },
   "glsl/raytracing": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "glsl/pathtracing": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "glsl/rt-accel": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-28"
   },
   "glsl/shaderclass": {
     "created": "2026-05-30",

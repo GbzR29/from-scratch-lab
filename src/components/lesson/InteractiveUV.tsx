@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect, useCallback } from "react";
 import { useVisible } from "./kit/figure";
 import { claimContext, releaseContext } from "./kit/gl/context";
+import { useGLText } from "./kit/gl/GLFallback";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 
 // ── What this widget is ───────────────────────────────────────────────────────
@@ -183,6 +184,7 @@ const f3 = (n: number) => n.toFixed(3);
 
 // ── Component ─────────────────────────────────────────────────────────────────
 export function InteractiveUV() {
+  const glText    = useGLText();
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const glRef     = useRef<WebGLRenderingContext | null>(null);
   const progRef   = useRef<WebGLProgram | null>(null);
@@ -351,7 +353,7 @@ export function InteractiveUV() {
           {noGL ? (
             <div style={{ width: "min(400px, 88vw)", aspectRatio: `${W} / ${H}` }}
               className="flex items-center justify-center text-[10px] font-mono text-[var(--text-muted)] text-center px-6">
-              WebGL is not available in this browser, so the shader cannot run here.
+              {glText.unsupported}
             </div>
           ) : (
             <div

@@ -303,8 +303,29 @@ export function SpringsContent({ t }: { t: TrackTranslations }) {
 // In the fixed update (see the Game Loop chapter):
 camX.step(player.x, h);`}</CodeBlock>
       <Callout type="warn" t={t}>
-        {tx(t, "gdSpring_stability", "Even semi-implicit Euler becomes unstable when ω·h > 2: the spring overshoots further every step and blows up. At h = 1/60 s that means f above about 19 Hz. Stiff springs therefore need a fixed small step, several sub-steps per frame, or an exact integrator. Unity's Mathf.SmoothDamp, for example, is a critically damped spring whose step uses a polynomial approximation of the exact solution (from Game Programming Gems 4), so it stays stable with any dt.")}
+        {tx(t, "gdSpring_stability", "Even semi-implicit Euler blows up when the step is too long, and damping makes it worse: more damping means a shorter safe step. At h = 1/60 s, the code above is stable up to about 19 Hz with ζ = 0, but only up to 7.9 Hz with ζ = 1 and 4.5 Hz with ζ = 2. A spring with f = 6 Hz and ζ = 2, both reasonable values, that starts 1 unit from its target is more than 8000 units away after 20 frames. Split the frame into sub-steps, as below, or use an exact integrator. Unity's Mathf.SmoothDamp, for example, is a critically damped spring whose step uses a polynomial approximation of the exact solution (from Game Programming Gems 4), so it stays stable with any dt.")}
       </Callout>
+      <Equation label={tx(t, "gdSpring_eqLimit", "The longest stable step")}
+        where={[
+          [r`\omega`, tx(t, "gdSpring_wLimW", "the angular frequency, 2πf")],
+          [r`h`, tx(t, "gdSpring_wLimH", "the step in seconds. ω·h is how many radians of the undamped oscillation fit in one step")],
+          [r`\zeta`, tx(t, "gdSpring_wLimZ", "the damping ratio. With ζ = 0 the limit is 2; it falls to 1.24 at ζ = 0.5, 0.83 at ζ = 1 and 0.47 at ζ = 2")],
+        ]}
+        note={tx(t, "gdSpring_eqLimitNote", "One step multiplies the pair (position, velocity) by a fixed matrix. The spring stays bounded while no eigenvalue of that matrix is larger than 1 in size. The first to escape crosses −1, so the spring flips sides at every step while it grows. Setting the eigenvalue to −1 gives s² + 4ζs − 4 = 0 with s = ω·h, and its positive root is the limit.")}>
+        {r`\omega\,h < 2\left(\sqrt{1 + \zeta^2} - \zeta\right)`}
+      </Equation>
+      <CodeBlock lang="cpp" filename="spring_substeps.cpp" t={t}>{`// Call this instead of step() when f or zeta can be large.
+void update(Spring& s, float target, float dt) {
+    float w     = 2.f * 3.14159265f * s.freq;
+    float limit = 2.f * (std::sqrt(1.f + s.zeta * s.zeta) - s.zeta);  // longest stable w*h
+    int   n     = std::max(1, (int)std::ceil(w * dt / (0.5f * limit)));  // aim for half of it
+    for (int i = 0; i < n; ++i) s.step(target, dt / n);
+}
+
+// f = 6 Hz, zeta = 2, dt = 1/60: w*dt = 0.628, limit = 0.472, so n = 3 sub-steps`}</CodeBlock>
+      <p>
+        {tx(t, "gdSpring_subBody", "Staying at half the limit is a safety margin: right at the limit the spring no longer explodes, but it still flips from side to side for a long time. Limit dt too, as in the Game Loop chapter, or one long frame would ask for hundreds of sub-steps.")}
+      </p>
       <p>
         {tx(t, "gdSpring_moving",
           "The big difference from exponential smoothing shows with a moving target. A spring builds up velocity while chasing, so it keeps pace with a target that moves at constant speed instead of trailing further and further behind, and it can anticipate the path a little because of its momentum. Its velocity is also available for free, handy for tilting a camera into turns or stretching a sprite in the direction of motion.")}
@@ -364,7 +385,7 @@ view = cameraMatrix * translate(offset) * rotateZ(angle);`}</CodeBlock>
       <KeyIdeas t={t} id="gdSpring" items={[
         "Spring: a = −ω²(x − target) − 2ζω·v, with ω = 2πf.",
         "f sets how fast it reacts; ζ sets how bouncy (1 = fastest without overshoot).",
-        "Step it with semi-implicit Euler (velocity, then position), at a fixed step, keeping ω·h well below 2.",
+        "Step it with semi-implicit Euler (velocity, then position), at a fixed step, keeping ω·h well below 2(√(1 + ζ²) − ζ): more damping needs a shorter step.",
         "Springs carry velocity: they keep up with moving targets and can overshoot; smoothing cannot.",
         "Shake: trauma adds up and drains linearly; offset = max × trauma² × smooth noise.",
       ]} />

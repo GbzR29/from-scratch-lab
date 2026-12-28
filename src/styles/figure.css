@@ -16,6 +16,14 @@
   [data-figure] [data-touch-only] { display: inline; }
 }
 
+/* ── No WebGL ──────────────────────────────────────────── */
+/* kit/gl/GLFallback stands in for the drawing (data-off): with no other drawing in the
+   figure, its controls would change nothing, so they go until it can draw */
+[data-figure]:has([data-off]):not(:has(svg:not(button svg, [data-off] svg), canvas:not([data-off] canvas)))
+  :is(label:has(input, select), input, select, button):not([data-off] *, [data-fs-btn]) {
+  display: none;
+}
+
 /* ── Pinned drawing ────────────────────────────────────── */
 /* --nav-h: the sticky navbar (81px site-wide, the slim bar on /learn) */
 @media (max-width: 767px) {
