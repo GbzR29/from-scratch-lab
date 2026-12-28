@@ -86,48 +86,48 @@ export function PixelQuadFigure({ t }: { t?: TrackTranslations }) {
   const covered = kinds.filter(k => k === "normal").length, helpers = kinds.filter(k => k === "helper").length;
 
   const viewNote: Record<View, string> = {
-    all: tx(t, "figQuad_vAll", "Every pixel runs, so every quad has its four values. The two pixels of a pair share one difference: dFdx of the left pixel and of the right pixel is the same number."),
-    triangle: tx(t, "figQuad_vTri", "Only the pixels whose centre is inside the triangle are drawn. But the GPU runs whole quads: the dashed pixels run the shader too, as helpers, only so their neighbours have someone to subtract from. Their results are thrown away. Small and thin triangles waste most of their work this way."),
-    branch: tx(t, "figQuad_vBranch", "The value is computed inside if (x + y < 7). Pixels on the other side of the line never compute it, so a pair split by the line has nothing to subtract: the spec calls the derivative undefined there. texture() takes the same derivatives to pick a mip level, so it has the same problem inside such a branch."),
+    all: tx(t, "figPixQuad_vAll", "Every pixel runs, so every quad has its four values. The two pixels of a pair share one difference: dFdx of the left pixel and of the right pixel is the same number."),
+    triangle: tx(t, "figPixQuad_vTri", "Only the pixels whose centre is inside the triangle are drawn. But the GPU runs whole quads: the dashed pixels run the shader too, as helpers, only so their neighbours have someone to subtract from. Their results are thrown away. Small and thin triangles waste most of their work this way."),
+    branch: tx(t, "figPixQuad_vBranch", "The value is computed inside if (x + y < 7). Pixels on the other side of the line never compute it, so a pair split by the line has nothing to subtract: the spec calls the derivative undefined there. texture() takes the same derivatives to pick a mip level, so it has the same problem inside such a branch."),
   };
 
   return (
-    <Figure title={tx(t, "figQuad_title", "Derivatives come from 2×2 quads")}
+    <Figure title={tx(t, "figPixQuad_title", "Derivatives come from 2×2 quads")}
       head={<>
-        {FN_KEYS.map(k => <Btn key={k} active={fn === k} onClick={() => setFn(k)}>{tx(t, `figQuad_fn_${k}`, FNS[k].label)}</Btn>)}
+        {FN_KEYS.map(k => <Btn key={k} active={fn === k} onClick={() => setFn(k)}>{tx(t, `figPixQuad_fn_${k}`, FNS[k].label)}</Btn>)}
       </>}
       controls={<>
         <Row>
-          <Btn active={view === "all"} onClick={() => setView("all")}>{tx(t, "figQuad_all", "all pixels")}</Btn>
-          <Btn active={view === "triangle"} onClick={() => setView("triangle")}>{tx(t, "figQuad_tri", "triangle edge")}</Btn>
-          <Btn active={view === "branch"} onClick={() => setView("branch")}>{tx(t, "figQuad_branch", "inside an if")}</Btn>
+          <Btn active={view === "all"} onClick={() => setView("all")}>{tx(t, "figPixQuad_all", "all pixels")}</Btn>
+          <Btn active={view === "triangle"} onClick={() => setView("triangle")}>{tx(t, "figPixQuad_tri", "triangle edge")}</Btn>
+          <Btn active={view === "branch"} onClick={() => setView("branch")}>{tx(t, "figPixQuad_branch", "inside an if")}</Btn>
         </Row>
         <Row>
-          <Btn active={fine} onClick={() => setFine(true)}>{tx(t, "figQuad_fine", "fine")}</Btn>
-          <Btn active={!fine} onClick={() => setFine(false)}>{tx(t, "figQuad_coarse", "coarse")}</Btn>
-          <span className="text-[11px] font-mono" style={{ color: C.amber }}>{`dFdx: ${fine ? tx(t, "figQuad_ownRow", "its own row") : tx(t, "figQuad_bottomRow", "the quad's bottom row")}`}</span>
-          <span className="text-[11px] font-mono" style={{ color: C.blue }}>{`dFdy: ${fine ? tx(t, "figQuad_ownCol", "its own column") : tx(t, "figQuad_leftCol", "the quad's left column")}`}</span>
+          <Btn active={fine} onClick={() => setFine(true)}>{tx(t, "figPixQuad_fine", "fine")}</Btn>
+          <Btn active={!fine} onClick={() => setFine(false)}>{tx(t, "figPixQuad_coarse", "coarse")}</Btn>
+          <span className="text-[11px] font-mono" style={{ color: C.amber }}>{`dFdx: ${fine ? tx(t, "figPixQuad_ownRow", "its own row") : tx(t, "figPixQuad_bottomRow", "the quad's bottom row")}`}</span>
+          <span className="text-[11px] font-mono" style={{ color: C.blue }}>{`dFdy: ${fine ? tx(t, "figPixQuad_ownCol", "its own column") : tx(t, "figPixQuad_leftCol", "the quad's left column")}`}</span>
         </Row>
         <Row>
           <Readout>{`${F.expr}${fn === "ramp" ? "" : ", c = (4, 3)"}`}</Readout>
-          <Readout>{`${tx(t, "figQuad_pixel", "pixel")} gl_FragCoord.xy = (${si + 0.5}, ${sj + 0.5})`}</Readout>
+          <Readout>{`${tx(t, "figPixQuad_pixel", "pixel")} gl_FragCoord.xy = (${si + 0.5}, ${sj + 0.5})`}</Readout>
           <Readout>{`f = ${kind(si, sj) === "skip" ? "—" : f2(val(si, sj), 3)}`}</Readout>
         </Row>
         <Row>
-          <Readout color={C.amber}>{`dFdx = ${dx === null ? tx(t, "figQuad_undef", "undefined") : `${f2(val(...xb), 3)} − ${f2(val(...xa), 3)} = ${f2(dx, 3)}`}`}</Readout>
-          <Readout color={C.blue}>{`dFdy = ${dy === null ? tx(t, "figQuad_undef", "undefined") : `${f2(val(...yb), 3)} − ${f2(val(...ya), 3)} = ${f2(dy, 3)}`}`}</Readout>
+          <Readout color={C.amber}>{`dFdx = ${dx === null ? tx(t, "figPixQuad_undef", "undefined") : `${f2(val(...xb), 3)} − ${f2(val(...xa), 3)} = ${f2(dx, 3)}`}`}</Readout>
+          <Readout color={C.blue}>{`dFdy = ${dy === null ? tx(t, "figPixQuad_undef", "undefined") : `${f2(val(...yb), 3)} − ${f2(val(...ya), 3)} = ${f2(dy, 3)}`}`}</Readout>
           {dx !== null && dy !== null && <Readout>{`fwidth = |dFdx| + |dFdy| = ${f2(Math.abs(dx) + Math.abs(dy), 3)}`}</Readout>}
         </Row>
         {view === "triangle" && (
           <Row>
-            <Readout>{`${tx(t, "figQuad_covered", "pixels in the triangle")}: ${covered}`}</Readout>
-            <Readout>{`${tx(t, "figQuad_helpers", "helper pixels")}: ${helpers}`}</Readout>
-            <Readout>{`${tx(t, "figQuad_waste", "work thrown away")}: ${Math.round((100 * helpers) / (covered + helpers))}%`}</Readout>
+            <Readout>{`${tx(t, "figPixQuad_covered", "pixels in the triangle")}: ${covered}`}</Readout>
+            <Readout>{`${tx(t, "figPixQuad_helpers", "helper pixels")}: ${helpers}`}</Readout>
+            <Readout>{`${tx(t, "figPixQuad_waste", "work thrown away")}: ${Math.round((100 * helpers) / (covered + helpers))}%`}</Readout>
           </Row>
         )}
         <p className="text-[12px] text-[var(--text-main)] leading-relaxed">{viewNote[view]}</p>
       </>}
-      note={tx(t, "figQuad_note", "Tap a pixel. The amber arrow is the subtraction behind dFdx and the blue one is dFdy, with y growing upwards as in gl_FragCoord. Try \"bowl\" with coarse: the whole quad gets the bottom row's slope, even for the top pixels. Then try \"angle\" on the row just left of the centre, where the value jumps from 1 back to 0: the derivative there is huge, and that is what makes a seam appear in a texture.")}>
+      note={tx(t, "figPixQuad_note", "Tap a pixel. The amber arrow is the subtraction behind dFdx and the blue one is dFdy, with y growing upwards as in gl_FragCoord. Try \"bowl\" with coarse: the whole quad gets the bottom row's slope, even for the top pixels. Then try \"angle\" on the row just left of the centre, where the value jumps from 1 back to 0: the derivative there is huge, and that is what makes a seam appear in a texture.")}>
       <svg viewBox={`0 0 ${W} ${H}`} className="block w-full max-w-[440px] mx-auto h-auto touch-none cursor-pointer" onPointerDown={pick}>
         {Array.from({ length: COLS * ROWS }, (_, n) => {
           const i = n % COLS, j = Math.floor(n / COLS), k = kind(i, j), v = val(i, j);
@@ -159,8 +159,8 @@ export function PixelQuadFigure({ t }: { t?: TrackTranslations }) {
 
       </svg>
       <p className="text-center text-[11px] font-mono text-[var(--text-muted)]">
-        {`${tx(t, "figQuad_legend1", "thick squares = quads")} · ${tx(t, "figQuad_legend2", "y grows upwards")}`}
-        {view === "triangle" && <span style={{ color: C.green }}>{` · ${tx(t, "figQuad_legend3", "dashed = helper pixel")}`}</span>}
+        {`${tx(t, "figPixQuad_legend1", "thick squares = quads")} · ${tx(t, "figPixQuad_legend2", "y grows upwards")}`}
+        {view === "triangle" && <span style={{ color: C.green }}>{` · ${tx(t, "figPixQuad_legend3", "dashed = helper pixel")}`}</span>}
       </p>
     </Figure>
   );

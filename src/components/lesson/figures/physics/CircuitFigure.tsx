@@ -80,17 +80,17 @@ export function CircuitFigure({ t }: { t?: TrackTranslations }) {
   };
 
   return (
-    <Figure title={tx(t, "figPhCirc_title", "Current, voltage and two lamps")}
-      head={series ? <Btn active={broken} onClick={() => setBroken(b => !b)}>{tx(t, "figPhCirc_broken", "break it: the first lamp uses up current")}</Btn> : undefined}
+    <Figure title={tx(t, "figPhCircuit_title", "Current, voltage and two lamps")}
+      head={series ? <Btn active={broken} onClick={() => setBroken(b => !b)}>{tx(t, "figPhCircuit_broken", "break it: the first lamp uses up current")}</Btn> : undefined}
       controls={<>
         <Row>
           <Choice value={mode} onChange={setMode} options={[
-            ["series", tx(t, "figPhCirc_series", "in series")],
-            ["parallel", tx(t, "figPhCirc_parallel", "in parallel")],
+            ["series", tx(t, "figPhCircuit_series", "in series")],
+            ["parallel", tx(t, "figPhCircuit_parallel", "in parallel")],
           ]} />
         </Row>
         <Sliders>
-          <Slider label={tx(t, "figPhCirc_emf", "battery ε")} value={emf} min={1.5} max={24} step={0.5} onChange={setEmf} fmt={v => `${f2(v, 1)} V`} />
+          <Slider label={tx(t, "figPhCircuit_emf", "battery ε")} value={emf} min={1.5} max={24} step={0.5} onChange={setEmf} fmt={v => `${f2(v, 1)} V`} />
           <Slider label="R₁" value={R1} min={2} max={100} step={1} onChange={setR1} fmt={v => `${f2(v, 0)} Ω`} />
           <Slider label="R₂" value={R2} min={2} max={100} step={1} onChange={setR2} fmt={v => `${f2(v, 0)} Ω`} />
         </Sliders>
@@ -99,10 +99,10 @@ export function CircuitFigure({ t }: { t?: TrackTranslations }) {
           <Readout color={C.amber}>{`V₁ = ${f2(V1, 2)} V · V₂ = ${f2(V2, 2)} V`}</Readout>
           <Readout>{`P₁ = ${f2(P1, 2)} W · P₂ = ${f2(P2, 2)} W`}</Readout>
           {series && !bad && <Readout color={C.green}>{`V₁ + V₂ = ${f2(V1 + V2, 2)} V = ε`}</Readout>}
-          {bad && <Readout color={C.red}>{`${tx(t, "figPhCirc_piled", "charge piled up")}: ${f2(piled.current, 2)} C`}</Readout>}
+          {bad && <Readout color={C.red}>{`${tx(t, "figPhCircuit_piled", "charge piled up")}: ${f2(piled.current, 2)} C`}</Readout>}
         </Row>
       </>}
-      note={tx(t, "figPhCirc_note", "The dots show charge moving round the circuit, faster where the current is bigger. In series there is one path, so the same current passes through both lamps, and the battery's voltage is shared: the bigger resistance takes the bigger share, and the two drops always add up to the battery's voltage. Raise R₂ and both lamps dim, since less current flows. Now switch to parallel: each lamp sits directly across the battery, gets the full voltage and draws its own current, and the battery supplies the sum. Adding a lamp in parallel does not dim the other one, which is how the sockets in a house are wired. Back in series, break it: if lamp 1 used up some of the current, charge would pile up in the wire after it, a coulomb at a time, forever. What the lamps use is energy: each coulomb arrives with high potential and leaves with low.")}>
+      note={tx(t, "figPhCircuit_note", "The dots show charge moving round the circuit, faster where the current is bigger. In series there is one path, so the same current passes through both lamps, and the battery's voltage is shared: the bigger resistance takes the bigger share, and the two drops always add up to the battery's voltage. Raise R₂ and both lamps dim, since less current flows. Now switch to parallel: each lamp sits directly across the battery, gets the full voltage and draws its own current, and the battery supplies the sum. Adding a lamp in parallel does not dim the other one, which is how the sockets in a house are wired. Back in series, break it: if lamp 1 used up some of the current, charge would pile up in the wire after it, a coulomb at a time, forever. What the lamps use is energy: each coulomb arrives with high potential and leaves with low.")}>
       <div ref={vis.ref}>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
           {segs.map((s, k) => {
@@ -128,9 +128,9 @@ export function CircuitFigure({ t }: { t?: TrackTranslations }) {
           {series ? <>{lamp(280, 60, P1, "R₁")}{lamp(480, 160, P2, "R₂")}</> : <>{lamp(300, 160, P1, "R₁")}{lamp(460, 160, P2, "R₂")}</>}
           {!series && <>
             <circle cx={300} cy={60} r={4} fill={C.fg} /><circle cx={300} cy={260} r={4} fill={C.fg} />
-            <T x={306} y={50} size={8.5} color={C.green}>{tx(t, "figPhCirc_junction", "junction: I = I₁ + I₂")}</T>
+            <T x={306} y={50} size={8.5} color={C.green}>{tx(t, "figPhCircuit_junction", "junction: I = I₁ + I₂")}</T>
           </>}
-          {bad && <T x={300} y={92} size={9} color={C.red}>{tx(t, "figPhCirc_pile", "charge piling up here")}</T>}
+          {bad && <T x={300} y={92} size={9} color={C.red}>{tx(t, "figPhCircuit_pile", "charge piling up here")}</T>}
         </svg>
       </div>
     </Figure>

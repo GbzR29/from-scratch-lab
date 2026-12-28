@@ -97,15 +97,15 @@
   },
   "algorithms/memory": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-27"
   },
   "algorithms/complexity": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-27"
   },
   "algorithms/recursion": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-27"
   },
   "algorithms/searching": {
     "created": "2026-09-26",
@@ -729,7 +729,7 @@
   },
   "math/polyhedra": {
     "created": "2026-10-27",
-    "updated": "2026-10-27"
+    "updated": "2026-12-27"
   },
   "math/analytic": {
     "created": "2026-09-26",
@@ -809,7 +809,7 @@
   },
   "math/limits-at-infinity": {
     "created": "2026-11-03",
-    "updated": "2026-11-03"
+    "updated": "2026-12-27"
   },
   "math/derivatives": {
     "created": "2026-09-26",
@@ -1237,7 +1237,7 @@
   },
   "opengl/cubemaps": {
     "created": "2026-09-03",
-    "updated": "2026-10-09"
+    "updated": "2026-12-27"
   },
   "opengl/buffer-data": {
     "created": "2026-09-27",
@@ -1529,7 +1529,7 @@
   },
   "physics/cosmology": {
     "created": "2026-10-20",
-    "updated": "2026-10-20"
+    "updated": "2026-12-27"
   },
   "sdl3/whats-new": {
     "created": "2026-09-03",

@@ -117,14 +117,14 @@ export function MemoryFigure({ t, initial = "array" }: { t?: TrackTranslations; 
       <Row>
         <Choice value={elem} onChange={setElem} options={[["char", "char (1 B)"], ["int", "int (4 B)"], ["double", "double (8 B)"]] as const} />
       </Row>
-      <Slider label={tx(t, "figMem_index", "index i")} value={i} min={0} max={count - 1} step={1} onChange={setIdx} fmt={v => `${v}`} />
+      <Slider label={tx(t, "figRam_index", "index i")} value={i} min={0} max={count - 1} step={1} onChange={setIdx} fmt={v => `${v}`} />
       <Row>
-        <Readout>{tx(t, "figMem_count", "elements")}: {count}</Readout>
+        <Readout>{tx(t, "figRam_count", "elements")}: {count}</Readout>
         <Readout color={COL[elem]}>sizeof(a[0]) = {size}</Readout>
         <Readout>sizeof(a) = {count * size}</Readout>
       </Row>
     </>;
-    note = tx(t, "figMem_noteArray", "The elements sit side by side with no gaps, so the address of element i is the start address plus i times the element size. The machine computes it with one multiplication and one addition, whatever i is: that is why reading a[0] and a[10 000] costs the same. It is also why indices start at 0: the first element is 0 elements past the start.");
+    note = tx(t, "figRam_noteArray", "The elements sit side by side with no gaps, so the address of element i is the start address plus i times the element size. The machine computes it with one multiplication and one addition, whatever i is: that is why reading a[0] and a[10 000] costs the same. It is also why indices start at 0: the first element is 0 elements past the start.");
   } else if (mode === "struct") {
     const L = layout(LAYOUTS[lay]);
     const used = L.placed.reduce((n, f) => n + SIZE[f.type], 0);
@@ -143,13 +143,13 @@ export function MemoryFigure({ t, initial = "array" }: { t?: TrackTranslations; 
         <Choice value={lay} onChange={setLay} options={[["a", "char, int, char"], ["b", "int, char, char"], ["c", "char, double, int"], ["d", "double, int, char"]] as const} />
       </Row>
       <Row>
-        <Readout>{tx(t, "figMem_fields", "field bytes")}: {used}</Readout>
-        <Readout color={L.size > used ? C.red : C.green}>{tx(t, "figMem_padding", "padding")}: {L.size - used}</Readout>
+        <Readout>{tx(t, "figRam_fields", "field bytes")}: {used}</Readout>
+        <Readout color={L.size > used ? C.red : C.green}>{tx(t, "figRam_padding", "padding")}: {L.size - used}</Readout>
         <Readout>sizeof(S) = {L.size}</Readout>
         <Readout>alignof(S) = {L.align}</Readout>
       </Row>
     </>;
-    note = tx(t, "figMem_noteStruct", "Each field starts at an offset that is a multiple of its own size (its alignment), because the processor reads aligned values in one go. The compiler inserts unused padding bytes to get there, and rounds the whole struct up to a multiple of its largest alignment so that the next element of an array of S is aligned too. The same three fields can take 12 bytes or 8 depending only on their order: largest first wastes the least.");
+    note = tx(t, "figRam_noteStruct", "Each field starts at an offset that is a multiple of its own size (its alignment), because the processor reads aligned values in one go. The compiler inserts unused padding bytes to get there, and rounds the whole struct up to a multiple of its largest alignment so that the next element of an array of S is aligned too. The same three fields can take 12 bytes or 8 depending only on their order: largest first wastes the least.");
   } else {
     const done = Math.floor(s.raw + 1e-9);
     const now = done > 0 ? trace[done - 1] : null;
@@ -159,7 +159,7 @@ export function MemoryFigure({ t, initial = "array" }: { t?: TrackTranslations; 
     const sx = 20, sy = 216, sw = 7.8;             // the linear memory strip
     drawing = (
       <svg viewBox={`0 0 ${W} 250`} className="w-full h-auto">
-        <T x={gx} y={16} size={8.5}>{tx(t, "figMem_grid", "int a[8][8] (as rows and columns)")}</T>
+        <T x={gx} y={16} size={8.5}>{tx(t, "figRam_grid", "int a[8][8] (as rows and columns)")}</T>
         {Array.from({ length: N * N }, (_, k) => {
           const r = Math.floor(k / N), c = k % N, line = Math.floor(k / LINE_INTS);
           const visited = trace.slice(0, done).some(a => a.r === r && a.c === c);
@@ -168,7 +168,7 @@ export function MemoryFigure({ t, initial = "array" }: { t?: TrackTranslations; 
             fill={cur ? (now!.hit ? C.green : C.red) : cache.includes(line) ? C.sky : visited ? C.axis : "var(--code-surface)"}
             fillOpacity={cur ? 1 : cache.includes(line) ? 0.45 : visited ? 0.35 : 1} stroke="var(--code-border)" />;
         })}
-        <T x={200} y={16} size={8.5}>{tx(t, "figMem_cache", "cache: 4 lines of 16 bytes (4 ints each)")}</T>
+        <T x={200} y={16} size={8.5}>{tx(t, "figRam_cache", "cache: 4 lines of 16 bytes (4 ints each)")}</T>
         {Array.from({ length: SLOTS }, (_, k) => {
           const line = cache[k];
           return <g key={k}>
@@ -176,11 +176,11 @@ export function MemoryFigure({ t, initial = "array" }: { t?: TrackTranslations; 
             {line !== undefined && <T x={208} y={gy + k * 28 + 15} size={9} color={C.fg}>{`a[${Math.floor(line / 2)}][${(line % 2) * 4}..${(line % 2) * 4 + 3}]`}</T>}
           </g>;
         })}
-        {now && <T x={390} y={gy + 15} size={10} color={now.hit ? C.green : C.red} bold>{`a[${now.r}][${now.c}]: ${now.hit ? "hit" : "miss"}`}</T>}
-        <T x={390} y={gy + 43} size={9}>{`${tx(t, "figMem_hits", "hits")}: ${hits}`}</T>
-        <T x={390} y={gy + 61} size={9}>{`${tx(t, "figMem_misses", "misses")}: ${done - hits}`}</T>
-        <T x={390} y={gy + 79} size={9}>{`${tx(t, "figMem_cost", "time")} ≈ ${hits} × 1 + ${done - hits} × 100 ns`}</T>
-        <T x={sx} y={sy - 8} size={8.5}>{tx(t, "figMem_strip", "the same 64 ints as they really lie in memory, row after row; ticks mark cache lines")}</T>
+        {now && <T x={390} y={gy + 15} size={10} color={now.hit ? C.green : C.red} bold>{`a[${now.r}][${now.c}]: ${now.hit ? tx(t, "figRam_hit", "hit") : tx(t, "figRam_miss", "miss")}`}</T>}
+        <T x={390} y={gy + 43} size={9}>{`${tx(t, "figRam_hits", "hits")}: ${hits}`}</T>
+        <T x={390} y={gy + 61} size={9}>{`${tx(t, "figRam_misses", "misses")}: ${done - hits}`}</T>
+        <T x={390} y={gy + 79} size={9}>{`${tx(t, "figRam_cost", "time")} ≈ ${hits} × 1 + ${done - hits} × 100 ns`}</T>
+        <T x={sx} y={sy - 8} size={8.5}>{tx(t, "figRam_strip", "the same 64 ints as they really lie in memory, row after row; ticks mark cache lines")}</T>
         {Array.from({ length: N * N }, (_, k) => {
           const line = Math.floor(k / LINE_INTS), cur = now && now.r * N + now.c === k;
           return <rect key={k} x={sx + k * sw} y={sy} width={sw - 1} height={14} fill={cur ? (now!.hit ? C.green : C.red) : cache.includes(line) ? C.sky : "var(--code-surface)"} fillOpacity={cur ? 1 : cache.includes(line) ? 0.5 : 1} />;
@@ -190,17 +190,17 @@ export function MemoryFigure({ t, initial = "array" }: { t?: TrackTranslations; 
     );
     controls = <>
       <Row>
-        <Choice value={order} onChange={o => { setOrder(o); s.restart(); }} options={[["rows", tx(t, "figMem_rows", "row by row: a[r][c], c inner")], ["cols", tx(t, "figMem_cols", "column by column: a[r][c], r inner")]] as const} />
+        <Choice value={order} onChange={o => { setOrder(o); s.restart(); }} options={[["rows", tx(t, "figRam_rows", "row by row: a[r][c], c inner")], ["cols", tx(t, "figRam_cols", "column by column: a[r][c], r inner")]] as const} />
       </Row>
       <StepperControls s={s} />
     </>;
-    note = tx(t, "figMem_noteCache", "Memory is not read one int at a time: a miss brings a whole cache line (here 16 bytes, on real processors 64) into the cache. Row by row, one miss loads 4 ints and the next 3 reads are hits, so 16 misses in 64 reads. Column by column, consecutive reads are 32 bytes apart, every read lands in a different line, and by the time the walk comes back to a line it has been evicted: 64 misses. Same array, same sum, about 4 times the memory traffic, and on real hardware the gap is often 10× or more.");
+    note = tx(t, "figRam_noteCache", "Memory is not read one int at a time: a miss brings a whole cache line (here 16 bytes, on real processors 64) into the cache. Row by row, one miss loads 4 ints and the next 3 reads are hits, so 16 misses in 64 reads. Column by column, consecutive reads are 32 bytes apart, every read lands in a different line, and by the time the walk comes back to a line it has been evicted: 64 misses. Same array, same sum, about 4 times the memory traffic, and on real hardware the gap is often 10× or more.");
   }
 
   return (
     <Figure
-      title={tx(t, "figMem_title", "Memory: addresses, layout and the cache")}
-      head={<Choice value={mode} onChange={setMode} options={[["array", tx(t, "figMem_array", "array")], ["struct", "struct"], ["cache", "cache"]] as const} />}
+      title={tx(t, "figRam_title", "Memory: addresses, layout and the cache")}
+      head={<Choice value={mode} onChange={setMode} options={[["array", tx(t, "figRam_array", "array")], ["struct", "struct"], ["cache", "cache"]] as const} />}
       controls={controls}
       note={note}
     >

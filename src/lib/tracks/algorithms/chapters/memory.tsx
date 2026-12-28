@@ -87,7 +87,7 @@ std::printf("y = %d lives at %p\\n", y, (void*)&y);   // a few bytes away`}</Cod
           [r`s`, tx(t, "alMem_wS", "the size of one element in bytes, sizeof(T)")],
         ]}
         note={tx(t, "alMem_eqAddrNote", "One multiplication and one addition, the same work for i = 3 as for i = 3 000 000. The next chapter calls this \"constant time\". It also explains why C++ counts from 0: the index is an offset, and the first element is 0 elements past the start.")}>
-        {r`\text{address}(a[i]) = \text{base} + i \cdot s`}
+        {r`\text{${tx(t, "alMem_texAddr", "address")}}(a[i]) = \text{base} + i \cdot s`}
       </Equation>
       <p>
         {tx(t, "alMem_arrWorked",
@@ -115,7 +115,7 @@ for (int i = 0; i < 5; ++i)
           [r`s`, tx(t, "alMem_wS2", "the size of one element in bytes")],
         ]}
         note={tx(t, "alMem_eq2dNote", "Worked example: int g[3][4] at 0x2000. g[2][1] has 2 · 4 + 1 = 9 elements before it, so it is at 0x2000 + 9 · 4 = 0x2000 + 36 = 0x2024 (36 = 2 · 16 + 4). The number of rows R does not appear: only the row length is needed to find anything.")}>
-        {r`\text{address}(g[r][c]) = \text{base} + (r \cdot C + c) \cdot s`}
+        {r`\text{${tx(t, "alMem_texAddr", "address")}}(g[r][c]) = \text{base} + (r \cdot C + c) \cdot s`}
       </Equation>
 
       <H2>{tx(t, "alMem_ptrTitle", "Pointers: variables that hold addresses")}</H2>
@@ -235,7 +235,7 @@ int main() {
 
       <p>
         {tx(t, "alMem_loopBody",
-          "The two loops below add up the same 4096 × 4096 grid of ints (64 MB, far bigger than any cache). sumRows reads memory in order, so each 64-byte line serves 16 consecutive ints. sumCols reads grid[0][c], grid[1][c], …, each 4096 · 4 = 16 KB after the previous one: every read touches a new line, and by the time the loop comes back for the next column that line has long been evicted. Both do exactly the same number of additions, yet on a typical desktop sumCols is several times slower.")}
+          "The two loops below add up the same 4096 × 4096 grid of ints (64 MB, more than most caches hold). sumRows reads memory in order, so each 64-byte line serves 16 consecutive ints. sumCols reads grid[0][c], grid[1][c], …, each 4096 · 4 = 16 KB after the previous one: every read touches a new line, and by the time the loop comes back for the next column that line has long been evicted. Both do exactly the same number of additions, yet on a typical desktop sumCols is several times slower.")}
       </p>
       <CodeBlock lang="cpp" filename="locality.cpp" t={t}>{`constexpr int N = 4096;
 static int grid[N][N];              // 64 MB, stored row after row

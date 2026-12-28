@@ -111,6 +111,7 @@ const text: Record<string, string> = {
   mMh_x1w: "min(1, g′/g) com uma proposta desigual",
   mMh_x1r: "multiplique por q(x | x′)/q(x′ | x)",
   mMh_x1: "sem isso a cadeia tem o alvo errado, (9, 128, 81) em vez de (9, 64, 81)",
+  mMh_x2w: "q(x′ | x)/q(x | x′)",
   mMh_x2: "o movimento inverso vai em cima",
   mMh_x3w: "pular os passos rejeitados no registro",
   mMh_x3r: "registre o valor atual de novo",

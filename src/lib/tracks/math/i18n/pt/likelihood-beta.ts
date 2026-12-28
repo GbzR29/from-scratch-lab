@@ -147,6 +147,7 @@ const text: Record<string, string> = {
   mLb_x1w: "a verossimilhança é a probabilidade de p",
   mLb_x1r: "é a probabilidade dos dados, para cada p",
   mLb_x1: "a área dela não é 1 (1/5 para 3 de 4); só priori × verossimilhança, reescalada, é uma distribuição para p",
+  mLb_x2w: "Beta(a, b) → Beta(a + y, b + n)",
   mLb_x2: "b acumula os fracassos, n − y, não todas as tentativas",
   mLb_x3w: "a média a priori é (a − 1)/(a + b − 2)",
   mLb_x3: "essa é a moda, o ponto mais alto; as duas diferem a não ser que a = b",

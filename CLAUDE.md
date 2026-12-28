@@ -10,7 +10,7 @@ Commands: `npm run dev`, `npm run build`, `npx tsc --noEmit -p .`, `npx eslint <
 `predev`/`prebuild` regenerate `src/lib/generated/assets.json` from `public/textures`
 and `src/lib/generated/chapter-dates.json` (lesson created/updated dates from git, shown in the lesson header;
 `npm run dates`; committed, since the deploy's shallow clone has no history).
-`npm run check:pt [-- <path word>]` lists the texts without PT.
+`npm run check:pt [-- <path word>]` lists the texts without PT, and the keys that stand for two different texts.
 Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newest first).
 
 ## Where things live
@@ -112,6 +112,7 @@ from the `chapters` array — never hand-write them.
 - Chapter modules are `"use client"` (they use interactive components).
 - English lives only in the `tx` fallbacks. Translations: add the key to the
   matching `i18n/<lang>/<chapter-module>.ts` (widgets: `components/lesson/i18n/<lang>/<topic>.ts`).
+  Key prefixes must be unique in the track and across all widgets (one dictionary: the last text wins).
   A missing key simply shows English. `useLessonText` loads only the open track's file set.
 
 ## Widget rules
@@ -138,8 +139,8 @@ from the `chapters` array — never hand-write them.
 
 ## Still to do (agreed, one small step at a time)
 
-- Translations: PT is complete except the Algorithms track, whose lessons have no PT text yet (only titles; audit
-  2026-10-18). ES/ZH exist only for OpenGL and GLSL lessons; no ES/ZH widget text yet.
+- Translations: PT is complete except the Algorithms track, translated section by section: Foundations is done
+  (2026-12-27), next is Searching & Sorting. ES/ZH exist only for OpenGL and GLSL lessons; no ES/ZH widget text yet.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

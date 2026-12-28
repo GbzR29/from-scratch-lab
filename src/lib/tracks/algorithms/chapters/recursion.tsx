@@ -44,7 +44,7 @@ export function RecursionContent({ t }: { t: TrackTranslations }) {
           [r`n \le 1`, tx(t, "alRec_wBase", "the base case: small enough to answer without recursion")],
           [r`n \cdot (n-1)!`, tx(t, "alRec_wRec", "the recursive case: one multiplication plus the answer to a smaller problem")],
         ]}>
-        {r`n! = \begin{cases} 1 & \text{if } n \le 1 \\ n \cdot (n-1)! & \text{if } n > 1 \end{cases}`}
+        {r`n! = \begin{cases} 1 & \text{${tx(t, "alRec_texIf", "if")} } n \le 1 \\ n \cdot (n-1)! & \text{${tx(t, "alRec_texIf", "if")} } n > 1 \end{cases}`}
       </Equation>
       <p>
         {tx(t, "alRec_partsBody",
@@ -259,7 +259,7 @@ int gcdLoop(int a, int b) {           // the tail call turned into a loop
       </p>
       <p>
         {tx(t, "alRec_w3",
-          "3. A preview of divide and conquer: T(n) = 2T(n/2) + n, with T(1) = 1. Picture the tree of calls. The top call does n work of its own. Its two children each do n/2: n together. Their four children each do n/4: again n together. Every level adds up to n, and halving n reaches 1 after log₂ n levels, so the total is about n log₂ n. Merge sort, two chapters from now, has exactly this recurrence.")}
+          "3. A preview of divide and conquer: T(n) = 2T(n/2) + n, with T(1) = 1. Picture the tree of calls. The top call does n work of its own. Its two children each do n/2: n together. Their four children each do n/4: again n together. Every level adds up to n, and halving n reaches 1 after log₂ n levels, so the total is about n log₂ n. Merge sort, three chapters from now, has exactly this recurrence.")}
       </p>
 
       <H2>{tx(t, "alRec_mistakesTitle", "Common mistakes")}</H2>

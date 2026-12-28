@@ -71,6 +71,7 @@ const text: Record<string, string> = {
   sdl05_blendTitle: "Blending: desenhar sobre o que já está lá",
   sdl05_blendBody: "Cada chamada de desenho mistura a sua cor, a origem (source), com o pixel que já está no quadro, o destino (destination). O modo de blend do renderer, definido com SDL_SetRenderDrawBlendMode, diz como. O padrão é SDL_BLENDMODE_NONE: a origem simplesmente substitui o destino, então uma cor com alfa 128 continua sendo desenhada totalmente opaca. Teste os modos na figura.",
   sdl05_blendFormula: "O SDL_BLENDMODE_BLEND é a transparência comum. Com todos os valores entre 0 e 1, cada um dos três canais de cor é misturado assim:",
+  sdl05_eqBlend: "SDL_BLENDMODE_BLEND",
   sdl05_wOut: "o novo valor do canal no quadro",
   sdl05_wCs: "o canal da origem: a cor de desenho, de 0 a 1 (vermelho 239 vira 0,937)",
   sdl05_wCd: "o canal do destino: o que o quadro tinha naquele pixel",

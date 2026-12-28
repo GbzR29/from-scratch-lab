@@ -46,6 +46,8 @@ const text: Record<string, string> = {
   vkStg_copyTitle: "A cópia e a sua barreira",
   vkStg_barrierBody: "A barreira merece um segundo olhar, porque a fence parece torná-la desnecessária. A fence diz à CPU que a cópia terminou de executar. Ela não torna os bytes copiados visíveis para o hardware de busca de vértices de um command buffer posterior: isso é uma dependência de memória, e só uma barreira (ou um semáforo) cria uma do lado da GPU. Uma pipeline barrier vale para tudo o que vem depois na ordem de submissão da mesma fila, incluindo command buffers submetidos mais tarde, então gravá-la logo depois da cópia cobre todo desenho futuro que ler o buffer. As máscaras seguem o capítulo de barreiras: COPY com TRANSFER_WRITE do lado de origem; do lado de destino, o estágio e o acesso que vão ler o buffer, e é por isso que a função os recebe como parâmetros.",
   vkStg_tBuf: "Buffer",
+  vkStg_tStage: "readStage",
+  vkStg_tAccess: "readAccess",
   vkStg_r1: "vertex buffer",
   vkStg_r2: "index buffer",
   vkStg_r3: "uniform buffer lido no vertex shader",

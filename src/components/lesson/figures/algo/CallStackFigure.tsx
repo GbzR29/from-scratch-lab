@@ -18,7 +18,8 @@ type Fn = "fact" | "fib" | "pow";
 type Node = { id: number; label: string; depth: number; parent: number; kids: number[]; x: number; value?: number; why?: string };
 type Ev = { kind: "call" | "ret"; id: number };
 
-function build(fn: Fn, n: number) {
+function build(fn: Fn, n: number, t: TrackTranslations) {
+  const base = tx(t, "figCalls_base", "base case, return");
   const nodes: Node[] = [];
   const evs: Ev[] = [];
   const call = (arg: number, depth: number, parent: number): number => {
@@ -28,17 +29,17 @@ function build(fn: Fn, n: number) {
     evs.push({ kind: "call", id });
     let v: number, why: string;
     if (fn === "fact") {
-      if (arg <= 1) { v = 1; why = "n ≤ 1: base case, return 1"; }
+      if (arg <= 1) { v = 1; why = `n ≤ 1: ${base} 1`; }
       else { const s = call(arg - 1, depth + 1, id); v = arg * s; why = `${arg} × ${s} = ${v}`; }
     } else if (fn === "fib") {
-      if (arg < 2) { v = arg; why = `n < 2: base case, return ${arg}`; }
+      if (arg < 2) { v = arg; why = `n < 2: ${base} ${arg}`; }
       else { const a = call(arg - 1, depth + 1, id), b = call(arg - 2, depth + 1, id); v = a + b; why = `${a} + ${b} = ${v}`; }
     } else {
-      if (arg === 0) { v = 1; why = "n = 0: base case, return 1"; }
+      if (arg === 0) { v = 1; why = `n = 0: ${base} 1`; }
       else {
         const h = call(Math.floor(arg / 2), depth + 1, id);
         v = arg % 2 === 0 ? h * h : 2 * h * h;
-        why = arg % 2 === 0 ? `n even: ${h} × ${h} = ${v}` : `n odd: 2 × ${h} × ${h} = ${v}`;
+        why = arg % 2 === 0 ? `${tx(t, "figCalls_even", "n even")}: ${h} × ${h} = ${v}` : `${tx(t, "figCalls_odd", "n odd")}: 2 × ${h} × ${h} = ${v}`;
       }
     }
     nodes[id].value = v; nodes[id].why = why;
@@ -64,7 +65,7 @@ export function CallStackFigure({ t }: { t?: TrackTranslations }) {
   const [fn, setFn] = useState<Fn>("fact");
   const [args, setArgs] = useState<Record<Fn, number>>({ fact: 4, fib: 4, pow: 10 });
   const n = args[fn];
-  const { nodes, evs, leaves, depth } = useMemo(() => build(fn, n), [fn, n]);
+  const { nodes, evs, leaves, depth } = useMemo(() => build(fn, n, t), [fn, n, t]);
   const s = useStepper(evs.length, 900, 250);
 
   const k = Math.min(evs.length, Math.floor(s.raw + 1e-9));     // events applied so far
@@ -79,31 +80,31 @@ export function CallStackFigure({ t }: { t?: TrackTranslations }) {
   const ny = (d: number) => 22 + d * Math.min(34, (H - 60) / Math.max(1, depth - 1));
   const frameH = Math.min(26, (H - 50) / (maxDepth + 1));
 
-  let say = tx(t, "figStack_start", "Press play or step: main() is about to make the first call.");
+  let say = tx(t, "figCalls_start", "Press play or step: main() is about to make the first call.");
   if (last) {
     const nd = nodes[last.id];
     say = last.kind === "call"
-      ? `${tx(t, "figStack_call", "call")} ${nd.label}: ${tx(t, "figStack_push", "push a new frame")}`
-      : `${nd.label} ${tx(t, "figStack_returns", "returns")} ${nd.value}  (${nd.why}): ${tx(t, "figStack_pop", "pop its frame")}`;
+      ? `${tx(t, "figCalls_call", "call")} ${nd.label}: ${tx(t, "figCalls_push", "push a new frame")}`
+      : `${nd.label} ${tx(t, "figCalls_returns", "returns")} ${nd.value}  (${nd.why}): ${tx(t, "figCalls_pop", "pop its frame")}`;
   }
 
   return (
     <Figure
-      title={tx(t, "figStack_title", "Recursion: the call tree and the call stack")}
-      head={<Choice value={fn} onChange={f => { setFn(f); s.restart(); }} options={[["fact", "factorial"], ["fib", "fibonacci"], ["pow", tx(t, "figStack_pow", "fast power")]] as const} />}
+      title={tx(t, "figCalls_title", "Recursion: the call tree and the call stack")}
+      head={<Choice value={fn} onChange={f => { setFn(f); s.restart(); }} options={[["fact", "factorial"], ["fib", "fibonacci"], ["pow", tx(t, "figCalls_pow", "fast power")]] as const} />}
       controls={<>
         <Slider label="n" value={n} min={RANGE[fn][0]} max={RANGE[fn][1]} step={1} onChange={v => { setArgs(a => ({ ...a, [fn]: v })); s.restart(); }} fmt={v => `${v}`} />
         <StepperControls s={s} />
         <Row>
-          <Readout>{tx(t, "figStack_calls", "calls")}: {nodes.length}</Readout>
-          <Readout>{tx(t, "figStack_depth", "deepest stack")}: {maxDepth} {tx(t, "figStack_frames", "frames")}</Readout>
-          <Readout color={C.green}>{tx(t, "figStack_result", "result")}: {returned.has(0) ? nodes[0].value : "…"}</Readout>
+          <Readout>{tx(t, "figCalls_calls", "calls")}: {nodes.length}</Readout>
+          <Readout>{tx(t, "figCalls_depth", "deepest stack")}: {maxDepth} {tx(t, "figCalls_frames", "frames")}</Readout>
+          <Readout color={C.green}>{tx(t, "figCalls_result", "result")}: {returned.has(0) ? nodes[0].value : "…"}</Readout>
         </Row>
       </>}
       note={{
-        fact: tx(t, "figStack_noteFact", "Factorial calls itself once, so the tree is a single chain and the stack grows to n frames before anything returns. Nothing is multiplied on the way down: each frame waits with its n until the call below it answers, and the multiplications happen on the way back up."),
-        fib: tx(t, "figStack_noteFib", "Each Fibonacci call makes two calls, so the tree branches. Look how often the same call appears: with n = 5, fib(2) is computed 3 times and fib(1) 5 times. The stack never gets deeper than n frames, but the number of calls grows roughly like 1.6ⁿ. Remembering answers already computed (memoization) removes the repeats."),
-        pow: tx(t, "figStack_notePow", "Fast power computes 2ⁿ from 2^(n/2) squared, so every call halves n. The chain is only ⌊log₂ n⌋ + 2 calls long: 2³² takes 7 calls instead of 32 multiplications. It is repeated squaring from the Math track, written recursively."),
+        fact: tx(t, "figCalls_noteFact", "Factorial calls itself once, so the tree is a single chain and the stack grows to n frames before anything returns. Nothing is multiplied on the way down: each frame waits with its n until the call below it answers, and the multiplications happen on the way back up."),
+        fib: tx(t, "figCalls_noteFib", "Each Fibonacci call makes two calls, so the tree branches. Look how often the same call appears: with n = 5, fib(2) is computed 3 times and fib(1) 5 times. The stack never gets deeper than n frames, but the number of calls grows roughly like 1.6ⁿ. Remembering answers already computed (memoization) removes the repeats."),
+        pow: tx(t, "figCalls_notePow", "Fast power computes 2ⁿ from 2^(n/2) squared, so every call halves n. The chain is only ⌊log₂ n⌋ + 2 calls long: 2³² takes 7 calls instead of 32 multiplications. It is repeated squaring from the Math track, written recursively."),
       }[fn]}
     >
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
@@ -120,14 +121,14 @@ export function CallStackFigure({ t }: { t?: TrackTranslations }) {
           </g>;
         })}
         <line x1={SX - 12} x2={SX - 12} y1={8} y2={H - 30} stroke={C.grid} />
-        <T x={SX} y={14} size={8.5}>{tx(t, "figStack_stack", "call stack (top = running)")}</T>
+        <T x={SX} y={14} size={8.5}>{tx(t, "figCalls_stack", "call stack (top = running)")}</T>
         {["main()", ...stack.map(id => nodes[id].label)].map((label, i, all) => {
           const y = H - 36 - (i + 1) * frameH;
           const top = i === all.length - 1 && i > 0;
           return <g key={i}>
             <rect x={SX} y={y} width={W - SX - 8} height={frameH - 3} rx={3} fill={top ? C.amber : i === 0 ? "var(--code-surface)" : C.sky} fillOpacity={i === 0 ? 1 : top ? 0.35 : 0.18} stroke={top ? C.amber : "var(--code-border)"} />
             <T x={SX + 6} y={y + frameH / 2 + 2} size={Math.min(9.5, frameH * 0.45)} color={C.fg}>{label}</T>
-            {i > 0 && <T x={W - 14} y={y + frameH / 2 + 2} size={Math.min(8, frameH * 0.4)} anchor="end">{top ? tx(t, "figStack_running", "running") : tx(t, "figStack_waiting", "waiting")}</T>}
+            {i > 0 && <T x={W - 14} y={y + frameH / 2 + 2} size={Math.min(8, frameH * 0.4)} anchor="end">{top ? tx(t, "figCalls_running", "running") : tx(t, "figCalls_waiting", "waiting")}</T>}
           </g>;
         })}
         <T x={10} y={H - 8} size={9.5} color={last?.kind === "ret" ? C.green : C.amber}>{say}</T>

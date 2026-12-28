@@ -97,18 +97,18 @@ export function FieldModesFigure({ t }: { t?: TrackTranslations }) {
   const [ta, tb] = [tan(-0.5), tan(0.5)];
 
   return (
-    <Figure title={tx(t, "figPhField_title", "A field is a row of oscillators; a particle is a ripple in it")}
-      head={<Btn active={cut} onClick={() => { setCut(c => !c); restart(m, k0, cut ? 1 : 0); }}>{tx(t, "figPhField_broken", "break it: cut the neighbour springs")}</Btn>}
+    <Figure title={tx(t, "figPhModes_title", "A field is a row of oscillators; a particle is a ripple in it")}
+      head={<Btn active={cut} onClick={() => { setCut(c => !c); restart(m, k0, cut ? 1 : 0); }}>{tx(t, "figPhModes_broken", "break it: cut the neighbour springs")}</Btn>}
       controls={<>
-        <Slider label={tx(t, "figPhField_m", "mass m (own spring)")} value={m} min={0} max={1.2} step={0.01} onChange={v => { setM(v); restart(v, k0); }} fmt={v => f2(v, 2)} width="w-32" />
-        <Slider label={tx(t, "figPhField_k", "wavenumber k₀ (momentum)")} value={k0} min={0.05} max={1.6} step={0.01} onChange={v => { setK0(v); restart(m, v); }} fmt={v => f2(v, 2)} width="w-32" />
+        <Slider label={tx(t, "figPhModes_m", "mass m (own spring)")} value={m} min={0} max={1.2} step={0.01} onChange={v => { setM(v); restart(v, k0); }} fmt={v => f2(v, 2)} width="w-32" />
+        <Slider label={tx(t, "figPhModes_k", "wavenumber k₀ (momentum)")} value={k0} min={0.05} max={1.6} step={0.01} onChange={v => { setK0(v); restart(m, v); }} fmt={v => f2(v, 2)} width="w-32" />
         <Row>
           <Readout>{`ω₀ = √(m² + 4 sin²(k₀/2)) = ${f2(w0, 3)}`}</Readout>
-          <Readout color={C.green}>{`${tx(t, "figPhField_pred", "predicted speed")} dω/dk = ${f2(vg, 3)} c`}</Readout>
-          <Readout color={C.amber}>{`${tx(t, "figPhField_meas", "measured")}: ${Number.isNaN(s.vMeas) ? "…" : `${f2(s.vMeas, 3)} c`}`}</Readout>
+          <Readout color={C.green}>{`${tx(t, "figPhModes_pred", "predicted speed")} dω/dk = ${f2(vg, 3)} c`}</Readout>
+          <Readout color={C.amber}>{`${tx(t, "figPhModes_meas", "measured")}: ${Number.isNaN(s.vMeas) ? "…" : `${f2(s.vMeas, 3)} c`}`}</Readout>
         </Row>
       </>}
-      note={tx(t, "figPhField_note", "Each dot is the value of the field at one point of space. Each one has its own spring pulling it back to zero (that spring is the mass), and springs tie it to its neighbours (they make a disturbance spread). A wave packet, a ripple of a definite wavenumber, travels along the row: this is what a particle is in quantum field theory. Its speed comes out of the springs: set m = 0 and long waves travel at exactly 1, the speed of light in these units; give the field a mass and the packet goes slower, and slower still for small k₀, a slow particle. No setting makes it faster than light. The lower plot is ω against k, which quantum mechanics reads as energy against momentum (E = ħω, p = ħk): for long waves it is E² = m² + p², Einstein's relation of the relativity chapter, and the packet's speed is the slope. Now cut the neighbour springs: every point just bobs in place at ω = m, and nothing moves. A particle can only travel because each point of the field is coupled to the next. Quantum mechanics adds one rule to all this: each wave's energy comes in lumps of ħω, and one lump is one particle.")}>
+      note={tx(t, "figPhModes_note", "Each dot is the value of the field at one point of space. Each one has its own spring pulling it back to zero (that spring is the mass), and springs tie it to its neighbours (they make a disturbance spread). A wave packet, a ripple of a definite wavenumber, travels along the row: this is what a particle is in quantum field theory. Its speed comes out of the springs: set m = 0 and long waves travel at exactly 1, the speed of light in these units; give the field a mass and the packet goes slower, and slower still for small k₀, a slow particle. No setting makes it faster than light. The lower plot is ω against k, which quantum mechanics reads as energy against momentum (E = ħω, p = ħk): for long waves it is E² = m² + p², Einstein's relation of the relativity chapter, and the packet's speed is the slope. Now cut the neighbour springs: every point just bobs in place at ω = m, and nothing moves. A particle can only travel because each point of the field is coupled to the next. Quantum mechanics adds one rule to all this: each wave's energy comes in lumps of ħω, and one lump is one particle.")}>
       <div ref={vis.ref}>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto">
           <line x1={X0} y1={BASE} x2={X1} y2={BASE} stroke={C.axis} strokeDasharray="2 3" />
@@ -120,9 +120,9 @@ export function FieldModesFigure({ t }: { t?: TrackTranslations }) {
               <circle cx={X(i)} cy={Yf(s.phi[i])} r={2.2} fill={C.sky} />
             </g>
           ))}
-          <T x={X0} y={16} size={8}>{tx(t, "figPhField_row", "the field φ at 120 points of space")}</T>
+          <T x={X0} y={16} size={8}>{tx(t, "figPhModes_row", "the field φ at 120 points of space")}</T>
           <path d={`${energy}L${X1},152L${X0},152Z`} fill={C.amber} opacity={0.35} />
-          <T x={X0} y={164} size={7.5} color={C.amber}>{tx(t, "figPhField_energy", "energy along the row")}</T>
+          <T x={X0} y={164} size={7.5} color={C.amber}>{tx(t, "figPhModes_energy", "energy along the row")}</T>
           {s.track.length > 0 && <line x1={X(((s.track[s.track.length - 1][1] % N) + N) % N)} y1={120} x2={X(((s.track[s.track.length - 1][1] % N) + N) % N)} y2={154} stroke={C.amber} strokeWidth={1.5} />}
 
           {/* dispersion */}
@@ -134,12 +134,12 @@ export function FieldModesFigure({ t }: { t?: TrackTranslations }) {
           <circle cx={kx(k0)} cy={wy(w0)} r={4} fill={C.amber} />
           <T x={PX0 - 6} y={PY0 + 4} anchor="end" size={8}>{"ω (E)"}</T>
           <T x={PX1} y={PY1 + 12} anchor="end" size={8}>{"k (p)"}</T>
-          <T x={kx(WMAX) + 4} y={wy(WMAX) + 10} size={7.5}>{tx(t, "figPhField_light", "light: ω = k")}</T>
+          <T x={kx(WMAX) + 4} y={wy(WMAX) + 10} size={7.5}>{tx(t, "figPhModes_light", "light: ω = k")}</T>
           <T x={320} y={PY0 + 6} size={8} color={C.green}>{"ω² = m² + 4 sin²(k/2)"}</T>
-          <T x={320} y={PY0 + 22} size={8}>{tx(t, "figPhField_long", "long waves: E² = m² + p²")}</T>
-          <T x={320} y={PY0 + 38} size={8} color={C.amber}>{tx(t, "figPhField_slope", "slope at k₀ = the particle's speed")}</T>
-          <T x={320} y={PY0 + 54} size={8}>{tx(t, "figPhField_quantum", "one quantum of this wave: E = ħω₀")}</T>
-          {cut && <T x={320} y={PY0 + 74} size={8} color={C.red}>{tx(t, "figPhField_flat", "no neighbour springs: ω = m for every k, speed 0")}</T>}
+          <T x={320} y={PY0 + 22} size={8}>{tx(t, "figPhModes_long", "long waves: E² = m² + p²")}</T>
+          <T x={320} y={PY0 + 38} size={8} color={C.amber}>{tx(t, "figPhModes_slope", "slope at k₀ = the particle's speed")}</T>
+          <T x={320} y={PY0 + 54} size={8}>{tx(t, "figPhModes_quantum", "one quantum of this wave: E = ħω₀")}</T>
+          {cut && <T x={320} y={PY0 + 74} size={8} color={C.red}>{tx(t, "figPhModes_flat", "no neighbour springs: ω = m for every k, speed 0")}</T>}
         </svg>
         <Transport t={t} playing={playing} onPlay={() => setPlaying(p => !p)} onReset={() => restart()}
           readout={`t = ${f2(s.tm, 0)}`} />

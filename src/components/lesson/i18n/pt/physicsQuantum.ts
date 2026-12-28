@@ -112,14 +112,14 @@ const text: Record<string, string> = {
   figPhH_note: "O elétron do hidrogênio só pode ter as energias da esquerda, −13,6 eV divididos por n². Quando ele cai de um nível mais alto para um mais baixo, a diferença sai como um único fóton, então cada par de níveis dá um comprimento de onda exato. Todas as quedas que terminam no nível 2 formam a série de Balmer: quatro delas são visíveis, vermelha, ciano, azul e violeta, as linhas que os astrônomos veem em nuvens de hidrogênio pelo céu todo. Quedas até o nível 1 dão energias muito maiores, no ultravioleta (Lyman); quedas até o nível 3 dão energias pequenas, no infravermelho (Paschen). Repare como as linhas se apertam rumo a um limite: os próprios níveis se amontoam perto da energia zero, onde o elétron fica livre. O desenho do meio é o modelo de Niels Bohr, de 1913, para o mesmo salto: órbitas circulares de raio n² vezes o raio de Bohr, cada uma com exatamente n comprimentos de onda do elétron na volta. Quebre deixando o elétron orbitar em qualquer lugar, como a física clássica permite: uma carga em órbita irradia o tempo todo, então cai em espiral no núcleo e solta um borrão de todas as cores. Átomos reais são estáveis e dão linhas finas.",
 
   // OrbitalFigure
-  figPhOrb_title: "Orbitais do hidrogênio: onde o elétron pode ser encontrado",
-  figPhOrb_radial: "nós esféricos",
-  figPhOrb_angular: "nós angulares",
-  figPhOrb_best: "distância mais provável",
-  figPhOrb_drag: "arraste para girar · eixo z para cima",
-  figPhOrb_p: "chance à distância r: r² R²(r)",
-  figPhOrb_r: "r (raios de Bohr, a₀ = 0,053 nm)",
-  figPhOrb_note: "Resolver a equação de Schrödinger para o elétron em volta de um próton dá estes formatos. Não há órbita: cada ponto é um lugar onde o elétron poderia ser encontrado se você olhasse, espalhado com densidade |ψ|². Três números inteiros rotulam cada formato. n fixa a energia e o tamanho; l, de 0 a n − 1, fixa o formato (s, p, d, f) e o momento angular; m, de −l a l, fixa a orientação. Comece pelo 1s: uma bola difusa, encontrada com mais probabilidade a exatamente um raio de Bohr, 0,053 nm, que é onde Bohr pôs a órbita dele. Depois teste 2s e 3s: bolas dentro de bolas, separadas por nós esféricos onde o elétron nunca é encontrado. Os orbitais p são dois lóbulos com um plano nodal entre eles; os orbitais d têm quatro lóbulos ou um anel. Âmbar e azul marcam o sinal de ψ, que importa quando átomos compartilham elétrons em ligações. Todos os orbitais com o mesmo n têm a mesma energia no hidrogênio. Arraste para girar a nuvem.",
+  figPhOrbital_title: "Orbitais do hidrogênio: onde o elétron pode ser encontrado",
+  figPhOrbital_radial: "nós esféricos",
+  figPhOrbital_angular: "nós angulares",
+  figPhOrbital_best: "distância mais provável",
+  figPhOrbital_drag: "arraste para girar · eixo z para cima",
+  figPhOrbital_p: "chance à distância r: r² R²(r)",
+  figPhOrbital_r: "r (raios de Bohr, a₀ = 0,053 nm)",
+  figPhOrbital_note: "Resolver a equação de Schrödinger para o elétron em volta de um próton dá estes formatos. Não há órbita: cada ponto é um lugar onde o elétron poderia ser encontrado se você olhasse, espalhado com densidade |ψ|². Três números inteiros rotulam cada formato. n fixa a energia e o tamanho; l, de 0 a n − 1, fixa o formato (s, p, d, f) e o momento angular; m, de −l a l, fixa a orientação. Comece pelo 1s: uma bola difusa, encontrada com mais probabilidade a exatamente um raio de Bohr, 0,053 nm, que é onde Bohr pôs a órbita dele. Depois teste 2s e 3s: bolas dentro de bolas, separadas por nós esféricos onde o elétron nunca é encontrado. Os orbitais p são dois lóbulos com um plano nodal entre eles; os orbitais d têm quatro lóbulos ou um anel. Âmbar e azul marcam o sinal de ψ, que importa quando átomos compartilham elétrons em ligações. Todos os orbitais com o mesmo n têm a mesma energia no hidrogênio. Arraste para girar a nuvem.",
 };
 
 export default text;

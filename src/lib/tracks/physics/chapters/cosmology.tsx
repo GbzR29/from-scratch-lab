@@ -185,7 +185,7 @@ export function CosmologyContent({ t }: { t: TrackTranslations }) {
           { tex: r`X_n \to 0.151 \times e^{-180/879} = 0.123`, why: tx(t, "phCos_b3", "free neutrons decay with mean life 879 s for about 180 s before nucleosynthesis") },
           { tex: r`\green{Y = 2X_n \approx 0.25}`, why: tx(t, "phCos_b4", "every neutron ends up in helium-4 with a proton partner, two nucleons for each neutron, so helium's share of the mass is twice the neutron share") },
         ]} />
-      <LiveFormula label={tx(t, "phCos_liveHe", "Try it: helium from the freeze-out temperature")}
+      <LiveFormula label={tx(t, "phCos_liveHeTitle", "Try it: helium from the freeze-out temperature")}
         tex={r`\begin{gathered}Y = 2\,\frac{n/p}{1 + n/p}\,e^{-t/\tau_n} \\ \frac{n}{p} = e^{-1.293\ \text{MeV}/kT_f}\end{gathered}`}
         vars={[{ id: "kT", label: tx(t, "phCos_liveKT", "freeze-out temperature kT_f"), min: 0.3, max: 2, step: 0.01, value: 0.75, fmt: v => `${num(v, 2)} MeV` }]}
         compute={heliumNumbers(t)}

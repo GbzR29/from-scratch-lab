@@ -107,7 +107,7 @@ int findMax(const int* a, int n) {
           [r`\exists`, tx(t, "alCx_wExists", "\"there exist\": it is enough to find one pair c, n₀ that works")],
         ]}
         note={tx(t, "alCx_eqONote", "Read f(n) = O(g(n)) as \"f is at most a constant times g, for large enough n\". The = sign is a tradition, not an equation: it means \"belongs to the family of functions bounded by g\".")}>
-        {r`f(n) = O(g(n)) \iff \exists\, c > 0,\ n_0 \ \text{such that}\ 0 \le f(n) \le c\, g(n) \ \text{for all}\ n \ge n_0`}
+        {r`f(n) = O(g(n)) \iff \exists\, c > 0,\ n_0 \ \text{${tx(t, "alCx_texSuch", "such that")}}\ 0 \le f(n) \le c\, g(n) \ \text{${tx(t, "alCx_texAll", "for all")}}\ n \ge n_0`}
       </Equation>
       <p>
         {tx(t, "alCx_bigOWorked",
@@ -128,7 +128,7 @@ int findMax(const int* a, int n) {
           [r`n_0`, tx(t, "alCx_wN0b", "the input size from which both inequalities hold")],
         ]}
         note={tx(t, "alCx_eqThetaNote", "findMax does 3n + 1 to 4n steps. For n ≥ 1, 3n ≤ 3n + 1 and 4n ≤ 4n, so 3 · n ≤ T(n) ≤ 4 · n: T(n) = Θ(n) with c₁ = 3, c₂ = 4, n₀ = 1. In everyday speech people say \"O(n)\" when they mean Θ(n); this track does the same when the tight bound is obvious.")}>
-        {r`f(n) = \Theta(g(n)) \iff \exists\, c_1, c_2 > 0,\ n_0 \ \text{such that}\ c_1\, g(n) \le f(n) \le c_2\, g(n) \ \text{for all}\ n \ge n_0`}
+        {r`f(n) = \Theta(g(n)) \iff \exists\, c_1, c_2 > 0,\ n_0 \ \text{${tx(t, "alCx_texSuch", "such that")}}\ c_1\, g(n) \le f(n) \le c_2\, g(n) \ \text{${tx(t, "alCx_texAll", "for all")}}\ n \ge n_0`}
       </Equation>
       <LessonTable
         headers={[tx(t, "alCx_tNot", "Notation"), tx(t, "alCx_tRead", "Read as"), tx(t, "alCx_tLike", "Like")]}

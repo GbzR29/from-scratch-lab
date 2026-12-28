@@ -85,7 +85,7 @@ export function OrbitalFigure({ t }: { t?: TrackTranslations }) {
   const onUp = () => { drag.current = null; };
 
   return (
-    <Figure title={tx(t, "figPhOrb_title", "Hydrogen orbitals: where the electron can be found")}
+    <Figure title={tx(t, "figPhOrbital_title", "Hydrogen orbitals: where the electron can be found")}
       controls={<>
         <Row>
           <span className="text-[10px] font-mono text-[var(--text-muted)] w-6">n</span>
@@ -101,12 +101,12 @@ export function OrbitalFigure({ t }: { t?: TrackTranslations }) {
         </Row>}
         <Row>
           <Readout color={C.amber}>{`${name}: E = −13.6/${n}² = ${f2(-13.6 / (n * n), 2)} eV`}</Readout>
-          <Readout>{`${tx(t, "figPhOrb_radial", "spherical nodes")} n − l − 1 = ${n - l - 1}`}</Readout>
-          <Readout>{`${tx(t, "figPhOrb_angular", "angular nodes")} l = ${l}`}</Readout>
-          <Readout color={C.sky}>{`${tx(t, "figPhOrb_best", "most likely distance")}: ${f2(curve.best, 1)} a₀`}</Readout>
+          <Readout>{`${tx(t, "figPhOrbital_radial", "spherical nodes")} n − l − 1 = ${n - l - 1}`}</Readout>
+          <Readout>{`${tx(t, "figPhOrbital_angular", "angular nodes")} l = ${l}`}</Readout>
+          <Readout color={C.sky}>{`${tx(t, "figPhOrbital_best", "most likely distance")}: ${f2(curve.best, 1)} a₀`}</Readout>
         </Row>
       </>}
-      note={tx(t, "figPhOrb_note", "Solving the Schrödinger equation for the electron around a proton gives these shapes. There is no orbit: each dot is a place where the electron might be found if you looked, scattered with density |ψ|². Three whole numbers label each shape. n sets the energy and the size; l, from 0 to n − 1, sets the shape (s, p, d, f) and the angular momentum; m, from −l to l, sets the orientation. Start with 1s: a fuzzy ball, most likely found at exactly one Bohr radius, 0.053 nm, which is where Bohr put his orbit. Then try 2s and 3s: balls inside balls, separated by spherical nodes where the electron is never found. The p orbitals are two lobes with a nodal plane between them; d orbitals have four lobes or a ring. Amber and blue mark the sign of ψ, which matters when atoms share electrons in bonds. All orbitals with the same n have the same energy in hydrogen. Drag to turn the cloud.")}>
+      note={tx(t, "figPhOrbital_note", "Solving the Schrödinger equation for the electron around a proton gives these shapes. There is no orbit: each dot is a place where the electron might be found if you looked, scattered with density |ψ|². Three whole numbers label each shape. n sets the energy and the size; l, from 0 to n − 1, sets the shape (s, p, d, f) and the angular momentum; m, from −l to l, sets the orientation. Start with 1s: a fuzzy ball, most likely found at exactly one Bohr radius, 0.053 nm, which is where Bohr put his orbit. Then try 2s and 3s: balls inside balls, separated by spherical nodes where the electron is never found. The p orbitals are two lobes with a nodal plane between them; d orbitals have four lobes or a ring. Amber and blue mark the sign of ψ, which matters when atoms share electrons in bonds. All orbitals with the same n have the same energy in hydrogen. Drag to turn the cloud.")}>
       <div ref={vis.ref}>
         <div className="relative">
           <canvas ref={canvas} width={CW} height={CH} className="absolute"
@@ -114,8 +114,8 @@ export function OrbitalFigure({ t }: { t?: TrackTranslations }) {
             onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} />
           <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto relative" pointerEvents="none">
             <T x={16} y={18} size={9} color="#e5e7eb" bold>{name}</T>
-            <T x={16} y={H - 14} size={7.5} color="#9ca3af">{tx(t, "figPhOrb_drag", "drag to turn · z axis up")}</T>
-            <T x={PX0} y={PY0 - 12} size={8}>{tx(t, "figPhOrb_p", "chance at distance r: r² R²(r)")}</T>
+            <T x={16} y={H - 14} size={7.5} color="#9ca3af">{tx(t, "figPhOrbital_drag", "drag to turn · z axis up")}</T>
+            <T x={PX0} y={PY0 - 12} size={8}>{tx(t, "figPhOrbital_p", "chance at distance r: r² R²(r)")}</T>
             <line x1={PX0} y1={PY1} x2={PX1} y2={PY1} stroke={C.axis} />
             <line x1={PX0} y1={PY0} x2={PX0} y2={PY1} stroke={C.axis} />
             <path d={`${d}L${X(R)},${PY1}L${PX0},${PY1}Z`} fill={C.amber} opacity={0.15} />
@@ -127,7 +127,7 @@ export function OrbitalFigure({ t }: { t?: TrackTranslations }) {
             {[0, 0.25, 0.5, 0.75, 1].map(f => (
               <T key={f} x={X(f * R)} y={PY1 + 12} anchor="middle" size={8}>{f2(f * R, 0)}</T>
             ))}
-            <T x={PX1} y={PY1 + 24} anchor="end" size={8}>{tx(t, "figPhOrb_r", "r (Bohr radii, a₀ = 0.053 nm)")}</T>
+            <T x={PX1} y={PY1 + 24} anchor="end" size={8}>{tx(t, "figPhOrbital_r", "r (Bohr radii, a₀ = 0.053 nm)")}</T>
           </svg>
         </div>
         <Transport t={t} playing={playing} onPlay={() => setPlaying(p => !p)} readout={name} />

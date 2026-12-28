@@ -61,33 +61,33 @@ export function BinarySearchFigure({ t }: { t?: TrackTranslations }) {
   const finished = k === probes.length;
 
   const msg = () => {
-    if (!last) return `${tx(t, "figBin_search", "search for")} ${target}`;
+    if (!last) return `${tx(t, "figBsearch_search", "search for")} ${target}`;
     const v = DATA[last.at];
-    if (found) return `a[${last.at}] = ${v} = ${target}: ${tx(t, "figBin_found", "found")}`;
+    if (found) return `a[${last.at}] = ${v} = ${target}: ${tx(t, "figBsearch_found", "found")}`;
     const rel = last.cmp < 0 ? "<" : ">";
-    const tail = finished ? tx(t, "figBin_absent", "range empty: not in the array")
+    const tail = finished ? tx(t, "figBsearch_absent", "range empty: not in the array")
       : mode === "binary"
-        ? (last.cmp < 0 ? tx(t, "figBin_goRight", "keep the right half") : tx(t, "figBin_goLeft", "keep the left half"))
-        : tx(t, "figBin_next", "try the next cell");
+        ? (last.cmp < 0 ? tx(t, "figBsearch_goRight", "keep the right half") : tx(t, "figBsearch_goLeft", "keep the left half"))
+        : tx(t, "figBsearch_next", "try the next cell");
     return `a[${last.at}] = ${v} ${rel} ${target}: ${tail}`;
   };
 
   return (
     <Figure
-      title={tx(t, "figBin_title", "Linear vs binary search")}
-      head={<Choice value={mode} onChange={v => { setMode(v); s.restart(); }} options={[["binary", tx(t, "figBin_binary", "binary")], ["linear", tx(t, "figBin_linear", "linear")]] as const} />}
+      title={tx(t, "figBsearch_title", "Linear vs binary search")}
+      head={<Choice value={mode} onChange={v => { setMode(v); s.restart(); }} options={[["binary", tx(t, "figBsearch_binary", "binary")], ["linear", tx(t, "figBsearch_linear", "linear")]] as const} />}
       controls={<>
         <Row>
-          <span className="text-[10px] font-mono text-[var(--text-muted)]">{tx(t, "figBin_notThere", "values not in the array")}:</span>
+          <span className="text-[10px] font-mono text-[var(--text-muted)]">{tx(t, "figBsearch_notThere", "values not in the array")}:</span>
           {ABSENT.map(v => <Btn key={v} active={target === v} onClick={() => pick(v)}>{v}</Btn>)}
         </Row>
         <StepperControls s={s} />
         <Row>
-          <Readout color={C.amber}>{tx(t, "figBin_cmps", "comparisons")}: {k}</Readout>
-          <Readout>{mode === "binary" ? `${tx(t, "figBin_worst", "worst case")}: ⌊log₂16⌋ + 1 = 5` : `${tx(t, "figBin_worst", "worst case")}: n = 16`}</Readout>
+          <Readout color={C.amber}>{tx(t, "figBsearch_cmps", "comparisons")}: {k}</Readout>
+          <Readout>{mode === "binary" ? `${tx(t, "figBsearch_worst", "worst case")}: ⌊log₂16⌋ + 1 = 5` : `${tx(t, "figBsearch_worst", "worst case")}: n = 16`}</Readout>
         </Row>
       </>}
-      note={tx(t, "figBin_note", "Tap any cell to search for its value. Binary search keeps lo and hi around the only part of the array where the target can still be, looks at the middle cell, and moves lo or hi past it. Each comparison halves the range, so 16 cells need at most 5 comparisons, a million at most 20. Linear search does not need sorted data, but it may have to look at every cell.")}
+      note={tx(t, "figBsearch_note", "Tap any cell to search for its value. Binary search keeps lo and hi around the only part of the array where the target can still be, looks at the middle cell, and moves lo or hi past it. Each comparison halves the range, so 16 cells need at most 5 comparisons, a million at most 20. Linear search does not need sorted data, but it may have to look at every cell.")}
     >
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img">
         <T x={X0} y={20} size={10} color={found ? C.green : finished ? C.red : C.fg} bold>{msg()}</T>
@@ -108,7 +108,7 @@ export function BinarySearchFigure({ t }: { t?: TrackTranslations }) {
         {!found && !finished && mode === "binary" && <>
           {lo !== hi && <T x={X0 + lo * CW + CW / 2} y={Y - 8} size={9} anchor="middle" color={C.sky} bold>lo</T>}
           <T x={X0 + hi * CW + CW / 2} y={Y - 8} size={9} anchor="middle" color={C.sky} bold>{lo === hi ? "lo=hi" : "hi"}</T>
-          {lo <= hi && <T x={X0 + (lo + Math.floor((hi - lo) / 2)) * CW + CW / 2} y={Y + CH + 28} size={9} anchor="middle" color={C.amber} bold>{tx(t, "figBin_midNext", "next mid")}</T>}
+          {lo <= hi && <T x={X0 + (lo + Math.floor((hi - lo) / 2)) * CW + CW / 2} y={Y + CH + 28} size={9} anchor="middle" color={C.amber} bold>{tx(t, "figBsearch_midNext", "next mid")}</T>}
         </>}
         {!found && !finished && mode === "linear" && (
           <T x={X0 + lo * CW + CW / 2} y={Y - 8} size={9} anchor="middle" color={C.sky} bold>i</T>

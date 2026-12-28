@@ -322,9 +322,9 @@ export function PoolLabFigure({ t }: { t?: TrackTranslations }) {
   const setSk = <K extends keyof SkyParams>(k: K, v: SkyParams[K]) => setSky(o => ({ ...o, [k]: v }));
 
   const notes: [string, string][] = [
-    ["figPool_n0", "Click or drag on the water to make waves. Drag the ball to lift, sink or throw it; let go and it floats back up. Drag outside the pool to orbit, scroll to zoom. The bright network on the floor and walls is sunlight focused by the waves."],
-    ["figPool_n1", "The simulated height: red above the rest level, blue below. Watch a ring spread, reflect off the walls and interfere with itself. The damping slider sets how long it rings."],
-    ["figPool_n2", "The caustic map as the pool receives it: the water mesh projected along the refracted sunbeams, each triangle as bright as its area shrank. The ball's shadow is part of it."],
+    ["figPoolLab_n0", "Click or drag on the water to make waves. Drag the ball to lift, sink or throw it; let go and it floats back up. Drag outside the pool to orbit, scroll to zoom. The bright network on the floor and walls is sunlight focused by the waves."],
+    ["figPoolLab_n1", "The simulated height: red above the rest level, blue below. Watch a ring spread, reflect off the walls and interfere with itself. The damping slider sets how long it rings."],
+    ["figPoolLab_n2", "The caustic map as the pool receives it: the water mesh projected along the refracted sunbeams, each triangle as bright as its area shrank. The ball's shadow is part of it."],
   ];
   const note = notes[p.view];
 
@@ -332,15 +332,15 @@ export function PoolLabFigure({ t }: { t?: TrackTranslations }) {
     <FigureShell ref={figRef}>
       <div className="px-4 py-2.5 border-b border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3 flex-wrap">
         <span className="text-[10px] font-bold uppercase tracking-widest text-[var(--text-muted)]">
-          {tx(t, "figPool_title", "Pool Lab")}
+          {tx(t, "figPoolLab_title", "Pool Lab")}
         </span>
         <div className="flex gap-1.5 flex-wrap">
-          <button className={btn(false)} onClick={() => { resetWater.current = true; }}>{tx(t, "figPool_calm", "calm the water")}</button>
+          <button className={btn(false)} onClick={() => { resetWater.current = true; }}>{tx(t, "figPoolLab_calm", "calm the water")}</button>
           <button className={btn(false)} onClick={() => { ball.current.pos = [0.35 * (Math.random() * 2 - 1), 0.8, 0.35 * (Math.random() * 2 - 1)]; ball.current.vel = [0, 0, 0]; setK("gravity", true); }}>
-            {tx(t, "figPool_dropBall", "drop the ball")}
+            {tx(t, "figPoolLab_dropBall", "drop the ball")}
           </button>
-          <button className={btn(p.rain)} onClick={() => setK("rain", !p.rain)}>{p.rain ? "✓ " : ""}{tx(t, "figPool_rain", "rain")}</button>
-          <button className={btn(p.mosaic)} onClick={() => setK("mosaic", !p.mosaic)}>{p.mosaic ? "✓ " : ""}{tx(t, "figPool_mosaic", "mosaic tiles")}</button>
+          <button className={btn(p.rain)} onClick={() => setK("rain", !p.rain)}>{p.rain ? "✓ " : ""}{tx(t, "figPoolLab_rain", "rain")}</button>
+          <button className={btn(p.mosaic)} onClick={() => setK("mosaic", !p.mosaic)}>{p.mosaic ? "✓ " : ""}{tx(t, "figPoolLab_mosaic", "mosaic tiles")}</button>
         </div>
       </div>
 
@@ -355,7 +355,7 @@ export function PoolLabFigure({ t }: { t?: TrackTranslations }) {
       <div className="p-4 md:p-5 space-y-3">
         <div className="flex gap-1.5 flex-wrap items-center">
           <button className={btn(playing)} onClick={() => setPlaying(v => !v)}>{playing ? "❚❚ pause" : "▶ play"}</button>
-          <button className={btn(p.gravity)} onClick={() => setK("gravity", !p.gravity)}>{p.gravity ? "✓ " : ""}{tx(t, "figPool_gravity", "gravity")}</button>
+          <button className={btn(p.gravity)} onClick={() => setK("gravity", !p.gravity)}>{p.gravity ? "✓ " : ""}{tx(t, "figPoolLab_gravity", "gravity")}</button>
           <span className="w-px h-5 bg-[var(--border)] mx-1" />
           {label(tx(t, "figWater_view", "view"))}
           {VIEWS.map((v, i) => <button key={v} className={btn(p.view === i)} onClick={() => setK("view", i)}>{v}</button>)}
@@ -382,13 +382,13 @@ export function PoolLabFigure({ t }: { t?: TrackTranslations }) {
                 Δx = {(dx * 1000).toFixed(1)} mm · Δt = 1/{STEPS_PER_S} s
               </span>
               <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[var(--surface)] border border-[var(--border)] text-[var(--text-main)]">
-                {tx(t, "figPool_sub", "ball submerged")} {(floatInfo * 100).toFixed(0)}%
+                {tx(t, "figPoolLab_sub", "ball submerged")} {(floatInfo * 100).toFixed(0)}%
               </span>
             </div>
             <p className="text-[9px] font-bold uppercase tracking-widest text-[var(--text-muted)]">{VIEWS[p.view]}</p>
             <p className="text-[12px] text-[var(--text-muted)] leading-relaxed">{tx(t, note[0], note[1])}</p>
             <p className="text-[11px] font-mono text-[var(--text-muted)]">
-              {tx(t, "figPool_hint", "a ball less dense than water (below 1×) floats with that share of itself submerged")}
+              {tx(t, "figPoolLab_hint", "a ball less dense than water (below 1×) floats with that share of itself submerged")}
             </p>
           </div>
         </div>

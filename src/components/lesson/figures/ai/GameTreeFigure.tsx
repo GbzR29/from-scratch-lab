@@ -38,7 +38,7 @@ export function GameTreeFigure({ t }: { t?: TrackTranslations }) {
   const s = useStepper(frames.length - 1, 700, 350);
   const k = Math.min(frames.length - 1, Math.round(s.raw));
   const f: Frame = frames[k];
-  const L = (key: string, en: string) => tx(t, `figAiTree_${key}`, en);
+  const L = (key: string, en: string) => tx(t, `figAiGame_${key}`, en);
   const ab = mode === "ab";
 
   const name = (id: number) => NAMES[id] ?? "";

@@ -2,6 +2,9 @@
 // and widgets whose key is missing from the i18n/pt files. `npm run check:pt`, or
 // `npm run check:pt -- algorithms` for the paths that contain a word. Exits 1 when
 // something is missing. Keys built at run time (tx(t, step.key, …)) are not seen.
+//
+// It also lists keys that stand for two different texts in the same bundle (a track's
+// chapters plus every widget): there, one Portuguese text silently replaces the other.
 
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -29,4 +32,34 @@ for (const f of all.filter((f) => !f.includes("/i18n/") && f.includes(only))) {
   console.log(`${String(gone.length).padStart(4)}  ${f}  ${gone.slice(0, 4).join(", ")}${gone.length > 4 ? ", …" : ""}`);
 }
 console.log(missing ? `${missing} texts without PT` : "every text has PT");
-process.exit(missing ? 1 : 0);
+
+// ── Keys used for two texts ──────────────────────────────────────────────────
+
+const trackOf = (f) => f.match(/src\/lib\/tracks\/([^/]+)\//)?.[1] ?? "widgets";
+const STRING = String.raw`"((?:[^"\\]|\\.)*)"`;
+const texts = new Map();   // "en:<key>" or "pt:<key>" → [{ track, file, text }]
+const note = (id, file, text) => {
+  const list = texts.get(id) ?? [];
+  list.push({ track: trackOf(file), file, text });
+  texts.set(id, list);
+};
+for (const f of all) {
+  const src = readFileSync(f, "utf8");
+  if (f.includes("/i18n/pt/")) {
+    if (f.endsWith("/_track.ts")) continue;   // chapter ids, not text keys
+    for (const m of src.matchAll(new RegExp(String.raw`^\s*"?([\w-]+)"?:\s*${STRING}`, "gm"))) note(`pt:${m[1]}`, f, m[2]);
+  } else if (!f.includes("/i18n/")) {
+    for (const m of src.matchAll(new RegExp(String.raw`\btx\(\s*\w+,\s*"([\w-]+)",\s*${STRING}`, "g"))) note(`en:${m[1]}`, f, m[2]);
+  }
+}
+const clashes = new Map();
+for (const [id, uses] of texts) {
+  for (const a of uses) {
+    const b = uses.find((u) => u.text !== a.text && (u.track === a.track || u.track === "widgets" || a.track === "widgets"));
+    if (b) { clashes.set(id.slice(3), [a.file, b.file]); break; }
+  }
+}
+for (const [key, [a, b]] of clashes) console.log(`  two texts for ${key}: ${a}, ${b}`);
+if (clashes.size) console.log(`${clashes.size} keys stand for two texts`);
+
+process.exit(missing || clashes.size ? 1 : 0);

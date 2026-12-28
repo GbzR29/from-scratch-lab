@@ -90,6 +90,7 @@ const text: Record<string, string> = {
   phCos_b2: "a parcela dos núcleons que são nêutrons",
   phCos_b3: "os nêutrons livres decaem com vida média de 879 s por uns 180 s antes da nucleossíntese",
   phCos_b4: "todo nêutron acaba no hélio-4 com um próton de par, dois núcleons para cada nêutron, então a parcela do hélio na massa é o dobro da parcela de nêutrons",
+  phCos_liveHeTitle: "Experimente: o hélio pela temperatura de congelamento",
   phCos_liveKT: "temperatura de congelamento kT_f",
   phCos_liveHeNote: "A temperatura de congelamento é dada pela intensidade da força fraca e pela taxa de expansão. Uma força fraca um pouco mais forte congelaria depois e deixaria menos hélio; os 24,5% medidos nas nuvens de gás mais antigas concordam com o cálculo. O mesmo cálculo prevê o deutério que sobra, que depende da densidade de matéria comum, e dá Ω = 0,049: é assim que sabemos que a matéria escura não pode ser feita de átomos.",
   phCos_cmbTitle: "A luz mais antiga",

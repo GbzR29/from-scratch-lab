@@ -29,7 +29,7 @@ const FNS: Fn[] = [
 ];
 
 /** "3.2 ms", "17 min", "≈ 10^293 years" from log10 of a duration in seconds. */
-function fmtTime(L: number) {
+function fmtTime(L: number, t: TrackTranslations) {
   const s = 10 ** L;
   if (L < -6) return `${(s * 1e9).toPrecision(2)} ns`;
   if (L < -3) return `${(s * 1e6).toPrecision(2)} µs`;
@@ -37,10 +37,12 @@ function fmtTime(L: number) {
   if (s < 60) return `${s.toPrecision(2)} s`;
   if (s < 3600) return `${(s / 60).toPrecision(2)} min`;
   if (s < 86400) return `${(s / 3600).toPrecision(2)} h`;
-  if (s < 3.156e7) return `${(s / 86400).toPrecision(2)} days`;
+  if (s < 3.156e7) return `${(s / 86400).toPrecision(2)} ${tx(t, "figGrowth_days", "days")}`;
   const Ly = L - Math.log10(3.156e7);
-  const years = Ly < 6 ? `${Math.round(10 ** Ly).toLocaleString("en-US")} years` : `≈ 10^${Math.floor(Ly)} years`;
-  return Ly > Math.log10(1.38e10) ? `${years} (> age of the universe)` : years;
+  const word = tx(t, "figGrowth_years", "years");
+  // Thousands in groups of three with a space, as in the lesson text: readable in every language
+  const years = Ly < 6 ? `${Math.round(10 ** Ly).toLocaleString("en-US").replaceAll(",", "\u00a0")} ${word}` : `≈ 10^${Math.floor(Ly)} ${word}`;
+  return Ly > Math.log10(1.38e10) ? `${years} (${tx(t, "figGrowth_universe", "> age of the universe")})` : years;
 }
 
 const W = 560, H = 250;
@@ -78,7 +80,7 @@ export function GrowthFigure({ t }: { t?: TrackTranslations }) {
         <Slider label={tx(t, "figGrowth_n", "time for n =")} value={nExp} min={1} max={9} step={1} onChange={setNExp} fmt={v => `10^${v}`} />
         <div className="grid gap-1.5 sm:grid-cols-2">
           {FNS.filter(f => on[f.id]).map(f => (
-            <Readout key={f.id} color={f.color}>{f.label}: {fmtTime(f.log10(n) - 9)}</Readout>
+            <Readout key={f.id} color={f.color}>{f.label}: {fmtTime(f.log10(n) - 9, t)}</Readout>
           ))}
         </div>
       </>}

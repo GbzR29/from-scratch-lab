@@ -51,15 +51,15 @@ const text: Record<string, string> = {
   figPhCap_log: "barra: escala log",
 
   // CircuitFigure
-  figPhCirc_title: "Corrente, tensão e duas lâmpadas",
-  figPhCirc_broken: "quebre: a primeira lâmpada gasta corrente",
-  figPhCirc_series: "em série",
-  figPhCirc_parallel: "em paralelo",
-  figPhCirc_emf: "bateria ε",
-  figPhCirc_piled: "carga acumulada",
-  figPhCirc_note: "Os pontos mostram a carga andando pelo circuito, mais depressa onde a corrente é maior. Em série há um caminho só, então a mesma corrente passa pelas duas lâmpadas, e a tensão da bateria é dividida: a resistência maior fica com a maior parte, e as duas quedas sempre somam a tensão da bateria. Aumente R₂ e as duas lâmpadas ficam mais fracas, porque passa menos corrente. Agora mude para paralelo: cada lâmpada fica ligada direto na bateria, recebe a tensão inteira e puxa a sua própria corrente, e a bateria fornece a soma. Pôr uma lâmpada em paralelo não enfraquece a outra, e é assim que as tomadas de uma casa são ligadas. De volta à série, quebre: se a lâmpada 1 gastasse parte da corrente, a carga se acumularia no fio depois dela, um coulomb atrás do outro, para sempre. O que as lâmpadas gastam é energia: cada coulomb chega com potencial alto e sai com potencial baixo.",
-  figPhCirc_junction: "nó: I = I₁ + I₂",
-  figPhCirc_pile: "carga se acumulando aqui",
+  figPhCircuit_title: "Corrente, tensão e duas lâmpadas",
+  figPhCircuit_broken: "quebre: a primeira lâmpada gasta corrente",
+  figPhCircuit_series: "em série",
+  figPhCircuit_parallel: "em paralelo",
+  figPhCircuit_emf: "bateria ε",
+  figPhCircuit_piled: "carga acumulada",
+  figPhCircuit_note: "Os pontos mostram a carga andando pelo circuito, mais depressa onde a corrente é maior. Em série há um caminho só, então a mesma corrente passa pelas duas lâmpadas, e a tensão da bateria é dividida: a resistência maior fica com a maior parte, e as duas quedas sempre somam a tensão da bateria. Aumente R₂ e as duas lâmpadas ficam mais fracas, porque passa menos corrente. Agora mude para paralelo: cada lâmpada fica ligada direto na bateria, recebe a tensão inteira e puxa a sua própria corrente, e a bateria fornece a soma. Pôr uma lâmpada em paralelo não enfraquece a outra, e é assim que as tomadas de uma casa são ligadas. De volta à série, quebre: se a lâmpada 1 gastasse parte da corrente, a carga se acumularia no fio depois dela, um coulomb atrás do outro, para sempre. O que as lâmpadas gastam é energia: cada coulomb chega com potencial alto e sai com potencial baixo.",
+  figPhCircuit_junction: "nó: I = I₁ + I₂",
+  figPhCircuit_pile: "carga se acumulando aqui",
 
   // RcFigure
   figPhRc_title: "Carregando e descarregando um capacitor",

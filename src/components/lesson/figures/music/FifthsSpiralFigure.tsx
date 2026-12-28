@@ -65,24 +65,24 @@ export function MusicFifthsSpiralFigure({ t }: { t?: TrackTranslations }) {
   const closes = n === 12;
 
   return (
-    <Figure title={tx(t, "figMus_spTitle", "Twelve fifths almost close the circle")}
+    <Figure title={tx(t, "figMus_spiralTitle", "Twelve fifths almost close the circle")}
       head={<Choice value={mode} onChange={setMode} options={[
-        ["pure", tx(t, "figMus_spPure", "pure fifths 3:2")],
-        ["tempered", tx(t, "figMus_spTempered", "piano fifths 700 ¢")],
+        ["pure", tx(t, "figMus_spiralPure", "pure fifths 3:2")],
+        ["tempered", tx(t, "figMus_spiralTempered", "piano fifths 700 ¢")],
       ]} />}
       controls={<>
-        <Slider label={tx(t, "figMus_spN", "fifths stacked (n)")} value={n} min={0} max={12} step={1} onChange={setN} fmt={v => String(v)} width="w-36" />
+        <Slider label={tx(t, "figMus_spiralN", "fifths stacked (n)")} value={n} min={0} max={12} step={1} onChange={setN} fmt={v => String(v)} width="w-36" />
         <Row>
           <Readout color={C.amber}>
             {CHAIN[shown]}: {shown} × {fifth.toFixed(2)} ¢ − {m} × 1200 ¢ = {folded.toFixed(2)} ¢
           </Readout>
           <Readout color={Math.abs(off) < 0.01 ? C.green : C.red}>
-            {tx(t, "figMus_spKey", "key")} {PC_NAMES[key]} {Math.abs(off) < 0.005 ? "0.00" : `${off > 0 ? "+" : ""}${off.toFixed(2)}`} ¢
+            {tx(t, "figMus_spiralKey", "key")} {PC_NAMES[key]} {Math.abs(off) < 0.005 ? "0.00" : `${off > 0 ? "+" : ""}${off.toFixed(2)}`} ¢
           </Readout>
         </Row>
         <VolumeSlider t={t} />
       </>}
-      note={tx(t, "figMus_spNote", "Each pure fifth climbs 701.96 cents; folding back by whole octaves keeps every note in one octave, the circle. The keys are 100 cents apart, so each fifth lands 1.96 cents further past its key than the last. After 12 fifths the chain reaches B♯, which should be C again, but misses by 23.46 cents: play it with its piano key and hear the beating. Switch to piano fifths: each fifth gives up 1.96 cents and the circle closes exactly.")}>
+      note={tx(t, "figMus_spiralNote", "Each pure fifth climbs 701.96 cents; folding back by whole octaves keeps every note in one octave, the circle. The keys are 100 cents apart, so each fifth lands 1.96 cents further past its key than the last. After 12 fifths the chain reaches B♯, which should be C again, but misses by 23.46 cents: play it with its piano key and hear the beating. Switch to piano fifths: each fifth gives up 1.96 cents and the circle closes exactly.")}>
       <div ref={vis.ref}>
         <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block">
           {/* the octave as a clock: 12 keys */}
@@ -120,7 +120,7 @@ export function MusicFifthsSpiralFigure({ t }: { t?: TrackTranslations }) {
           })()}
 
           {/* how far each note has drifted from its key */}
-          <T x={BX0} y={18} size={9} bold color={C.fg}>{tx(t, "figMus_spDrift", "how far each note lands past its key")}</T>
+          <T x={BX0} y={18} size={9} bold color={C.fg}>{tx(t, "figMus_spiralDrift", "how far each note lands past its key")}</T>
           {[0, 10, 20].map(c => (
             <g key={c}>
               <line x1={BX0 + 18} x2={BX1} y1={BASE_Y - c * PER_CENT} y2={BASE_Y - c * PER_CENT} stroke={C.grid} strokeDasharray={c ? "3 3" : undefined} />
@@ -142,17 +142,17 @@ export function MusicFifthsSpiralFigure({ t }: { t?: TrackTranslations }) {
           <T x={BX0 + 24} y={BASE_Y + 30} size={8.5} color={closes && mode === "pure" ? C.red : C.muted}>
             {mode === "pure"
               ? closes
-                ? tx(t, "figMus_spComma", "B♯ misses C by the Pythagorean comma")
-                : tx(t, "figMus_spEach", "every pure fifth adds 1.96 ¢")
-              : tx(t, "figMus_spZero", "every note on its key: the circle closes")}
+                ? tx(t, "figMus_spiralComma", "B♯ misses C by the Pythagorean comma")
+                : tx(t, "figMus_spiralEach", "every pure fifth adds 1.96 ¢")
+              : tx(t, "figMus_spiralZero", "every note on its key: the circle closes")}
           </T>
         </svg>
         <div className="px-3 pb-3 flex flex-wrap gap-2">
           <SoundButton on={seq.playing && what === "climb"} onClick={climb}>
-            {seq.playing && what === "climb" ? tx(t, "figMus_stop", "stop") : tx(t, "figMus_spClimb", "climb the fifths")}
+            {seq.playing && what === "climb" ? tx(t, "figMus_stop", "stop") : tx(t, "figMus_spiralClimb", "climb the fifths")}
           </SoundButton>
           <SoundButton on={seq.playing && what === "clash"} onClick={clash}>
-            {seq.playing && what === "clash" ? tx(t, "figMus_stop", "stop") : tx(t, "figMus_spClash", "last note with its piano key")}
+            {seq.playing && what === "clash" ? tx(t, "figMus_stop", "stop") : tx(t, "figMus_spiralClash", "last note with its piano key")}
           </SoundButton>
         </div>
       </div>

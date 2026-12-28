@@ -71,10 +71,10 @@ function dfs(s: number, t?: TrackTranslations): Frame[] {
   snap(-1, `dfs(${name(s)})`);
   const visit = (u: number) => {
     state[u] = 1; d[u] = ++time; stack.push(u); order.push(u);
-    snap(u, `${tx(t, "figGs_discover", "discover")} ${name(u)} (d = ${d[u]})`);
+    snap(u, `${tx(t, "figGsearch_discover", "discover")} ${name(u)} (d = ${d[u]})`);
     for (const a of ADJ[u]) if (state[a.to] === 0) { tree.push(a.e); visit(a.to); }
     state[u] = 2; f[u] = ++time; stack.pop();
-    snap(u, `${tx(t, "figGs_finish", "finish")} ${name(u)} (f = ${f[u]})`);
+    snap(u, `${tx(t, "figGsearch_finish", "finish")} ${name(u)} (f = ${f[u]})`);
   };
   visit(s);
   return frames;
@@ -90,19 +90,19 @@ export function GraphSearchFigure({ t }: { t?: TrackTranslations }) {
 
   return (
     <Figure
-      title={tx(t, "figGs_title", "Breadth-first and depth-first search")}
+      title={tx(t, "figGsearch_title", "Breadth-first and depth-first search")}
       head={<Choice value={mode} onChange={v => { setMode(v); s.restart(); }} options={[
-        ["bfs", tx(t, "figGs_bfs", "BFS (queue)")],
-        ["dfs", tx(t, "figGs_dfs", "DFS (recursion)")],
+        ["bfs", tx(t, "figGsearch_bfs", "BFS (queue)")],
+        ["dfs", tx(t, "figGsearch_dfs", "DFS (recursion)")],
       ] as const} />}
       controls={<>
         <StepperControls s={s} />
         <Row>
-          <Readout color={C.sky}>{mode === "bfs" ? tx(t, "figGs_queue", "queue") : tx(t, "figGs_stack", "call stack")}: [{fr.front.map(name).join(", ")}]</Readout>
-          <Readout>{mode === "bfs" ? tx(t, "figGs_orderB", "dequeued") : tx(t, "figGs_orderD", "discovered")}: {fr.order.map(name).join(" ") || "—"}</Readout>
+          <Readout color={C.sky}>{mode === "bfs" ? tx(t, "figGsearch_queue", "queue") : tx(t, "figGsearch_stack", "call stack")}: [{fr.front.map(name).join(", ")}]</Readout>
+          <Readout>{mode === "bfs" ? tx(t, "figGsearch_orderB", "dequeued") : tx(t, "figGsearch_orderD", "discovered")}: {fr.order.map(name).join(" ") || "—"}</Readout>
         </Row>
       </>}
-      note={tx(t, "figGs_note", "Tap a vertex to start the search there. BFS spreads out in rings: every vertex at distance 1 before any at distance 2, so the green tree holds shortest paths in edges. DFS runs down one path as far as it can and backs up only when stuck; a vertex finishes after everything reachable from it has finished.")}
+      note={tx(t, "figGsearch_note", "Tap a vertex to start the search there. BFS spreads out in rings: every vertex at distance 1 before any at distance 2, so the green tree holds shortest paths in edges. DFS runs down one path as far as it can and backs up only when stuck; a vertex finishes after everything reachable from it has finished.")}
     >
       <GraphSvg
         top={26}

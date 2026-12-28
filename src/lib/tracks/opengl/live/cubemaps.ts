@@ -24,7 +24,7 @@ function pickFace([x, y, z]: number[]) {
 export const faceNumbers = (t: TrackTranslations) => ({ phi, theta }: V) => {
   const d = dirOf(phi, theta), F = pickFace(d), s = (F.sc / F.ma + 1) / 2, tt = (F.tc / F.ma + 1) / 2;
   return {
-    tex: r`\begin{aligned} \mathbf d &= ${vec(d)} \\[4pt] \text{${tx(t, "oglCube_liveFace", "face")}} &= \amber{${F.f.replace("-", "−")}} \quad (|d_${F.axis}| = ${num(F.ma)}\ \text{${tx(t, "oglCube_liveLargest", "is the largest")}}) \\[4pt] s &= \tfrac12\Big(\frac{${fac(F.sc)}}{${num(F.ma)}} + 1\Big) = \amber{${num(s, 3)}} \\[4pt] t &= \tfrac12\Big(\frac{${fac(F.tc)}}{${num(F.ma)}} + 1\Big) = \amber{${num(tt, 3)}} \end{aligned}`,
+    tex: r`\begin{aligned} \mathbf d &= ${vec(d)} \\[4pt] \text{${tx(t, "oglCmap_liveFace", "face")}} &= \amber{${F.f.replace("-", "−")}} \quad (|d_${F.axis}| = ${num(F.ma)}\ \text{${tx(t, "oglCmap_liveLargest", "is the largest")}}) \\[4pt] s &= \tfrac12\Big(\frac{${fac(F.sc)}}{${num(F.ma)}} + 1\Big) = \amber{${num(s, 3)}} \\[4pt] t &= \tfrac12\Big(\frac{${fac(F.tc)}}{${num(F.ma)}} + 1\Big) = \amber{${num(tt, 3)}} \end{aligned}`,
   };
 };
 
@@ -32,7 +32,7 @@ export const faceNumbers = (t: TrackTranslations) => ({ phi, theta }: V) => {
 export const refractNumbers = (t: TrackTranslations) => ({ th, n }: V) => {
   const st = Math.sin(rad(th)) / n, tt = (Math.asin(st) * 180) / Math.PI;
   return {
-    tex: r`\begin{aligned} \sin\theta_t &= \frac{1}{${num(n)}}\,\sin ${th}^\circ = ${num(st, 3)} \;\Rightarrow\; \theta_t = \amber{${num(tt, 1)}^\circ} \\[4pt] &\text{${tx(t, "oglCube_liveBent", "bent toward the normal by")}}\ ${num(th - tt, 1)}^\circ \end{aligned}`,
+    tex: r`\begin{aligned} \sin\theta_t &= \frac{1}{${num(n)}}\,\sin ${th}^\circ = ${num(st, 3)} \;\Rightarrow\; \theta_t = \amber{${num(tt, 1)}^\circ} \\[4pt] &\text{${tx(t, "oglCmap_liveBent", "bent toward the normal by")}}\ ${num(th - tt, 1)}^\circ \end{aligned}`,
   };
 };
 
@@ -50,7 +50,7 @@ export const solidNumbers = (t: TrackTranslations) => ({ s, tc, lat }: V) => {
   return {
     tex: r`\begin{aligned} \Delta\omega_{\text{cube}} &\propto (1 + ${fac(s)}^2 + ${fac(tc)}^2)^{-3/2} = \amber{${num(cube, 3)}} \\[4pt] \Delta\omega_{\text{pano}} &\propto \cos ${lat}^\circ = \amber{${num(pano, 3)}} \end{aligned}`,
     meter: cube,
-    meterLabel: tx(t, "oglCube_liveMeterCube", "cube texel's share of the sky, relative to the face centre"),
+    meterLabel: tx(t, "oglCmap_liveMeterCube", "cube texel's share of the sky, relative to the face centre"),
   };
 };
 
@@ -60,7 +60,7 @@ export const gradNumbers = (t: TrackTranslations) => ({ el }: V) => {
   return {
     tex: r`d_y = \sin ${el}^\circ = ${num(y, 3)} \qquad d_y^{\,0.45} = \amber{${num(k, 3)}}`,
     meter: k,
-    meterLabel: tx(t, "oglCube_liveMeterGrad", "share of the zenith colour"),
+    meterLabel: tx(t, "oglCmap_liveMeterGrad", "share of the zenith colour"),
   };
 };
 
@@ -74,6 +74,6 @@ export const airNumbers = (t: TrackTranslations) => ({ el }: V) => {
   return {
     tex: r`\begin{aligned} m &= \frac{1}{${num(y, 3)} + 0.025} = ${num(m, 2)} \\[4pt] T &= e^{-\beta_R m} = \big(e^{-0.035 \cdot ${num(m, 2)}},\ e^{-0.107 \cdot ${num(m, 2)}},\ e^{-0.33 \cdot ${num(m, 2)}}\big) \\[4pt] &= \amber{(${T.map(x => (x < 0.001 ? x.toExponential(1).replace(/e(-?\d+)/, r` \times 10^{$1}`) : num(x, 3))).join(",\\ ")})} \;\; \textcolor{${hex(shown)}}{\blacksquare\!\blacksquare} \end{aligned}`,
     meter: T[2],
-    meterLabel: tx(t, "oglCube_liveMeterBlue", "blue light that survives the path"),
+    meterLabel: tx(t, "oglCmap_liveMeterBlue", "blue light that survives the path"),
   };
 };

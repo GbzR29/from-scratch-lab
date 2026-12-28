@@ -70,14 +70,14 @@ export function PartitionFigure({ t, initial = "lomuto" }: { t?: TrackTranslatio
 
   const msg = () => {
     switch (f.kind) {
-      case "start": return `${tx(t, "figPart_pivot", "pivot")} = ${pivot}`;
-      case "le": return `a[${f.j - 1}] ≤ ${pivot}: ${f.swap ? tx(t, "figPart_swapIn", "swap it into the left part") : tx(t, "figPart_grow", "already in place, grow the left part")}`;
-      case "gt": return `a[${f.j - 1}] > ${pivot}: ${tx(t, "figPart_leave", "leave it, it belongs on the right")}`;
-      case "final": return `${tx(t, "figPart_final", "swap the pivot into its final place")}: a[${f.i}]`;
-      case "moveI": return `i → ${f.i}: a[i] = ${f.a[f.i]} ${f.a[f.i] < pivot ? `< ${pivot}, ${tx(t, "figPart_keep", "keep going")}` : `≥ ${pivot}, ${tx(t, "figPart_stop", "stop")}`}`;
-      case "moveJ": return `j → ${f.j}: a[j] = ${f.a[f.j]} ${f.a[f.j] > pivot ? `> ${pivot}, ${tx(t, "figPart_keep", "keep going")}` : `≤ ${pivot}, ${tx(t, "figPart_stop", "stop")}`}`;
-      case "swap": return `${tx(t, "figPart_swap", "swap")} a[${f.i}] ↔ a[${f.j}]`;
-      case "cross": return `${tx(t, "figPart_cross", "fingers crossed: a[0..j] ≤ pivot ≤ a[j+1..]")}, j = ${f.j}`;
+      case "start": return `${tx(t, "figPartn_pivot", "pivot")} = ${pivot}`;
+      case "le": return `a[${f.j - 1}] ≤ ${pivot}: ${f.swap ? tx(t, "figPartn_swapIn", "swap it into the left part") : tx(t, "figPartn_grow", "already in place, grow the left part")}`;
+      case "gt": return `a[${f.j - 1}] > ${pivot}: ${tx(t, "figPartn_leave", "leave it, it belongs on the right")}`;
+      case "final": return `${tx(t, "figPartn_final", "swap the pivot into its final place")}: a[${f.i}]`;
+      case "moveI": return `i → ${f.i}: a[i] = ${f.a[f.i]} ${f.a[f.i] < pivot ? `< ${pivot}, ${tx(t, "figPartn_keep", "keep going")}` : `≥ ${pivot}, ${tx(t, "figPartn_stop", "stop")}`}`;
+      case "moveJ": return `j → ${f.j}: a[j] = ${f.a[f.j]} ${f.a[f.j] > pivot ? `> ${pivot}, ${tx(t, "figPartn_keep", "keep going")}` : `≤ ${pivot}, ${tx(t, "figPartn_stop", "stop")}`}`;
+      case "swap": return `${tx(t, "figPartn_swap", "swap")} a[${f.i}] ↔ a[${f.j}]`;
+      case "cross": return `${tx(t, "figPartn_cross", "fingers crossed: a[0..j] ≤ pivot ≤ a[j+1..]")}, j = ${f.j}`;
     }
   };
 
@@ -89,17 +89,17 @@ export function PartitionFigure({ t, initial = "lomuto" }: { t?: TrackTranslatio
 
   return (
     <Figure
-      title={tx(t, "figPart_title", "Partitioning around a pivot")}
+      title={tx(t, "figPartn_title", "Partitioning around a pivot")}
       head={<Choice value={scheme} onChange={v => { setScheme(v); s.restart(); }} options={[["lomuto", "Lomuto"], ["hoare", "Hoare"]] as const} />}
       controls={<>
-        <Row><Btn onClick={() => { setSeed(v => v + 1); s.restart(); }}>{tx(t, "figPart_new", "new array")}</Btn></Row>
+        <Row><Btn onClick={() => { setSeed(v => v + 1); s.restart(); }}>{tx(t, "figPartn_new", "new array")}</Btn></Row>
         <StepperControls s={s} />
         <Row>
-          <Readout color={C.purple}>{tx(t, "figPart_pivot", "pivot")}: {pivot}</Readout>
-          <Readout color={C.red}>{tx(t, "figPart_swaps", "swaps")}: {swaps}</Readout>
+          <Readout color={C.purple}>{tx(t, "figPartn_pivot", "pivot")}: {pivot}</Readout>
+          <Readout color={C.red}>{tx(t, "figPartn_swaps", "swaps")}: {swaps}</Readout>
         </Row>
       </>}
-      note={tx(t, "figPart_note", "Lomuto (pivot = last element): the green band holds values ≤ pivot, the red band values > pivot, the rest is still unknown; each step looks at one new value and at most one swap keeps the bands in order. Hoare (pivot = middle element): two fingers walk towards each other and swap the pairs that are on the wrong side; it usually needs about a third of Lomuto's swaps. Either way, one pass of n − 1 comparisons splits the array into a small part and a large part.")}
+      note={tx(t, "figPartn_note", "Lomuto (pivot = last element): the green band holds values ≤ pivot, the red band values > pivot, the rest is still unknown; each step looks at one new value and at most one swap keeps the bands in order. Hoare (pivot = middle element): two fingers walk towards each other and swap the pairs that are on the wrong side; it usually needs about a third of Lomuto's swaps. Either way, one pass of n − 1 comparisons splits the array into a small part and a large part.")}
     >
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img">
         <T x={X0} y={18} size={10} color={last ? C.green : C.fg} bold>{msg()}</T>
