@@ -32,7 +32,10 @@ src/app/(en)/page.tsx, src/components/home/ home page = the track list (TracksHo
 src/components/nav/                    SiteMenu (phone ☰ sheet, styles in src/styles/sitemenu.css) + siteLinks (BRAND, links, languages)
                                        shared by HomeNav and LearnTopBar; links.ts = outside addresses (GitHub, Ko-fi, author's site)
 src/styles/learn.css                   lesson look: re-values the theme.css tokens while a .learn page is shown, syntax colours, figure numbering
-src/lib/tracks/progress.ts             reading progress + "last lesson" in localStorage (sidebar, home page "resume")
+src/lib/tracks/progress.ts             reading progress + "last lesson" and its section in localStorage (sidebar, "continue" of the home and track pages: lastLessonHref);
+                                       LessonView's savePlace writes it, and history.state.lessonSection for reload / back
+src/components/study/                  the notebook: StudyButton (in LearnTopBar) opens StudyPanel = notes, board, timer, all notes + backup; per page, shared by EN/PT;
+                                       rules and storage in src/lib/study (store.ts = localStorage "study:*"), text in src/lib/i18n/study, styles src/styles/study.css
 src/app/(en)/[trackPath]/(lesson)/     LessonView.tsx = the ONE reader for every lesson of every track, mounted by layout.tsx
                                        (which 404s any first segment that is not a track); [chapterId]/page.tsx (/<track>/<id>)
                                        only gives metadata + JSON-LD (src/lib/tracks/lessonRoutes.tsx, seo.ts)

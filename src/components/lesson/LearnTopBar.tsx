@@ -4,7 +4,8 @@
 // The sticky bar over lessons and reference pages: the mark, the page's path
 // (breadcrumbs), the search box, the language switch and the theme toggle. Its height is
 // --nav-h (src/styles/learn.css); the rails and pinned figures sit below it.
-// On phones only the mark, the page title, search and ☰ remain; the sheet
+// The notebook button (components/study) opens the notes, board and timer of the page.
+// On phones only the mark, the page title, search, the notebook and ☰ remain; the sheet
 // (components/nav/SiteMenu) holds the way back up the path, the site links,
 // theme and languages. Styles: .lc-bar in src/styles/lessonChrome.css.
 
@@ -14,6 +15,7 @@ import { useLanguage } from "@/components/providers/LanguageProvider";
 import { SiteMenu } from "@/components/nav/SiteMenu";
 import { SiteSearch } from "@/components/nav/SiteSearch";
 import { BRAND, LANGUAGES } from "@/components/nav/siteLinks";
+import { StudyButton } from "@/components/study/StudyButton";
 import { Mark } from "@/components/brand/Mark";
 import { ThemeIcon, themeLabel as plain } from "@/components/brand/ThemeIcon";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
@@ -55,6 +57,7 @@ export function LearnTopBar({ crumbs = [] }: { crumbs?: Crumb[] }) {
         </nav>
 
         <SiteSearch className="flex-shrink-0" wide />
+        <StudyButton title={crumbs.slice(-2).map((c) => c.label).join(" / ")} />
         <SiteMenu crumbs={crumbs} className="md:!hidden flex-shrink-0" />
 
         <div className="lc-tools">

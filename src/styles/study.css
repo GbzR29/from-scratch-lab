@@ -1,0 +1,179 @@
+/* =========================================================
+   NOTEBOOK (components/study)
+   The button in the top bar and the panel beside the lesson.
+   Tokens come from learn.css: ink lines, condensed labels.
+========================================================= */
+
+/* ── Button in the top bar ──────────────────────────────── */
+
+.st-open {
+  flex: none;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  border: 1px solid var(--ink-line);
+  background: var(--card);
+  color: var(--text-main);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.st-open:hover { border-color: var(--primary); color: var(--primary); }
+.st-open[aria-expanded="true"] { background: var(--text-main); color: var(--bg); }
+.st-open-time { font-variant-numeric: tabular-nums; }
+.st-open[data-over] { background: var(--primary); border-color: var(--primary); color: var(--bg); }
+@media (max-width: 1023px) { .st-open-label { display: none; } }
+@media (max-width: 767px) { .st-open { height: 36px; min-width: 36px; justify-content: center; } }
+
+/* ── Panel ──────────────────────────────────────────────── */
+
+.st {
+  --st-w: 400px;
+  position: fixed;
+  top: var(--nav-h);
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  width: min(var(--st-w), 100vw);
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--ink-line);
+  background: var(--surface);
+  color: var(--text-main);
+  font-family: var(--font-plex-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  outline: none;
+}
+.st[data-large] { width: min(1120px, 100vw); }
+.st p { margin: 0; }
+.st :is(button, a, input, textarea, canvas):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* Room for it beside the lesson, in place of "on this page" */
+@media (min-width: 1280px) {
+  html[data-study] .dl-row { padding-right: 400px; }
+  html[data-study] .dl-right { display: none; }
+}
+
+@media (max-width: 767px) {
+  .st { top: auto; left: 0; width: 100%; height: 68dvh; border-left: 0; border-top: 1px solid var(--ink-line); }
+  .st[data-large] { width: 100%; height: calc(100dvh - var(--nav-h)); }
+}
+
+.st-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; }
+.st-head > div { flex: 1; min-width: 0; }
+.st-head h2 {
+  margin: 0;
+  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+  font-stretch: 80%;
+  font-weight: 800;
+  font-size: 21px;
+  line-height: 1.1;
+}
+.st-head p { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.st-tabs { display: flex; padding: 0 16px; border-bottom: 1px solid var(--border); }
+.st-tabs button {
+  flex: 1;
+  padding: 9px 4px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 14px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.st-tabs button:hover { color: var(--text-main); }
+.st-tabs button[aria-pressed="true"] { color: var(--text-main); font-weight: 600; border-color: var(--brand-accent); }
+
+.st-warn { padding: 10px 16px; font-size: 13.5px; color: var(--error); border-bottom: 1px solid var(--border); }
+.st-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
+
+/* ── Shared pieces ──────────────────────────────────────── */
+
+.st-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.st-dim { font-size: 13px; color: var(--text-muted); }
+.st-btn, .st-main { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-strong); font-size: 14px; cursor: pointer; }
+.st-btn:hover { border-color: var(--primary); color: var(--primary); }
+.st-btn[aria-pressed="true"] { background: var(--text-main); border-color: var(--text-main); color: var(--bg); }
+.st-main { padding-inline: 22px; background: var(--text-main); border-color: var(--text-main); color: var(--bg); font-weight: 600; }
+.st-main:hover { background: var(--primary); border-color: var(--primary); }
+.st-link { padding: 6px 2px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.st-link:hover { color: var(--primary); }
+.st-icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid transparent; cursor: pointer; }
+.st-icon:hover { color: var(--primary); }
+.st-icon[aria-pressed="true"] { border-color: var(--ink-line); background: var(--card); }
+.st :disabled { opacity: 0.4; pointer-events: none; }
+
+/* ── Notes ──────────────────────────────────────────────── */
+
+.st-notes { height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.st-notes label { font-weight: 600; }
+.st-notes textarea {
+  flex: 1;
+  min-height: 140px;
+  width: 100%;
+  max-width: 74ch;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text-main);
+  font: inherit;
+  font-size: 16px;                    /* smaller makes iPhones zoom in */
+  line-height: 1.6;
+  resize: none;
+}
+.st-notes textarea::placeholder { color: var(--text-muted); opacity: 0.8; }
+
+/* ── Board ──────────────────────────────────────────────── */
+
+/* The sheet and its toolbar fit the panel's height without scrolling when enlarged */
+.st-board { display: grid; gap: 10px; width: 100%; max-width: max(260px, (100dvh - var(--nav-h) - 240px) * 1.2); }
+.st-tools { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.st-tools > div { display: flex; align-items: center; }
+.st-color, .st-width { width: 30px; height: 34px; display: grid; place-items: center; cursor: pointer; }
+.st-color::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: currentColor; }
+.st-color[aria-pressed="true"]::before { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px currentColor; }
+.st-width i { width: 18px; border-radius: 3px; background: currentColor; }
+.st-width { border: 1px solid transparent; }
+.st-width[aria-pressed="true"] { border-color: var(--ink-line); background: var(--card); }
+.st-canvas {
+  display: block;
+  aspect-ratio: 6 / 5;
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  background: radial-gradient(circle, var(--border) 1px, transparent 1.4px) 0 0 / 5% 6% var(--card);
+  color: var(--text-main);
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.st-canvas[data-tool="eraser"] { cursor: cell; }
+.st-pager { display: flex; align-items: center; gap: 4px; font-size: 14px; }
+
+/* ── Timer ──────────────────────────────────────────────── */
+
+.st-time { display: grid; justify-items: start; gap: 16px; }
+.st-seg { display: flex; border: 1px solid var(--border-strong); }
+.st-seg button { padding: 7px 14px; font-size: 14px; color: var(--text-muted); cursor: pointer; }
+.st-seg button:hover { color: var(--text-main); }
+.st-seg button[aria-pressed="true"] { background: var(--text-main); color: var(--bg); }
+.st-digits { font-family: var(--font-plex-mono), monospace; font-size: 72px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.st-over { font-size: 16px; font-weight: 600; }
+.st-timebtns, .st-lengths { display: flex; flex-wrap: wrap; gap: 8px; }
+.st-check { display: flex; align-items: center; gap: 9px; font-size: 14px; cursor: pointer; }
+.st-check input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+/* ── All notes ──────────────────────────────────────────── */
+
+.st-all { display: grid; gap: 14px; }
+.st-all ul { list-style: none; margin: 0; padding: 0; }
+.st-all li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.st-all li:first-child { padding-top: 0; }
+.st-all li a { flex: 1; min-width: 0; }
+.st-all li a:hover b { color: var(--primary); }
+.st-all li b { display: block; font-weight: 600; }
+.st-all li span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
+.st-all li small { font-size: 13px; color: var(--text-muted); }

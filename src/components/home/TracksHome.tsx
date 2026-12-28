@@ -81,7 +81,7 @@ export default function TracksHome() {
                   </span>
                 </Link>
               )}
-              <a className="hm-btn" href="#tracks">{ui.homeChoose ?? "Choose a track"} →</a>
+              <a className={last && lastInfo ? "hm-btn quiet" : "hm-btn"} href="#tracks">{ui.homeChoose ?? "Choose a track"} →</a>
             </div>
           </div>
           <HeroFigure index={hero.index} onNext={hero.next} />

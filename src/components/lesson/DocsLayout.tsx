@@ -129,7 +129,7 @@ export function DocsLayout({
         </div>
       )}
 
-      <div className="flex items-start">
+      <div className="dl-row flex items-start">
         {/* ── Left rail — pinned to the viewport edge, collapsible ─────── */}
         <aside
           className={`lc-rail hidden lg:flex flex-col flex-shrink-0 overflow-hidden ${RAIL} ${
@@ -181,7 +181,7 @@ export function DocsLayout({
 
         {/* ── Right rail ───────────────────────────────────────────────── */}
         {right && (
-          <aside className={`hidden xl:block w-64 2xl:w-72 flex-shrink-0 border-l border-[var(--separator)] px-6 py-14 overflow-y-auto ${RAIL}`}>
+          <aside className={`dl-right hidden xl:block w-64 2xl:w-72 flex-shrink-0 border-l border-[var(--separator)] px-6 py-14 overflow-y-auto ${RAIL}`}>
             {right}
           </aside>
         )}

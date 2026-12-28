@@ -112,7 +112,7 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
               </div>
             </div>
             <div className="tp-actions">
-              <Link className="tp-go" href={chapterHref(trackPath, target.id, lang)}>
+              <Link className="tp-go" href={last?.chapter === target.id ? lastLessonHref(last, lang) : chapterHref(trackPath, target.id, lang)}>
                 <small>{resume ? fill(ui.tvContinue ?? "Continue · chapter {n}", { n: resumeIndex + 1 }) : ui.tvStart ?? "Start · chapter 1"}</small>
                 <span>{target.title} →</span>
               </Link>

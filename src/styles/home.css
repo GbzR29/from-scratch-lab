@@ -207,6 +207,8 @@ html.dark:has(.home) body { background-color: #1a1c29; }
   font-weight: 600;
   font-size: 15px;
 }
+/* With a lesson to continue, that is the main action */
+.home .hm-btn.quiet { background: none; color: var(--hm-ink); border: 1.5px solid transparent; text-decoration: underline; text-underline-offset: 4px; }
 .home .hm-btn:hover { background: var(--hm-accent); color: var(--hm-on-accent); }
 .home .hm-resume {
   display: inline-flex;
@@ -219,7 +221,7 @@ html.dark:has(.home) body { background-color: #1a1c29; }
 .home .hm-resume:hover { border-color: var(--hm-accent); }
 .hm-resume small { display: block; font-family: var(--hm-display); font-stretch: 75%; font-weight: 700; font-size: 13px; letter-spacing: 0.035em; text-transform: uppercase; color: var(--hm-accent-text); }
 .hm-resume span span { display: block; font-family: var(--hm-serif); font-size: 17px; line-height: 1.25; }
-.hm-resume em { display: block; margin-top: 2px; font-style: normal; font-size: 13.5px; line-height: 1.35; color: var(--hm-muted); }
+.hm-resume em { display: block; margin-top: 2px; font-style: normal; font-size: 13.5px; line-height: 1.35; opacity: 0.8; }
 
 /* The live figure next to the title */
 .hm-figure {

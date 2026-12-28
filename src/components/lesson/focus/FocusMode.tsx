@@ -61,7 +61,8 @@ export function useFocusView({ rootRef, enabled, step, count, go }: {
   /** Moves by ±1 (the caller decides what happens past either end). */
   go: (delta: 1 | -1) => void;
 }) {
-  // Visibility: re-applied whenever the chapter's DOM changes (lazy content)
+  // Visibility: re-applied whenever the chapter's DOM changes (lazy content), and when
+  // useChapterSteps tags the new elements, which happens a moment later
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
@@ -75,7 +76,7 @@ export function useFocusView({ rootRef, enabled, step, count, go }: {
     apply();
     if (enabled) root.setAttribute("data-focus", ""); else root.removeAttribute("data-focus");
     const mo = new MutationObserver(apply);
-    mo.observe(root, { childList: true, subtree: true });
+    mo.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-step"] });
     return () => mo.disconnect();
   }, [rootRef, enabled, step, count]);
 
@@ -85,7 +86,7 @@ export function useFocusView({ rootRef, enabled, step, count, go }: {
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
       const el = e.target as HTMLElement | null;
-      if (el?.closest("input, textarea, select, [contenteditable=true], [data-figure]")) return;
+      if (el?.closest("input, textarea, select, [contenteditable=true], [data-figure], [data-study]")) return;
       if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
       if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
     };
