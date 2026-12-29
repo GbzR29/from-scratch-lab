@@ -20,7 +20,7 @@ export function ExploreCard({ id }: { id: ExperienceId }) {
     <Link className="xc" href={exploreHref(id, useUrlLang())} data-wide>
       <LivePicture id={id} src={`/explore/${id}.webp`} alt="" width={880} height={495} sizes="(max-width: 700px) 100vw, 480px" />
       <span>
-        <small>{EXPLORE_TEXT[lang].cardKicker}</small>
+        <small>{text.kicker ?? EXPLORE_TEXT[lang].cardKicker}</small>
         <b>{text.name}</b>
         <span>{text.cardText}</span>
         <i aria-hidden="true">→</i>

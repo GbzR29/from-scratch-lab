@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Slider, Sliders, C, T } from "@/components/lesson/kit/figure";
+import { fetchAttr, toBytes, type Attr } from "@/lib/gpu/vertexFetch";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // One VBO holding three interleaved vertices, [x y z r g b] each: 18 floats,
@@ -21,10 +22,9 @@ const VERTS = [
   [0.0, 0.65, 0, 0.23, 0.51, 0.96],
 ];
 const DATA = VERTS.flat();                                  // 18 floats
-const BYTES = DATA.length * 4;                              // 72
+const BUFFER = toBytes(DATA), BYTES = BUFFER.length;        // 72
 const FIELD = ["x", "y", "z", "r", "g", "b"];
 
-type Attr = { size: number; stride: number; offset: number };
 type Layout = { pos: Attr; col: Attr };
 const PRESETS: Record<string, [string, string, Layout]> = {
   ok: ["figGlLayout_pOk", "correct", { pos: { size: 3, stride: 24, offset: 0 }, col: { size: 3, stride: 24, offset: 12 } }],
@@ -34,17 +34,8 @@ const PRESETS: Record<string, [string, string, Layout]> = {
   zero: ["figGlLayout_pZero", "stride 0", { pos: { size: 3, stride: 0, offset: 0 }, col: { size: 3, stride: 0, offset: 12 } }],
 };
 
-/** What one attribute delivers to vertex i: 4 components (defaults 0, 0, 0, 1) and whether any read ran past the end. */
-function fetch(a: Attr, i: number) {
-  const stride = a.stride || a.size * 4;                    // 0 means tightly packed
-  const out = [0, 0, 0, 1];
-  let oob = false;
-  for (let k = 0; k < a.size; ++k) {
-    const byte = a.offset + i * stride + 4 * k;
-    if (byte + 4 > BYTES) { oob = true; out[k] = 0; } else out[k] = DATA[byte / 4];
-  }
-  return { v: out, oob, start: a.offset + i * stride, stride };
-}
+/** What one attribute delivers to vertex i. */
+const fetch = (a: Attr, i: number) => fetchAttr(BUFFER, a, i);
 
 const W = 620, CELL = 30, SX = 24, SY = 58;
 const VCOL = [C.red, C.green, C.blue];

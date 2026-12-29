@@ -30,7 +30,7 @@ function parting(angle: number, count: number, spread: number, limit: number) {
 
 test("no animation starts with a negative time step: the first frame can be older than performance.now()", () => {
   const loops = ["components/explore/blackhole/FallExperience.tsx", "components/explore/previews/BlackHolePreview.tsx",
-    "components/explore/chaos/stage.ts", "components/explore/deck/stage.ts", "components/explore/random/stage.ts", "components/lesson/kit/figure.tsx"];
+    "components/explore/chaos/stage.ts", "components/explore/deck/stage.ts", "components/explore/gpu/stage.ts", "components/explore/random/stage.ts", "components/lesson/kit/figure.tsx"];
   for (const file of loops) {
     const steps = read(`src/${file}`).split("\n").filter((l) => /Math\.min\((0?\.\d+|50), *(\(now - last\)|real)/.test(l));
     assert.ok(steps.length, `${file}: no time step found`);

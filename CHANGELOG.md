@@ -14,6 +14,12 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Por dentro da GPU** (`/explore/gpu`, EN e PT): laboratório em tela cheia que acompanha um triângulo dos 72 bytes do VBO até o framebuffer, em sete etapas contínuas: memória, layout, vertex shader, recorte, rasterização, fragment shader e framebuffer. Tem cartão na aula "O pipeline gráfico", na página inicial e em `/explore`.
+  - **Dá para mudar:** qualquer bit ou float do buffer, stride e offset (com os erros comuns prontos), a posição dos vértices arrastando, a transformação com perspectiva, o tamanho do framebuffer, quatro fragment shaders e o teste de profundidade. Cada mudança refaz todas as etapas seguintes.
+  - **Dá para ver:** os números antes e depois de cada etapa, a parte de cada vértice em um pixel escolhido, a cor e a profundidade dele e o código C++ ou GLSL da etapa, escrito com os valores atuais.
+  - Linha do tempo com reproduzir, voltar, avançar e velocidade. Tudo funciona pelo teclado, e trocar de idioma mantém o lugar e as mudanças.
+  - As contas ficam em `src/lib/gpu`, e quatro figuras das aulas de OpenGL (pipeline, rasterização, layout e bytes) passaram a usá-las, sem mudar na tela.
+  - Testes novos (`tests/gpu.test.ts`): leitura dos bytes, recorte, cobertura sem pixel repetido, interpolação com perspectiva, profundidade, bits que viram NaN e a compilação do GLSL mostrado.
 - **Revisão técnica de OpenGL, Matemática e Vulkan, EN e PT**, a partir de sete apontamentos do GPT, conferidos um a um no código e nas especificações.
   - **Vulkan:** a mesma fila não faz os frames rodarem um de cada vez na GPU. Frames em voo, profundidade e dispositivos agora dizem que a ordem de submissão sozinha não faz nada esperar, e que a imagem de profundidade única é segura por causa da barreira. O código já estava certo.
   - **OpenGL, `#version`:** pipeline e primeiros shaders dizem a mesma coisa que a trilha de GLSL: só comentários e espaços em branco podem vir antes.

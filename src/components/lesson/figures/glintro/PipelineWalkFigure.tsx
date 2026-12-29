@@ -4,6 +4,7 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Row, C, T, f2, type Pt } from "@/components/lesson/kit/figure";
+import { clipTriangle, toWindow, weigh } from "@/lib/gpu/raster";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // One triangle through every stage of the pipeline, with real numbers: the
@@ -26,35 +27,15 @@ const BOX = { i0: 9, i1: 15, j0: 4, j1: 9, depth: 0.3 };
 const TRI_DEPTH = 0.5;                                   // z = 0 in NDC → (0 + 1) / 2
 
 const ndcToSvg = (p: Pt) => ({ x: ((p.x + 1) / 2) * W, y: H - ((p.y + 1) / 2) * H });
-const ndcToWin = (p: Pt) => ({ x: ((p.x + 1) / 2) * GW, y: ((p.y + 1) / 2) * GH });
-const edge = (a: Pt, b: Pt, p: Pt) => (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
-
-/** Sutherland–Hodgman clip of a polygon against the NDC square. */
-function clipNdc(poly: Pt[]) {
-  const planes: [(p: Pt) => number][] = [[p => 1 - p.x], [p => p.x + 1], [p => 1 - p.y], [p => p.y + 1]];
-  let out = poly;
-  for (const [d] of planes) {
-    const next: Pt[] = [];
-    out.forEach((a, k) => {
-      const b = out[(k + 1) % out.length], da = d(a), db = d(b);
-      if (da >= 0) next.push(a);
-      if (da * db < 0) { const s = da / (da - db); next.push({ x: a.x + (b.x - a.x) * s, y: a.y + (b.y - a.y) * s }); }
-    });
-    out = next;
-  }
-  return out;
-}
 
 // ── The fixed example, computed once ──
-const WIN = V.map(v => ndcToWin(v.p));
-const CLIPPED = clipNdc(V.map(v => v.p));
+const WIN = V.map(v => toWindow(v.p, GW, GH));
+const CLIPPED = clipTriangle(V.map(v => [v.p.x, v.p.y, 0, 1])).map(({ clip }) => ({ x: clip[0], y: clip[1] }));
 const FRAGMENTS = (() => {
-  const area = edge(WIN[0], WIN[1], WIN[2]);
   const out: { i: number; j: number; col: string; hidden: boolean }[] = [];
   for (let j = 0; j < GH; ++j) for (let i = 0; i < GW; ++i) {
-    const c = { x: i + 0.5, y: j + 0.5 };
-    const w = [edge(WIN[1], WIN[2], c) / area, edge(WIN[2], WIN[0], c) / area, edge(WIN[0], WIN[1], c) / area];
-    if (w.some(x => x < 0)) continue;
+    const { w, inside } = weigh(WIN, { x: i + 0.5, y: j + 0.5 });
+    if (!inside) continue;
     const rgb = [0, 1, 2].map(k => Math.round(w[0] * V[0].c[k] + w[1] * V[1].c[k] + w[2] * V[2].c[k]));
     const inBox = i >= BOX.i0 && i < BOX.i1 && j >= BOX.j0 && j < BOX.j1;
     out.push({ i, j, col: `rgb(${rgb.join(",")})`, hidden: inBox && TRI_DEPTH >= BOX.depth });

@@ -1,0 +1,132 @@
+/* =========================================================
+   INSIDE THE GPU (/explore/gpu, components/explore/gpu)
+   A panel on the left, the drawing and its timeline on the right; on a tall
+   screen the drawing on top. Colours and buttons come from explore.css.
+========================================================= */
+
+.gp {
+  --gp-pos: #57e4ef;      /* what aPos reads: MINT in components/explore/draw.ts */
+  --gp-col: #ba9aff;      /* what aColor reads: VIOLET */
+  display: grid;
+  grid-template: "panel stage" minmax(0, 1fr) "panel time" auto / clamp(380px, 35vw, 540px) minmax(0, 1fr);
+  padding-top: 60px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.gp-stage { grid-area: stage; position: relative; width: 100%; height: 100%; touch-action: none; font-family: var(--font-dm-mono), monospace; }
+.gp-stage:focus-visible { outline-offset: -4px; }
+.gp-panel { grid-area: panel; position: relative; z-index: 1; min-height: 0; padding: 4px 6px 24px clamp(18px, 3vw, 44px); display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+/* Only the numbers scroll: the way on is always in sight */
+.gp-scroll { min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; gap: 16px; padding: 0 12px 14px 0; scrollbar-width: thin; scrollbar-color: var(--xp-line) transparent; mask-image: linear-gradient(#000 calc(100% - 18px), transparent); }
+.gp-scroll > * { flex: none; }
+.gp-panel > .xp-btns { flex: none; }
+.gp-words { animation: xp-in 0.4s ease-out; }
+.gp-words h1 { margin: 0 0 8px; font-family: var(--font-dm-sans), system-ui, sans-serif; font-weight: 700; font-size: clamp(26px, 2.5vw, 36px); line-height: 1.1; letter-spacing: -0.035em; }
+.gp-words p { margin: 0; color: var(--xp-soft); }
+.gp-note { margin: 0; font-size: 14px; line-height: 1.45; color: var(--xp-soft); }
+
+/* ── Controls ───────────────────────────────────────────── */
+
+.gp-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
+.gp-range { display: grid; grid-template-columns: 1fr auto; font-size: 14px; color: var(--xp-soft); }
+.gp-range output { font-family: var(--font-dm-mono), monospace; color: var(--xp-ink); }
+.gp-range input { grid-column: 1 / -1; }
+.gp input[type="range"] { width: 100%; height: 30px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.gp input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--gp-fill, var(--xp-accent)) var(--at, 0%), var(--xp-line) var(--at, 0%)); }
+.gp input[type="range"]::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--xp-ink); }
+.gp input[type="range"]::-moz-range-track { height: 4px; border-radius: 4px; background: var(--xp-line); }
+.gp input[type="range"]::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--gp-fill, var(--xp-accent)); }
+.gp input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--xp-ink); }
+.gp-attr[data-attr="pos"] { --gp-fill: var(--gp-pos); }
+.gp-attr[data-attr="col"] { --gp-fill: var(--gp-col); }
+
+.gp-choice { display: grid; gap: 7px; }
+.gp-choice > span, .gp-look > span { font-size: 14px; color: var(--xp-soft); }
+.gp-choice > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.gp-choice button { min-height: 36px; padding: 4px 12px; border: 1px solid var(--xp-line); border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; }
+.gp-choice button:hover { border-color: var(--xp-soft); }
+.gp-choice button[aria-pressed="true"] { background: var(--xp-ink); border-color: var(--xp-ink); color: var(--xp-night); }
+
+/* ── The bits of a float ────────────────────────────────── */
+
+.gp-float { display: grid; gap: 12px; }
+.gp-float label { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; color: var(--xp-soft); }
+.gp-float input { width: 8.5em; height: 40px; padding: 0 12px; border: 1px solid var(--xp-line); border-radius: 8px; background: #171a26; color: var(--xp-ink); font-family: var(--font-dm-mono), monospace; font-size: 16px; }
+.gp-bits { display: grid; gap: 5px; font-family: var(--font-dm-mono), monospace; font-size: 14px; }
+.gp-bits > div { display: grid; grid-template-columns: 2.2em 2.4em repeat(8, minmax(0, 1fr)); gap: 4px; align-items: center; }
+.gp-bits span { color: var(--xp-soft); }
+.gp-bits code { font-family: inherit; }
+.gp-bits button { --role: var(--xp-soft); height: 34px; border-radius: 6px; border: 1px solid color-mix(in srgb, var(--role) 45%, transparent); color: var(--role); cursor: pointer; }
+.gp-bits button:hover { border-color: var(--role); }
+.gp-bits button[aria-pressed="true"] { background: var(--role); color: var(--xp-night); font-weight: 600; }
+.gp [data-role="sign"] { --role: var(--xp-accent); }
+.gp [data-role="exponent"] { --role: #ffd08a; }
+.gp [data-role="fraction"] { --role: #9fb4e6; }
+.gp-roles { display: flex; gap: 18px; margin: 0; font-size: 14px; }
+.gp-roles span { color: var(--role); }
+
+/* ── Numbers and code ───────────────────────────────────── */
+
+.gp-table { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--xp-line) transparent; }
+.gp-table table { width: 100%; border-collapse: collapse; font-family: var(--font-dm-mono), monospace; font-size: 13px; }
+.gp-table :is(th, td) { padding: 5px 12px 5px 0; text-align: left; font-weight: 400; white-space: nowrap; }
+.gp-table thead th { color: var(--xp-soft); }
+.gp-table tbody tr { border-top: 1px solid #262a3b; }
+.gp [data-bad] { color: var(--xp-accent); }
+.gp-swatch { display: inline-block; width: 13px; height: 13px; margin-right: 7px; border-radius: 3px; border: 1px solid #ffffff38; vertical-align: -1px; }
+.gp-look { display: grid; gap: 7px; }
+.gp-look h3 { margin: 0; font-family: var(--font-dm-mono), monospace; font-size: 15px; font-weight: 500; }
+.gp-look p { margin: 0; font-size: 15px; }
+.gp-whole { white-space: nowrap; }
+.gp-look dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 18px; font-size: 14px; }
+.gp-look dt { color: var(--xp-soft); }
+.gp-look dd { margin: 0; font-family: var(--font-dm-mono), monospace; }
+.gp-share { display: grid; grid-template-columns: 1.6em 1fr 3.2em; gap: 10px; align-items: center; font-family: var(--font-dm-mono), monospace; font-size: 14px; }
+.gp-share > i { height: 8px; border-radius: 4px; background: #262a3b; overflow: hidden; }
+.gp-share > i > i { display: block; height: 100%; border-radius: 4px; background: var(--xp-ink); }
+.gp-share output { text-align: right; }
+.gp-code { margin: 0; padding: 12px 14px; border-radius: 10px; background: #171a26cc; overflow-x: auto; font-family: var(--font-dm-mono), monospace; font-size: 13px; line-height: 1.55; color: var(--xp-soft); scrollbar-width: thin; scrollbar-color: var(--xp-line) transparent; }
+.gp-code b { font-weight: 500; color: var(--xp-accent); }
+.gp-code i { font-style: normal; color: #8b91a8; }
+
+/* ── Timeline ───────────────────────────────────────────── */
+
+.gp-time { grid-area: time; z-index: 1; display: flex; align-items: flex-start; gap: 14px; padding: 6px clamp(14px, 3vw, 40px) clamp(10px, 2.4vh, 24px); animation: xp-in 0.5s ease-out; }
+.gp-keys { display: flex; gap: 2px; }
+.gp-keys button, .gp-time > button { min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; font-family: var(--font-dm-mono), monospace; font-size: 15px; color: var(--xp-soft); cursor: pointer; }
+.gp-time button:hover { color: var(--xp-ink); }
+.gp-time button:disabled { opacity: 0.35; pointer-events: none; }
+.gp-time .gp-keys .xp-play { border-radius: 50%; background: var(--xp-accent); color: #1a110c; }
+.gp-time .gp-keys .xp-play:hover { background: #ffa87f; }
+.gp-line { flex: 1; min-width: 0; padding-top: 5px; }
+.gp-line input { display: block; }
+/* Each name is centred under its stop; the first and the last stick out by half a name */
+.gp-line { container-type: inline-size; }
+.gp-line ol { display: flex; justify-content: space-between; margin: 0; padding: 0 8px; list-style: none; }
+.gp-line li { width: 0; display: flex; justify-content: center; }
+.gp-line li button { padding: 4px 6px; font-size: 13px; white-space: nowrap; color: #a5abc2; cursor: pointer; }
+.gp-line li button[aria-current] { color: var(--xp-ink); font-weight: 600; }
+/* No room for seven names: only the stops, and the panel says which one it is */
+@container (max-width: 660px) {
+  .gp-line ol { display: none; }
+}
+
+/* ── Tall windows: the drawing on top ───────────────────── */
+
+@media (max-width: 859px) and (max-aspect-ratio: 13/10) {
+  .gp { grid-template: "stage" 38svh "time" auto "panel" minmax(0, 1fr) / minmax(0, 1fr); padding-top: 54px; }
+  .gp-panel { padding: 4px 6px max(14px, env(safe-area-inset-bottom)) 18px; justify-content: flex-start; gap: 8px; }
+  .gp-again { display: none !important; }   /* the timeline is right above */
+  .gp-table table { font-size: 12px; }
+  .gp-table :is(th, td) { padding-right: 7px; }
+  .gp-time { padding: 2px 14px 6px; }
+  .gp:not([data-inside]) { grid-template-rows: 46svh 0 minmax(0, 1fr); }
+}
+/* Low windows (a phone on its side) */
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) {
+  .gp { grid-template-columns: 43vw minmax(0, 1fr); padding-top: 46px; font-size: 15px; }
+  .gp-panel { padding-bottom: 8px; gap: 8px; }
+  .gp-panel .xp-btns > * { min-height: 36px; }
+  .gp-time { padding-bottom: 4px; }
+}
+@media (prefers-reduced-motion: reduce) { .gp-words, .gp-time { animation: none; } }

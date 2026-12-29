@@ -124,7 +124,7 @@ export function exploreIndexImage(lang: UrlLang) {
 
 export function exploreImage(id: ExperienceId, lang: UrlLang) {
   const { text, glyph } = EXPERIENCES[id], c = text[lang];
-  return renderOgCard({ eyebrow: `From Scratch Lab · ${EXPLORE_TEXT[lang].cardKicker.toLowerCase()}`, title: c.name, detail: c.cardText, footer: SIM_COPY[lang].footer, glyph });
+  return renderOgCard({ eyebrow: `From Scratch Lab · ${(c.kicker ?? EXPLORE_TEXT[lang].cardKicker).toLowerCase()}`, title: c.name, detail: c.cardText, footer: SIM_COPY[lang].footer, glyph });
 }
 
 // ── Simulators ──────────────────────────────────────────────────────────────

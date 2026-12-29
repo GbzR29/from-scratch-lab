@@ -28,6 +28,11 @@
 .xc-row .xc .xl { aspect-ratio: 16 / 9; min-height: 0; }
 .xc-row .xc > span:not(.xl) { justify-content: start; }
 .xc-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
+/* One left over takes the whole line, picture beside the words */
+@media (min-width: 901px) {
+  .xc-pairs .xc:last-child:nth-child(odd) { grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; column-gap: 0; }
+  .xc-pairs .xc:last-child:nth-child(odd) > span:not(.xl) { justify-content: center; }
+}
 .xc-pairs .xc small { display: none; }   /* on /explore the page's title already says it */
 @media (max-width: 900px) {
   .xc-row { grid-template-columns: 1fr; gap: 18px; }

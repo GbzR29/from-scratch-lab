@@ -4,6 +4,7 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Readout, Row, C, T, f2, useDrag, nearest, Handle, clamp, type Pt } from "@/components/lesson/kit/figure";
+import { weigh } from "@/lib/gpu/raster";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // Rasterization on a 16 × 10 pixel framebuffer. A pixel becomes a fragment
@@ -18,18 +19,12 @@ const GW = 16, GH = 10, CELL = 30, W = GW * CELL, H = GH * CELL;
 const COLS: [number, number, number][] = [[239, 68, 68], [34, 197, 94], [59, 130, 246]];
 const HEX = [C.red, C.green, C.blue];
 
-/** Twice the signed area of triangle (a, b, p): positive when p is left of a→b (y up). */
-const edge = (a: Pt, b: Pt, p: Pt) => (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x);
-
 const PIXELS = Array.from({ length: GW * GH }, (_, k) => ({ i: k % GW, j: Math.floor(k / GW) }));
 
 /** Edge values, barycentric weights and the inside test for pixel (i, j)'s centre. */
 function sample(v: Pt[], i: number, j: number) {
-  const area = edge(v[0], v[1], v[2]);
   const p = { x: i + 0.5, y: j + 0.5 };
-  const e = [edge(v[1], v[2], p), edge(v[2], v[0], p), edge(v[0], v[1], p)];   // weight of v0, v1, v2
-  const inside = area !== 0 && e.every(x => (area > 0 ? x >= 0 : x <= 0));
-  return { p, e, w: e.map(x => x / area), inside };
+  return { p, ...weigh(v, p) };
 }
 
 function colour(w: number[], smooth: boolean) {
@@ -58,7 +53,7 @@ export function RasterFigure({ t }: { t?: TrackTranslations }) {
     (k, p) => setV(vs => vs.map((q, i) => (i === k ? fromSvg(p) : q))),
   );
 
-  const area = edge(v[0], v[1], v[2]);
+  const { area } = weigh(v, v[0]);
   const colourOf = (w: number[]) => colour(w, smooth);
   const all = PIXELS.map(({ i, j }) => ({ i, j, ...sample(v, i, j) }));
   const covered = all.filter(s => s.inside).length;

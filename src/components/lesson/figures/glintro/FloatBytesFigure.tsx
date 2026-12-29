@@ -4,6 +4,7 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Btn, Readout, Row, C, T } from "@/components/lesson/kit/figure";
+import { toBytes } from "@/lib/gpu/vertexFetch";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // float vertices[9] as the bytes glBufferData copies: 9 floats × 4 bytes = 36
@@ -18,11 +19,7 @@ const NAMES = ["v0.x", "v0.y", "v0.z", "v1.x", "v1.y", "v1.z", "v2.x", "v2.y", "
 const VCOL = [C.red, C.green, C.blue];
 
 /** The four bytes of a 32-bit float, in memory order (little-endian). */
-function bytesOf(f: number) {
-  const dv = new DataView(new ArrayBuffer(4));
-  dv.setFloat32(0, f, true);
-  return [0, 1, 2, 3].map(i => dv.getUint8(i));
-}
+const bytesOf = (f: number) => [...toBytes([f])];
 const hex = (b: number) => b.toString(16).toUpperCase().padStart(2, "0");
 
 const W = 620, BW = 16, BX = 20;

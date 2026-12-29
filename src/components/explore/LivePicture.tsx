@@ -18,6 +18,7 @@ const PREVIEWS = {
   random: lazy(() => import("./previews/RandomPreview")),
   deck: lazy(() => import("./previews/DeckPreview")),
   "black-hole": lazy(() => import("./previews/BlackHolePreview")),
+  gpu: lazy(() => import("./previews/GpuPreview")),
 } satisfies Record<ExperienceId, unknown>;
 
 /** Offline, or without WebGL2: the still frame is enough. */

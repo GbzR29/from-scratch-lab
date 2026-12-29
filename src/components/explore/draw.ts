@@ -56,11 +56,12 @@ export function fit(canvas: HTMLCanvasElement, quality = 1) {
   return { c, w, h, dpr };
 }
 
-/** The still picture behind a drawing: a glow around (x, y), and stars or squared paper that fade away from it. */
-export function backdrop(canvas: HTMLCanvasElement, x: number, y: number, r: number, tint: RGB, what: "stars" | "dots") {
+/** The still picture behind a drawing: a glow around (x, y), and stars or squared paper that fade away from it, or neither ("plain"). */
+export function backdrop(canvas: HTMLCanvasElement, x: number, y: number, r: number, tint: RGB, what: "stars" | "dots" | "plain") {
   const { c, w, h } = fit(canvas);
   c.clearRect(0, 0, w, h);
   halo(c, x, y, r * 2.3, tint, 0.3);
+  if (what === "plain") return;
   const near = (px: number, py: number) => clamp(1.25 - Math.hypot(px - x, py - y) / (r * 1.75));
   if (what === "dots") {
     for (let px = x % 24; px < w; px += 24) for (let py = y % 24; py < h; py += 24) {

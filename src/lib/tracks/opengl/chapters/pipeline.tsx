@@ -2,7 +2,7 @@
 
 // OpenGL track — "The Graphics Pipeline": why a pipeline (massively parallel
 // stages); the stages, fixed or programmable, and who writes each; one
-// triangle through every stage (figure); the vertex shader; clip space, w and
+// triangle through every stage (figure, and the laboratory /explore/gpu); the vertex shader; clip space, w and
 // NDC (2D and 3D figures); primitive assembly and clipping; the viewport
 // transform, with a worked example; rasterization, pixel centres, fragments
 // and barycentric interpolation (figure); the fragment shader; per-fragment
@@ -16,6 +16,7 @@ import { InteractiveNDC2D } from "@/components/lesson/figures/ndc/InteractiveNDC
 import { InteractiveNDC3D } from "@/components/lesson/figures/ndc/InteractiveNDC3D";
 import { PipelineWalkFigure } from "@/components/lesson/figures/glintro/PipelineWalkFigure";
 import { RasterFigure } from "@/components/lesson/figures/glintro/RasterFigure";
+import { ExploreCard } from "@/components/explore/ExploreCard";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
@@ -67,6 +68,8 @@ export function PipelineContent({ t }: { t: TrackTranslations }) {
       </p>
 
       <PipelineWalkFigure t={t} />
+
+      <ExploreCard id="gpu" />
 
       <H2>{tx(t, "oglPipe_vsTitle", "The vertex shader")}</H2>
       <p>
