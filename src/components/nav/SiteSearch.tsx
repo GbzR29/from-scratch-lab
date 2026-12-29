@@ -2,8 +2,8 @@
 
 // ── Site search ─────────────────────────────────────────────────────────────
 // The search button of HomeNav and LearnTopBar and the box it opens: every
-// track, lesson and reference function, found as you type. "/" or Ctrl+K opens
-// it from anywhere; ↑ ↓ pick a result, Enter opens it, Esc closes. The index
+// track, lesson (and its sections), experience, simulator and reference function,
+// found as you type. "/" or Ctrl+K opens it from anywhere; ↑ ↓ pick a result, Enter opens it, Esc closes. The index
 // (/search-index.json, src/lib/search) is downloaded the first time the box
 // opens. The box is portalled to <body>, like the phone menu, so it carries its
 // own tokens. Styles: src/styles/search.css.
@@ -15,11 +15,13 @@ import { Search } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
-import { chapterHref, simulatorHref, trackHref, type UrlLang } from "@/lib/tracks/urls";
-import { fold, search } from "@/lib/search/match";
+import { chapterHref, exploreHref, simulatorHref, trackHref, type UrlLang } from "@/lib/tracks/urls";
+import { fold, search, type SearchHit } from "@/lib/search/match";
 import type { SearchDoc } from "@/lib/search/types";
 
 type Strings = Record<string, string | undefined>;
+
+type Hit = Pick<SearchHit, "doc" | "section">;
 
 // ── Index (downloaded once per visit) ───────────────────────────────────────
 
@@ -32,9 +34,10 @@ function loadIndex(): Promise<SearchDoc[]> {
   return indexPromise;
 }
 
-function hrefOf(doc: SearchDoc, lang: UrlLang): string {
+function hrefOf({ doc, section }: Hit, lang: UrlLang): string {
   if (doc.k === "track") return trackHref(doc.p, lang);
-  if (doc.k === "lesson") return chapterHref(doc.p, doc.id!, lang);
+  if (doc.k === "lesson") return chapterHref(doc.p, doc.id!, lang) + (section === undefined ? "" : `#${doc.h![section][0]}`);
+  if (doc.k === "explore") return exploreHref(doc.id!, lang);
   if (doc.k === "sim") return simulatorHref(doc.id!, lang);
   return `${trackHref(doc.p)}/reference/${encodeURIComponent(doc.id!)}`; // the reference is English-only
 }
@@ -108,10 +111,10 @@ export function SiteSearch({ className = "", wide = false }: { className?: strin
   }, [open]);
 
   const words = useMemo(() => fold(query.trim()).split(/\s+/).filter(Boolean), [query]);
-  const results = useMemo<SearchDoc[]>(() => {
+  const results = useMemo<Hit[]>(() => {
     if (!index) return [];
-    if (!words.length) return index.filter((d) => d.k === "track");
-    return search(index, query, lang).map((h) => h.doc);
+    if (!words.length) return index.filter((d) => d.k === "track").map((doc) => ({ doc }));
+    return search(index, query, lang);
   }, [index, query, words.length, lang]);
 
   useEffect(() => setActive(0), [query]);
@@ -122,7 +125,7 @@ export function SiteSearch({ className = "", wide = false }: { className?: strin
   }, [active]);
 
   const close = useCallback(() => { setOpen(false); setQuery(""); }, []);
-  const go = useCallback((doc: SearchDoc) => { close(); router.push(hrefOf(doc, urlLang)); }, [close, router, urlLang]);
+  const go = useCallback((hit: Hit) => { close(); router.push(hrefOf(hit, urlLang)); }, [close, router, urlLang]);
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === "Escape") { e.preventDefault(); close(); }
@@ -133,6 +136,7 @@ export function SiteSearch({ className = "", wide = false }: { className?: strin
 
   const kind = (doc: SearchDoc) =>
     doc.k === "lesson" ? `${ui.searchLesson ?? "lesson"} ${doc.n}`
+      : doc.k === "explore" ? ui.searchExplore ?? "experience"
       : doc.k === "sim" ? ui.searchSim ?? "simulator"
       : doc.k === "ref" ? ui.searchFunction ?? "function" : ui.searchTrack ?? "track";
 
@@ -182,11 +186,11 @@ export function SiteSearch({ className = "", wide = false }: { className?: strin
             </div>
 
             <ul className="ss-results" id="ss-results" role="listbox" ref={list}>
-              {results.map((doc, i) => (
+              {results.map(({ doc, section }, i) => (
                 <li key={`${doc.k}:${doc.p}:${doc.id ?? ""}`} id={`ss-row-${i}`} role="option" aria-selected={i === active} data-row={i}>
                   <a
-                    href={hrefOf(doc, urlLang)}
-                    onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); go(doc); } }}
+                    href={hrefOf({ doc, section }, urlLang)}
+                    onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); go({ doc, section }); } }}
                     onMouseMove={() => setActive(i)}
                     tabIndex={-1}
                   >
@@ -194,7 +198,9 @@ export function SiteSearch({ className = "", wide = false }: { className?: strin
                     <span className="ss-text">
                       <span className={`ss-title ${doc.k === "ref" ? "ss-code" : ""}`}><Marked text={doc.t[li]} words={words} /></span>
                       {doc.s && <span className="ss-place">{doc.s[li]}</span>}
-                      {doc.d?.[li] && <span className="ss-desc">{doc.d[li]}</span>}
+                      {section !== undefined
+                        ? <span className="ss-desc">{ui.searchSection ?? "section"}: <Marked text={doc.h![section][1 + li]} words={words} /></span>
+                        : doc.d?.[li] && <span className="ss-desc">{doc.d[li]}</span>}
                     </span>
                     <span className="ss-kind">{kind(doc)}</span>
                   </a>

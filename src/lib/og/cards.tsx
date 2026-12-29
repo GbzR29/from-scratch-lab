@@ -113,6 +113,15 @@ export function referenceImage(params: { trackPath: string; fn?: string }) {
 
 // ── Experiences ─────────────────────────────────────────────────────────────
 
+export function exploreIndexImage(lang: UrlLang) {
+  return renderOgCard({
+    eyebrow: "From Scratch Lab",
+    title: EXPLORE_TEXT[lang].name,
+    detail: Object.values(EXPERIENCES).map((e) => e.text[lang].name).join(" · "),
+    footer: COPY[lang].footerMany,
+  });
+}
+
 export function exploreImage(id: ExperienceId, lang: UrlLang) {
   const { text, glyph } = EXPERIENCES[id], c = text[lang];
   return renderOgCard({ eyebrow: `From Scratch Lab · ${EXPLORE_TEXT[lang].cardKicker.toLowerCase()}`, title: c.name, detail: c.cardText, footer: SIM_COPY[lang].footer, glyph });

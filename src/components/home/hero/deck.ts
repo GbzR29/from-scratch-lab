@@ -38,22 +38,24 @@ export interface DeckFigure {
   Figure: ComponentType<HeroProps>;
   /** Track route segment and chapter id of the lesson that teaches it. */
   lesson?: { track: string; chapter: string };
+  /** Drawn on GLStage: skipped in a browser without WebGL2. */
+  webgl?: true;
 }
 
 /** In the order "another" shows them: the subject changes at each step, and the WebGL figures sit apart. */
 export const DECK: DeckFigure[] = [
   { Figure: Raster, lesson: { track: "OpenGL", chapter: "pipeline" } },
-  { Figure: BlackHole, lesson: { track: "GLSL", chapter: "black-hole" } },
+  { Figure: BlackHole, lesson: { track: "GLSL", chapter: "black-hole" }, webgl: true },
   { Figure: Pendulum, lesson: { track: "Physics", chapter: "simple-harmonic" } },
   { Figure: Pitch, lesson: { track: "Music", chapter: "pitch" } },
   { Figure: GradientDescent, lesson: { track: "AI", chapter: "gradient-descent" } },
   { Figure: Bond, lesson: { track: "Chemistry", chapter: "covalent-lewis" } },
   { Figure: Search, lesson: { track: "Algorithms", chapter: "searching" } },
-  { Figure: Ocean, lesson: { track: "GLSL", chapter: "ocean" } },
+  { Figure: Ocean, lesson: { track: "GLSL", chapter: "ocean" }, webgl: true },
   { Figure: NextToken, lesson: { track: "GenerativeAI", chapter: "temperature-top-k-top-p" } },
-  { Figure: Snowball, lesson: { track: "GLSL", chapter: "snow" } },
+  { Figure: Snowball, lesson: { track: "GLSL", chapter: "snow" }, webgl: true },
   { Figure: SineWave, lesson: { track: "Math", chapter: "waves" } },
-  { Figure: PathTracer, lesson: { track: "GLSL", chapter: "pathtracing" } },
+  { Figure: PathTracer, lesson: { track: "GLSL", chapter: "pathtracing" }, webgl: true },
   { Figure: Projectile, lesson: { track: "Physics", chapter: "kinematics-2d" } },
   { Figure: Refraction, lesson: { track: "Physics", chapter: "geometric-optics" } },
   { Figure: Bezier },

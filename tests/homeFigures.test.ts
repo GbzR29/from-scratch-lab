@@ -13,8 +13,8 @@ import { dot, forwardFrom } from "@/components/lesson/kit/gl/gl";
 const HERO = "src/components/home/hero/";
 const source = (name: string) => readFileSync(`${HERO}${name}.tsx`, "utf8");
 
-const DECK = [...readFileSync(`${HERO}deck.ts`, "utf8").matchAll(/^  \{ Figure: (\w+)(?:, lesson: \{ track: "(\w+)", chapter: "([\w-]+)" \})? \},$/gm)]
-  .map(([, name, track, chapter]) => ({ name, track, chapter }));
+const DECK = [...readFileSync(`${HERO}deck.ts`, "utf8").matchAll(/^  \{ Figure: (\w+)(?:, lesson: \{ track: "(\w+)", chapter: "([\w-]+)" \})?(, webgl: true)? \},$/gm)]
+  .map(([, name, track, chapter, webgl]) => ({ name, track, chapter, webgl: !!webgl }));
 
 test("every figure of the home page that names a lesson links to one that exists, with a title in Portuguese", async () => {
   assert.equal(DECK.length, 15);
@@ -30,6 +30,8 @@ test("every figure of the home page that names a lesson links to one that exists
 
 test("two WebGL figures never follow each other, so each step of the hero loads one scene at most", () => {
   const webgl = DECK.map(({ name }) => source(name).includes("<GLStage"));
+  // the mark in the deck is what a browser without WebGL2 skips
+  assert.deepEqual(DECK.map((d) => d.webgl), webgl);
   assert.equal(webgl.filter(Boolean).length, 4);
   webgl.forEach((is, i) => assert.ok(!(is && webgl[(i + 1) % webgl.length]), DECK[i].name));
 });

@@ -34,7 +34,7 @@ src/components/nav/                    SiteMenu (phone ☰ sheet, styles in src/
 src/styles/learn.css                   lesson look: re-values the theme.css tokens while a .learn page is shown, syntax colours, figure numbering
 src/lib/tracks/progress.ts             reading progress + "last lesson" and its section in localStorage (sidebar, "continue" of the home and track pages: lastLessonHref);
                                        LessonView's savePlace writes it, and history.state.lessonSection for reload / back
-src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos, /explore/random and /explore/deck (EN + /pt); <id>/<Id>Experience.tsx = phases and
+src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos, /explore/random, /explore/deck and /explore/black-hole (EN + /pt); <id>/<Id>Experience.tsx = phases and
                                        words, <id>/stage.ts = drawing on canvas (no React), ExploreBar.tsx = shared top bar, ExploreCard.tsx = the link on the home page and in
                                        the lesson (its picture, public/explore/<id>.webp, is a real frame). A new one = an entry in src/lib/explore/experiences.ts + <id>Text.ts +
                                        page.tsx and opengraph-image.tsx in both app trees; maths, texts and routes in src/lib/explore, styles src/styles/explore.css

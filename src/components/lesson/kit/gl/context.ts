@@ -9,6 +9,18 @@
 
 const pending = new WeakMap<HTMLCanvasElement, ReturnType<typeof setTimeout>>();
 
+let webgl2: boolean | undefined;
+
+/** Whether this browser gives WebGL2 contexts. Tried once, on a canvas of its own. */
+export function hasWebGL2(): boolean {
+  if (webgl2 === undefined) {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    webgl2 = gl !== null;
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  return webgl2;
+}
+
 /** Cancels a pending release of this canvas's context (it is mounting again). */
 export function claimContext(canvas: HTMLCanvasElement) {
   clearTimeout(pending.get(canvas));

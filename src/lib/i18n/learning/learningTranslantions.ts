@@ -66,6 +66,7 @@ export const learningTranslations = {
     lessonPrevShort: "previous",
     lessonNextShort: "next",
     lessonTrackDone: "track complete",
+    lessonTrackLast: "last lesson of the track",
     lessonMarkDone: "Mark as complete",
     lessonDone: "Lesson complete",
     lessonMarkUndo: "mark as not done",
@@ -182,7 +183,7 @@ export const learningTranslations = {
     trackAiDesc:
       "Inteligência artificial do zero em C++: dados e atributos, regressão e descida do gradiente, machine learning clássico, redes neurais e backpropagation, deep learning, aprendizado por reforço e IA para jogos — cada fórmula deduzida, cada modelo treinado à mão.",
     trackGenaiDesc:
-      "Como a IA cria imagens e textos, com modelos de verdade rodando na página: difusão passo a passo, o Stable Diffusion e o seu espaço latente, o ComfyUI nó por nó, um laboratório de prompts, o seu próprio modelo de difusão em Python e NumPy dois GPTs pequenos que escrevem token por token e o seu próprio GPT, também em NumPy.",
+      "Como a IA cria imagens e textos, com modelos de verdade rodando na página: difusão passo a passo, o Stable Diffusion e o seu espaço latente, o ComfyUI nó por nó, um laboratório de prompts, o seu próprio modelo de difusão em Python e NumPy, dois GPTs pequenos que escrevem token por token e o seu próprio GPT, também em NumPy.",
 
 
     // ── Lesson page ─────────────────────────────────────────────────────────
@@ -223,6 +224,7 @@ export const learningTranslations = {
     lessonPrevShort: "anterior",
     lessonNextShort: "próxima",
     lessonTrackDone: "trilha concluída",
+    lessonTrackLast: "última aula da trilha",
     lessonMarkDone: "Marcar como concluída",
     lessonDone: "Aula concluída",
     lessonMarkUndo: "desmarcar",
@@ -360,6 +362,7 @@ export const learningTranslations = {
     lessonPrevShort: "anterior",
     lessonNextShort: "siguiente",
     lessonTrackDone: "curso completado",
+    lessonTrackLast: "última lección del curso",
     lessonMarkDone: "Marcar como completada",
     lessonDone: "Lección completada",
     lessonMarkUndo: "desmarcar",
@@ -470,6 +473,7 @@ export const learningTranslations = {
     lessonPrevShort: "上一节",
     lessonNextShort: "下一节",
     lessonTrackDone: "课程完成",
+    lessonTrackLast: "课程的最后一课",
     lessonMarkDone: "标记为已完成",
     lessonDone: "本课已完成",
     lessonMarkUndo: "取消标记",

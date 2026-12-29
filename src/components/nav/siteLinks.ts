@@ -7,7 +7,7 @@
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import type { Language } from "@/lib/i18n";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
-import { homeHref, simulatorsHref, trackHref } from "@/lib/tracks/urls";
+import { exploreIndexHref, homeHref, simulatorsHref, trackHref } from "@/lib/tracks/urls";
 import { LINKS } from "./links";
 
 export const LANGUAGES: Language[] = ["en", "pt", "es", "zh"];
@@ -20,6 +20,7 @@ export function useSiteLinks() {
   const lang = useUrlLang();
   return [
     { href: homeHref(lang), label: t.navTracks },
+    { href: exploreIndexHref(lang), label: t.navExplore },
     { href: simulatorsHref(lang), label: t.navSimulators },
     // Built here rather than with referenceHref, which would pull the whole reference into every page
     { href: `${trackHref("OpenGL")}/reference`, label: t.navReference },

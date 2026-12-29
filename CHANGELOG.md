@@ -14,6 +14,11 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Experiência nova de um minuto: "Um minuto até o centro de um buraco negro"** (`/explore/black-hole`, em inglês e português). A pessoa cai em tempo real num buraco negro de 4,3 milhões de Sóis, olhando em volta. Cruza o horizonte aos 31,8 segundos, sem nada que avise, e chega ao centro 28 segundos depois. Em seguida vê o mesmo minuto pelo telescópio de um amigo que ficou longe, para quem o cruzamento nunca acontece. No fim dá para parar a queda em qualquer instante.
+  - A vista é calculada raio a raio, também dentro do horizonte: o shader da aula de buracos negros ganhou uma câmera em queda livre (`uFall`). As aulas e a página inicial continuam com o mesmo desenho.
+  - As contas estão em `src/lib/explore/fall.ts`. A redução de pixels em computadores lentos, que era só das figuras da página inicial, virou `kit/gl/useResolution.ts`.
+- **Física, "Relatividade geral":** seção nova "Um minuto de queda, dois relógios", com o tempo até o centro, por que a luz do cruzamento nunca chega, uma tabela com os dois relógios e a força que estica quem cai.
+- Testes novos: as fórmulas dos dois relógios contra a soma passo a passo, os números citados nos textos e a energia da luz no primeiro passo do shader.
 - **Página inicial: a folha 4 agora é só das experiências de um minuto** ("O que cabe em um minuto?"). As seis figuras vivas saíram: repetiam as da folha 1 e disputavam atenção com as experiências.
   - A dos pêndulos ocupa a largura toda. A imagem é um quadro parado da simulação; ao passar o mouse, 240 pêndulos de verdade caem no lugar dela. No celular e com movimento reduzido, fica a imagem.
   - As outras experiências aparecem embaixo, tiradas da lista `experiences.ts`: uma nova entra na página inicial sozinha.

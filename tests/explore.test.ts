@@ -8,6 +8,8 @@ import { advance, energy, gap, release, STEP } from "@/lib/explore/doublePendulu
 import { COINS, ROUND, habitOf, longestStreak, tellOf, tossCoin } from "@/lib/explore/coins";
 import { ATOMS, cardsToPass, factorial, GALAXY_ATOMS, GOOGOL, missing, shuffled, timesText } from "@/lib/explore/deck";
 import { EXPERIENCES } from "@/lib/explore/experiences";
+import { CROSSING, FALL, INSIDE, radiusAt, redshiftAt, RS_TIME, seenAt, speedAt, tideAt, watchAt } from "@/lib/explore/fall";
+import { FALL_TEXT } from "@/lib/explore/fallText";
 import { BELIEF, HABIT, play, type Press } from "@/lib/explore/guesser";
 import { RANDOM_TEXT } from "@/lib/explore/randomText";
 import { TRACK_CATALOG } from "@/lib/tracks/catalog";
@@ -123,10 +125,56 @@ test("deck: a shuffle keeps the 52 cards and gives each place to any of them", (
   assert.ok(chi2 < 110, `chi² ${chi2}`);                       // 51 degrees of freedom: past 110 about 3 times in a million
 });
 
+test("black hole: the fall adds up on both clocks", () => {
+  assert.ok(Math.abs(radiusAt(CROSSING) - 1) < 1e-12 && Math.abs(radiusAt(FALL)) < 1e-12);
+  // Small steps of dτ = −dr/v and dt = dτ/(1 − v), against the closed formulas
+  const h = 1e-3;
+  let r = radiusAt(0), far = 0;
+  for (let k = 0; k < 30 / h; k++) {
+    const mid = r - (h / 2 / RS_TIME) * speedAt(r);
+    far += h / redshiftAt(mid);
+    r -= (h / RS_TIME) * speedAt(mid);
+  }
+  assert.ok(Math.abs(r - radiusAt(30)) < 1e-5, `r ${r}`);
+  assert.ok(Math.abs(far - seenAt(30)) < 0.05, `${far} s`);
+  assert.equal(seenAt(0), 0);
+  assert.equal(seenAt(CROSSING), Infinity);
+  assert.ok(Math.abs(watchAt(seenAt(25)) - 25) < 1e-6);
+  assert.ok(watchAt(1e4) < CROSSING);
+});
+
+test("black hole: the numbers in its words and in the lesson", () => {
+  assert.equal(CROSSING.toFixed(1), "31.8");
+  assert.equal(INSIDE.toFixed(1), "28.2");
+  assert.equal(RS_TIME.toFixed(1), "42.4");
+  assert.equal(radiusAt(0).toFixed(2), "1.65");
+  assert.equal((RS_TIME * 299792.458 / 1e6).toFixed(1), "12.7");
+  assert.equal(Math.round((INSIDE / 4.3e6) * 10 * 1e6), 66);
+  // The stretching: unnoticed at the horizon, one g in the last third of a second, nine with a tenth to go
+  const last = (s: number) => tideAt(radiusAt(FALL - s)) / 9.8;
+  assert.equal(tideAt(1).toFixed(3), "0.001");
+  assert.ok(last(1 / 3) < 1 && last(0.29) > 1, `${last(1 / 3)} ${last(0.29)}`);
+  assert.equal(Math.round(last(0.1)), 9);
+  assert.ok(Math.abs(tideAt(1) * (4.3e5) ** 2 / 2e8 - 1) < 0.05);
+  for (const lang of ["en", "pt"] as const) assert.match(FALL_TEXT[lang].aimBody, /4[.,]3 mi/);
+});
+
+test("black hole: the first step of a falling camera's ray keeps the light's energy, on both sides of the horizon", () => {
+  // The shader starts at v = n + w·r̂ with energy E = 1 + w·n_r; a light path obeys ṙ² = E² − (h²/r²)(1 − 1/r)
+  assert.match(read("src/components/lesson/figures/blackhole/blackholeShader.ts"), /v = n \+ w \* rh;\s+own = 1\.0 \+ w \* nr;/);
+  for (const r of [1.65, 1, 0.3]) for (const angle of [0.2, 1.2, 2.6]) {
+    const w = speedAt(r), nr = Math.cos(angle), h = r * Math.sin(angle), E = 1 + w * nr;
+    assert.ok(Math.abs((nr + w) ** 2 - (E * E - (h * h / (r * r)) * (1 - 1 / r))) < 1e-12);
+  }
+});
+
 test("every experience ends in a section of its lesson", () => {
   for (const [id, { lesson }] of Object.entries(EXPERIENCES)) {
     const track = TRACK_CATALOG.find((t) => t.path === lesson.track)!.id;
     const source = read(`src/lib/tracks/${track}/chapters/${lesson.chapter}.tsx`);
-    assert.ok([...source.matchAll(/<H2>\{tx\(t, "\w+", "([^"]+)"\)/g)].some((m) => slug(m[1]) === lesson.section), id);
+    const heading = [...source.matchAll(/<H[23]>\{tx\(t, "\w+", "([^"]+)"\)/g)].find((m) => slug(m[1]) === lesson.section);
+    assert.ok(heading, id);
+    // Whoever comes from the experience is not invited to it again. (In "random" the card follows the explanation.)
+    if (id !== "random") assert.ok(source.indexOf(`<ExploreCard id="${id}"`) < heading.index, id);
   }
 });

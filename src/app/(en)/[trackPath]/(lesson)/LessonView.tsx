@@ -511,12 +511,14 @@ export default function LessonView() {
           <ChapterPager
             prev={shownChapters[currentIndex - 1]}
             next={shownChapters[currentIndex + 1]}
+            trackDone={shownChapters.every((c) => done.has(c.id))}
             onSelect={setActiveChapterId}
             chapterHref={(id) => chapterHref(trackPath, id, urlLang)}
             labels={{
               prev: ui.lessonPrevShort ?? "previous",
               next: ui.lessonNextShort ?? "next",
               done: ui.lessonTrackDone ?? "track complete",
+              last: ui.lessonTrackLast ?? "last lesson of the track",
               backToTracks: ui.lessonAllTracks ?? "All tracks",
             }}
           />

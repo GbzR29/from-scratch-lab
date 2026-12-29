@@ -5,6 +5,8 @@
 // in the sky (stars, a coordinate grid or the deep sky of deepSkyShader.ts, read in
 // the final direction), or when
 // the disk has become opaque.
+// The camera hovers, or (uFall) falls freely from far away, on either side of the
+// horizon: the path of light is the same, only the first step and the colours change.
 
 import { T_MIN, T_MAX, BB_SIZE } from "./blackbody";
 import { DEEP_SKY_GLSL } from "./deepSkyShader";
@@ -20,7 +22,8 @@ out vec4 FragColor;
 uniform vec3 uCamPos, uCamF, uCamR, uCamU;
 uniform float uTanHalf, uAspect, uPix, uTime;
 uniform float uStepK, uDiskIn, uDiskOut, uTemp, uDensity, uExposure, uPeriod;
-uniform int uBending, uDisk, uDoppler, uGravShift, uBack, uView;
+uniform int uBending, uDisk, uDoppler, uGravShift, uBack, uView, uFall;
+uniform vec2 uShift;             // where the look direction lands on the screen, in NDC
 uniform sampler2D uBB;
 
 const int MAX_STEPS = ${MAX_STEPS};
@@ -141,7 +144,7 @@ vec3 heat(float t) {
 }
 
 void main() {
-  vec2 ndc = vUV * 2.0 - 1.0;
+  vec2 ndc = vUV * 2.0 - 1.0 - uShift;
   vec3 n = normalize(uCamF + uCamR * ndc.x * uTanHalf * uAspect + uCamU * ndc.y * uTanHalf);
 
   // Starting state. The camera hovers at distance D; its locally measured
@@ -154,24 +157,37 @@ void main() {
   vec3 nt = n - nr * rh;
   float lapseCam = sqrt(max(1.0 - 1.0 / D, 1e-4));
   vec3 v = uBending == 2 ? nr * rh + nt / lapseCam : n;
+  // ν at the camera / ν far away is 1/own. A camera falling at w = √(1/D) carries its
+  // own direction along: v = n + w·r̂, and the light has the energy 1 + w·n_r (E = 0 or
+  // less: no light from outside comes from there)
+  float own = lapseCam;
+  bool dark = false;
+  if (uFall == 1) {
+    float w = inversesqrt(D);
+    v = n + w * rh;
+    own = 1.0 + w * nr;
+    dark = own <= 0.0;
+    own = max(own, 1e-4);
+  }
   vec3 L = cross(x, v);
   float h2 = dot(L, L);
-  float ell = -L.y;               // the photon's angular momentum about the disk axis (it travels along −v)
+  float ell = uFall == 1 ? -L.y / own : -L.y;   // the photon's angular momentum about the disk axis (it travels along −v)
   float rFar = max(D, uDiskOut) * 1.2 + 10.0;
 
   vec3 col = vec3(0.0);
   float trans = 1.0;              // how much light from further along the path still gets through
   int crossings = 0, steps = 0;
-  bool captured = false, escaped = false;
+  bool captured = dark, escaped = false;
 
   for (int i = 0; i < MAX_STEPS; i++) {
+    if (dark) break;
     steps = i;
     float r = length(x);
-    if (uBending != 0 && r < 1.0) { captured = true; break; }
+    if (uBending != 0 && r < 1.0 && (uFall == 0 || dot(x, v) < 0.0)) { captured = true; break; }
     if (r > rFar && dot(x, v) > 0.0) { escaped = true; break; }
     if (trans < 0.004) break;
 
-    float dt = uStepK * r;
+    float dt = uFall == 1 ? uStepK * r / max(1.0, length(v)) : uStepK * r;
     vec3 k1x = v,                    k1v = accel(x, h2);
     vec3 k2x = v + 0.5 * dt * k1v,   k2v = accel(x + 0.5 * dt * k1x, h2);
     vec3 k3x = v + 0.5 * dt * k2v,   k3v = accel(x + 0.5 * dt * k2x, h2);
@@ -198,7 +214,7 @@ void main() {
 
         // Frequency ratio g: gravity (a clock deep in the well runs slow) and the
         // Doppler effect of the orbit, seen by the camera, itself deep in the well
-        float gGrav = sqrt(1.0 - 1.0 / rp) / lapseCam;
+        float gGrav = sqrt(1.0 - 1.0 / rp) / own;
         float gDop = sqrt((1.0 - 1.5 / rp) / (1.0 - 1.0 / rp)) / (1.0 - om * ell);
         float g = (uGravShift == 1 ? gGrav : 1.0) * (uDoppler == 1 ? gDop : 1.0);
         float T = uTemp * profile(rp);
@@ -224,6 +240,7 @@ void main() {
   vec3 sky = vec3(0.0);
   if (uBack == 1) sky = grid(d);
   else if (uBack == 0) sky = stars(d);${deep ? "\n  else if (escaped) sky = deepSky(d);" : ""}
+  if (uFall == 1) sky *= blackbody(6500.0 / own);        // sunlight shifted by 1/own, colour and brightness
   if (uView != 0) sky *= 0.35;
   col += (escaped ? trans : 0.0) * sky;
 

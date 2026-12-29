@@ -46,10 +46,14 @@ export function simulatorHref(id: string, lang?: UrlLang): string {
   return `${simulatorsHref(lang)}/${encodeURIComponent(id)}`;
 }
 
-// ── Full-screen experiences (/explore/<id>) ────────────────────────────────
+// ── Full-screen experiences (/explore, /explore/<id>) ──────────────────────
+
+export function exploreIndexHref(lang?: UrlLang): string {
+  return `${prefix(lang)}/explore`;
+}
 
 export function exploreHref(id: string, lang?: UrlLang): string {
-  return `${prefix(lang)}/explore/${encodeURIComponent(id)}`;
+  return `${exploreIndexHref(lang)}/${encodeURIComponent(id)}`;
 }
 
 // ── Moving between the language copies ────────────────────────────────────

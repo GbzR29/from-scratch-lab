@@ -267,6 +267,8 @@ html.dark:has(.home) body { background-color: #1a1c29; }
 /* A WebGL stage: same shape as the SVG one, dark until the scene is ready */
 .hm-fig-gl { position: relative; aspect-ratio: 440 / 320; background: #05060a; overflow: hidden; }
 .hm-fig-gl canvas { border-radius: 0; }
+/* The scene could not be drawn (kit/gl/GLFallback): its slider would change nothing */
+.hm-figure:has([data-off]) .hm-fig-foot label { display: none; }
 .hm-fig-foot {
   display: flex;
   flex-wrap: wrap;

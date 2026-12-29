@@ -11,15 +11,19 @@ import { ChapterLink } from "./ChapterLink";
 interface PagerLabels {
   prev: string;
   next: string;
+  /** Over the way out of the last lesson: every lesson finished, or some still to go. */
   done: string;
+  last: string;
   backToTracks: string;
 }
 
 const BOX = "lb-pager-box grid gap-1 px-4 py-3.5 min-w-0 transition-colors";
 
-export function ChapterPager({ prev, next, onSelect, chapterHref, labels }: {
+export function ChapterPager({ prev, next, trackDone, onSelect, chapterHref, labels }: {
   prev?: Chapter;
   next?: Chapter;
+  /** Every lesson of the track is marked as finished. */
+  trackDone: boolean;
   onSelect: (id: string) => void;
   chapterHref: (id: string) => string;
   labels: PagerLabels;
@@ -41,7 +45,7 @@ export function ChapterPager({ prev, next, onSelect, chapterHref, labels }: {
         </ChapterLink>
       ) : (
         <Link href={homeHref(urlLang)} className={`${BOX} text-left sm:text-right hover:border-[var(--primary)] group`}>
-          <small className="font-mono text-[11.5px] text-[var(--primary)]">✓ {labels.done}</small>
+          <small className="font-mono text-[11.5px] text-[var(--primary)]">{trackDone ? `✓ ${labels.done}` : labels.last}</small>
           <span className="font-display text-[19px] leading-snug group-hover:text-[var(--primary)]">{labels.backToTracks} →</span>
         </Link>
       )}

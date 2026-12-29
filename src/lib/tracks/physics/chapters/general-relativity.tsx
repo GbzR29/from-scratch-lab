@@ -7,7 +7,8 @@
 // Pound–Rebka, optical clocks and GPS, curved spacetime and geodesics,
 // Einstein's field equations at a conceptual level, the classic tests
 // (Mercury, deflection, Shapiro delay, redshift, frame dragging), black holes
-// and the Schwarzschild radius, and gravitational waves (LIGO 2015).
+// and the Schwarzschild radius, a fall into one on two clocks (the numbers are
+// those of /explore/black-hole), and gravitational waves (LIGO 2015).
 
 import { Callout, H2, H3, LessonTable } from "@/components/lesson/LessonComponents";
 import { Equation } from "@/components/lesson/Tex";
@@ -17,6 +18,8 @@ import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
 import { EquivalenceFigure } from "@/components/lesson/figures/physics/EquivalenceFigure";
+import { ExploreCard } from "@/components/explore/ExploreCard";
+import { radiusAt, seenAt, spanText, speedAt } from "@/lib/explore/fall";
 import { ClockRateFigure } from "@/components/lesson/figures/physics/ClockRateFigure";
 
 const r = String.raw;
@@ -151,6 +154,76 @@ export function GeneralRelativityContent({ t }: { t: TrackTranslations }) {
         {tx(t, "phGr_bhReal",
           "Black holes are real and common. Stars more than about 20 times the Sun's mass end as black holes a few tens of kilometres across; we see them pulling gas from companion stars, which heats up and glows in X-rays. At the centre of almost every large galaxy sits a supermassive one. Watching stars whip round the centre of the Milky Way for 30 years pinned down Sagittarius A*'s mass (Nobel Prize 2020), and the Event Horizon Telescope, a network of radio dishes as wide as the Earth, imaged the shadow of M87's black hole in 2019 and of Sagittarius A* in 2022. Near a horizon, time dilation grows without limit: seen from far away, an object falling in seems to freeze and fade at the horizon, while for the object itself nothing special happens as it crosses.")}
       </p>
+
+      <H2>{tx(t, "phGr_fallTitle", "A minute's fall, two clocks")}</H2>
+      <p>
+        {tx(t, "phGr_fallBody",
+          "What does that freezing look like with numbers? Take a black hole of 4.3 million Suns, like Sagittarius A*. You fall into it from very far away with a watch, and a friend who stayed behind follows the watch through a telescope. For how long does each of you see you fall? Live it before you read on.")}
+      </p>
+      <ExploreCard id="black-hole" />
+      <H3>{tx(t, "phGr_ownTitle", "On your watch")}</H3>
+      <Derivation t={t} label={tx(t, "phGr_eqFall", "The time left before the centre")}
+        steps={[
+          { tex: r`v = c\sqrt{\frac{r_s}{r}}`, why: tx(t, "phGr_f1", "the escape speed from above, √(2GM/r), written with r_s = 2GM/c². A body dropped at rest from very far away passes r at this speed, now inwards. Newton's formula is exact here too, if r is read as a circumference divided by 2π and the time as that of the falling watch") },
+          { tex: r`d\tau = \frac{dr}{v} = \frac{1}{c}\sqrt{\frac{r}{r_s}}\;dr`, why: tx(t, "phGr_f2", "time = distance / speed, for a step dr so short that the speed does not change along it") },
+          { tex: r`\tau = \frac{1}{c\sqrt{r_s}}\int_0^{r}\!\sqrt{x}\;dx = \frac{1}{c\sqrt{r_s}}\cdot\frac{2}{3}\,r^{3/2}`, why: tx(t, "phGr_f3", "add the steps from the centre up to r; x stands for the radius of each step, and the integral of √x is (2/3)·x^(3/2)") },
+          { tex: r`\green{\tau = \frac{2}{3}\,\frac{r_s}{c}\left(\frac{r}{r_s}\right)^{3/2}}`, why: tx(t, "phGr_f4", "the same thing, with r measured in Schwarzschild radii") },
+        ]}
+        where={[
+          [r`\tau`, tx(t, "phGr_wTau", "the time your watch still has to run before you reach the centre (s)")],
+          [r`r`, tx(t, "phGr_wR", "where you are: the circumference of the circle round the hole at that place, divided by 2π (m)")],
+          [r`r_s/c`, tx(t, "phGr_wRsc", "the time light needs to cover one Schwarzschild radius. For 4.3 million Suns, r_s = 12.7 million km and r_s/c = 42.4 s")],
+          [r`v`, tx(t, "phGr_wV", "your speed for somebody hovering at r (m/s)")],
+        ]} />
+      <p>
+        {tx(t, "phGr_ownBody",
+          "At the horizon r = r_s, so τ = (2/3) · 42.4 s = 28.2 s: less than half a minute from the point of no return to the centre. A whole minute before the end you are at r = (60/28.2)^(2/3) · r_s = 1.65 r_s, still outside. Nothing in the formula changes at r = r_s, and nothing changes around you either: the horizon is not a surface. The time grows with the mass. For a black hole of ten Suns the same 28 seconds are 66 millionths of a second.")}
+      </p>
+      <H3>{tx(t, "phGr_farTitle", "Seen from far away")}</H3>
+      <p>
+        {tx(t, "phGr_farBody",
+          "There is a picture of this spacetime that gives exact answers: space flows into the hole like a river, at the speed v above, and light swims through it at c. Light sent outwards therefore climbs at only c − v. Outside the horizon that is slow, but it gets away. At the horizon v = c and the light stays where it is. Inside, the river is faster than the light and carries it in.")}
+      </p>
+      <Derivation t={t} label={tx(t, "phGr_eqStretch", "One second of your watch, received far away")}
+        steps={[
+          { tex: r`(c - v)\,\Delta\tau + v\,\Delta\tau = c\,\Delta\tau`, why: tx(t, "phGr_g1", "the watch sends a flash, and another one Δτ later. Meanwhile the first has climbed (c − v)·Δτ and you have fallen v·Δτ, so the two start this far apart"), full: true },
+          { tex: r`\Delta t = \frac{c\,\Delta\tau}{c - v}`, why: tx(t, "phGr_g2", "the second flash covers that distance at c − v. From there it repeats the way of the first, and keeps this delay all the way to the telescope"), full: true },
+          { tex: r`\green{\Delta t = \frac{\Delta\tau}{1 - v/c}}`, why: tx(t, "phGr_g3", "divide top and bottom by c. As v → c the bottom goes to 0, and a second of yours takes as long as you like to arrive"), full: true },
+        ]}
+        where={[
+          [r`\Delta\tau`, tx(t, "phGr_wDtau", "the time between the two flashes on your watch, very short (s)")],
+          [r`\Delta t`, tx(t, "phGr_wDt", "the time between their arrivals on your friend's clock (s)")],
+          [r`v`, tx(t, "phGr_wV2", "your speed at that place, c·√(r_s/r)")],
+        ]}
+        note={tx(t, "phGr_stretchNote", "The crests of the light itself are flashes too. So their frequency arrives multiplied by 1 − v/c: the image reddens as it slows, and since fewer and weaker photons arrive, it also goes dark.")} />
+      <p>
+        {tx(t, "phGr_tableBody",
+          "Adding up all those stretched seconds, from the start of the last minute, gives the moment when your friend sees each reading of your watch:")}
+      </p>
+      <LessonTable
+        headers={[tx(t, "phGr_tWatch", "your watch"), tx(t, "phGr_tSpeed", "your speed"), tx(t, "phGr_tFriend", "your friend's clock")]}
+        rows={[
+          ...[0, 10, 20, 30, 31].map((s) => [`${s} s`, `${Math.round(100 * speedAt(radiusAt(s)))}% c`, spanText(seenAt(s))]),
+          [tx(t, "phGr_tCross", "31.8 s, the horizon"), "100% c", tx(t, "phGr_tNever", "never")],
+        ]} />
+      <p>
+        {tx(t, "phGr_bothBody",
+          "So who is right? Both. Your friend's clock never reaches the moment when the light of your crossing arrives, because that light never leaves. That is a fact about light and about their clock, and it does not hold you at the horizon: 28 seconds after crossing it you are at the centre. Before relativity we would ask what is happening to you now, for your friend. There is no such single now for two places in a curved spacetime.")}
+      </p>
+      <Equation label={tx(t, "phGr_eqTide", "How strongly gravity stretches you")}
+        where={[
+          [r`\Delta g`, tx(t, "phGr_wDg", "the difference between the pull on your feet and on your head (m/s²)")],
+          [r`\ell`, tx(t, "phGr_wEll", "your height, about 2 m, feet first")],
+          [r`r_s`, tx(t, "phGr_wRs2", "the Schwarzschild radius (m); c²·r_s is 2GM")],
+          [r`r`, tx(t, "phGr_wR2", "your distance (m). It is cubed: at half the distance the stretching is 8 times as strong")],
+        ]}
+        note={tx(t, "phGr_tideNote", "At the horizon of this black hole Δg is about 0.001 m/s², far too little to feel. It passes the 9.8 m/s² of the Earth's surface only in the last third of a second, and nine times that with a tenth of a second to go. At the horizon of a black hole of ten Suns it is already 200 million m/s²: there the stretching kills far outside.")}>
+        {r`\Delta g = \frac{2GM\,\ell}{r^3} = \frac{c^2\, r_s\, \ell}{r^3}`}
+      </Equation>
+      <Callout type="info" t={t}>
+        {tx(t, "phGr_drawn",
+          "In the experience, every ray of light is traced along its exact path, inside the horizon too. Two things are not Sagittarius A*: its real gas is much thinner and shines mostly in radio waves and infrared, and light this strongly shifted would dazzle you, so the drawing is darker.")}
+      </Callout>
 
       <H2>{tx(t, "phGr_gwTitle", "Gravitational waves")}</H2>
       <p>

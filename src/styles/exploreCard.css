@@ -20,6 +20,8 @@
 .xc-row .xc { grid-template-columns: 1fr; grid-template-rows: auto 1fr; margin: 0; }
 .xc-row .xc img { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
 .xc-row .xc > span { justify-content: start; }
+.xc-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 36px; }
+.xc-pairs .xc small { display: none; }   /* on /explore the page's title already says it */
 @media (max-width: 900px) {
   .xc-row { grid-template-columns: 1fr; gap: 18px; }
   .xc-row .xc { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto; }

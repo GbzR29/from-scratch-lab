@@ -1,5 +1,5 @@
 // src/lib/search/index.ts
-// The site search index: every track, lesson, simulator and reference entry,
+// The site search index: every track, lesson (with its sections), experience, simulator and reference entry,
 // with its title, where it sits and its one-line description, in English and
 // Portuguese. Built on the server and served once as /search-index.json
 // (src/app/search-index.json/route.ts); the search box (components/nav/
@@ -11,7 +11,9 @@ import { chapterTitle, lessonDescription, sectionName, trackBlurb, trackName } f
 import { getReference, displayName } from "@/lib/reference";
 import { SIMULATORS } from "@/lib/simulators/catalog";
 import { SIM_TEXT } from "@/lib/simulators/text";
+import { EXPERIENCES, EXPLORE_TEXT } from "@/lib/explore/experiences";
 import { TRACK_KEYWORDS } from "./keywords";
+import { lessonSections } from "./sections";
 import type { SearchDoc } from "./types";
 
 /** Text in [English, Portuguese]; PT falls back to English. */
@@ -19,6 +21,7 @@ const both = (en: string, pt: string | undefined): [string, string] => [en, pt |
 
 export function buildSearchIndex(): SearchDoc[] {
   const docs: SearchDoc[] = [];
+  const sections = lessonSections(TRACK_CATALOG.map((i) => i.id));
 
   for (const info of TRACK_CATALOG) {
     const track = getTrack(info.path);
@@ -39,6 +42,7 @@ export function buildSearchIndex(): SearchDoc[] {
         t: both(chapterTitle(info.id, c, "en"), chapterTitle(info.id, c, "pt")),
         s: both(sectionEn ? `${name[0]} · ${sectionEn}` : name[0], sectionPt ? `${name[1]} · ${sectionPt}` : name[1]),
         d: both(lessonDescription(info.id, c.id, "en") ?? "", lessonDescription(info.id, c.id, "pt")),
+        h: sections.get(`${info.id}/${c.id}`),
       });
     });
 
@@ -57,6 +61,21 @@ export function buildSearchIndex(): SearchDoc[] {
         d: both(e.summary.en, e.summary.pt),
       });
     }
+  }
+
+  for (const [id, { text, glyph, lesson }] of Object.entries(EXPERIENCES)) {
+    const info = TRACK_CATALOG.find((i) => i.path === lesson.track);
+    if (!info) continue;
+    docs.push({
+      k: "explore",
+      p: lesson.track,
+      g: glyph,
+      id,
+      t: [text.en.name, text.pt.name],
+      s: [`${EXPLORE_TEXT.en.name} · ${trackName(info, "en")}`, `${EXPLORE_TEXT.pt.name} · ${trackName(info, "pt")}`],
+      d: [text.en.cardText, text.pt.cardText],
+      w: [text.en.seoTitle, text.pt.seoTitle],
+    });
   }
 
   for (const sim of SIMULATORS) {

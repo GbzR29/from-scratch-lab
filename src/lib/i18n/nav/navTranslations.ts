@@ -4,6 +4,7 @@
 export const navTranslations = {
   en: {
     navTracks:    "tracks",
+    navExplore:   "experiences",
     navSimulators: "simulators",
     navReference: "OpenGL reference",
     navAuthor:    "author",
@@ -20,7 +21,7 @@ export const navTranslations = {
     notFoundBody:    "This address does not lead to a lesson. The track may have another name, or the link may be old.",
     notFoundBack:    "See every track →",
     searchOpen:      "Search",
-    searchLabel:     "Search lessons, functions and tracks",
+    searchLabel:     "Search lessons, experiences, simulators, functions and tracks",
     searchPlaceholder: "A lesson, a topic or a function name…",
     searchLoading:   "Loading the index…",
     searchNone:      "Nothing found for",
@@ -30,12 +31,15 @@ export const navTranslations = {
     searchLesson:    "lesson",
     searchFunction:  "function",
     searchSim:       "simulator",
+    searchExplore:   "experience",
+    searchSection:   "section",
     searchTrack:     "track",
     searchKeys:      "↑ ↓ move · Enter open · Esc close",
   },
 
   pt: {
     navTracks:    "trilhas",
+    navExplore:   "experiências",
     navSimulators: "simuladores",
     navReference: "referência OpenGL",
     navAuthor:    "autor",
@@ -52,7 +56,7 @@ export const navTranslations = {
     notFoundBody:    "Este endereço não leva a uma lição. A trilha pode ter outro nome, ou o link pode ser antigo.",
     notFoundBack:    "Ver todas as trilhas →",
     searchOpen:      "Buscar",
-    searchLabel:     "Buscar aulas, funções e trilhas",
+    searchLabel:     "Buscar aulas, experiências, simuladores, funções e trilhas",
     searchPlaceholder: "Uma aula, um assunto ou o nome de uma função…",
     searchLoading:   "Carregando o índice…",
     searchNone:      "Nada encontrado para",
@@ -62,12 +66,15 @@ export const navTranslations = {
     searchLesson:    "aula",
     searchFunction:  "função",
     searchSim:       "simulador",
+    searchExplore:   "experiência",
+    searchSection:   "seção",
     searchTrack:     "trilha",
     searchKeys:      "↑ ↓ mover · Enter abrir · Esc fechar",
   },
 
   es: {
     navTracks:    "cursos",
+    navExplore:   "experiencias",
     navSimulators: "simuladores",
     navReference: "referencia OpenGL",
     navAuthor:    "autor",
@@ -83,6 +90,7 @@ export const navTranslations = {
 
   zh: {
     navTracks:    "课程",
+    navExplore:   "体验",
     navSimulators: "模拟器",
     navReference: "OpenGL 参考",
     navAuthor:    "作者",

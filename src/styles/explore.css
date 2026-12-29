@@ -127,3 +127,31 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
   .xp-words .xp-keys { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .xp-words { animation: none; } }
+
+/* ── The black hole (blackhole/) ────────────────────────── */
+
+.xp-night { background: #000; }
+.xp-sky { position: absolute; inset: 0; transition: opacity 1.2s; }
+.xp-sky > .xp-gl { position: absolute; inset: 0; width: 100%; height: 100%; }
+.xp-sky canvas { border-radius: 0; }
+.xp[data-phase="centre"] .xp-sky { opacity: 0; transition: none; }
+/* The sky reaches under the words */
+.xp-night .xp-side { text-shadow: 0 0 14px #000, 0 0 4px #000; }
+.xp-night .xp-side::before { content: ""; position: absolute; inset: -64px -30% 0 0; z-index: -1; background: linear-gradient(90deg, #000c 35%, transparent); }
+.xp-night .xp-btns > .main { text-shadow: none; }
+.xp-night .xp-bar { background: linear-gradient(#000a, transparent); }
+.xp-tele { display: flex; align-items: center; gap: 22px; }
+.xp-tele > div { display: grid; }
+.xp-night .xp-clock i { white-space: nowrap; }
+.xp-tele b { font-size: clamp(34px, 4vw, 56px); }
+.xp-watch { width: clamp(110px, 13vw, 180px); flex: none; }
+.xp-watch :is(line, circle) { stroke: currentColor; stroke-width: 1.5; fill: none; }
+.xp-watch .hand { stroke-width: 4; stroke-linecap: round; }
+.xp-watch .hub { fill: currentColor; }
+.xp-watch .mark { stroke: var(--xp-accent); stroke-width: 3; }
+.xp-range { display: block; width: min(26rem, 100%); height: 32px; margin: 0 0 14px; accent-color: var(--xp-accent); pointer-events: auto; cursor: pointer; }
+@media (max-width: 859px) and (max-aspect-ratio: 13/10) {
+  .xp-night .xp-side::before { inset: -70px 0 0; background: linear-gradient(0deg, #000d 60%, transparent); }
+  .xp-watch { width: 96px; }
+}
+@media (max-height: 520px) and (min-aspect-ratio: 13/10) { .xp-watch { width: 84px; } }

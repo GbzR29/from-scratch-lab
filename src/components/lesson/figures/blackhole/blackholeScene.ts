@@ -1,8 +1,9 @@
 // ── Drawing the black hole ────────────────────────────────────────────────────
 // Setup and one frame of blackholeShader.ts, shared by the lesson's laboratory
-// (BlackHoleLabFigure) and the home page (home/hero/stages/BlackHoleStage).
+// (BlackHoleLabFigure), the home page (home/hero/stages/BlackHoleStage) and
+// /explore/black-hole (components/explore/blackhole).
 
-import { compileProgramAsync } from "../../kit/gl/gl";
+import { compileProgramAsync, type Vec3 } from "../../kit/gl/gl";
 import { FULL_VS, drawFullscreen } from "../../kit/gl/glx";
 import { lookBasis, type Look, type Size } from "../../kit/gl/GLView";
 import { makeBlackbodyTexture } from "./blackbody";
@@ -14,6 +15,10 @@ export type BlackHoleParams = {
   /** The sky: 0 stars, 1 grid, 2 deep sky (stars, nebulae and galaxies; needs initBlackHole(gl, true)). */
   back: number;
   view: number; step: number;
+  /** The camera falls freely past this point instead of hovering at `dist` behind the look. */
+  faller?: Vec3;
+  /** Moves the picture on the screen, in half widths and half heights. */
+  shift?: [number, number];
 };
 export const BLACKHOLE_DEFAULT: BlackHoleParams = {
   bending: 2, dist: 22, disk: true, rIn: 3, rOut: 12, temp: 5000, density: 0.75,
@@ -32,11 +37,13 @@ export const initBlackHole = async (gl: WebGL2RenderingContext, deep = false): P
 export function drawBlackHole(gl: WebGL2RenderingContext, r: BlackHoleRes, size: Size, look: Look, p: BlackHoleParams, clock: number) {
   const { f, r: right, u } = lookBasis(look);
   // Orbit camera around the hole: it sits behind its own forward direction
-  const eye = [-f[0] * p.dist, -f[1] * p.dist, -f[2] * p.dist];
+  const eye = p.faller ?? [-f[0] * p.dist, -f[1] * p.dist, -f[2] * p.dist];
   gl.viewport(0, 0, size.w, size.h);
   gl.useProgram(r.prog);
   const loc = (n: string) => gl.getUniformLocation(r.prog, n);
   gl.uniform3fv(loc("uCamPos"), eye);
+  gl.uniform1i(loc("uFall"), p.faller ? 1 : 0);
+  gl.uniform2fv(loc("uShift"), p.shift ?? [0, 0]);
   gl.uniform3fv(loc("uCamF"), f);
   gl.uniform3fv(loc("uCamR"), right);
   gl.uniform3fv(loc("uCamU"), u);
