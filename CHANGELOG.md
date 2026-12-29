@@ -14,6 +14,8 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Corrigido: a experiência do buraco negro às vezes não abria no Firefox** ("This page couldn't load") logo depois do palpite. O primeiro quadro podia trazer um horário anterior ao início da queda, e o relógio começava negativo. A mesma proteção entrou na base que anima as figuras das aulas (`useRaf`), nas outras experiências e nas miniaturas, com um teste.
+- **Buraco negro com um céu mais discreto:** saem as nebulosas e as galáxias coloridas, ficam só as estrelas e o rastro da Via Láctea. A imagem do cartão também é nova. A figura da página inicial continua com as galáxias.
 - **As experiências de um minuto ganharam um desenho novo**, a partir de um protótipo feito com o GPT. A ideia é que a própria matemática faça a imagem: nada é foto, vídeo ou textura. As perguntas, os textos e as contas não mudaram.
   - **Pêndulos:** esferas iluminadas, escala de ângulos e rastros de luz que se apagam aos poucos. O rastro brilha mais onde a ponta anda devagar, e as contas marcam cada décimo de segundo. Juntos, os dois são brancos, porque o laranja e o azul se somam. Ao se separar, cada um mostra a sua cor.
   - **Voltar no tempo:** depois que os pêndulos se separam, uma linha do tempo deixa pausar, arrastar até qualquer instante e ver em ½ ou ¼ da velocidade. Uma marca mostra onde eles se separaram, e o gráfico acompanha.

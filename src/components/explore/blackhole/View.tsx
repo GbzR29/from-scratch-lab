@@ -15,8 +15,9 @@ import { RS_TIME } from "@/lib/explore/fall";
 export const DOWN: Look = { yaw: 2.2, pitch: -0.3, fov: 1.6 };
 const AHEAD = forwardFrom(DOWN.yaw, DOWN.pitch);
 const FAR: Look = { ...DOWN, pitch: -0.14, fov: 0.85 };
-/** The gas turns at its real pace for this mass: r_s/c is 42 s, so it hardly moves in a minute. */
-const PARAMS = { ...BLACKHOLE_DEFAULT, back: 2, rOut: 9, step: 0.08, spin: 1 / RS_TIME };
+/** The sky is the lesson's: stars and a faint Milky Way, nothing that competes with the hole.
+ *  The gas turns at its real pace for this mass: r_s/c is 42 s, so it hardly moves in a minute. */
+const PARAMS = { ...BLACKHOLE_DEFAULT, back: 0, band: 0.5, rOut: 9, step: 0.08, spin: 1 / RS_TIME };
 /** Falling towards it, light from ahead gains up to several times its energy: cooler gas and a darker exposure keep its colours. */
 const FALLING = { temp: 2700, exposure: -1.5 };
 
@@ -56,7 +57,7 @@ export function View({ r, clock, look, onLook, resolution, centred = false, onRe
 
   return (
     <GLView<BlackHoleRes> className="xp-gl"
-      init={async (gl) => { const res = await initBlackHole(gl, true); onReady(); return res; }}
+      init={async (gl) => { const res = await initBlackHole(gl); onReady(); return res; }}
       draw={draw} frame={[r, clock, look, shift]} look={look} onLook={onLook} resolution={resolution} phoneAspect={null} />
   );
 }

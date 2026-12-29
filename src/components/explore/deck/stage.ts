@@ -119,7 +119,7 @@ export function createStage(back: HTMLCanvasElement, canvas: HTMLCanvasElement, 
   }
   function frame(now: number) {
     raf = 0;
-    const real = now - last, dt = Math.min(50, real); last = now;
+    const real = now - last, dt = Math.max(0, Math.min(50, real)); last = now;
     pace(real);
     if (scene === "sky") turned += (TURN * dt) / 1000;
     if (at !== goal) {

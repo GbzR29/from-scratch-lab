@@ -14,6 +14,8 @@ export type BlackHoleParams = {
   doppler: boolean; grav: boolean; spin: number; exposure: number;
   /** The sky: 0 stars, 1 grid, 2 deep sky (stars, nebulae and galaxies; needs initBlackHole(gl, true)). */
   back: number;
+  /** Brightness of the Milky Way in the starry sky; 1 if left out. */
+  band?: number;
   view: number; step: number;
   /** The camera falls freely past this point instead of hovering at `dist` behind the look. */
   faller?: Vec3;
@@ -60,6 +62,7 @@ export function drawBlackHole(gl: WebGL2RenderingContext, r: BlackHoleRes, size:
   gl.uniform1f(loc("uTemp"), p.temp);
   gl.uniform1f(loc("uDensity"), p.density);
   gl.uniform1f(loc("uExposure"), p.exposure);
+  gl.uniform1f(loc("uBand"), p.band ?? 1);
   gl.uniform1i(loc("uBending"), p.bending);
   gl.uniform1i(loc("uDisk"), p.disk ? 1 : 0);
   gl.uniform1i(loc("uDoppler"), p.doppler ? 1 : 0);

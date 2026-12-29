@@ -18,7 +18,7 @@ export default function BlackHolePreview({ onReady }: PreviewProps) {
     tell.current();
     let raf = 0, last = performance.now(), sum = 0;
     const loop = (now: number) => {
-      sum += Math.min(0.1, (now - last) / 1000);
+      sum += Math.max(0, Math.min(0.1, (now - last) / 1000));
       last = now;
       measure();
       // There and back, slowest at both ends: it never jumps

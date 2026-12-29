@@ -152,7 +152,7 @@ export function createStage(back: HTMLCanvasElement, canvas: HTMLCanvasElement, 
     const n = xs.length - 1, real = now - last;
     last = now;
     pace(real);
-    head = calmMotion || n - head < 0.004 ? n : head + (n - head) * follow(Math.min(0.05, real / 1000), 0.05);
+    head = calmMotion || n - head < 0.004 ? n : head + (n - head) * follow(Math.max(0, Math.min(0.05, real / 1000)), 0.05);
     if (draw(now)) go();
     else if (crowd) { const { done } = crowd; crowd.done = () => {}; done(); }
   }

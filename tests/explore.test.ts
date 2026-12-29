@@ -28,6 +28,16 @@ function parting(angle: number, count: number, spread: number, limit: number) {
   return null;
 }
 
+test("no animation starts with a negative time step: the first frame can be older than performance.now()", () => {
+  const loops = ["components/explore/blackhole/FallExperience.tsx", "components/explore/previews/BlackHolePreview.tsx",
+    "components/explore/chaos/stage.ts", "components/explore/deck/stage.ts", "components/explore/random/stage.ts", "components/lesson/kit/figure.tsx"];
+  for (const file of loops) {
+    const steps = read(`src/${file}`).split("\n").filter((l) => /Math\.min\((0?\.\d+|50), *(\(now - last\)|real)/.test(l));
+    assert.ok(steps.length, `${file}: no time step found`);
+    for (const l of steps) assert.match(l, /Math\.max\(0, *Math\.min\(/, `${file}: ${l.trim()}`);
+  }
+});
+
 test("chaos: the words match the numbers of the start", () => {
   assert.equal(gapText(gap(release(START, START, 2, 1e-6)), "pt"), "0,0010 mm");
   assert.equal(gapText(gap(release(START, START, 240, 1e-6)), "en"), "0.0010 mm");

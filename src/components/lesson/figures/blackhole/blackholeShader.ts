@@ -21,7 +21,7 @@ out vec4 FragColor;
 
 uniform vec3 uCamPos, uCamF, uCamR, uCamU;
 uniform float uTanHalf, uAspect, uPix, uTime;
-uniform float uStepK, uDiskIn, uDiskOut, uTemp, uDensity, uExposure, uPeriod;
+uniform float uStepK, uDiskIn, uDiskOut, uTemp, uDensity, uExposure, uPeriod, uBand;
 uniform int uBending, uDisk, uDoppler, uGravShift, uBack, uView, uFall;
 uniform vec2 uShift;             // where the look direction lands on the screen, in NDC
 uniform sampler2D uBB;
@@ -85,7 +85,7 @@ vec3 stars(vec3 d) {
   float lat = dot(d, gn);
   float band = exp(-lat * lat / 0.03) * (0.4 + 0.9 * fbm(d * 5.0));
   band *= 1.0 - 0.75 * exp(-lat * lat / 0.0015) * fbm(d * 11.0 + 3.0);
-  col += band * vec3(0.05, 0.045, 0.04);
+  col += uBand * band * vec3(0.05, 0.045, 0.04);
   return col;
 }
 

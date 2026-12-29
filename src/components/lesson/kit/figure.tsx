@@ -273,7 +273,7 @@ export function useRaf(on: boolean, tick: (dt: number, time: number) => void) {
     if (!on || !visible.on) return;
     let raf = 0, last = performance.now(), t = 0;
     const loop = (now: number) => {
-      const dt = Math.min(0.1, (now - last) / 1000);
+      const dt = Math.max(0, Math.min(0.1, (now - last) / 1000));   // the first frame's time can be from before the effect
       last = now; t += dt;
       tickRef.current(dt, t);
       raf = requestAnimationFrame(loop);

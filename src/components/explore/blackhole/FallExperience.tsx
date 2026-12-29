@@ -61,7 +61,8 @@ export default function FallExperience() {
     if (!running || !ready) return;
     let raf = 0, last = performance.now(), sum = 0;
     const loop = (now: number) => {
-      const dt = Math.min(0.25, (now - last) / 1000);          // a hidden tab simply waits
+      // A hidden tab simply waits; and the first frame can carry a time from before the effect (Firefox)
+      const dt = Math.max(0, Math.min(0.25, (now - last) / 1000));
       last = now;
       sum += dt;
       if (phase === "fall") {
