@@ -51,6 +51,9 @@ export function PromptLabFigure({ t }: { t?: TrackTranslations }) {
     [L("e5", "a heart"), L("e5n", "red")],
     [L("e6", "a red and blue star"), ""],
     [L("e7", "a majestic cat, masterpiece, 8k"), ""],
+    // One list of words, so the same eight images: the lesson attribute-binding starts from this pair
+    [L("e8", "red moon left, blue star right"), ""],
+    [L("e9", "blue moon left, red star right"), ""],
   ];
   const strip = (text: string) => tokenize(text).map(({ text: word, word: id }, i) => (
     <span key={i} title={id < 0 ? L("unknown", "not in the vocabulary: ignored") : LAB_WORDS[id]}

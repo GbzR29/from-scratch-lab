@@ -2,6 +2,7 @@
 
 import type { LessonText } from "@/lib/i18n/lessons";
 import track from "./_track";
+import attributeBinding from "./attribute-binding";
 import buildADiffusionModel from "./build-a-diffusion-model";
 import comfyui from "./comfyui";
 import diffusionModels from "./diffusion-models";
@@ -14,7 +15,7 @@ import trainALanguageModel from "./train-a-language-model";
 import buildAGpt from "./build-a-gpt";
 
 const bundle: LessonText = {
-  strings: { ...howAiMakesImages, ...diffusionModels, ...stableDiffusion, ...comfyui, ...promptEngineering, ...buildADiffusionModel, ...howLlmsWrite, ...temperatureTopKTopP, ...trainALanguageModel, ...buildAGpt },
+  strings: { ...howAiMakesImages, ...diffusionModels, ...stableDiffusion, ...comfyui, ...promptEngineering, ...buildADiffusionModel, ...attributeBinding, ...howLlmsWrite, ...temperatureTopKTopP, ...trainALanguageModel, ...buildAGpt },
   titles: track.titles,
   sections: track.sections,
 };

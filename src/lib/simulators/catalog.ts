@@ -117,12 +117,38 @@ export const SIMULATORS: Simulator[] = [
         "Write \"a heart without red\": the model does not know \"without\", and the hearts turn red.",
         "Write \"a heart\" with \"red\" as the negative prompt, and raise the guidance to 4.",
         "Ask for \"a red and blue star\", which no training image had.",
+        "Press the last two buttons: the colours change places in the text, and the eight images stay the same.",
       ],
       pt: [
         "Apague o prompt e acrescente uma palavra por vez: \"lua\", \"lua vermelha\", \"lua vermelha pequena\".",
         "Escreva \"um coração sem vermelho\": o modelo não conhece \"sem\", e os corações ficam vermelhos.",
         "Escreva \"um coração\" com \"vermelho\" no prompt negativo e suba o guidance para 4.",
         "Peça \"uma estrela vermelha e azul\", que nenhuma imagem de treino tinha.",
+        "Aperte os dois últimos botões: as cores trocam de lugar no texto, e as oito imagens continuam as mesmas.",
+      ],
+    },
+  },
+  {
+    id: "composition-laboratory",
+    track: "GenerativeAI", chapter: "attribute-binding", trackId: "genai",
+    name: { en: "Composition laboratory", pt: "Laboratório de composição" },
+    title: { en: "Composition laboratory: which colour belongs to which object?", pt: "Laboratório de composição: qual cor é de qual objeto?" },
+    summary: {
+      en: "A diffusion model that draws two objects, running in your browser. Choose the shape and the colour on each side, and the page asks for that scene and for the same one with the colours swapped, from the same noise. In one row the model receives a loose list of words, in the other a description of each object, and you see which row can follow the swap.",
+      pt: "Um modelo de difusão que desenha dois objetos, rodando no navegador. Escolha a forma e a cor de cada lado, e a página pede essa cena e a mesma com as cores trocadas, a partir do mesmo ruído. Numa linha o modelo recebe uma lista solta de palavras, na outra uma descrição de cada objeto, e você vê qual linha consegue acompanhar a troca.",
+    },
+    tryThis: {
+      en: [
+        "Say which rows will change, then press play: with loose words, A and B stay equal at every step.",
+        "Move the seed: in the first row the noise decides which object gets which colour, and sometimes the side.",
+        "Press \"equal colours\", the control: the swap changes nothing in either row.",
+        "Press \"the judge's mistake\" and decide for yourself whether the left square is green or blue.",
+      ],
+      pt: [
+        "Diga quais linhas vão mudar e aperte play: com palavras soltas, A e B ficam iguais em todos os passos.",
+        "Mexa na seed: na primeira linha é o ruído que decide qual objeto fica com qual cor, e às vezes o lado.",
+        "Aperte \"cores iguais\", o controle: a troca não muda nada em nenhuma das linhas.",
+        "Aperte \"o erro do juiz\" e decida você se o quadrado da esquerda é verde ou azul.",
       ],
     },
   },

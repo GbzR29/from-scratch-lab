@@ -1,13 +1,14 @@
 // ── The small diffusion models of the Generative AI track ────────────────────
-// Two trained networks that run in the page:
+// The trained networks that run in the page:
 //   • icons: public/models/diffusion-16.bin, the weights.bin that
 //     projects/diffusion-numpy/diffusion.py writes (16×16 grey: moon, planet, star);
 //   • prompt lab: public/models/prompt-lab.bin, from scripts/models/prompt_model.py
-//     (16×16 RGB, conditioned on a set of words).
-// Both guess the clean image from a noisy one. The formulas are those of the Python files.
+//     (16×16 RGB, conditioned on a set of words);
+//   • scenes of two objects: composition.ts, with the same generation loop.
+// All guess the clean image from a noisy one. The formulas are those of the Python files.
 
 /** A dense layer: out = in · w + b. */
-type Layer = { i: number; o: number; w: Float32Array; b: Float32Array };
+export type Layer = { i: number; o: number; w: Float32Array; b: Float32Array };
 
 export type Denoiser = {
   /** Values per image. */
@@ -23,7 +24,7 @@ export type Denoiser = {
   pixel: (v: number) => number;
 };
 
-function dense({ i, o, w, b }: Layer, x: Float32Array): Float32Array {
+export function dense({ i, o, w, b }: Layer, x: Float32Array): Float32Array {
   const y = b.slice();
   for (let k = 0; k < i; k++) {
     const v = x[k];
@@ -33,7 +34,7 @@ function dense({ i, o, w, b }: Layer, x: Float32Array): Float32Array {
   return y;
 }
 
-function relu(y: Float32Array) {
+export function relu(y: Float32Array) {
   for (let j = 0; j < y.length; j++) if (y[j] < 0) y[j] = 0;
   return y;
 }
@@ -121,9 +122,8 @@ export function readPromptLab(buf: ArrayBuffer): Denoiser {
 
 // ── Noise and generation ─────────────────────────────────────────────────────
 
-/** Gaussian noise that depends only on the seed (mulberry32 + Box–Muller). */
-export function noise(seed: number, n: number): Float32Array {
-  let state = Math.imul(seed + 1, 0x9e3779b1) | 0;
+/** n Gaussian numbers from a starting state (mulberry32 + Box–Muller). */
+export function gaussian(state: number, n: number): Float32Array {
   const uniform = () => {
     state = (state + 0x6d2b79f5) | 0;
     let t = Math.imul(state ^ (state >>> 15), 1 | state);
@@ -132,6 +132,9 @@ export function noise(seed: number, n: number): Float32Array {
   };
   return Float32Array.from({ length: n }, () => Math.sqrt(-2 * Math.log(uniform())) * Math.cos(2 * Math.PI * uniform()));
 }
+
+/** Gaussian noise that depends only on the seed. */
+export const noise = (seed: number, n: number) => gaussian(Math.imul(seed + 1, 0x9e3779b1) | 0, n);
 
 /** Noise level at step k of n: a = how much image, s = how much noise. */
 export function level(k: number, n: number) {
@@ -149,13 +152,13 @@ export type Frame = {
 /**
  * Every step from pure noise to an image. `guidance` 1 = the condition as it is;
  * other values also ask the network with `negative` (nothing by default) and
- * move away from that answer: classifier-free guidance.
+ * move away from that answer: classifier-free guidance. `start` replaces the seed's noise.
  */
-export function generate(net: Denoiser, { cond, seed, steps = 24, guidance = 1, negative }: {
-  cond: ArrayLike<number>; seed: number; steps?: number; guidance?: number; negative?: ArrayLike<number>;
+export function generate(net: Denoiser, { cond, seed, steps = 24, guidance = 1, negative, start }: {
+  cond: ArrayLike<number>; seed: number; steps?: number; guidance?: number; negative?: ArrayLike<number>; start?: Float32Array;
 }): Frame[] {
   const none = negative ?? new Float32Array(net.cond);
-  let x = noise(seed, net.size);
+  let x = start ?? noise(seed, net.size);
   const frames: Frame[] = [];
   for (let k = 0; k < steps; k++) {
     const { a, s } = level(k, steps), next = level(k + 1, steps);

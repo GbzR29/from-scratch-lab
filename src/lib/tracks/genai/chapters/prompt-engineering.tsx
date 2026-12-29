@@ -93,6 +93,11 @@ export function PromptEngineeringContent({ t }: { t: TrackTranslations }) {
           "Now try \"a small red moon left top\". Each word is known, and the images still break. In training, a drawing could be on the left or at the top, never both. Knowing the words is not enough: the model needs to have seen combinations like the one you ask for. Large models have seen so many that they can often join two ideas, such as an avocado and an armchair. They fail in the same way when the combination is about relations, such as which object is on top of which, or which colour belongs to which object.")}
       </p>
 
+      <p>
+        {tx(t, "genPrompt_oddPair",
+          "The last two buttons of the laboratory show that last case. \"Red moon left, blue star right\" and \"blue moon left, red star right\" are different scenes made of the same words. The model receives the same list for both, so the eight images are equal, pixel by pixel. A later lesson, \"What Colour Is the Moon?\", is about this.")}
+      </p>
+
       <H3>{tx(t, "genPrompt_magicTitle", "Magic words")}</H3>
       <p>
         {tx(t, "genPrompt_magicBody",
@@ -158,6 +163,7 @@ export function PromptEngineeringContent({ t }: { t: TrackTranslations }) {
 
       <Related t={t} links={[
         { track: "GenerativeAI", id: "stable-diffusion", title: tx(t, "genPrompt_rel1", "How Stable Diffusion Works"), why: tx(t, "genPrompt_rel1b", "the guidance formula behind the negative prompt.") },
+        { track: "GenerativeAI", id: "attribute-binding", title: tx(t, "genPrompt_rel3", "What Colour Is the Moon? Attribute Binding"), why: tx(t, "genPrompt_rel3b", "why the two sentences with swapped colours give the same images.") },
         { track: "AI", id: "embeddings", title: tx(t, "genPrompt_rel2", "Embeddings: Words as Vectors"), why: tx(t, "genPrompt_rel2b", "how a word becomes numbers with a meaning.") },
       ]} />
     </Article>

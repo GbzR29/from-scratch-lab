@@ -108,7 +108,7 @@ src/components/lesson/kit/             widget INFRASTRUCTURE (no lesson content)
                   useVoices (silences a widget off screen)
 src/components/lesson/figures/         the widgets themselves, grouped by topic folder
 src/components/lesson/figures/genai/   Generative AI figures: model.ts runs the trained networks of public/models (diffusion-16.bin = weights.bin of
-                                       projects/diffusion-numpy; latent-map.bin and prompt-lab.bin = scripts/models/*.py); retraining one changes the numbers
+                                       projects/diffusion-numpy; latent-map.bin and prompt-lab.bin = scripts/models/*.py; composition.bin = composition_model.py run with NumPy 2.3.5, two objects per image, read by composition.ts, tests/composition.test.ts); retraining one changes the numbers
                                        quoted in the lessons (tests/genai.test.ts checks them); llm.ts runs the two small GPTs (llm-pt.bin, llm-en.bin =
                                        scripts/models/llm_model.py: tokenizer, forward with a key/value cache, sampling), llmParts.tsx = their shared pieces,
                                        llmTexts.ts = the texts the lessons quote numbers about (tests/llm.test.ts); gptNumpy.ts runs the gpt.bin of projects/gpt-numpy

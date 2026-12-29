@@ -8,24 +8,24 @@ import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { C, Btn } from "@/components/lesson/kit/figure";
 
-/** 0…1 pixels, grey (n·n values) or RGB (n·n·3), drawn with hard edges. */
-export function Pixels({ data, n = 16, label, className = "w-full" }: {
-  data: Float32Array | null; n?: number; label: string; className?: string;
+/** 0…1 pixels, grey (n·rows values) or RGB (n·rows·3), drawn with hard edges. Square unless `rows` says otherwise. */
+export function Pixels({ data, n = 16, rows = n, label, className = "w-full" }: {
+  data: Float32Array | null; n?: number; rows?: number; label: string; className?: string;
 }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const ctx = ref.current?.getContext("2d");
     if (!ctx) return;
-    const img = ctx.createImageData(n, n), rgb = data?.length === n * n * 3;
-    for (let i = 0; i < n * n; i++) {
+    const img = ctx.createImageData(n, rows), rgb = data?.length === n * rows * 3;
+    for (let i = 0; i < n * rows; i++) {
       for (let c = 0; c < 3; c++) img.data[4 * i + c] = data ? 12 + 243 * Math.max(0, Math.min(1, data[rgb ? 3 * i + c : i])) : 24;
       img.data[4 * i + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
-  }, [data, n]);
+  }, [data, n, rows]);
   return (
-    <canvas ref={ref} width={n} height={n} role="img" aria-label={label}
-      className={`${className} block aspect-square rounded-md border border-[var(--border)]`} style={{ imageRendering: "pixelated" }} />
+    <canvas ref={ref} width={n} height={rows} role="img" aria-label={label}
+      className={`${className} block rounded-md border border-[var(--border)]`} style={{ imageRendering: "pixelated", aspectRatio: `${n} / ${rows}` }} />
   );
 }
 
@@ -64,6 +64,7 @@ export function useModel<M>(url: string, read: (buf: ArrayBuffer) => M, near: bo
 export const ICONS_URL = "/models/diffusion-16.bin";
 export const PROMPT_URL = "/models/prompt-lab.bin";
 export const LATENT_URL = "/models/latent-map.bin";
+export const SCENE_URL = "/models/composition.bin";
 
 /** The line shown while the weights are on their way, or did not arrive. */
 export function ModelStatus({ loaded, t }: { loaded: Loaded<unknown>; t?: TrackTranslations }) {

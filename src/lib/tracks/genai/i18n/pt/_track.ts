@@ -8,6 +8,7 @@ const track = {
     comfyui: "ComfyUI para iniciantes",
     "prompt-engineering": "Engenharia de prompts, com experimentos",
     "build-a-diffusion-model": "Crie um modelo de difusão do zero",
+    "attribute-binding": "Qual é a cor da lua? Associação de atributos",
     "how-llms-write": "Como um LLM escreve",
     "temperature-top-k-top-p": "Temperatura, top-k e top-p, com experimentos",
     "train-a-language-model": "Veja um modelo de linguagem aprender a escrever",

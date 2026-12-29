@@ -63,7 +63,7 @@ export function WorkflowFigure({ t }: { t?: TrackTranslations }) {
     },
     sampler: {
       does: L("samplerDoes", "Adds the noise chosen by the seed, then runs the loop of reverse diffusion: ask the model, take a step, repeat. Its settings are seed, steps, cfg, sampler_name, scheduler and denoise."),
-      idea: L("samplerIdea", "This node is the generate() function of this track's last lesson. Almost all of the waiting happens here."),
+      idea: L("samplerIdea", "This node is the generate() function of this track's lesson that builds a diffusion model. Almost all of the waiting happens here."),
     },
     decode: {
       does: L("decodeDoes", "Turns the finished latent into an image: 64 × 64 × 4 numbers become 512 × 512 × 3."),

@@ -38,6 +38,7 @@ const text: Record<string, string> = {
   genPrompt_oddTitle: "Pedidos que ele nunca viu",
   genPrompt_oddBody: "Todo desenho de treino tinha uma cor só. Teste \"uma estrela vermelha e azul\". Você não vai receber uma estrela metade vermelha e metade azul. Recebe formas apagadas e quebradas, e em 56 dos nossos 200 testes quase nada visível. A rede tira a média de respostas que não combinam.",
   genPrompt_oddPlace: "Agora teste \"uma lua vermelha pequena, esquerda, topo\". Todas as palavras são conhecidas, e mesmo assim as imagens se quebram. No treino, um desenho podia estar à esquerda ou no topo, nunca nos dois. Conhecer as palavras não basta: o modelo precisa ter visto combinações como a que você pede. Modelos grandes viram tantas que muitas vezes conseguem juntar duas ideias, como um abacate e uma poltrona. Eles falham do mesmo jeito quando a combinação envolve relações, como qual objeto está em cima de qual, ou que cor é de qual objeto.",
+  genPrompt_oddPair: "Os dois últimos botões do laboratório mostram esse último caso. \"Lua vermelha esquerda estrela azul direita\" e \"lua azul esquerda estrela vermelha direita\" são cenas diferentes feitas com as mesmas palavras. O modelo recebe a mesma lista para as duas, então as oito imagens são iguais, pixel por pixel. Uma aula mais adiante, \"Qual é a cor da lua?\", trata disso.",
   genPrompt_magicTitle: "Palavras mágicas",
   genPrompt_magicBody: "\"Um gato majestoso, obra-prima, 8k\" dá exatamente as mesmas imagens que um prompt vazio, porque nenhuma dessas palavras está no vocabulário. Num modelo grande toda palavra tem algum vetor e muda alguma coisa. Se ajuda ou não, depende das legendas com que o modelo aprendeu. \"Masterpiece\" (obra-prima) tem efeito forte em modelos treinados com sites de imagens que usam essa palavra como etiqueta, e muito pouco em outros. Não confie numa lista: teste a palavra com e sem, nas mesmas seeds.",
 
@@ -90,6 +91,8 @@ const text: Record<string, string> = {
   genPrompt_key3: "Compare nas mesmas seeds, uma mudança por vez.",
   genPrompt_rel1: "Como o Stable Diffusion funciona",
   genPrompt_rel1b: "a fórmula do guidance, por trás do prompt negativo.",
+  genPrompt_rel3: "Qual é a cor da lua? Associação de atributos",
+  genPrompt_rel3b: "por que as duas frases com as cores trocadas dão as mesmas imagens.",
   genPrompt_rel2: "Embeddings: palavras como vetores",
   genPrompt_rel2b: "como uma palavra vira números com significado.",
 };

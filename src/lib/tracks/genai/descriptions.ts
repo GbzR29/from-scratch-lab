@@ -28,6 +28,10 @@ export const genaiDescriptions: LessonDescriptions = {
     en: "Build a diffusion model from scratch in Python with only NumPy: data, network, backpropagation, Adam and sampling in one file you can download.",
     pt: "Crie um modelo de difusão do zero em Python, só com NumPy: dados, rede, backpropagation, Adam e geração num único arquivo para baixar.",
   },
+  "attribute-binding": {
+    en: "Attribute binding in image generation: why an AI mixes up which colour goes with which object, shown with a two-object diffusion model in the page.",
+    pt: "Associação de atributos na geração de imagens: por que a IA troca a cor de cada objeto, com um modelo de difusão de dois objetos na página.",
+  },
   "how-llms-write": {
     en: "How an LLM writes text, with two small GPTs running in the browser: tokens, next-token probabilities, the generation loop, and text vs image diffusion.",
     pt: "Como um LLM escreve, com dois GPTs pequenos rodando no navegador: tokens, probabilidades do próximo token, o laço de geração e texto versus difusão.",
