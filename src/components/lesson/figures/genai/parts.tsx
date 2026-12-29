@@ -36,11 +36,13 @@ export type Loaded<M> = { model: M | null; failed: boolean; retry: () => void };
 
 const cache = new Map<string, Promise<unknown>>();
 
+/** The model at url, fetched once per page. Each result remembers its url, so switching url (another model) loads that one. */
 export function useModel<M>(url: string, read: (buf: ArrayBuffer) => M, near: boolean): Loaded<M> {
-  const [model, setModel] = useState<M | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [got, setGot] = useState<{ url: string; model: M } | null>(null);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
   const readRef = useRef(read);
+  const model = got?.url === url ? got.model : null;
   useEffect(() => {
     if (!near || model) return;
     let alive = true;
@@ -53,10 +55,10 @@ export function useModel<M>(url: string, read: (buf: ArrayBuffer) => M, near: bo
       cache.set(url, p);
       p.catch(() => cache.delete(url));
     }
-    p.then((m) => { if (alive) setModel(() => m); }, () => { if (alive) setFailed(true); });
+    p.then((m) => { if (alive) setGot({ url, model: m }); }, () => { if (alive) setFailedUrl(url); });
     return () => { alive = false; };
   }, [url, near, model, attempt]);
-  return { model, failed, retry: () => { setFailed(false); setAttempt((n) => n + 1); } };
+  return { model, failed: failedUrl === url, retry: () => { setFailedUrl(null); setAttempt((n) => n + 1); } };
 }
 
 export const ICONS_URL = "/models/diffusion-16.bin";

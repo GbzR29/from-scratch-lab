@@ -176,6 +176,26 @@ const text: Record<string, string> = {
   figGenLlmSurp_loss: "surpresa média",
   figGenLlmSurp_perplexity: "perplexidade",
   figGenLlmSurp_note: "Cada token tem a cor da probabilidade que o modelo deu a ele depois de ler os anteriores: verde quando ele esperava, vermelho quando não. O primeiro token não tem nada antes e fica cinza. Clique num token para ver os números dele. Uma perplexidade de 13 quer dizer que o modelo ficou, em média, tão indeciso quanto se escolhesse entre 13 tokens igualmente prováveis.",
+
+  // GptNumpyFigure
+  figGenGpt_title: "O GPT do gpt.py, rodando na página",
+  figGenGpt_prompt: "começo do texto",
+  figGenGpt_temp: "temperatura",
+  figGenGpt_again: "escrever de novo",
+  figGenGpt_open: "abrir o meu gpt.bin",
+  figGenGpt_back: "voltar ao modelo do site",
+  figGenGpt_wrong: "este não é um gpt.bin",
+  figGenGpt_yours: "o seu modelo",
+  figGenGpt_site: "o modelo do site",
+  figGenGpt_params: "parâmetros",
+  figGenGpt_chars: "caracteres",
+  figGenGpt_unseen: "perda no texto não visto",
+  figGenGpt_note: "Cada caractere é sorteado com as probabilidades que a rede dá depois dos anteriores; ela só vê os últimos 64. Rode o gpt.py, aperte \"abrir o meu gpt.bin\" e escolha o arquivo que ele escreveu: a figura passa a rodar a sua rede no lugar da do site, e a curva é o seu treino. O arquivo é lido só por esta página: nada é enviado.",
+  figGenGpt_curveAria: "A perda durante o treino, nos lotes e no texto não visto",
+  figGenGpt_step: "passo",
+  figGenGpt_batch: "perda no lote",
+  figGenGpt_unseenLine: "no texto não visto",
 };
+
 
 export default text;

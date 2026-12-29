@@ -11,9 +11,10 @@ import promptEngineering from "./prompt-engineering";
 import stableDiffusion from "./stable-diffusion";
 import temperatureTopKTopP from "./temperature-top-k-top-p";
 import trainALanguageModel from "./train-a-language-model";
+import buildAGpt from "./build-a-gpt";
 
 const bundle: LessonText = {
-  strings: { ...howAiMakesImages, ...diffusionModels, ...stableDiffusion, ...comfyui, ...promptEngineering, ...buildADiffusionModel, ...howLlmsWrite, ...temperatureTopKTopP, ...trainALanguageModel },
+  strings: { ...howAiMakesImages, ...diffusionModels, ...stableDiffusion, ...comfyui, ...promptEngineering, ...buildADiffusionModel, ...howLlmsWrite, ...temperatureTopKTopP, ...trainALanguageModel, ...buildAGpt },
   titles: track.titles,
   sections: track.sections,
 };

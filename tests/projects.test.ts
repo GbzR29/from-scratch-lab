@@ -42,10 +42,18 @@ test("diffusion project: the listings of the lesson, joined, are the program", (
   assert.equal(lines(listings.join("\n")), lines(read("projects/diffusion-numpy/diffusion.py")));
 });
 
+test("GPT project: the listings of the lesson, joined, are the program", () => {
+  const lesson = read("src/lib/tracks/genai/chapters/build-a-gpt.tsx");
+  const listings = [...lesson.matchAll(/filename=\{FILE\} t=\{t\}>\{r`([^`]*)`\}/g)].map((m) => m[1]);
+  assert.ok(listings.length >= 6, String(listings.length));
+  const lines = (s: string) => s.split("\n").filter(Boolean).join("\n");
+  assert.equal(lines(listings.join("\n")), lines(read("projects/gpt-numpy/gpt.py")));
+});
+
 test("every project a lesson offers exists", () => {
   const offered = chapterFiles().flatMap((f) => [...read(f).matchAll(/<ProjectDownload name="([^"]+)"/g)].map((m) => m[1]));
   assert.ok(offered.length > 0);
-  for (const name of offered) assert.ok(["CMakeLists.txt", "diffusion.py"].some((f) => existsSync(`projects/${name}/${f}`)), name);
+  for (const name of offered) assert.ok(["CMakeLists.txt", "diffusion.py", "gpt.py"].some((f) => existsSync(`projects/${name}/${f}`)), name);
 });
 
 test("the OpenGL page lists every project the lessons offer", () => {

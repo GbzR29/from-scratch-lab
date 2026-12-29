@@ -19,7 +19,7 @@ export function projectFiles(name) {
     .map((e) => join(e.parentPath, e.name))
     .map((path) => [path.slice(root.length + 1).replaceAll("\\", "/"), path]);
   // What a build or a run in place leaves behind must not end up in the download
-  const kept = inside.filter(([path]) => !/^(build|__pycache__)\/|^(samples\.png|weights\.bin)$/.test(path));
+  const kept = inside.filter(([path]) => !/^(build|__pycache__)\/|^(samples\.png|weights\.bin|gpt\.bin|sample\.txt|book-[\w-]+\.txt)$/.test(path));
   return [...kept, ["LICENSE", "LICENSE"]]
     .map(([path, file]) => [
       `${name}/${path}`,

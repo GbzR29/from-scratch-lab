@@ -12,7 +12,7 @@ and `src/lib/generated/chapter-dates.json` (lesson created/updated dates from gi
 `npm run dates`; committed, since the deploy's shallow clone has no history).
 `npm run check:pt [-- <path word>]` lists the texts without PT, and the keys that stand for two different texts.
 `projects/<name>` = complete C++ projects offered for download, same code as the lesson (tests/projects.test.ts compares them: change both);
-`projects/diffusion-numpy` is the one in Python (a single diffusion.py, whose pieces are the listings of its lesson);
+`projects/diffusion-numpy` and `projects/gpt-numpy` are in Python (one file each, whose pieces are the listings of their lesson);
 `scripts/pack-projects.mjs` zips them into `public/downloads` (not committed) in `predev`/`prebuild` (`npm run projects`); `npm run exes` (needs Visual Studio) builds each into `public/downloads/<name>.exe`, which IS committed: run it after changing a project
 (a test compares fingerprints in generated/project-exes.json; images of assets/ go inside the .exe, the project code does not change for it); buttons = components/lesson/ProjectDownload.tsx.
 `npm test` (tests/, about 8 s) checks the maths behind some figures, compiles C++ printed in lessons (needs g++), and checks section
@@ -111,7 +111,8 @@ src/components/lesson/figures/genai/   Generative AI figures: model.ts runs the 
                                        projects/diffusion-numpy; latent-map.bin and prompt-lab.bin = scripts/models/*.py); retraining one changes the numbers
                                        quoted in the lessons (tests/genai.test.ts checks them); llm.ts runs the two small GPTs (llm-pt.bin, llm-en.bin =
                                        scripts/models/llm_model.py: tokenizer, forward with a key/value cache, sampling), llmParts.tsx = their shared pieces,
-                                       llmTexts.ts = the texts the lessons quote numbers about (tests/llm.test.ts)
+                                       llmTexts.ts = the texts the lessons quote numbers about (tests/llm.test.ts); gptNumpy.ts runs the gpt.bin of projects/gpt-numpy
+                                       (the lesson build-a-gpt; site copies public/models/gpt-numpy-*.bin; retraining = new numbers in that lesson and tests/llm.test.ts)
 src/components/lesson/glsl/            ShaderPlayground + GLSL figures
 src/components/lesson/DocsLayout.tsx, LearnTopBar.tsx, src/components/sidebar/LessonSidebar.tsx   shared lesson layout (slim top bar with breadcrumbs, height --nav-h)
 ```

@@ -40,4 +40,8 @@ export const genaiDescriptions: LessonDescriptions = {
     en: "Watch a language model learn to write: cross-entropy and perplexity on any text, the real training curve, overfitting, parameters counted, GPT-2 and GPT-3.",
     pt: "Veja um modelo de linguagem aprender a escrever: entropia cruzada e perplexidade em qualquer texto, a curva real de treino, overfitting, parâmetros, GPT-2 e GPT-3.",
   },
+  "build-a-gpt": {
+    en: "Build a GPT from scratch in Python with only NumPy: characters, attention, layer norm, backpropagation by hand and training on a book, in one file.",
+    pt: "Crie um GPT do zero em Python, só com NumPy: caracteres, atenção, layer norm, backpropagation à mão e treino num livro, num único arquivo.",
+  },
 };

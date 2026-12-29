@@ -11,6 +11,7 @@ const track = {
     "how-llms-write": "Como um LLM escreve",
     "temperature-top-k-top-p": "Temperatura, top-k e top-p, com experimentos",
     "train-a-language-model": "Veja um modelo de linguagem aprender a escrever",
+    "build-a-gpt": "Crie um GPT do zero",
   } as Record<string, string>,
   sections: {
     "How It Works": "Como funciona",

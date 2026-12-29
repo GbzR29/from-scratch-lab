@@ -7,6 +7,8 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { choices, pieces, pick, readLlm, softmax, surprise, write, type LlmLang } from "@/components/lesson/figures/genai/llm";
 import { SAMPLING_CONTEXTS, START, SURPRISE_TEXTS } from "@/components/lesson/figures/genai/llmTexts";
+import { NEXT_TOKEN, nextTokenProbs } from "@/components/home/hero/nextTokenData";
+import { encode as encodeChars, nextChar, readGpt } from "@/components/lesson/figures/genai/gptNumpy";
 
 const load = (lang: LlmLang) => {
   const b = readFileSync(`public/models/llm-${lang}.bin`);
@@ -129,4 +131,51 @@ test("lessons: the perplexities of the surprise figure, and the training curve",
   assert.equal(models.pt.characters, 1186314);
   assert.equal(models.en.characters, 1677615);
   assert.deepEqual(models.pt.samples.map((s) => s.step).slice(0, 4), [0, 60, 250, 1000]);
+});
+
+test("home page figure: its scores are the model's, and its 'others' bar adds up the rest", () => {
+  for (const lang of ["pt", "en"] as const) {
+    const llm = models[lang], { context, top } = NEXT_TOKEN[lang];
+    const z = llm.reader().read(llm.encode(context));
+    const order = [...z.keys()].sort((a, b) => z[b] - z[a]);
+    top.forEach(([word, score], i) => { assert.equal(llm.tokens[order[i]].trim(), word); near(z[order[i]], score, 0.001); });
+    for (const T of [0.2, 0.5, 1, 1.5, 2]) {
+      const exact = softmax(z, T), shown = nextTokenProbs(lang, T);
+      top.forEach((_, i) => near(shown[i], exact[order[i]], 0.001));
+      near(shown[8], order.slice(8).reduce((s, i) => s + exact[i], 0), 0.001);
+    }
+  }
+});
+
+// ── The GPT of projects/gpt-numpy (lesson build-a-gpt) ──────────────────────
+// The site's copies are what gpt.py wrote (python gpt.py, python gpt.py machado);
+// the probabilities below are what gpt.py's own forward() gives for them.
+
+const tiny = (lang: LlmLang) => {
+  const b = readFileSync(`public/models/gpt-numpy-${lang}.bin`);
+  return readGpt(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength) as ArrayBuffer);
+};
+
+test("gpt.py's model: the page gives the probabilities Python gave, and the numbers the lesson quotes", () => {
+  const said: Record<LlmLang, [string, string, number][]> = {
+    en: [["Holmes looked at ", "t", 0.29361], ["Sherlock Holme", "s", 0.99348], ["It was a dark n", "o", 0.7956]],
+    pt: [["Capitú olhou para ", "a", 0.18216], ["Capit", "ú", 0.94977], ["Bentinh", "o", 0.95121]],
+  };
+  const sizes = { en: [88, 355488], pt: [95, 356832] };
+  const log = { en: [4.5055, 4.4539, 1.3283, 1.4654], pt: [4.5852, 4.5561, 1.3963, 1.5885] };
+  for (const lang of ["en", "pt"] as const) {
+    const gpt = tiny(lang);
+    for (const [text, char, p] of said[lang]) {
+      const probs = nextChar(gpt, encodeChars(gpt, text));
+      const best = probs.indexOf(Math.max(...probs));
+      assert.equal(gpt.chars[best], char, text);
+      near(probs[best], p, 1e-4);
+    }
+    assert.deepEqual([gpt.chars.length, gpt.params], sizes[lang]);
+    const [first, last] = [gpt.log[0], gpt.log.at(-1)!];
+    assert.deepEqual([first[1], first[2], last[1], last[2]], log[lang]);
+    assert.equal(last[0], 3000);
+  }
+  near(Math.log(88), 4.477);                 // the first loss is a uniform guess among 88 characters
+  near(Math.exp(1.4654), 4.33, 0.005);       // perplexity on unseen text at the end
 });
