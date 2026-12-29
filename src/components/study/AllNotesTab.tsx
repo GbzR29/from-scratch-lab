@@ -8,9 +8,10 @@ import { useStudyText } from "@/lib/i18n/study/studyTranslations";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 import { pathInLang } from "@/lib/tracks/urls";
 import { readStored, storedKeys, writeStored } from "@/lib/study/store";
+import { mergeSaved, parseSaved, SAVED_KEY } from "@/lib/study/saved";
 import { hrefOfPage, isBlank, makeBackup, mergePage, PAGE_KEY, parsePage, readBackup, type NotePage } from "@/lib/study/notebook";
 import { dayOf } from "@/lib/study/timer";
-import { download } from "./useStudy";
+import { download, useSaved } from "./useStudy";
 
 const readAll = (): [string, NotePage][] =>
   storedKeys(PAGE_KEY)
@@ -18,10 +19,11 @@ const readAll = (): [string, NotePage][] =>
     .filter(([, p]) => !isBlank(p))
     .sort((a, b) => b[1].at - a[1].at);
 
-export function AllNotesTab({ current }: { current: string }) {
+export function AllNotesTab({ current, onLeave }: { current: string; onLeave: () => void }) {
   const text = useStudyText();
   const lang = useUrlLang();
   const [pages, setPages] = useState<[string, NotePage][]>([]);
+  const [saved] = useSaved();
   const [message, setMessage] = useState("");
   const file = useRef<HTMLInputElement>(null);
   useEffect(() => setPages(readAll()), []);
@@ -35,10 +37,11 @@ export function AllNotesTab({ current }: { current: string }) {
   const restore = async (f: File) => {
     const found = readBackup(await f.text());
     if (!found) { setMessage(text.restoreBad); return; }
-    const entries = Object.entries(found);
+    const entries = Object.entries(found.pages);
     for (const [page, p] of entries) writeStored(PAGE_KEY + page, mergePage(readStored(PAGE_KEY + page, parsePage), p));
+    if (found.saved.length) writeStored(SAVED_KEY, mergeSaved(readStored(SAVED_KEY, parseSaved), found.saved));
     setPages(readAll());
-    setMessage(text.restored.replace("{n}", String(entries.length)));
+    setMessage(text.restored.replace("{n}", String(entries.length)).replace("{s}", String(found.saved.length)));
   };
 
   return (
@@ -50,7 +53,7 @@ export function AllNotesTab({ current }: { current: string }) {
             const drawn = p.sheets.filter((s) => s.length).length;
             return (
               <li key={page}>
-                <Link href={pathInLang(href, lang) ?? href} aria-current={page === current ? "page" : undefined}>
+                <Link href={pathInLang(href, lang) ?? href} onClick={onLeave} aria-current={page === current ? "page" : undefined}>
                   <b>{title}</b>
                   {p.note.trim() && <span>{p.note.trim().slice(0, 140)}</span>}
                   {drawn > 0 && <small>{drawn === 1 ? text.hasSheet : text.hasSheets.replace("{n}", String(drawn))}</small>}
@@ -65,8 +68,8 @@ export function AllNotesTab({ current }: { current: string }) {
         <button
           type="button"
           className="st-btn"
-          disabled={pages.length === 0}
-          onClick={() => download(`from-scratch-lab-${dayOf(Date.now())}.json`, new Blob([JSON.stringify(makeBackup(Object.fromEntries(pages)))], { type: "application/json" }))}
+          disabled={pages.length === 0 && saved.length === 0}
+          onClick={() => download(`from-scratch-lab-${dayOf(Date.now())}.json`, new Blob([JSON.stringify(makeBackup(Object.fromEntries(pages), saved))], { type: "application/json" }))}
         >
           {text.backup}
         </button>

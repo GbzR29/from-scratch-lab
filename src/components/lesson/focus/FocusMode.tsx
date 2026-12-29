@@ -32,7 +32,7 @@ export function ModeToggle({ mode, onChange, labels }: {
   labels: { read: string; focus: string; title: string };
 }) {
   return (
-    <div role="group" aria-label={labels.title} className="inline-flex border border-[var(--ink-line)] font-mono text-[12px]">
+    <div role="group" aria-label={labels.title} className="inline-flex overflow-hidden rounded-lg border border-[var(--ink-line)] font-mono text-[12px]">
       {(["read", "focus"] as const).map((m) => (
         <button
           key={m}

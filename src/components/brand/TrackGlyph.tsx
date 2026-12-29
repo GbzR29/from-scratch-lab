@@ -144,7 +144,7 @@ const glyphs = (A: string, B: string): Record<string, ReactNode> => ({
   ),
 });
 
-const PAGE = glyphs("var(--glyph-accent, #d9541e)", "var(--glyph-bg, #f7f6f0)");
+const PAGE = glyphs("var(--glyph-accent, #f95621)", "var(--glyph-bg, #f7f6f0)");
 
 export function TrackGlyph({ id, size = 48, colors }: {
   id: string;

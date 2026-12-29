@@ -1,36 +1,36 @@
 /* =========================================================
    LEARN (lessons + function reference)
-   The Home's two looks applied to the docs pages:
-   light = "drawing board", dark = "dusk". Instead of new names,
-   the theme.css tokens get new values while a .learn page is
-   on screen, so every widget follows without being edited.
-   Data colours (axes, points, curves) are literals in the
-   widgets and stay as they are.
+   The home page's two looks applied to the docs pages: warm
+   paper with near-black ink and an orange accent, or the same
+   in charcoal. Instead of new names, the theme.css tokens get
+   new values while a .learn page is on screen, so every widget
+   follows without being edited. Data colours (axes, points,
+   curves) are literals in the widgets and stay as they are.
 ========================================================= */
 
 /* ── Tokens ─────────────────────────────────────────────── */
 
-html:has(.learn) {
-  --bg: #f2f0e8;
-  --surface: #efede4;
-  --surface-overlay: rgba(247, 246, 240, 0.96);
-  --card: #f7f6f0;
-  --navbar-bg: rgba(242, 240, 232, 0.94);
+html:has(.learn), .st-scope {
+  --bg: #faf9f5;
+  --surface: #f3f2ec;
+  --surface-overlay: rgba(255, 254, 250, 0.96);
+  --card: #fffefa;
+  --navbar-bg: rgba(250, 249, 245, 0.94);
 
-  --border: #c9cfd4;
-  --border-strong: #8d9db0;
-  --separator: rgba(20, 48, 77, 0.12);
+  --border: #dbdad3;
+  --border-strong: #b5b3a8;
+  --separator: rgba(25, 26, 24, 0.12);
 
   /* muted stays ≥ 7:1 on the card, so it survives the widgets' extra opacity */
-  --text-main: #14304d;
-  --text-muted: #3d5670;
-  --text-navbar: #14304d;
-  --text-inverse: #f7f6f0;
+  --text-main: #191a18;
+  --text-muted: #55554f;
+  --text-navbar: #191a18;
+  --text-inverse: #fffefa;
 
   /* vermilion pencil; this shade keeps small text readable on the paper */
-  --primary: #b3421a;
-  --primary-hover: #8f3414;
-  --primary-low: rgba(217, 84, 30, 0.08);
+  --primary: #b93a0e;
+  --primary-hover: #8f2c0a;
+  --primary-low: rgba(249, 86, 33, 0.08);
 
   --accent: #7a4e8a;
   --success: #2f7d4f;
@@ -38,63 +38,62 @@ html:has(.learn) {
   --highlight: #9a5b12;
   --highlight-low: rgba(154, 91, 18, 0.08);
 
-  --code-bg: #f4f2ea;
-  --code-text: #14304d;
-  --code-surface: rgba(20, 48, 77, 0.04);
-  --code-border: rgba(20, 48, 77, 0.14);
-  --code-line: rgba(20, 48, 77, 0.12);
-  --code-muted: rgba(20, 48, 77, 0.55);
-  --code-gutter: #7d8a96;
+  --code-bg: #f5f4ee;
+  --code-text: #191a18;
+  --code-surface: rgba(25, 26, 24, 0.04);
+  --code-border: rgba(25, 26, 24, 0.14);
+  --code-line: rgba(25, 26, 24, 0.12);
+  --code-muted: rgba(25, 26, 24, 0.55);
+  --code-gutter: #84837b;
 
-  --scrollbar-thumb: #c9cfd4;
-  --scrollbar-thumb-hover: #8d9db0;
-  --scrollbar-thumb-active: #b3421a;
+  --scrollbar-thumb: #dbdad3;
+  --scrollbar-thumb-hover: #b5b3a8;
+  --scrollbar-thumb-active: #b93a0e;
 
-  --radius-lg: 2px;
-  --radius-md: 2px;
-  --shadow-sm: 3px 3px 0 #c9cfd4;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-sm: none;
 
   /* Code colours (src/lib/syntaxTheme.ts) */
-  --syn-comment: #6f7a84;
-  --syn-punct: #4d6074;
+  --syn-comment: #73726a;
+  --syn-punct: #55554f;
   --syn-keyword: #1f5a96;
   --syn-type: #7a4e8a;
-  --syn-function: #14304d;
+  --syn-function: #191a18;
   --syn-string: #8a5a1e;
-  --syn-number: #b3421a;
+  --syn-number: #b93a0e;
 
   /* Brand pieces (lessonChrome.css): structural ink lines, the mark's dot,
      the track glyphs and construction lines in drawings */
-  --ink-line: #14304d;
-  --brand-accent: #d9541e;
-  --glyph-accent: #d9541e;
+  --ink-line: #d3d1c8;
+  --brand-accent: #f95621;
+  --glyph-accent: #f95621;
   --glyph-bg: var(--surface);
   --draw: #2b6cb0;
 
   /* Height of the sticky top bar; rails, pinned figures and anchors offset by it */
   --nav-h: 57px;
-  --grid: rgba(27, 74, 122, 0.06);
 }
 
-html.dark:has(.learn) {
-  --bg: #1a1c29;
-  --surface: #1e2131;
-  --surface-overlay: rgba(33, 36, 54, 0.94);
-  --card: #212436;
-  --navbar-bg: rgba(26, 28, 41, 0.9);
+html.dark:has(.learn), html.dark .st-scope {
+  --bg: #181a1b;
+  --surface: #1c1f20;
+  --surface-overlay: rgba(32, 35, 37, 0.94);
+  --card: #202325;
+  --navbar-bg: rgba(24, 26, 27, 0.9);
 
-  --border: #2f3247;
-  --border-strong: #43465e;
-  --separator: rgba(231, 227, 239, 0.08);
+  --border: #323637;
+  --border-strong: #4a4f50;
+  --separator: rgba(247, 245, 239, 0.08);
 
-  --text-main: #e7e3ef;
-  --text-muted: #a3a0ba;
-  --text-navbar: #e7e3ef;
-  --text-inverse: #1a1c29;
+  --text-main: #f7f5ef;
+  --text-muted: #b9b8b2;
+  --text-navbar: #f7f5ef;
+  --text-inverse: #181a1b;
 
-  --primary: #f1b39c;
-  --primary-hover: #f6c7b5;
-  --primary-low: rgba(241, 179, 156, 0.1);
+  --primary: #ff7744;
+  --primary-hover: #ff9a73;
+  --primary-low: rgba(255, 119, 68, 0.1);
 
   --accent: #b9a7e8;
   --success: #7fd1a0;
@@ -102,21 +101,21 @@ html.dark:has(.learn) {
   --highlight: #f0c987;
   --highlight-low: rgba(240, 201, 135, 0.1);
 
-  --code-bg: #161824;
-  --code-text: #e7e3ef;
-  --code-surface: rgba(231, 227, 239, 0.03);
-  --code-border: rgba(231, 227, 239, 0.1);
-  --code-line: rgba(231, 227, 239, 0.12);
-  --code-muted: rgba(231, 227, 239, 0.4);
-  --code-gutter: #6f6c88;
+  --code-bg: #141617;
+  --code-text: #f7f5ef;
+  --code-surface: rgba(247, 245, 239, 0.03);
+  --code-border: rgba(247, 245, 239, 0.1);
+  --code-line: rgba(247, 245, 239, 0.12);
+  --code-muted: rgba(247, 245, 239, 0.4);
+  --code-gutter: #77776f;
 
-  --scrollbar-thumb: #43465e;
-  --scrollbar-thumb-hover: #5a5d78;
-  --scrollbar-thumb-active: #f1b39c;
+  --scrollbar-thumb: #4a4f50;
+  --scrollbar-thumb-hover: #62686a;
+  --scrollbar-thumb-active: #ff7744;
 
-  --syn-comment: #7c7996;
-  --syn-punct: #a3a0ba;
-  --syn-keyword: #f1b39c;
+  --syn-comment: #85847c;
+  --syn-punct: #b9b8b2;
+  --syn-keyword: #ff7744;
   --syn-type: #b9a7e8;
   --syn-function: #9cc7e8;
   --syn-string: #a9d3a4;
@@ -124,33 +123,30 @@ html.dark:has(.learn) {
 
   --shadow-sm: none;
 
-  --ink-line: #55587a;
-  --brand-accent: #f1b39c;
-  --glyph-accent: #f1b39c;
+  --ink-line: #3f4445;
+  --brand-accent: #ff7744;
+  --glyph-accent: #ff7744;
   --draw: #8fc7e8;
 }
 
 /* ── Type ───────────────────────────────────────────────── */
 
 .learn {
-  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
 }
 .learn :is(.font-mono, code, kbd, pre, samp) {
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
 }
 .learn .font-display {
-  font-family: var(--font-spectral), Georgia, serif;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.04em;
 }
 
-/* Grid paper behind the reading column in light mode */
-html:not(.dark) .learn {
-  background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 24px 24px;
-}
+/* Buttons inside a figure that set no radius of their own (:where = weaker than any class) */
+:where(.learn [data-figure] button) { border-radius: 8px; }
 
-/* The Tailwind rounded-xl cards read as notebook boxes */
+/* The Tailwind rounded-xl cards take the site's radius */
 .learn .rounded-xl { border-radius: var(--radius-lg); }
 .learn .rounded-2xl { border-radius: var(--radius-lg); }
 
@@ -163,7 +159,7 @@ html:not(.dark) .learn {
 .learn .lesson-body [data-figure] { box-shadow: var(--shadow-sm); }
 
 .learn [data-figure] > :first-child:not([data-stage]) > span:first-child {
-  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
   font-size: 12px;
   font-weight: 400;
   letter-spacing: 0;
@@ -245,12 +241,9 @@ html:not(.dark) .learn {
   align-items: center;
   gap: 0.6rem;
   margin-bottom: 0.6rem;
-  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
-  font-stretch: 75%;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-weight: 700;
   font-size: 13.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.035em;
   color: var(--tone);
 }
 .callout-badge {
@@ -291,12 +284,9 @@ html:not(.dark) .learn {
   border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
   background: var(--tint);
   color: var(--tone);
-  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
-  font-stretch: 75%;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-weight: 700;
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.035em;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, translate 0.2s ease;
 }
@@ -362,12 +352,9 @@ html:not(.dark) .learn {
   align-items: center;
   gap: 0.55rem;
   margin-bottom: 0.55rem;
-  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
-  font-stretch: 75%;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-weight: 700;
   font-size: 13.5px;
-  text-transform: uppercase;
-  letter-spacing: 0.035em;
   color: var(--tone);
 }
 .callout-pop-head .callout-badge { opacity: 1; transform: none; }
@@ -453,12 +440,9 @@ button.deeper-head { cursor: pointer; }
 .deeper-head:hover .deeper-icon { translate: 0 2px; }
 .deeper-titles { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; flex: 1; }
 .deeper-label {
-  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
-  font-stretch: 75%;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-weight: 700;
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.035em;
   color: var(--primary);
 }
 .deeper-title { font-size: 1.12rem; line-height: 1.35; color: var(--text-main); }
@@ -497,12 +481,9 @@ button.deeper-head { cursor: pointer; }
   margin: 0.6rem 1.5rem 1.1rem;
   padding: 0.25rem 0.7rem 0.25rem 0.5rem;
   border-radius: 999px;
-  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
-  font-stretch: 75%;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-weight: 700;
   font-size: 13px;
-  text-transform: uppercase;
-  letter-spacing: 0.035em;
   color: var(--text-muted);
   transition: background-color 0.2s ease, color 0.2s ease;
 }

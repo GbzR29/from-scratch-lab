@@ -1,7 +1,8 @@
 /* =========================================================
    NOTEBOOK (components/study)
-   The button in the top bar and the panel beside the lesson.
-   Tokens come from learn.css: ink lines, condensed labels.
+   The button in the top bar, the panel beside the page and the
+   bookmarks. .st-scope gives them the lesson tokens (learn.css)
+   on the home page too.
 ========================================================= */
 
 /* ── Button in the top bar ──────────────────────────────── */
@@ -14,9 +15,10 @@
   gap: 7px;
   padding: 0 10px;
   border: 1px solid var(--ink-line);
+  border-radius: 8px;
   background: var(--card);
   color: var(--text-main);
-  font-family: var(--font-plex-mono), monospace;
+  font-family: var(--font-dm-mono), monospace;
   font-size: 12.5px;
   cursor: pointer;
 }
@@ -27,10 +29,16 @@
 @media (max-width: 1023px) { .st-open-label { display: none; } }
 @media (max-width: 767px) { .st-open { height: 36px; min-width: 36px; justify-content: center; } }
 
+/* On the home page, whose .home button rule would undo the font; same size as its neighbours */
+.home .st-open { height: 34px; border-radius: 10px; font-family: var(--font-dm-sans), sans-serif; font-size: 13.5px; font-weight: 500; color: var(--text-main); }
+.home .st-open:hover { color: var(--primary); }
+.home .st-open[aria-expanded="true"] { color: var(--bg); }
+@media (max-width: 1279px) { .home .st-open-label { display: none; } .home .st-open { min-width: 34px; justify-content: center; } }
+
 /* ── Panel ──────────────────────────────────────────────── */
 
+/* --st-w and --st-h come from StudyPanel (dragged by the reader) */
 .st {
-  --st-w: 400px;
   position: fixed;
   top: var(--nav-h);
   right: 0;
@@ -42,41 +50,61 @@
   border-left: 1px solid var(--ink-line);
   background: var(--surface);
   color: var(--text-main);
-  font-family: var(--font-plex-sans), sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   font-size: 15px;
   line-height: 1.5;
   outline: none;
 }
-.st[data-large] { width: min(1120px, 100vw); }
+html:has(.home) .st { top: 0; }        /* its bar scrolls away */
 .st p { margin: 0; }
-.st :is(button, a, input, textarea, canvas):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.st :is(button, a, input, textarea, canvas, [role="separator"]):focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
 
-/* Room for it beside the lesson, in place of "on this page" */
+/* Room for it beside the lesson, in place of "on this page". The lesson keeps a readable
+   column; a wider panel covers part of it */
 @media (min-width: 1280px) {
-  html[data-study] .dl-row { padding-right: 400px; }
+  html[data-study] .dl-row { padding-right: min(var(--st-room), max(400px, 100vw - 940px)); }
   html[data-study] .dl-right { display: none; }
 }
 
+/* Phones: a sheet from below (PHONE_W in lib/study/panel.ts) */
 @media (max-width: 767px) {
-  .st { top: auto; left: 0; width: 100%; height: 68dvh; border-left: 0; border-top: 1px solid var(--ink-line); }
-  .st[data-large] { width: 100%; height: calc(100dvh - var(--nav-h)); }
+  .st, html:has(.home) .st { top: auto; left: 0; width: 100%; height: var(--st-h); border-left: 0; border-top: 1px solid var(--ink-line); }
 }
 
-.st-head { display: flex; align-items: center; gap: 8px; padding: 14px 16px 10px; }
-.st-head > div { flex: 1; min-width: 0; }
+/* Filling the screen, over the site's bar and under the search box */
+html .st.st[data-full] { top: 0; width: 100%; height: 100dvh; border: 0; z-index: 65; }
+html[data-study="full"] { overflow: hidden; }
+
+/* ── Edges to drag ──────────────────────────────────────── */
+
+.st-drag { flex: none; display: grid; place-items: center; touch-action: none; user-select: none; }
+.st-drag[aria-orientation="vertical"] { cursor: ew-resize; }
+.st-drag[aria-orientation="horizontal"] { cursor: ns-resize; }
+.st-drag::before { content: ""; width: 4px; height: 44px; border-radius: 2px; background: var(--border-strong); }
+.st-drag[aria-orientation="horizontal"]::before { width: 44px; height: 4px; }
+.st-drag:is(:hover, :active, :focus-visible)::before { background: var(--brand-accent); }
+.st-edge[aria-orientation="vertical"] { position: absolute; left: 0; top: 0; bottom: 0; width: 14px; }
+.st-edge[aria-orientation="horizontal"] { height: 20px; margin-bottom: -8px; }
+.st-split { width: 20px; }
+
+/* ── Title, tabs and window buttons ─────────────────────── */
+
+.st-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px 16px 0; border-bottom: 1px solid var(--border); }
+.st-head { flex: 1; min-width: 0; }
 .st-head h2 {
   margin: 0;
-  font-family: var(--font-archivo), "Arial Narrow", sans-serif;
-  font-stretch: 80%;
-  font-weight: 800;
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.045em;
   font-size: 21px;
   line-height: 1.1;
 }
 .st-head p { font-size: 13px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-window { display: flex; }
 
-.st-tabs { display: flex; padding: 0 16px; border-bottom: 1px solid var(--border); }
+.st-tabs { order: 1; flex: 1 0 100%; display: flex; }
 .st-tabs button {
-  flex: 1;
+  flex: 1 0 auto;
   padding: 9px 4px;
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
@@ -88,6 +116,14 @@
 .st-tabs button:hover { color: var(--text-main); }
 .st-tabs button[aria-pressed="true"] { color: var(--text-main); font-weight: 600; border-color: var(--brand-accent); }
 
+/* With the whole screen, everything on one line, so the height goes to the paper */
+@media (min-width: 860px) {
+  .st[data-full] .st-top { flex-wrap: nowrap; padding-block: 0; min-height: 52px; gap: 24px; }
+  .st[data-full] .st-tabs { order: 0; flex: none; align-self: stretch; }
+  .st[data-full] .st-tabs button { padding-inline: 14px; }
+  .st[data-full] .st-head { display: flex; align-items: baseline; gap: 12px; }
+}
+
 .st-warn { padding: 10px 16px; font-size: 13.5px; color: var(--error); border-bottom: 1px solid var(--border); }
 .st-body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
 
@@ -95,28 +131,34 @@
 
 .st-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
 .st-dim { font-size: 13px; color: var(--text-muted); }
-.st-btn, .st-main { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-strong); font-size: 14px; cursor: pointer; }
+.st-btn, .st-main { min-height: 36px; padding: 6px 12px; border: 1px solid var(--border-strong); font-size: 14px; cursor: pointer; border-radius: 8px; }
 .st-btn:hover { border-color: var(--primary); color: var(--primary); }
 .st-btn[aria-pressed="true"] { background: var(--text-main); border-color: var(--text-main); color: var(--bg); }
 .st-main { padding-inline: 22px; background: var(--text-main); border-color: var(--text-main); color: var(--bg); font-weight: 600; }
 .st-main:hover { background: var(--primary); border-color: var(--primary); }
 .st-link { padding: 6px 2px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .st-link:hover { color: var(--primary); }
-.st-icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid transparent; cursor: pointer; }
+.st-icon { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border: 1px solid transparent; cursor: pointer; border-radius: 8px; }
 .st-icon:hover { color: var(--primary); }
 .st-icon[aria-pressed="true"] { border-color: var(--ink-line); background: var(--card); }
 .st :disabled { opacity: 0.4; pointer-events: none; }
 
-/* ── Notes ──────────────────────────────────────────────── */
+/* ── Notes and board, alone or side by side ─────────────── */
 
-.st-notes { height: 100%; display: flex; flex-direction: column; gap: 10px; }
+.st-work { height: 100%; display: flex; }
+.st-work > :is(.st-notes, .st-board) { flex: 1; min-width: 0; min-height: 100%; }
+.st-work[data-both] > .st-notes { flex: 0 0 var(--st-split); }
+
+/* Alone on a wide panel, the lines stay at a readable length */
+.st-work:not([data-both]) > .st-notes { max-width: 960px; margin-inline: auto; }
+
+.st-notes { display: flex; flex-direction: column; gap: 10px; }
 .st-notes label { font-weight: 600; }
 .st-notes textarea {
   flex: 1;
   min-height: 140px;
   width: 100%;
-  max-width: 74ch;
-  padding: 12px 14px;
+    padding: 12px 14px;
   border: 1px solid var(--border-strong);
   background: var(--card);
   color: var(--text-main);
@@ -124,13 +166,13 @@
   font-size: 16px;                    /* smaller makes iPhones zoom in */
   line-height: 1.6;
   resize: none;
+  border-radius: 8px;
 }
 .st-notes textarea::placeholder { color: var(--text-muted); opacity: 0.8; }
 
 /* ── Board ──────────────────────────────────────────────── */
 
-/* The sheet and its toolbar fit the panel's height without scrolling when enlarged */
-.st-board { display: grid; gap: 10px; width: 100%; max-width: max(260px, (100dvh - var(--nav-h) - 240px) * 1.2); }
+.st-board { display: flex; flex-direction: column; gap: 10px; }
 .st-tools { display: flex; flex-wrap: wrap; gap: 6px 12px; }
 .st-tools > div { display: flex; align-items: center; }
 .st-color, .st-width { width: 30px; height: 34px; display: grid; place-items: center; cursor: pointer; }
@@ -141,26 +183,34 @@
 .st-width[aria-pressed="true"] { border-color: var(--ink-line); background: var(--card); }
 .st-canvas {
   display: block;
-  aspect-ratio: 6 / 5;
+  flex: 1 1 0;
+  min-height: 180px;
   width: 100%;
+  border-radius: 8px;
   border: 1px solid var(--border-strong);
-  background: radial-gradient(circle, var(--border) 1px, transparent 1.4px) 0 0 / 5% 6% var(--card);
+  background: var(--card) radial-gradient(circle, var(--border-strong) 0.8px, transparent 1.3px);
   color: var(--text-main);
   cursor: crosshair;
   touch-action: none;
   user-select: none;
 }
 .st-canvas[data-tool="eraser"] { cursor: cell; }
+.st-canvas[data-tool="hand"] { cursor: grab; }
+.st-canvas[data-tool="hand"]:active { cursor: grabbing; }
+.st-zoom { display: flex; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.st-zoom span { min-width: 40px; text-align: center; color: var(--text-muted); }
+/* Phones zoom with two fingers; without the buttons the row stays one line */
+@media (max-width: 767px) { .st-zoom button:not(:last-child) { display: none; } }
 .st-pager { display: flex; align-items: center; gap: 4px; font-size: 14px; }
 
 /* ── Timer ──────────────────────────────────────────────── */
 
 .st-time { display: grid; justify-items: start; gap: 16px; }
-.st-seg { display: flex; border: 1px solid var(--border-strong); }
+.st-seg { display: flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
 .st-seg button { padding: 7px 14px; font-size: 14px; color: var(--text-muted); cursor: pointer; }
 .st-seg button:hover { color: var(--text-main); }
 .st-seg button[aria-pressed="true"] { background: var(--text-main); color: var(--bg); }
-.st-digits { font-family: var(--font-plex-mono), monospace; font-size: 72px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.st-digits { font-family: var(--font-dm-mono), monospace; font-size: 72px; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
 .st-over { font-size: 16px; font-weight: 600; }
 .st-timebtns, .st-lengths { display: flex; flex-wrap: wrap; gap: 8px; }
 .st-check { display: flex; align-items: center; gap: 9px; font-size: 14px; cursor: pointer; }
@@ -168,6 +218,7 @@
 
 /* ── All notes ──────────────────────────────────────────── */
 
+.st-all, .st-saved, .st-time { max-width: 760px; margin-inline: auto; }
 .st-all { display: grid; gap: 14px; }
 .st-all ul { list-style: none; margin: 0; padding: 0; }
 .st-all li { display: flex; align-items: flex-start; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--border); }
@@ -177,3 +228,60 @@
 .st-all li b { display: block; font-weight: 600; }
 .st-all li span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 14px; color: var(--text-muted); overflow-wrap: anywhere; }
 .st-all li small { font-size: 13px; color: var(--text-muted); }
+
+/* ── Saved tracks and lessons ───────────────────────────── */
+
+.st-saved { display: grid; gap: 24px; }
+.st-saved h3 { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+.st-saved ul { list-style: none; margin: 0; padding: 0; }
+.st-saved li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.st-saved li > div { flex: 1; min-width: 0; }
+.st-saved .track-art { flex: none; width: 84px; height: 62px; border-radius: 8px; }
+.st-saved a { display: block; }
+.st-saved a:hover { color: var(--primary); }
+.st-saved-name { font-weight: 600; line-height: 1.35; }
+.st-saved-next { font-size: 14px; color: var(--text-muted); text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
+.st-saved small { font-size: 13px; color: var(--text-muted); }
+.st-saved-read { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.st-saved-read div { flex: 1; height: 4px; border-radius: 2px; background: var(--border); overflow: hidden; }
+.st-saved-read i { display: block; height: 100%; background: var(--brand-accent); }
+
+/* ── Bookmark button and its confirmation ───────────────── */
+
+.st-save.st-scope {
+  flex: none;
+  min-width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid var(--ink-line);
+  border-radius: 9px;
+  background: var(--card);
+  color: var(--text-main);
+  font-size: 13.5px;
+  cursor: pointer;
+}
+.st-save.st-scope[data-label] { height: 32px; padding-inline: 11px; }
+.st-save.st-scope:hover { border-color: var(--primary); color: var(--primary); }
+.st-save.st-scope[aria-pressed="true"] svg { color: var(--brand-accent); }
+
+.st-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 66;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  background: var(--text-main);
+  color: var(--bg);
+  font-family: var(--font-dm-sans), sans-serif;
+  font-size: 14.5px;
+  white-space: nowrap;
+}
+.st-toast button { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }

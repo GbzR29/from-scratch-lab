@@ -1,6 +1,7 @@
 // ── Board drawing ────────────────────────────────────────────────────────────
-// A sheet is SHEET_W × SHEET_H units whatever its size on screen, so a drawing made
-// on a phone opens the same on a computer.
+// A sheet is endless, measured in units whatever its size on screen, and opens on its
+// first SHEET_W × SHEET_H units, so a drawing made on a phone opens the same on a
+// computer. What part of it is in sight: view.ts.
 
 import type { Sheet, Stroke } from "./notebook";
 
@@ -10,13 +11,16 @@ export const SHEET_H = 1000;
 /** Pen colours after the first one, which is the theme's ink. Readable on both themes. */
 export const PEN_COLORS = ["#3f83cf", "#e0602e", "#3f9a63"];
 
-/** Adds a point unless it is within `min` units of the last one. */
+/** Adds a point unless it is within `min` units of the last one. Zoomed in, `min` is
+ *  smaller and the points keep one decimal. */
 export function addPoint(p: number[], x: number, y: number, min = 3) {
-  x = Math.round(x); y = Math.round(y);
+  x = roundPoint(x, min); y = roundPoint(y, min);
   const n = p.length;
   if (n && Math.hypot(x - p[n - 2], y - p[n - 1]) < min) return;
   p.push(x, y);
 }
+
+export const roundPoint = (v: number, min = 3) => (min < 2 ? Math.round(v * 10) / 10 : Math.round(v));
 
 function distanceToSegment(x: number, y: number, ax: number, ay: number, bx: number, by: number): number {
   const dx = bx - ax, dy = by - ay, len2 = dx * dx + dy * dy;

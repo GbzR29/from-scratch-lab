@@ -2,9 +2,12 @@
 
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { lastLessonHref, mergeLastLesson, type LastLesson } from "@/lib/tracks/progress";
+import { lastLessonHref, mergeLastLesson, resumeIndex, type LastLesson } from "@/lib/tracks/progress";
 import { EMPTY_PAGE, hrefOfPage, makeBackup, mergePage, pageOf, parsePage, readBackup, withSheet } from "@/lib/study/notebook";
-import { addPoint, eraseAlong, touches } from "@/lib/study/board";
+import { addPoint, eraseAlong, SHEET_H, SHEET_W, touches } from "@/lib/study/board";
+import { clampWidth, DEFAULT_SIZE, parseSize } from "@/lib/study/panel";
+import { mergeSaved, parseSaved, toggleSaved } from "@/lib/study/saved";
+import { fitView, MAX_ZOOM, panBy, zoomAt } from "@/lib/study/view";
 import { elapsed, isOver, isRunning, NEW_TIMER, parseTimer, pause, readout, roundsToday, setMode, settle, start } from "@/lib/study/timer";
 
 const MIN = 60_000;
@@ -67,7 +70,7 @@ test("notebook: one page for every language of a lesson", () => {
 test("notebook: a backup brings everything back and never overwrites", () => {
   const stroke = { c: 1, w: 4, p: [0, 0, 10, 10] };
   const saved = { title: "Chaos", note: "from the laptop", sheets: [[stroke]], at: 5 };
-  const back = readBackup(JSON.stringify(makeBackup({ "/Physics/chaos": saved })))!["/Physics/chaos"];
+  const back = readBackup(JSON.stringify(makeBackup({ "/Physics/chaos": saved })))!.pages["/Physics/chaos"];
   assert.deepEqual(back, saved);
   assert.deepEqual(mergePage(EMPTY_PAGE, back), saved);
   const both = mergePage({ title: "Chaos", note: "from the phone", sheets: [], at: 9 }, back);
@@ -88,4 +91,57 @@ test("board: blank sheets at the end go, the eraser takes what it touches", () =
   const p: number[] = [];
   addPoint(p, 1, 1); addPoint(p, 2, 1); addPoint(p, 9.6, 1);
   assert.deepEqual(p, [1, 1, 10, 1]);
+});
+
+test("board: zoomed in, points keep a decimal", () => {
+  const p: number[] = [];
+  addPoint(p, 1.04, 1, 0.5); addPoint(p, 1.3, 1, 0.5); addPoint(p, 1.86, 1, 0.5);
+  assert.deepEqual(p, [1, 1, 1.9, 1]);
+});
+
+test("board: opening a sheet shows all of it, whatever the shape of the panel", () => {
+  const far = [{ c: 0, w: 4, p: [-500, 40, 2400, 1900] }];
+  for (const [w, h] of [[368, 600], [1900, 880], [350, 200]]) {
+    for (const { sheet, box } of [{ sheet: [], box: [0, 0, SHEET_W, SHEET_H] }, { sheet: far, box: [-502, 0, 2402, 1902] }]) {
+      const v = fitView(w, h, sheet);
+      assert.ok(v.x <= box[0] + 1e-6 && v.y <= box[1] + 1e-6, "top left");
+      assert.ok(v.x + w / v.k >= box[2] - 1e-6 && v.y + h / v.k >= box[3] - 1e-6, "bottom right");
+    }
+  }
+});
+
+test("board: zooming keeps the point under the pointer, moving follows the hand", () => {
+  const v = { x: 30, y: -20, k: 0.5 }, z = zoomAt(v, 200, 100, 3);
+  assert.ok(Math.abs(200 / z.k + z.x - (200 / v.k + v.x)) < 1e-9);
+  assert.ok(Math.abs(100 / z.k + z.y - (100 / v.k + v.y)) < 1e-9);
+  assert.equal(zoomAt(v, 0, 0, 1e6).k, MAX_ZOOM);
+  const p = panBy(v, 10, 0);
+  assert.equal((100 - p.x) * p.k, (100 - v.x) * v.k + 10);
+});
+
+test("notebook size: always leaves an edge to drag back, and survives damaged data", () => {
+  assert.equal(clampWidth(5000, 1400), 1310);
+  assert.equal(clampWidth(10, 1400), 320);
+  assert.deepEqual(parseSize(null), DEFAULT_SIZE);
+  assert.deepEqual(parseSize({ w: "x", h: 9, split: NaN }), { ...DEFAULT_SIZE, h: 0.88 });
+});
+
+test("saved: newest first, once each, and carried by the backup", () => {
+  let list = toggleSaved([], "/Physics", "Physics", 1);
+  list = toggleSaved(list, "/C++/intro", "Intro", 2);
+  assert.deepEqual(list.map((s) => s.page), ["/C++/intro", "/Physics"]);
+  const back = readBackup(JSON.stringify(makeBackup({}, list)))!;
+  assert.deepEqual(back.saved, list);
+  assert.deepEqual(mergeSaved(list, back.saved), list, "importing twice changes nothing");
+  assert.deepEqual(readBackup('{"app":"from-scratch-lab","version":1,"pages":{}}')!.saved, [], "a file from before bookmarks");
+  assert.deepEqual(toggleSaved(list, "/C++/intro", "", 3).map((s) => s.page), ["/Physics"]);
+  assert.deepEqual(parseSaved([{ page: 3 }, null, { page: "x" }]), []);
+});
+
+test("continue: the last lesson read, else the first unfinished one", () => {
+  const chapters = [{ id: "a" }, { id: "b" }, { id: "c" }];
+  assert.equal(resumeIndex(chapters, new Set()), null);
+  assert.equal(resumeIndex(chapters, new Set(["a"])), 1);
+  assert.equal(resumeIndex(chapters, new Set(["a"]), "c"), 2);
+  assert.equal(resumeIndex(chapters, new Set(["a", "b", "c"]), "gone"), null);
 });

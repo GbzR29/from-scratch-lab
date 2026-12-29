@@ -36,8 +36,8 @@ export function LearnTopBar({ crumbs = [] }: { crumbs?: Crumb[] }) {
     <header className="lc-bar">
       <div className="lc-bar-in">
         <Link href={homeHref(urlLang)} className="lc-brand" aria-label={BRAND}>
-          <Mark size={34} />
-          <span className="lc-brand-name" aria-hidden="true">From Scratch<br />Lab</span>
+          <Mark size={28} />
+          <span className="lc-brand-name" aria-hidden="true">{BRAND}</span>
         </Link>
 
         <nav aria-label="Breadcrumb" className="lc-crumbs">

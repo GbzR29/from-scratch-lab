@@ -1,8 +1,8 @@
 "use client";
 
 // ── Hero figure frame ───────────────────────────────────────────────────────
-// What every home-page hero figure shares: the card (head with the figure's
-// number, a caption and the hint), the 440 × 320 stage (a gridded SVG, or a WebGL
+// What every home-page hero figure shares: the card (head with a caption,
+// the hint and the figure's number), the 440 × 320 stage (a gridded SVG, or a WebGL
 // scene through GLStage.tsx), and a foot with one slider and the formula it drives. useHeroClock runs a figure's animation
 // only while it is on screen, and not at all when the reader prefers reduced
 // motion. Styles: .hm-figure … in src/styles/home.css.
@@ -23,8 +23,8 @@ export type HeroProps = {
 };
 
 /** Font shorthands for SVG text in the drawings. */
-export const SERIF = "var(--font-spectral), serif";
-export const MONO = "var(--font-plex-mono), monospace";
+export const SERIF = '"Times New Roman", serif';
+export const MONO = "var(--font-dm-mono), monospace";
 
 /**
  * Calls tick(dt) every frame while the element is on screen. dt is in seconds,
@@ -54,7 +54,7 @@ export function useHeroClock(ref: RefObject<HTMLElement | null>, tick: (dt: numb
   }, [ref, always]);
 }
 
-export function HeroFrame({ figRef, ui, onNext, figNo, caption, aria, slider, formula, stage, children }: {
+export function HeroFrame({ figRef, ui, onNext, figNo, caption, aria, slider, formula, stage, paper, children }: {
   figRef: RefObject<HTMLElement | null>;
   ui: Strings;
   onNext: () => void;
@@ -66,19 +66,21 @@ export function HeroFrame({ figRef, ui, onNext, figNo, caption, aria, slider, fo
   formula: ReactNode;
   /** A stage of its own (GLStage) in place of the SVG that holds `children`. */
   stage?: ReactNode;
+  /** That stage is drawn on the page's paper, not on the dark of a WebGL scene. */
+  paper?: boolean;
   children?: ReactNode;
 }) {
   return (
     <figure className="hm-figure" ref={figRef}>
       <div className="hm-fig-head">
-        <b>fig. {figNo}</b>
-        <span>{caption}</span>
-        <span className="hm-fig-hint"><i />{ui.homeFigHint ?? "move it"}</span>
+        <b>{caption}</b>
+        <span className="hm-fig-hint">{ui.homeFigHint ?? "move it"}</span>
+        <span className="hm-fig-no">{figNo}</span>
         <button type="button" className="hm-fig-next" onClick={onNext} aria-label={ui.homeFigNextAria ?? "Show another figure"}>
           {ui.homeFigNext ?? "another"} →
         </button>
       </div>
-      {stage ? <div className="hm-fig-gl" role="img" aria-label={aria}>{stage}</div> : (
+      {stage ? <div className={paper ? "hm-fig-gl paper" : "hm-fig-gl"} role="img" aria-label={aria}>{stage}</div> : (
         <svg className="hm-fig-stage" viewBox="0 0 440 320" role="img" aria-label={aria}>
           {children}
         </svg>

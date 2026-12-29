@@ -1,32 +1,21 @@
 // src/components/brand/Mark.tsx
-// The From Scratch Lab mark: an isometric cube with dimension lines, drawn like
-// a technical drawing. Ink follows currentColor; the dot at the front corner
-// uses --brand-accent (or `accent`, for the link-preview images, which cannot
-// read CSS variables). Strokes thicken at small sizes so it survives as an icon.
+// The From Scratch Lab mark: three stacked layers in the brand orange, one built
+// on the other. `accent` is for the link-preview images, which cannot read CSS
+// variables. The browser icons (src/app/icon.*) are the same drawing.
 
-export function Mark({ size = 40, title, accent = "var(--brand-accent, #d9541e)" }: { size?: number; title?: string; accent?: string }) {
-  const sw = size <= 20 ? 5 : size <= 36 ? 3.4 : 2.4;
-  const thin = size <= 36 ? sw * 0.7 : 1.4;
+export function Mark({ size = 40, title, accent = "var(--brand-accent, #f95621)" }: { size?: number; title?: string; accent?: string }) {
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 72 72"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={sw}
-      strokeLinejoin="round"
-      strokeLinecap="round"
+      viewBox="0 0 40 40"
+      fill={accent}
       role={title ? "img" : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
       style={{ display: "block", flex: "none" }}
     >
-      <path d="M32 6 L52 17.5 L52 40.5 L32 52 L12 40.5 L12 17.5 Z" />
-      <path d="M12 17.5 L32 29 L52 17.5 M32 29 V52" />
-      <path d="M7 46 L27 57.5 M5.5 43.5 L8.5 48.5 M25.5 55 L28.5 60" strokeWidth={thin} />
-      <path d="M60 17.5 V40.5 M57 17.5 H63 M57 40.5 H63" strokeWidth={thin} />
-      <circle cx="32" cy="29" r="4" fill={accent} stroke="none" />
+      <path d="M1 12 20 2l19 10-19 10zM1 20l5.5-3 13.5 7.2L33.5 17l5.5 3-19 10zM1 28l5.5-3 13.5 7.2L33.5 25l5.5 3-19 10z" />
     </svg>
   );
 }

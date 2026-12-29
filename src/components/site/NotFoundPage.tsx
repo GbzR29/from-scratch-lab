@@ -22,7 +22,7 @@ export default function NotFoundPage() {
     <div className="home">
       <HomeNav />
       <main className="hm-in hm-404">
-        <div className="hm-kicker hm-label">{ui.notFoundEyebrow ?? "404 · page not found"}</div>
+        <div className="hm-facts">{ui.notFoundEyebrow ?? "404 · page not found"}</div>
         <h1>{ui.notFoundTitle ?? "Nothing here"}</h1>
         <p className="hm-lead">{ui.notFoundBody}</p>
         <Link className="hm-btn" href={homeHref(urlLang)}>{ui.notFoundBack ?? "See every track →"}</Link>

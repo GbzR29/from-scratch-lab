@@ -4,7 +4,7 @@
 // says lang="pt-BR"; the cost is a full page load when moving between the languages.
 
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Archivo, Spectral, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { DM_Mono, DM_Sans, Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { LanguageProvider } from "@/components/providers/LanguageProvider";
@@ -13,43 +13,24 @@ import { SITE_NAME } from "@/lib/tracks/seo";
 import { SEO_COPY } from "@/lib/tracks/seoText";
 import "@/app/globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+// One family for everything, its mono for code and numbers, and an italic serif
+// for a single word: the one in the home page title (src/styles/home.css).
+const dmSans = DM_Sans({
   subsets: ["latin"],
+  variable: "--font-dm-sans",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-
-// Home page and lesson type family (see src/styles/home.css, learn.css).
-// Archivo is the brand face, used condensed (font-stretch) for the name,
-// headings on the home page and small labels.
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
-  variable: "--font-archivo",
-});
-
-const spectral = Spectral({
+const dmMono = DM_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
-  style: ["normal", "italic"],
-  variable: "--font-spectral",
+  variable: "--font-dm-mono",
 });
 
-const plexSans = IBM_Plex_Sans({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-plex-sans",
-});
-
-const plexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-plex-mono",
+  weight: "400",
+  style: "italic",
+  variable: "--font-fraunces",
 });
 
 
@@ -67,7 +48,7 @@ export function RootShell({ lang, builtInEnglish, children }: Readonly<{ lang: U
 
   return (
     <html lang={lang === "pt" ? "pt-BR" : "en"}>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${archivo.variable} ${spectral.variable} ${plexSans.variable} ${plexMono.variable} antialiased`}>
+      <body className={`${dmSans.variable} ${dmMono.variable} ${fraunces.variable} antialiased`}>
 
         <LanguageProvider builtInEnglish={builtInEnglish}>
           <ThemeProvider>

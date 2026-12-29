@@ -1,7 +1,7 @@
 "use client";
 
-// ── One-minute experiences (sheet 04) ────────────────────────────────────────
-// One in front, across the sheet, and the other entries of lib/explore/experiences
+// ── One-minute experiences ────────────────────────────────────────
+// One in front, across the page, and the other entries of lib/explore/experiences
 // under it. Its picture is a still frame; under a mouse the real simulation runs in
 // its place. Styles: .hm-xp … in src/styles/home.css.
 

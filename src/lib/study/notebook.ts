@@ -3,6 +3,7 @@
 // the sheets of its board. The same page serves every language of the lesson.
 
 import { decodeSegment, langOfPath } from "@/lib/tracks/urls";
+import { parseSaved, type SavedPage } from "./saved";
 
 /** A pen stroke: colour number, width and x0, y0, x1, y1… in sheet units. */
 export interface Stroke { c: number; w: number; p: number[] }
@@ -64,16 +65,19 @@ export const isBlank = (p: NotePage) => !p.note.trim() && p.sheets.every((s) => 
 
 // ── Backup ───────────────────────────────────────────────────────────────────
 
-export interface Backup { app: "from-scratch-lab"; version: 1; pages: Record<string, NotePage> }
+/** `saved` is missing from files made before bookmarks existed. */
+export interface Backup { app: "from-scratch-lab"; version: 1; pages: Record<string, NotePage>; saved?: SavedPage[] }
 
-export const makeBackup = (pages: Record<string, NotePage>): Backup => ({ app: "from-scratch-lab", version: 1, pages });
+export const makeBackup = (pages: Record<string, NotePage>, saved: SavedPage[] = []): Backup =>
+  ({ app: "from-scratch-lab", version: 1, pages, saved });
 
-/** The pages of a backup file, or null if it is not one. */
-export function readBackup(text: string): Record<string, NotePage> | null {
+/** The pages and bookmarks of a backup file, or null if it is not one. */
+export function readBackup(text: string): { pages: Record<string, NotePage>; saved: SavedPage[] } | null {
   try {
     const v = JSON.parse(text) as Partial<Backup>;
     if (v?.app !== "from-scratch-lab" || !v.pages || typeof v.pages !== "object") return null;
-    return Object.fromEntries(Object.entries(v.pages).filter(([k]) => k.startsWith("/")).map(([k, p]) => [k, parsePage(p)]));
+    const pages = Object.entries(v.pages).filter(([k]) => k.startsWith("/")).map(([k, p]) => [k, parsePage(p)]);
+    return { pages: Object.fromEntries(pages), saved: parseSaved(v.saved) };
   } catch {
     return null;
   }

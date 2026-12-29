@@ -11,7 +11,7 @@ type PrismTheme = Record<string, CSSProperties>;
  */
 const BASE: CSSProperties = {
   color: "var(--code-text)",
-  fontFamily: "var(--font-plex-mono), ui-monospace, monospace",
+  fontFamily: "var(--font-dm-mono), ui-monospace, monospace",
   textAlign: "left",
   whiteSpace: "pre",
   wordSpacing: "normal",

@@ -31,7 +31,7 @@ export function NotesTab({ page, title }: { page: string; title: string }) {
   return (
     <div className="st-notes">
       <div className="st-row">
-        <label htmlFor="study-note">{text.noteLabel}</label>
+        <label htmlFor="study-note">{page === "/" ? text.general : text.noteLabel}</label>
         <span className="st-dim">{words === 1 ? text.word : text.words.replace("{n}", String(words))}</span>
       </div>
       <textarea
@@ -42,7 +42,7 @@ export function NotesTab({ page, title }: { page: string; title: string }) {
         onChange={(e) => { const v = e.target.value; update(() => ({ note: v })); }}
       />
       <div className="st-row">
-        <button type="button" className="st-btn" onClick={addSection}>§ {text.addSection}</button>
+        {page !== "/" && <button type="button" className="st-btn" onClick={addSection}>§ {text.addSection}</button>}
         <button
           type="button"
           className="st-link"

@@ -3,7 +3,8 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import { TRACK_ART } from "@/lib/tracks/art";
 import { TRACK_CATALOG } from "@/lib/tracks/catalog";
 import { homeTranslations } from "@/lib/i18n/home/homeTranslations";
 import { EDGE, GALAXIES } from "@/components/lesson/figures/blackhole/deepSkyShader";
@@ -17,7 +18,8 @@ const DECK = [...readFileSync(`${HERO}deck.ts`, "utf8").matchAll(/^  \{ Figure: 
   .map(([, name, track, chapter, webgl]) => ({ name, track, chapter, webgl: !!webgl }));
 
 test("every figure of the home page that names a lesson links to one that exists, with a title in Portuguese", async () => {
-  assert.equal(DECK.length, 15);
+  assert.equal(DECK.length, 16);
+  assert.equal(DECK[0].name, "Terrain");   // what "play" on the engraving opens
   for (const { track, chapter } of DECK.filter(d => d.track)) {
     const id = TRACK_CATALOG.find(t => t.path === track)?.id;
     assert.ok(id, track);
@@ -52,4 +54,13 @@ test("the galaxies of the deep sky do not overlap, since the shader draws one pe
     const apart = Math.acos(dot(forwardFrom(a.yaw, a.pitch), forwardFrom(b.yaw, b.pitch)));
     assert.ok(apart > EDGE * (a.radius + b.radius), `galaxies ${i} and ${i + 1 + j}`);
   }));
+});
+
+test("every track has its engraving, tint and short description in both languages", () => {
+  const { en, pt } = homeTranslations as unknown as Record<string, Record<string, string>>;
+  assert.deepEqual(Object.keys(TRACK_ART).sort(), TRACK_CATALOG.map((t) => t.id).sort());
+  for (const { id } of TRACK_CATALOG) {
+    assert.ok(existsSync(`public/home/${id}.webp`), id);
+    assert.ok(en[`trackShort_${id}`] && pt[`trackShort_${id}`], id);
+  }
 });

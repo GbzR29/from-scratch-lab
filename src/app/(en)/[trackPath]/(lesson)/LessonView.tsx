@@ -27,6 +27,7 @@ import { LessonComplete } from "@/components/lesson/LessonComplete";
 import { findHeading, noteJump, readingHeadingId } from "@/components/lesson/headingId";
 import { LessonLookContext } from "@/components/lesson/look";
 import { ReportLink } from "@/components/lesson/ReportLink";
+import { SaveButton } from "@/components/study/SaveButton";
 import { SupportNote } from "@/components/lesson/SupportNote";
 import { FigureMark } from "@/components/lesson/FigureMark";
 import { BeforeYouStart, PrereqProvider } from "@/components/lesson/Prerequisites";
@@ -436,11 +437,14 @@ export default function LessonView() {
                 </span></span>
               )}
             </p>
-            <ModeToggle
-              mode={mode}
-              onChange={setMode}
-              labels={{ read: ui.modeRead ?? "reading", focus: ui.modeFocus ?? "focus", title: ui.modeTitle ?? "Reading mode" }}
-            />
+            <div className="flex flex-wrap items-center gap-2">
+              <SaveButton page={`/${trackPath}/${activeChapterId}`} title={currentChapter?.title ?? activeChapterId} label />
+              <ModeToggle
+                mode={mode}
+                onChange={setMode}
+                labels={{ read: ui.modeRead ?? "reading", focus: ui.modeFocus ?? "focus", title: ui.modeTitle ?? "Reading mode" }}
+              />
+            </div>
           </div>
         </header>
 

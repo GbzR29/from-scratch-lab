@@ -3,7 +3,7 @@
 // ── Notebook button ──────────────────────────────────────────────────────────
 // Lives in the top bar of every page that has one. Opens the panel (downloaded on
 // the first opening), shows the timer while it is in use and ends the countdown,
-// panel open or not. Styles: src/styles/study.css.
+// panel open or not. It also shows the confirmation of a bookmark. Styles: src/styles/study.css.
 
 import "@/styles/study.css";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
@@ -13,6 +13,8 @@ import { NotebookPen } from "lucide-react";
 import { useStudyText } from "@/lib/i18n/study/studyTranslations";
 import { pageOf } from "@/lib/study/notebook";
 import { elapsed, isOver, lengthOf, readout, settle } from "@/lib/study/timer";
+import type { Tab } from "./StudyPanel";
+import { SavedToast } from "./SavedToast";
 import { readTimer, saveTimer, useTimer } from "./useStudy";
 
 const StudyPanel = lazy(() => import("./StudyPanel"));
@@ -20,16 +22,23 @@ const StudyPanel = lazy(() => import("./StudyPanel"));
 // Kept outside the component, so the panel stays open when another page mounts its own bar
 let wasOpen = false;
 
-export function StudyButton({ title }: { title: string }) {
+/** `page` = the notebook page to open, when it is not the address of the site page. */
+export function StudyButton({ title, page: fixed }: { title: string; page?: string }) {
   const text = useStudyText();
-  const page = pageOf(usePathname());
+  const path = pageOf(usePathname());
+  const page = fixed ?? path;
   const { timer, now, running } = useTimer();
   const button = useRef<HTMLButtonElement>(null);
 
   const [open, setOpenState] = useState(false);
   const setOpen = useCallback((on: boolean) => { wasOpen = on; setOpenState(on); }, []);
   useEffect(() => { if (wasOpen) setOpenState(true); }, []);
-  const close = useCallback(() => { setOpen(false); button.current?.focus(); }, [setOpen]);
+  const [asked, setAsked] = useState<{ tab: Tab } | null>(null);
+  const close = useCallback(() => {
+    setOpen(false);
+    setAsked(null);
+    requestAnimationFrame(() => button.current?.focus());   // once the panel no longer blocks the page
+  }, [setOpen]);
 
   // One timeout for the whole wait: browsers slow repeated timers down in background tabs
   useEffect(() => {
@@ -56,7 +65,7 @@ export function StudyButton({ title }: { title: string }) {
       <button
         ref={button}
         type="button"
-        className="st-open"
+        className="st-open st-scope"
         data-running={running || undefined}
         data-over={over || undefined}
         aria-expanded={open}
@@ -68,8 +77,9 @@ export function StudyButton({ title }: { title: string }) {
         {inUse ? <span className="st-open-time">{readout(timer, now)}</span> : <span className="st-open-label">{text.button}</span>}
       </button>
       <span className="sr-only" role="status">{over ? (timer.mode === "focus" ? text.focusOver : text.breakOver) : ""}</span>
+      <SavedToast onSee={() => { setAsked({ tab: "saved" }); setOpen(true); }} />
       {open && createPortal(
-        <Suspense fallback={null}><StudyPanel page={page} title={title} onClose={close} /></Suspense>,
+        <Suspense fallback={null}><StudyPanel page={page} title={title} asked={asked} onClose={close} /></Suspense>,
         document.body,
       )}
     </>

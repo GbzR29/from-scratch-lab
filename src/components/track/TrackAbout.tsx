@@ -8,10 +8,9 @@ import type { AboutText } from "@/lib/tracks/about";
 
 type Strings = Record<string, string | undefined>;
 
-export default function TrackAbout({ about, ui, sheet }: { about: AboutText; ui: Strings; sheet: string }) {
+export default function TrackAbout({ about, ui }: { about: AboutText; ui: Strings }) {
   return (
     <section className="tp-about">
-      <div className="tp-kicker">{sheet} 03 · {ui.tvAbout ?? "about this track"}</div>
       <h2>{about.title}</h2>
       <div className="tp-about-grid">
         <div className="tp-about-text">

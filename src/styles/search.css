@@ -3,41 +3,41 @@
    The search button and the box of src/components/nav/SiteSearch.tsx.
    Used by the Home bar and the lesson bar, and the box is portalled to
    <body>, so it carries its own tokens: the Home palette (home.css),
-   light = "drawing board", dark = "dusk".
+   light = warm paper, dark = charcoal.
 ========================================================= */
 
 .ss,
 .ss-open {
-  --ss-bg: #f7f6f0;
-  --ss-paper: #f2f0e8;
-  --ss-ink: #14304d;
-  --ss-soft: #3d5670;
-  --ss-muted: #66798c;
-  --ss-accent: #b3421a;
-  --ss-accent-low: rgba(217, 84, 30, 0.1);
-  --ss-line: #14304d;
-  --ss-line-soft: #c9cfd4;
-  --ss-row: #ecebe2;
-  --glyph-accent: #d9541e;
-  --glyph-bg: #f7f6f0;
-  --ss-mono: var(--font-plex-mono), ui-monospace, monospace;
-  --ss-serif: var(--font-spectral), Georgia, serif;
-  --ss-body: var(--font-plex-sans), system-ui, sans-serif;
+  --ss-bg: #fffefa;
+  --ss-paper: #faf9f5;
+  --ss-ink: #191a18;
+  --ss-soft: #55554f;
+  --ss-muted: #6b6a63;
+  --ss-accent: #b93a0e;
+  --ss-accent-low: rgba(249, 86, 33, 0.1);
+  --ss-line: #d3d1c8;
+  --ss-line-soft: #dbdad3;
+  --ss-row: #f1f0ea;
+  --glyph-accent: #f95621;
+  --glyph-bg: #fffefa;
+  --ss-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --ss-serif: var(--font-dm-sans), system-ui, sans-serif;
+  --ss-body: var(--font-dm-sans), system-ui, sans-serif;
 }
 .dark .ss,
 .dark .ss-open {
-  --ss-bg: #212436;
-  --ss-paper: #1a1c29;
-  --ss-ink: #e7e3ef;
-  --ss-soft: #c5c1d3;
-  --ss-muted: #8f8ca6;
-  --ss-accent: #f1b39c;
-  --ss-accent-low: rgba(241, 179, 156, 0.12);
-  --ss-line: #55587a;
-  --ss-line-soft: #2f3247;
-  --ss-row: #2a2d42;
-  --glyph-accent: #f1b39c;
-  --glyph-bg: #212436;
+  --ss-bg: #202325;
+  --ss-paper: #181a1b;
+  --ss-ink: #f7f5ef;
+  --ss-soft: #c2c1bc;
+  --ss-muted: #9b9a94;
+  --ss-accent: #ff7744;
+  --ss-accent-low: rgba(255, 119, 68, 0.12);
+  --ss-line: #3f4445;
+  --ss-line-soft: #323637;
+  --ss-row: #2a2e30;
+  --glyph-accent: #ff7744;
+  --glyph-bg: #202325;
 }
 
 /* ── Button ─────────────────────────────────────────────── */
@@ -51,6 +51,7 @@
   justify-content: center;
   padding: 0;
   border: 1px solid var(--ss-line);
+  border-radius: 8px;
   background: var(--ss-bg);
   color: var(--ss-ink);
   font-family: var(--ss-mono);
@@ -94,12 +95,13 @@
   flex-direction: column;
   background: var(--ss-bg);
   color: var(--ss-ink);
-  border: 1px solid var(--ss-line);
-  box-shadow: 6px 6px 0 rgba(20, 48, 77, 0.18);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 80px rgba(25, 26, 24, 0.22);
   font-family: var(--ss-body);
   animation: ss-drop 0.16s ease-out;
 }
-.dark .ss-panel { box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35); }
+.dark .ss-panel { box-shadow: 0 20px 80px rgba(0, 0, 0, 0.55); }
 
 .ss-field {
   display: flex;

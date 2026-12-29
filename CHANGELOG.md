@@ -14,6 +14,20 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Caderno com muito mais espaço.** A borda do painel agora se arrasta (no celular, a de cima) e o tamanho escolhido fica guardado. Clique duplo volta ao normal, e as setas do teclado também funcionam. Arrastar até o outro lado, ou usar o botão no topo do caderno, ocupa a tela inteira. Esc volta para o lado.
+  - **Notas e quadro lado a lado:** com o painel largo aparece a aba "Notas + quadro", com uma divisória que também se arrasta.
+  - **Quadro sem bordas:** a folha ocupa todo o espaço livre e continua para qualquer lado. Dá para mover (ferramenta mão, Espaço, botão do meio, roda ou dois dedos) e aproximar (botões, Ctrl + roda ou pinça). A caneta fica mais fina quando se aproxima, para escrever pequeno. Os desenhos antigos abrem inteiros, no mesmo lugar.
+  - O PNG agora sai recortado no desenho, com as cores novas do site.
+  - Corrigido: Ctrl+Z não funcionava logo depois de desenhar, só depois de clicar numa ferramenta.
+- **Trilhas e aulas salvas no caderno.** Um marcador nos cartões da página inicial, na página da trilha e no topo de cada aula guarda na aba nova "Salvos", com o progresso e o link para continuar de onde parou. Na página inicial, o filtro "Salvas" mostra só essas trilhas. Entram no backup; os backups antigos continuam valendo.
+- **O caderno também abre na página inicial**, com uma página de notas gerais.
+- Testes novos: a folha toda visível em qualquer formato de painel, o zoom no ponto do cursor, os limites do tamanho, os salvos no backup e a aula em que uma trilha continua.
+- **Visual novo no site inteiro**, adaptado de uma proposta feita com o GPT: papel claro (ou carvão, no escuro), tinta quase preta, um laranja só, cantos arredondados e as fontes DM Sans e DM Mono, com Fraunces itálica em uma palavra do título da página inicial. Saem o papel quadriculado, os rótulos em maiúsculas condensadas e a numeração das folhas. As cores dos dados nas figuras não mudaram, nem as cenas das experiências em tela cheia, que só trocaram de fonte.
+  - **Capa:** o título agora é "Entenda como tudo funciona", ao lado da gravura de uma montanha que vira malha de triângulos. O botão de play abre no mesmo lugar uma figura nova, o terreno em 3D, que gira com o dedo ou o mouse e em que se escolhe o número de divisões. "Outra figura" sorteia uma das quinze que já existiam. "Surpreenda-me" abre uma aula sorteada.
+  - **Trilhas:** as 14 numa grade só, com uma gravura (`public/home`) e uma descrição curta cada. Os filtros de área e nível, o progresso e o "continuar" ficaram. As descrições completas seguem na página de cada trilha, que também ganhou a gravura.
+  - O texto "Acredito que todo conhecimento deve ser gratuito" foi para "Como as aulas funcionam", no fim da página.
+  - Símbolo novo, de três camadas, no topo, nos ícones do navegador e nas imagens de prévia dos links, redesenhadas nas cores novas.
+  - As gravuras foram criadas com IA na proposta. Uma trilha nova precisa da sua, com a cor de fundo em `src/lib/tracks/art.ts` (um teste confere).
 - **Página nova `/explore`** (em inglês e português), com todas as experiências de um minuto, e o link "Experiências" no menu do topo e no do celular. Os cartões saem de `experiences.ts`. Entrou no sitemap, com imagem de prévia própria.
 - **Busca:** encontra as experiências ("baralho", "experiências", "aleatório") e as seções das aulas. Uma aula achada por uma seção mostra qual foi e abre nela. Títulos repetidos em quatro aulas ou mais ("Erros comuns") ficam de fora. As seções são lidas do código das aulas quando o índice é gerado (`src/lib/search/sections.ts`).
 - **Fim da trilha:** o rodapé da última aula dizia "trilha concluída" mesmo com aulas por ler. Agora diz "última aula da trilha" até todas estarem marcadas.

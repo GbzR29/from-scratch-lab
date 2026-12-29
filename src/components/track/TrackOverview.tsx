@@ -1,10 +1,10 @@
 "use client";
 
 // ── Track page (/<track>, /pt/<track>) ──────────────────────────────────────
-// The track as a sheet: its code, glyph, name and description, a button to
+// The track in one card: its area, engraving, name and description, a button to
 // continue (or start), the reader's progress, the tracks it builds on (taken
 // from the learning paths), a few facts, and the map of every section and
-// chapter, and for tracks with an about.ts, a sheet of prose under the map.
+// chapter, and for tracks with an about.ts, a section of prose under the map.
 // Progress comes from localStorage after mount.
 // Styles: src/styles/trackPage.css.
 
@@ -13,15 +13,17 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { LearnTopBar } from "@/components/lesson/LearnTopBar";
+import { TrackArt } from "@/components/brand/TrackArt";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
+import { SaveButton } from "@/components/study/SaveButton";
 import TrackMap, { mapSections } from "@/components/track/TrackMap";
 import TrackAbout from "@/components/track/TrackAbout";
 import { trackAbout } from "@/lib/tracks/about";
 import { getTrack } from "@/lib/tracks";
-import { TRACK_CATALOG, trackCode } from "@/lib/tracks/catalog";
+import { TRACK_CATALOG } from "@/lib/tracks/catalog";
 import { LEARNING_PATHS } from "@/lib/tracks/paths";
 import { trackName } from "@/lib/tracks/crumbs";
-import { lastLessonHref, readDone, readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
+import { lastLessonHref, readDone, readLastLesson, readVisited, resumeIndex, type LastLesson } from "@/lib/tracks/progress";
 import { getReference, referenceHref } from "@/lib/reference";
 import { chapterHref, homeHref, trackHref } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
@@ -86,10 +88,8 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
 
   // Continue where the reader stopped, else the first unfinished chapter, else start
   const lastId = last?.chapter ?? null;
-  const resume = lastId ?? (read > 0 ? chapters.find((c) => !done.has(c.id))?.id ?? null : null);
-  const resumeIndex = resume ? chapters.findIndex((c) => c.id === resume) : 0;
-  const target = chapters[resumeIndex] ?? chapters[0];
-  const sheet = ui.tvSheet ?? "Sheet";
+  const resume = resumeIndex(chapters, done, lastId);
+  const target = chapters[resume ?? 0];
   const num = (n: number) => n.toLocaleString(language === "pt" ? "pt-BR" : "en");
 
   return (
@@ -101,11 +101,14 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
           {/* ── Title sheet ── */}
           <section className="tp-sheet">
             <div className="tp-strip">
-              <span>{trackCode(info)} · {ui[`area_${info.area}`] ?? info.area}</span>
+              <span>{ui[`area_${info.area}`] ?? info.area}</span>
               <span>{ui[info.levelKey] ?? info.levelFallback}</span>
             </div>
             <div className="tp-title">
-              <span className="tp-glyph"><TrackGlyph id={info.id} size={96} /></span>
+              <div className="tp-art">
+                <TrackArt id={info.id} />
+                <SaveButton page={`/${trackPath}`} title={name} />
+              </div>
               <div>
                 <h1>{name}</h1>
                 <p>{ui[info.descKey] ?? info.descFallback}</p>
@@ -113,10 +116,10 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
             </div>
             <div className="tp-actions">
               <Link className="tp-go" href={last?.chapter === target.id ? lastLessonHref(last, lang) : chapterHref(trackPath, target.id, lang)}>
-                <small>{resume ? fill(ui.tvContinue ?? "Continue · chapter {n}", { n: resumeIndex + 1 }) : ui.tvStart ?? "Start · chapter 1"}</small>
+                <small>{resume !== null ? fill(ui.tvContinue ?? "Continue · chapter {n}", { n: resume + 1 }) : ui.tvStart ?? "Start · chapter 1"}</small>
                 <span>{target.title} →</span>
               </Link>
-              {resume && <Link className="tp-restart" href={chapterHref(trackPath, chapters[0].id, lang)}>{ui.tvFromStart ?? "Start from the beginning"}</Link>}
+              {resume !== null && <Link className="tp-restart" href={chapterHref(trackPath, chapters[0].id, lang)}>{ui.tvFromStart ?? "Start from the beginning"}</Link>}
               <div className="tp-progress">
                 <div><span>{fill(ui.tvReadOf ?? "{n} of {total} read", { n: read, total: lessons })}</span>{total > lessons && <span>{fill(ui.tvPlanned ?? "{n} planned", { n: total })}</span>}</div>
                 <div className="tp-bar" aria-hidden="true">
@@ -158,10 +161,7 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
         {/* ── Map ── */}
         <section className="tp-mapsec">
           <div className="tp-maphead">
-            <div>
-              <div className="tp-kicker">{sheet} 02 · {ui.tvMap ?? "track map"}</div>
-              <h2>{fill(ui.tvMapTitle ?? "{s} sections, {n} lessons", { s: num(sections.length), n: num(lessons) })}</h2>
-            </div>
+            <h2>{fill(ui.tvMapTitle ?? "{s} sections, {n} lessons", { s: num(sections.length), n: num(lessons) })}</h2>
             <ul className="tp-keys">
               <li><i className="read" />{ui.tvKeyRead ?? "read"}</li>
               <li><i className="started" />{ui.tvKeyStarted ?? "started"}</li>
@@ -182,7 +182,7 @@ export default function TrackOverview({ trackPath }: { trackPath: string }) {
         </section>
 
         {/* ── About (tracks with an about.ts) ── */}
-        {about && <TrackAbout about={about} ui={ui} sheet={sheet} />}
+        {about && <TrackAbout about={about} ui={ui} />}
       </main>
     </div>
   );

@@ -5,6 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { readStored, useStored, writeStored } from "@/lib/study/store";
 import { EMPTY_PAGE, isBlank, PAGE_KEY, parsePage, type NotePage } from "@/lib/study/notebook";
+import { NO_SAVED, parseSaved, SAVED_KEY, toggleSaved } from "@/lib/study/saved";
 import { isRunning, NEW_TIMER, parseTimer, type Timer } from "@/lib/study/timer";
 
 /** The notebook page of a site page, and a way to change it (saved at once). */
@@ -18,6 +19,16 @@ export function useNotePage(page: string, title: string) {
     writeStored(key, isBlank(next) && !next.note ? null : next);
   }, [key, title]);
   return [value, update] as const;
+}
+
+/** The saved tracks and lessons, and a way to add or remove one. */
+export function useSaved() {
+  const saved = useStored(SAVED_KEY, parseSaved, NO_SAVED);
+  const toggle = useCallback((page: string, title: string) => {
+    const next = toggleSaved(readStored(SAVED_KEY, parseSaved), page, title, Date.now());
+    writeStored(SAVED_KEY, next.length ? next : null);
+  }, []);
+  return [saved, toggle] as const;
 }
 
 const TIMER_KEY = "timer";

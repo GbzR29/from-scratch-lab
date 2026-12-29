@@ -3,7 +3,8 @@
 // ── Home navigation ─────────────────────────────────────────────────────────
 // The bar on top of the home page (the track list) and the 404: the mark and
 // name, the main links, the search box, the language switch, the theme toggle
-// and the Ko-fi link. On phones the links and tools (not the search) move into the ☰ sheet
+// and the Ko-fi link. The notebook opens on its general notes, which belong to the home page.
+// On phones the links and tools (not the search or the notebook) move into the ☰ sheet
 // (components/nav/SiteMenu). Styles: .hm-nav in home.css.
 
 import Link from "next/link";
@@ -14,6 +15,8 @@ import { SiteMenu } from "@/components/nav/SiteMenu";
 import { SiteSearch } from "@/components/nav/SiteSearch";
 import { BRAND, LANGUAGES, useSiteLinks } from "@/components/nav/siteLinks";
 import { LINKS } from "@/components/nav/links";
+import { StudyButton } from "@/components/study/StudyButton";
+import { useStudyText } from "@/lib/i18n/study/studyTranslations";
 import { Mark } from "@/components/brand/Mark";
 import { ThemeIcon, themeLabel as plain } from "@/components/brand/ThemeIcon";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
@@ -25,6 +28,7 @@ export default function HomeNav() {
   const { theme, toggleTheme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
   const ui = t as unknown as Strings;
+  const study = useStudyText();
   const pathname = usePathname();
   const links = useSiteLinks();
   const urlLang = useUrlLang();
@@ -34,12 +38,8 @@ export default function HomeNav() {
     <header className="hm-navbar">
       <nav className="hm-nav hm-in" aria-label="Primary">
         <Link className="hm-brand" href={homeHref(urlLang)} aria-label={BRAND}>
-          <Mark size={40} />
-          <span className="hm-brand-name" aria-hidden="true">
-            From Scratch
-            <br />
-            Lab
-          </span>
+          <Mark size={34} />
+          <span className="hm-brand-name" aria-hidden="true">{BRAND}</span>
         </Link>
         <div className="hm-links">
           {links.map((l) => (
@@ -49,6 +49,7 @@ export default function HomeNav() {
           ))}
         </div>
         <SiteSearch className="hm-search" wide />
+        <StudyButton title={study.general} page="/" />
         <div className="hm-tools">
           <div className="hm-langs" role="group" aria-label={t.navLanguage}>
             {LANGUAGES.map((code) => (

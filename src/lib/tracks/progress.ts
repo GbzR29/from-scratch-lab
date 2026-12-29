@@ -73,6 +73,16 @@ export function lastLessonHref(last: LastLesson, lang?: UrlLang): string {
   return chapterHref(last.track, last.chapter, lang) + (last.section ? `#${last.section}` : "");
 }
 
+/** Index of the chapter to continue a track at: the last one read, else the first
+ *  unfinished one. null = not started. */
+export function resumeIndex(chapters: { id: string }[], done: Set<string>, lastId?: string | null): number | null {
+  const at = lastId ? chapters.findIndex((c) => c.id === lastId) : -1;
+  if (at >= 0) return at;
+  if (!chapters.some((c) => done.has(c.id))) return null;
+  const next = chapters.findIndex((c) => !done.has(c.id));
+  return next >= 0 ? next : null;
+}
+
 /** Remembers the open chapter (and section, once known) for "continue" on the home and track pages. */
 export function rememberLastLesson(last: LastLesson) {
   try { localStorage.setItem(LAST_KEY, JSON.stringify(mergeLastLesson(readLastLesson(), last))); } catch { /* storage blocked */ }

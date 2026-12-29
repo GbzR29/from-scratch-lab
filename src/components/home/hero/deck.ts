@@ -6,6 +6,7 @@
 
 import type { ComponentType } from "react";
 import type { HeroProps } from "./frame";
+import Terrain from "./Terrain";
 import Pendulum from "./Pendulum";
 import SineWave from "./SineWave";
 import Projectile from "./Projectile";
@@ -42,8 +43,9 @@ export interface DeckFigure {
   webgl?: true;
 }
 
-/** In the order "another" shows them: the subject changes at each step, and the WebGL figures sit apart. */
+/** The first one is the live version of the hero's engraving. In the order "another" shows them: the subject changes at each step, and the WebGL figures sit apart. */
 export const DECK: DeckFigure[] = [
+  { Figure: Terrain, lesson: { track: "OpenGL", chapter: "terrain" } },
   { Figure: Raster, lesson: { track: "OpenGL", chapter: "pipeline" } },
   { Figure: BlackHole, lesson: { track: "GLSL", chapter: "black-hole" }, webgl: true },
   { Figure: Pendulum, lesson: { track: "Physics", chapter: "simple-harmonic" } },

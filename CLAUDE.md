@@ -22,9 +22,9 @@ Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newe
 ## Where things live
 
 ```
-src/components/home/hero/              the live figure beside the home title: HeroFigure picks one of a deck per visit (frame.tsx =
+src/components/home/hero/              beside the home title: HeroFigure = the mountain engraving, whose buttons open the live figures of a deck (Terrain first, or a random one) (frame.tsx =
                                        shared card + useHeroClock; one file per figure; add a figure = one file + one entry in
-                                       deck.ts, with the lesson that teaches it, linked under the figure); WebGL figures = GLStage (loads the scene when near) + stages/ (HeroGL + the lesson's *Scene.ts renderer); home/ExperiencesSection.tsx = sheet 04, the one-minute experiences: chaos in front (still frame public/explore/chaos-wide.webp, live under the mouse), every other entry of lib/explore/experiences.ts below it by itself
+                                       deck.ts, with the lesson that teaches it, linked under the figure); WebGL figures = GLStage (loads the scene when near) + stages/ (HeroGL + the lesson's *Scene.ts renderer); home/ExperiencesSection.tsx = the one-minute experiences: chaos in front (still frame public/explore/chaos-wide.webp, live under the mouse), every other entry of lib/explore/experiences.ts below it by itself
 src/app/(en)/layout.tsx, src/app/pt/layout.tsx   the two root layouts (server HTML lang en / pt-BR); the document itself = components/site/RootShell.tsx;
                                        404s: components/site/NotFoundPage (each tree's not-found.tsx + app/global-not-found.tsx for unmatched URLs)
 src/app/(en)/page.tsx, src/components/home/ home page = the track list (TracksHome.tsx: cards from the catalog + progress, HomeNav,
@@ -38,14 +38,16 @@ src/components/explore/                full-screen experiences, lived before a l
                                        words, <id>/stage.ts = drawing on canvas (no React), ExploreBar.tsx = shared top bar, ExploreCard.tsx = the link on the home page and in
                                        the lesson (its picture, public/explore/<id>.webp, is a real frame). A new one = an entry in src/lib/explore/experiences.ts + <id>Text.ts +
                                        page.tsx and opengraph-image.tsx in both app trees; /explore lists them all (ExploreIndex.tsx); maths, texts and routes in src/lib/explore, styles src/styles/explore.css
-src/components/study/                  the notebook: StudyButton (in LearnTopBar) opens StudyPanel = notes, board, timer, all notes + backup; per page, shared by EN/PT;
+src/components/study/                  the notebook: StudyButton (in LearnTopBar and HomeNav, whose page is "/") opens StudyPanel = notes, board, timer, saved, all notes + backup; per page, shared by EN/PT;
+                                       size dragged by the reader (usePanelSize, DragHandle; full screen; notes + board side by side when wide); board = SheetEditor (tools) + useSheetView (endless paper: pan, zoom);
+                                       SaveButton = the bookmark of a track or lesson (saved.ts, by page address); .st-scope on whatever is drawn outside a .learn page gives it the lesson tokens;
                                        rules and storage in src/lib/study (store.ts = localStorage "study:*"), text in src/lib/i18n/study, styles src/styles/study.css
 src/app/(en)/[trackPath]/(lesson)/     LessonView.tsx = the ONE reader for every lesson of every track, mounted by layout.tsx
                                        (which 404s any first segment that is not a track); [chapterId]/page.tsx (/<track>/<id>)
                                        only gives metadata + JSON-LD (src/lib/tracks/lessonRoutes.tsx, seo.ts)
 src/app/(en)/[trackPath]/(overview)/   page.tsx = /<track>, the track page (components/track/TrackOverview + TrackMap, styles
                                        src/styles/trackPage.css; redirects old ?chapter= links); outside (lesson), so no reader
-src/components/brand/                  Mark (the logo), TrackGlyph (one drawn icon per track id), ThemeIcon
+src/components/brand/                  Mark (the logo; same drawing in src/app/icon.*), TrackGlyph (one drawn icon per track id), TrackArt (its engraving: public/home/<id>.webp, ink on white; tint + home order in src/lib/tracks/art.ts; a new track needs both and trackShort_<id> in i18n/home), ThemeIcon
 src/styles/lessonChrome.css, lessonBody.css   lesson top bar + sidebar, and the inside of lessons (plates, numbered sections, figure frames)
 src/app/pt/                            Portuguese copies with their own URLs (/pt, /pt/<track>/<id>): thin files
                                        reusing the English pages with lang "pt"; LanguageProvider reads the /pt prefix
@@ -162,6 +164,8 @@ from the `chapters` array — never hand-write them.
 - Match the surrounding code style: section comments `// ── Title ───`, English
   code comments, CSS variables such as `var(--text-muted)` for colors.
 - Keep files small with a single responsibility; split instead of growing past ~600 lines.
+
+- Look (2026-12-29): DM Sans + DM Mono (Fraunces italic only in the home title), warm paper / charcoal, one orange; labels in bold sentence case, no uppercase or condensed type. Tokens: home.css (--hm-*), learn.css, search.css, sitemenu.css.
 
 ## Still to do (agreed, one small step at a time)
 
