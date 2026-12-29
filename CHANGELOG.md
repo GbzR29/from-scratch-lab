@@ -14,6 +14,14 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Música: as quatro aulas que faltavam, EN e PT.** A trilha está completa, com 20 aulas, e ganhou as seções Harmonia e Melodia e forma.
+  - **Os modos e a escala pentatônica** (`modes`): os sete modos vistos de dois jeitos (mesmas notas ou mesma casa), do mais claro ao mais escuro, a armadura por p = r − f, as pentatônicas e a escala blues. A aula anterior já anunciava este assunto.
+  - **Acordes: tríades e sétimas** (`chords`): as quatro tríades como terças empilhadas, a razão 4 : 5 : 6 do acorde maior, inversões, acordes com sétima, o trítono dentro do G7 e a leitura de cifras.
+  - **Círculo das quintas e progressões de acordes** (`progressions`): campo harmônico, numerais romanos, casa, afastamento e tensão, o V emprestado das tonalidades menores, cadências, progressões comuns e condução de vozes (9 semitons em vez de 31 em C–G–Am–F).
+  - **Melodia e forma** (`melody-form`): notas dentro e fora do acorde, contorno, motivo, pergunta e resposta na "Ode à Alegria", blues de 12 compassos, AABA, verso e refrão.
+  - **Figuras novas, todas com som no piano ou no violão:** modos na pauta e na linha de quintas, improvisar na pentatônica com acompanhamento, montador de acordes, círculo das quintas, ciclo de quatro acordes com as vozes desenhadas, editor de melodia, motivo e suas transformações, "Ode à Alegria" frase a frase e mapas de formas. E quatro rodadas de prática.
+  - Testes novos (`tests/music.test.ts`) para as contas de `figures/music/harmony.ts`: nomes das notas, modos, acordes, campo harmônico, condução de vozes e os números citados nas aulas.
+  - Intervalos: a referência ao capítulo das cadências apontava para o 21; é o 19.
 - **Corrigido: a experiência do buraco negro às vezes não abria no Firefox** ("This page couldn't load") logo depois do palpite. O primeiro quadro podia trazer um horário anterior ao início da queda, e o relógio começava negativo. A mesma proteção entrou na base que anima as figuras das aulas (`useRaf`), nas outras experiências e nas miniaturas, com um teste.
 - **Buraco negro com um céu mais discreto:** saem as nebulosas e as galáxias coloridas, ficam só as estrelas e o rastro da Via Láctea. A imagem do cartão também é nova. A figura da página inicial continua com as galáxias.
 - **As experiências de um minuto ganharam um desenho novo**, a partir de um protótipo feito com o GPT. A ideia é que a própria matemática faça a imagem: nada é foto, vídeo ou textura. As perguntas, os textos e as contas não mudaram.

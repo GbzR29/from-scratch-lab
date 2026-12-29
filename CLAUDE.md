@@ -119,6 +119,7 @@ src/components/lesson/figures/genai/   Generative AI figures: model.ts runs the 
                                        scripts/models/llm_model.py: tokenizer, forward with a key/value cache, sampling), llmParts.tsx = their shared pieces,
                                        llmTexts.ts = the texts the lessons quote numbers about (tests/llm.test.ts); gptNumpy.ts runs the gpt.bin of projects/gpt-numpy
                                        (the lesson build-a-gpt; site copies public/models/gpt-numpy-*.bin; retraining = new numbers in that lesson and tests/llm.test.ts)
+src/components/lesson/figures/music/harmony.ts   the maths of modes, chords, keys, voice leading and melody roles (no JSX: tests/music.test.ts checks it and the numbers the lessons quote)
 src/components/lesson/glsl/            ShaderPlayground + GLSL figures
 src/components/lesson/DocsLayout.tsx, LearnTopBar.tsx, src/components/sidebar/LessonSidebar.tsx   shared lesson layout (slim top bar with breadcrumbs, height --nav-h)
 ```

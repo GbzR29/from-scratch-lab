@@ -1,8 +1,8 @@
 // src/lib/tracks/music/index.tsx
 
 // The Music track: music from the ground up, every idea heard. Sound itself
-// first (pitch, timbre, loudness), then rhythm, notes and the staff, scales and
-// harmony. The widgets play through the audio kit (components/lesson/kit/audio).
+// first (pitch, timbre, loudness), then rhythm, notes and the staff, scales,
+// harmony, melody and form. The widgets play through the audio kit (components/lesson/kit/audio).
 
 import type { Chapter } from "@/lib/tracks/types";
 
@@ -10,6 +10,8 @@ const SOUND = "Sound";
 const RHYTHM = "Rhythm";
 const NOTES = "Notes";
 const SCALES = "Scales";
+const HARMONY = "Harmony";
+const MELODY = "Melody & Form";
 
 export const musicChapters: Chapter[] = [
   { id: "what-is-sound", section: SOUND, title: "What Is Sound?", minRead: 14, load: () => import("./chapters/what-is-sound").then((m) => m.WhatIsSoundContent) },
@@ -28,4 +30,8 @@ export const musicChapters: Chapter[] = [
   { id: "intervals", section: SCALES, title: "Intervals", minRead: 19, load: () => import("./chapters/intervals").then((m) => m.IntervalsContent) },
   { id: "major-scale", section: SCALES, title: "The Major Scale", minRead: 19, load: () => import("./chapters/major-scale").then((m) => m.MajorScaleContent) },
   { id: "minor-scale", section: SCALES, title: "Minor Scales", minRead: 19, load: () => import("./chapters/minor-scale").then((m) => m.MinorScaleContent) },
+  { id: "modes", section: SCALES, title: "Modes and the Pentatonic Scale", minRead: 20, load: () => import("./chapters/modes").then((m) => m.ModesContent) },
+  { id: "chords", section: HARMONY, title: "Chords: Triads and Sevenths", minRead: 19, load: () => import("./chapters/chords").then((m) => m.ChordsContent) },
+  { id: "progressions", section: HARMONY, title: "The Circle of Fifths and Chord Progressions", minRead: 22, load: () => import("./chapters/progressions").then((m) => m.ProgressionsContent) },
+  { id: "melody-form", section: MELODY, title: "Melody and Form", minRead: 20, load: () => import("./chapters/melody-form").then((m) => m.MelodyFormContent) },
 ];

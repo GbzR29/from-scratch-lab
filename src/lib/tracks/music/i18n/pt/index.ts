@@ -18,9 +18,13 @@ import temperament from "./temperament";
 import intervals from "./intervals";
 import majorScale from "./major-scale";
 import minorScale from "./minor-scale";
+import modes from "./modes";
+import chords from "./chords";
+import progressions from "./progressions";
+import melodyForm from "./melody-form";
 
 const bundle: LessonText = {
-  strings: { ...whatIsSound, ...pitch, ...timbre, ...loudness, ...pulse, ...durations, ...meter, ...syncopation, ...playingInTime, ...noteNames, ...staff, ...accidentals, ...temperament, ...intervals, ...majorScale, ...minorScale },
+  strings: { ...whatIsSound, ...pitch, ...timbre, ...loudness, ...pulse, ...durations, ...meter, ...syncopation, ...playingInTime, ...noteNames, ...staff, ...accidentals, ...temperament, ...intervals, ...majorScale, ...minorScale, ...modes, ...chords, ...progressions, ...melodyForm },
   titles: track.titles,
   sections: track.sections,
 };

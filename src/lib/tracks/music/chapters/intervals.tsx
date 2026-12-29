@@ -204,7 +204,7 @@ export function IntervalsContent({ t }: { t: TrackTranslations }) {
       </p>
       <p>
         {tx(t, "musInt_tritone",
-          "The tritone has the strongest reputation. Medieval singers avoided F–B (chapter 12), and a later Latin saying called it \"diabolus in musica\", the devil in music. Yet it is everywhere in modern music: it is the tension inside the dominant seventh chord that makes a cadence pull home (chapter 21), and Bernstein opened \"Maria\" with it.")}
+          "The tritone has the strongest reputation. Medieval singers avoided F–B (chapter 12), and a later Latin saying called it \"diabolus in musica\", the devil in music. Yet it is everywhere in modern music: it is the tension inside the dominant seventh chord that makes a cadence pull home (chapter 19), and Bernstein opened \"Maria\" with it.")}
       </p>
 
       <MusicIntervalLadderFigure t={t} />

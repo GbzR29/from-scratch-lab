@@ -1081,7 +1081,7 @@
   },
   "music/intervals": {
     "created": "2026-10-13",
-    "updated": "2026-10-28"
+    "updated": "2026-12-29"
   },
   "music/major-scale": {
     "created": "2026-10-13",
@@ -1090,6 +1090,22 @@
   "music/minor-scale": {
     "created": "2026-10-13",
     "updated": "2026-10-28"
+  },
+  "music/modes": {
+    "created": "2026-12-29",
+    "updated": "2026-12-29"
+  },
+  "music/chords": {
+    "created": "2026-12-29",
+    "updated": "2026-12-29"
+  },
+  "music/progressions": {
+    "created": "2026-12-29",
+    "updated": "2026-12-29"
+  },
+  "music/melody-form": {
+    "created": "2026-12-29",
+    "updated": "2026-12-29"
   },
   "opengl/legacy": {
     "created": "2026-05-30",

@@ -88,3 +88,16 @@ export function SharpArt() {
     </svg>
   );
 }
+
+/** A scrap of staff with a triad stacked on its lines, each note in its job's colour. */
+export function ChordArt() {
+  return (
+    <svg viewBox="0 0 96 56" className="w-[96px] h-[56px]" aria-hidden>
+      {[0, 1, 2, 3, 4].map(i => <line key={i} x1={4} x2={92} y1={12 + i * 8} y2={12 + i * 8} stroke={C.fg} strokeOpacity={0.55} strokeWidth={1.1} />)}
+      <Clef kind="treble" x={18} y={36} s={8} color={C.fg} />
+      {[[44, C.sky], [36, C.amber], [28, C.green]].map(([y, c]) => (
+        <ellipse key={y} cx={62} cy={y} rx={5.6} ry={4} transform={`rotate(-18 62 ${y})`} fill={String(c)} />
+      ))}
+    </svg>
+  );
+}

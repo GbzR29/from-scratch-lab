@@ -18,12 +18,18 @@ const track = {
     intervals: "Intervalos",
     "major-scale": "A escala maior",
     "minor-scale": "Escalas menores",
+    modes: "Os modos e a escala pentatônica",
+    chords: "Acordes: tríades e sétimas",
+    progressions: "Círculo das quintas e progressões de acordes",
+    "melody-form": "Melodia e forma",
   } as Record<string, string>,
   sections: {
     Sound: "Som",
     Rhythm: "Ritmo",
     Notes: "Notas",
     Scales: "Escalas",
+    Harmony: "Harmonia",
+    "Melody & Form": "Melodia e forma",
   } as Record<string, string>,
 };
 
