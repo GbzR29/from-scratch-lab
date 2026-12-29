@@ -21,12 +21,12 @@ const BASE: Omit<OceanParams, "sea"> = {
   water: { ...DEFAULT_WATER, depth: 400, slope: 0, detail: 0, shoreFoam: 0, caustics: 0, camHeight: CAM },
 };
 
-export default function OceanStage({ value, inGallery }: StageProps) {
+export default function OceanStage({ value }: StageProps) {
   const [look, setLook] = useState<Look>({ yaw: 0.9, pitch: -0.1, fov: 1.0 });
   const [time, setTime] = useState(0);
   const draw = (gl: WebGL2RenderingContext, r: OceanRes, size: Size) => drawOcean(gl, r, size, look, { ...BASE, sea: seaAt(value) }, SKY, ALL, time);
   return (
-    <HeroGL init={gl => initOcean(gl, CAM, 0)} draw={draw} look={look} inGallery={inGallery}
+    <HeroGL init={gl => initOcean(gl, CAM, 0)} draw={draw} look={look}
       onLook={l => setLook({ ...l, pitch: Math.max(-0.6, Math.min(0.3, l.pitch)) })} tick={dt => setTime(s => s + dt)} />
   );
 }

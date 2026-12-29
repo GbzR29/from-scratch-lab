@@ -76,10 +76,16 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
 .xp-late { animation: xp-late 0.9s step-end; }
 @keyframes xp-late { from { visibility: hidden; } }
 
+/* A number written in full, and words that change without moving the buttons (deck/) */
+.xp-words .xp-whole { font-family: var(--font-plex-mono), monospace; font-size: clamp(15px, 1.5vw, 21px); line-height: 1.45; color: var(--xp-accent); }
+.xp-words .xp-steady { min-height: 4.2em; }
+.xp-btns > :disabled { opacity: 0.4; pointer-events: none; }
+
 .xp-clock { display: grid; font-variant-numeric: tabular-nums; }
 .xp-clock b { font-family: var(--font-plex-mono), monospace; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1; letter-spacing: -0.04em; }
 .xp-clock small { font-size: 0.4em; letter-spacing: 0; color: var(--xp-soft); }
 .xp-clock span { margin-top: 8px; color: var(--xp-soft); font-size: 15px; }
+.xp-clock sup { font-size: 0.72em; line-height: 0; }
 .xp-clock i { font-style: normal; font-family: var(--font-plex-mono), monospace; color: var(--xp-ink); }
 /* The time parted is the headline by then */
 .xp[data-phase="parted"] .xp-clock:has(~ .xp-words h2), .xp[data-phase="calm"] .xp-clock { display: none; }

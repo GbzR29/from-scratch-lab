@@ -1,7 +1,7 @@
 "use client";
 
 // Combinatorics 2: the factorial (definition, n! = n·(n − 1)!, why 0! = 1,
-// simplifying quotients, how fast it grows); simple permutations P_n = n!;
+// simplifying quotients, how fast it grows; a deck against 10⁸⁰, figure); simple permutations P_n = n!;
 // permutations with conditions (fixed places, blocks kept together, "not
 // together" as total minus together, one item before another, alternating);
 // permutations with repeated items (anagrams, figure; shortest grid paths);
@@ -14,7 +14,9 @@ import { Related } from "@/components/lesson/Related";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
+import { ExploreCard } from "@/components/explore/ExploreCard";
 import { AnagramFigure } from "@/components/lesson/figures/math/AnagramFigure";
+import { InsertionFigure } from "@/components/lesson/figures/math/InsertionFigure";
 import { MathPracticeFigure } from "@/components/lesson/figures/math/MathPracticeFigure";
 
 const r = String.raw;
@@ -79,6 +81,38 @@ export function PermutationsContent({ t }: { t: TrackTranslations }) {
         {tx(t, "mPerm_growBody",
           "The factorial grows faster than any power. 10! is already over three million, 20! is about 2.4 · 10¹⁸, and a deck of 52 cards can be shuffled into 52! ≈ 8 · 10⁶⁷ orders. That is why a well-shuffled deck is almost certainly in an order that no deck in history has ever been in.")}
       </p>
+
+      <H2>{tx(t, "mPerm_deckTitle", "A deck against the universe")}</H2>
+      <p>
+        {tx(t, "mPerm_deckBody",
+          "How big is 52!? One way to feel it is to compare it with something else that is huge. The observable universe has about 10⁸⁰ atoms; that is an estimate of the scale, not a count. 52! is smaller, by a factor of more than a trillion. So the question is how many different cards to add until the orders outnumber the atoms. Guess before you read on.")}
+      </p>
+      <ExploreCard id="deck" />
+      <H3>{tx(t, "mPerm_insTitle", "What one more card does")}</H3>
+      <p>
+        {tx(t, "mPerm_insBody",
+          "Take any order of n − 1 cards and one new card. It can go before all of them, after all of them, or into one of the n − 2 gaps between neighbours: 1 + 1 + (n − 2) = n places. So each old order turns into n new ones. No new order comes from two different old ones, because removing the new card tells you which old order it was. That is the rule n! = n · (n − 1)! again, now seen from the old orders.")}
+      </p>
+      <InsertionFigure t={t} />
+      <H3>{tx(t, "mPerm_sevenTitle", "Why seven cards are enough")}</H3>
+      <p>
+        {tx(t, "mPerm_sevenBody",
+          "Going from 52 to 59 cards multiplies the number of orders seven times, by 53, 54, 55, 56, 57, 58 and 59. Each of those factors is more than 50, so seven of them make more than 50⁷, about 780 billion, and the exact product is larger still.")}
+      </p>
+      <Derivation t={t} label={tx(t, "mPerm_eqSeven", "From 52! to 10⁸⁰")}
+        steps={[
+          { tex: r`\frac{10^{80}}{52!} \approx 1.24 \cdot 10^{12}`, full: true, why: tx(t, "mPerm_v1", "what is missing, with 52! ≈ 8.07 · 10⁶⁷: the number of orders has to grow this many times") },
+          { tex: r`\frac{58!}{52!} = 53 \cdot 54 \cdot 55 \cdot 56 \cdot 57 \cdot 58 \approx 2.91 \cdot 10^{10}`, full: true, why: tx(t, "mPerm_v2", "six more cards: the 52! cancels and six factors are left; not enough yet") },
+          { tex: r`\frac{59!}{52!} = \frac{58!}{52!} \cdot 59 \approx 1.72 \cdot 10^{12}`, full: true, why: tx(t, "mPerm_v3", "the seventh card multiplies all of that by 59, and passes what was missing") },
+          { tex: r`58! \approx 2.35 \cdot 10^{78} \;<\; 10^{80} \;<\; \green{59! \approx 1.39 \cdot 10^{80}}`, full: true, why: tx(t, "mPerm_v4", "so 59 cards is the smallest deck with more than 10⁸⁰ orders") },
+        ]} />
+      <p>
+        {tx(t, "mPerm_sixtyBody",
+          "What happens with card 60? It does not add 60 orders: it multiplies all of them by 60. That is also why n! ends up ahead of 2ⁿ or 10ⁿ. Those multiply by the same number at every step, while the factorial multiplies by a number that keeps growing. 2³ = 8 is more than 3! = 6, but 4! = 24 is already more than 2⁴ = 16, and from there the factorial never falls behind. At 70 cards it passes a googol, a 1 followed by 100 zeros: 69! ≈ 1.71 · 10⁹⁸ and 70! ≈ 1.20 · 10¹⁰⁰.")}
+      </p>
+      <Callout type="info" t={t}>
+        {tx(t, "mPerm_seedBody", "Some programs cannot reach most of the orders. A generator that keeps 128 bits has 2¹²⁸ ≈ 3.4 · 10³⁸ possible states, and each one leads to one shuffle. There are 8 · 10⁶⁷ orders, so most of them can never come out. That is the case of Math.random in Chrome. To shuffle cards for real, a program needs a source with at least 226 random bits, because 2²²⁵ < 52! < 2²²⁶.")}
+      </Callout>
 
       <H2>{tx(t, "mPerm_simpleTitle", "Simple permutations")}</H2>
       <p>

@@ -6,13 +6,15 @@
 // time), and the "another" button in its head steps through the rest. The
 // server renders the first figure; the pick happens right after hydration,
 // while the card is still fading in (hm-rise), so the swap is not seen.
-// useHeroDeck holds the pick in the page, because the gallery leaves that
-// figure out.
+// Under the figure, a link to the lesson that teaches it.
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { useUrlLang } from "@/lib/i18n/useUrlLang";
 import type { Strings } from "./frame";
-import { DECK } from "./deck";
+import { DECK, deckLesson } from "./deck";
 
 const STORE = "hm-hero-fig";
 
@@ -31,7 +33,7 @@ function pickOnVisit() {
 }
 
 /** The hero's figure index and the "another" step. */
-export function useHeroDeck() {
+function useHeroDeck() {
   const [index, setIndex] = useState(0);
   useEffect(() => {
     const id = requestAnimationFrame(() => setIndex(pickOnVisit()));
@@ -42,15 +44,32 @@ export function useHeroDeck() {
 }
 
 /** Locale-aware number formatting for the figures. */
-export function useFigureNum() {
+function useFigureNum() {
   const { language } = useLanguage();
   return (v: number, d: number) =>
     v.toLocaleString(language === "pt" ? "pt-BR" : "en", { minimumFractionDigits: d, maximumFractionDigits: d });
 }
 
-export default function HeroFigure({ index, onNext }: { index: number; onNext: () => void }) {
+export default function HeroFigure() {
   const { t } = useLanguage();
+  const ui = t as unknown as Strings;
   const num = useFigureNum();
+  const { index, next } = useHeroDeck();
+  const lesson = deckLesson(DECK[index], useUrlLang());
   const { Figure } = DECK[index];
-  return <Figure key={index} ui={t as unknown as Strings} num={num} onNext={onNext} figNo={`${index + 1}/${DECK.length}`} />;
+  return (
+    <div className="hm-hero-fig">
+      <Figure key={index} ui={ui} num={num} onNext={next} figNo={`${index + 1}/${DECK.length}`} />
+      {lesson && (
+        <Link className="hm-fig-lesson" href={lesson.href}>
+          <TrackGlyph id={lesson.trackId} size={30} />
+          <span>
+            <small>{ui.homeFigLesson ?? "taught in"} · {ui[`trackName_${lesson.trackId}`] ?? lesson.trackTitle}</small>
+            <span>{lesson.title}</span>
+          </span>
+          <i aria-hidden="true">→</i>
+        </Link>
+      )}
+    </div>
+  );
 }

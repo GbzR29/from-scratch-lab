@@ -28,10 +28,10 @@ test("every figure of the home page that names a lesson links to one that exists
   }
 });
 
-test("the gallery never shows more than one WebGL figure, whichever the hero shows", () => {
-  const webgl = (i: number) => source(DECK[i].name).includes("<GLStage");
-  assert.equal(DECK.filter((_, i) => webgl(i)).length, 4);
-  assert.ok([0, 1, 2, 3, 4, 5, 6].filter(webgl).length <= 1);
+test("two WebGL figures never follow each other, so each step of the hero loads one scene at most", () => {
+  const webgl = DECK.map(({ name }) => source(name).includes("<GLStage"));
+  assert.equal(webgl.filter(Boolean).length, 4);
+  webgl.forEach((is, i) => assert.ok(!(is && webgl[(i + 1) % webgl.length]), DECK[i].name));
 });
 
 test("every text of the home figures exists in English and Portuguese", () => {

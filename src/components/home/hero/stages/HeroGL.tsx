@@ -12,7 +12,7 @@ import { useHeroClock } from "../frame";
 // Frames averaged before deciding, and the frame time (s) that counts as slow
 const SAMPLE = 24, SLOW = 0.026, MIN_RES = 0.3;
 
-export function HeroGL<R>({ init, draw, look, onLook, onHover, orbit, tick, still = false, inGallery }: {
+export function HeroGL<R>({ init, draw, look, onLook, onHover, orbit, tick, still = false }: {
   init: (gl: WebGL2RenderingContext) => Promise<R>;
   draw: (gl: WebGL2RenderingContext, res: R, size: Size) => void;
   look: Look;
@@ -23,7 +23,6 @@ export function HeroGL<R>({ init, draw, look, onLook, onHover, orbit, tick, stil
   tick: (dt: number) => void;
   /** The picture does not move, it only gets sharper: runs under reduced motion too. */
   still?: boolean;
-  inGallery: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [res, setRes] = useState(() => Math.min(1, 1.25 / (window.devicePixelRatio || 1)));   // sharp enough on phones, too
@@ -48,7 +47,7 @@ export function HeroGL<R>({ init, draw, look, onLook, onHover, orbit, tick, stil
     <div ref={ref}>
       <GLView<R> init={async gl => { const r = await init(gl); setReady(true); return r; }} draw={draw}
         look={look} onLook={onLook} onHover={onHover} orbit={orbit} frame={[look, draw]} resolution={res}
-        aspect={440 / 320} phoneAspect={null} wheelZoom={false} touchAction={inGallery ? "auto" : "pan-y"} />
+        aspect={440 / 320} phoneAspect={null} wheelZoom={false} touchAction="pan-y" />
     </div>
   );
 }

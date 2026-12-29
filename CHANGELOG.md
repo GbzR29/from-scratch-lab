@@ -12,6 +12,19 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ## Dezembro de 2026
 
+### 2026-12-29
+
+- **Página inicial: a folha 4 agora é só das experiências de um minuto** ("O que cabe em um minuto?"). As seis figuras vivas saíram: repetiam as da folha 1 e disputavam atenção com as experiências.
+  - A dos pêndulos ocupa a largura toda. A imagem é um quadro parado da simulação; ao passar o mouse, 240 pêndulos de verdade caem no lugar dela. No celular e com movimento reduzido, fica a imagem.
+  - As outras experiências aparecem embaixo, tiradas da lista `experiences.ts`: uma nova entra na página inicial sozinha.
+  - O link para os simuladores continua no fim da folha.
+- **Página inicial, folha 1:** a figura ao lado do título agora traz embaixo o link da aula que a ensina, que antes só existia na galeria. O botão "Ver o caos em um minuto" saiu, para o convite não aparecer duas vezes.
+- **Experiência nova de um minuto: "Um baralho contra o universo"** (`/explore/deck`, em inglês e português). A pessoa embaralha 52 cartas numa ordem que provavelmente nunca existiu, dá um palpite e acrescenta cartas até as ordens passarem dos 10⁸⁰ átomos do universo observável. Bastam sete. Depois segue até um googol (70 cartas), tenta escrever um googolplex e soma 1.
+  - O desenho é a própria conta: as ordens de 52 cartas são uma galáxia, porque 52! é mais ou menos o número de átomos das estrelas da Via Láctea. Cada carta nova afasta a câmera, e tudo o que havia vira um ponto entre 53, depois entre 54, e assim por diante.
+  - Os fatoriais são exatos (BigInt, `src/lib/explore/deck.ts`). O embaralhamento usa o gerador criptográfico do navegador, porque o Math.random não alcança a maioria das ordens.
+- **Matemática, "Fatorial e permutações":** seção nova "Um baralho contra o universo", com uma figura que insere uma carta em cada lugar possível, a conta de por que sete cartas bastam e o que muda na carta 60. O link do fim da experiência leva a ela.
+- Testes novos: 52! por extenso, os limites de 59 e 70 cartas, os números citados nos textos e o embaralhamento sem preferência por nenhuma carta.
+
 ### 2026-12-28
 
 - **Experiência nova de um minuto: "Você consegue ser aleatório?"** (`/explore/random`, em inglês e português). A pessoa aperta esquerda ou direita cem vezes, como se jogasse uma moeda, e uma máquina adivinha cada toque antes dela.

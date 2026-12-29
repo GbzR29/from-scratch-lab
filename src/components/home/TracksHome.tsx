@@ -2,8 +2,8 @@
 "use client";
 
 // The home page (/ and /pt), drawn as a set of sheets: the title sheet with a
-// live figure, the track catalog, a gallery of live figures, the suggested
-// paths and how the lessons work. Reading progress and "continue" come from localStorage.
+// live figure, the track catalog, the suggested paths, the one-minute
+// experiences and how the lessons work. Reading progress and "continue" come from localStorage.
 
 import "@/styles/home.css";
 import Link from "next/link";
@@ -11,17 +11,15 @@ import { useEffect, useState } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import HomeNav from "@/components/home/HomeNav";
 import HomeFooter from "@/components/home/HomeFooter";
-import HeroFigure, { useHeroDeck } from "@/components/home/hero/HeroFigure";
+import HeroFigure from "@/components/home/hero/HeroFigure";
 import TrackCatalog from "@/components/home/TrackCatalog";
-import FigureGallery from "@/components/home/FigureGallery";
-import { ExploreCard } from "@/components/explore/ExploreCard";
+import ExperiencesSection from "@/components/home/ExperiencesSection";
 import PathsSection from "@/components/home/PathsSection";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { getTrack } from "@/lib/tracks";
 import { TRACK_CATALOG } from "@/lib/tracks/catalog";
 import { lastLessonHref, readDone, readLastLesson, readVisited, type LastLesson } from "@/lib/tracks/progress";
-import { CHAOS_TEXT } from "@/lib/explore/chaosText";
-import { exploreHref, simulatorsHref } from "@/lib/tracks/urls";
+import { simulatorsHref } from "@/lib/tracks/urls";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 
 type Strings = Record<string, string | undefined>;
@@ -37,11 +35,10 @@ const TOTAL_LESSONS = AVAILABLE.reduce((n, info) => n + (getTrack(info.path)?.ch
 // ── Page ─────────────────────────────────────────────────────────────────────
 
 export default function TracksHome() {
-  const { t, language } = useLanguage();
+  const { t } = useLanguage();
   const urlLang = useUrlLang();
   const ui = t as unknown as Strings;
   const sheet = ui.homeSheet ?? "Sheet";
-  const hero = useHeroDeck();
 
   // Progress lives in localStorage, so it is read after mount (the server has none)
   const [visited, setVisited] = useState<Record<string, number>>({});
@@ -84,10 +81,9 @@ export default function TracksHome() {
                 </Link>
               )}
               <a className={last && lastInfo ? "hm-btn quiet" : "hm-btn"} href="#tracks">{ui.homeChoose ?? "Choose a track"} →</a>
-              <Link className="hm-btn quiet" href={exploreHref("chaos", urlLang)}>{CHAOS_TEXT[language === "pt" ? "pt" : "en"].heroLink}</Link>
             </div>
           </div>
-          <HeroFigure index={hero.index} onNext={hero.next} />
+          <HeroFigure />
         </section>
 
         {/* ── Sheet 02: catalog ── */}
@@ -113,18 +109,14 @@ export default function TracksHome() {
           </div>
         </section>
 
-        {/* ── Sheet 04: figures ── */}
-        <section id="figures" className="hm-sec alt">
+        {/* ── Sheet 04: experiences ── */}
+        <section id="experiences" className="hm-sec alt">
           <div className="hm-in">
-            <div className="hm-kicker hm-label">{sheet} 04 · {ui.homeGallery ?? "figures"}</div>
-            <h2>{ui.homeGalleryTitle ?? "Figures you can move"}</h2>
-            <p className="hm-sec-lead">{ui.homeGalleryLead}</p>
-            <div className="xc-pair">
-              <ExploreCard id="random" />
-              <ExploreCard id="chaos" />
-            </div>
-            <FigureGallery heroIndex={hero.index} sheet={4} lang={urlLang} />
-            <Link className="hm-gal-more" href={simulatorsHref(urlLang)}>{ui.homeGallerySims ?? "Simulators you can open on their own"} →</Link>
+            <div className="hm-kicker hm-label">{sheet} 04 · {ui.homeExplore ?? "experiences"}</div>
+            <h2>{ui.homeExploreTitle ?? "What fits in one minute?"}</h2>
+            <p className="hm-sec-lead">{ui.homeExploreLead ?? "Each one starts with a question and ends at the lesson that explains the answer."}</p>
+            <ExperiencesSection start={ui.homeExploreStart ?? "Start"} />
+            <Link className="hm-more" href={simulatorsHref(urlLang)}>{ui.homeSims ?? "Simulators you can open on their own"} →</Link>
           </div>
         </section>
 

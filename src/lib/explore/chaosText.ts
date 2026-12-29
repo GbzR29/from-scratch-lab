@@ -11,7 +11,6 @@ const en = {
   seoTitle: "Chaos: 240 double pendulums, one thousandth of a millimetre apart",
   seoDesc: "Drop two double pendulums that start a thousandth of a millimetre apart, guess how long they will move together, and then drop 240 of them. Interactive, free, in the browser.",
   cardText: "They start a thousandth of a millimetre apart. How long will they move together?",
-  heroLink: "See chaos in one minute",
 
   stage: "Double pendulum. Drag the bobs, or use the arrow keys: left and right turn the upper arm, up and down the lower one.",
   soundOn: "Turn sound on", soundOff: "Turn sound off",
@@ -60,7 +59,6 @@ const pt: typeof en = {
   seoTitle: "Caos: 240 pêndulos duplos a um milésimo de milímetro um do outro",
   seoDesc: "Solte dois pêndulos duplos que começam a um milésimo de milímetro de distância, dê seu palpite de quanto tempo vão andar juntos e depois solte 240. Interativo, grátis, no navegador.",
   cardText: "Eles começam a um milésimo de milímetro um do outro. Por quanto tempo vão se mover juntos?",
-  heroLink: "Ver o caos em um minuto",
 
   stage: "Pêndulo duplo. Arraste as bolinhas ou use as setas: esquerda e direita giram o braço de cima, para cima e para baixo giram o de baixo.",
   soundOn: "Ligar o som", soundOff: "Desligar o som",

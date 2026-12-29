@@ -15,7 +15,7 @@ import { HeroGL } from "./HeroGL";
 const SPP = 2, REST = 800;      // paths per pixel per frame; frames before it rests
 const clamp = (v: number, m: number) => Math.max(-m, Math.min(m, v));
 
-export default function PathStage({ value, inGallery, onSamples }: StageProps & { onSamples: (n: number) => void }) {
+export default function PathStage({ value, onSamples }: StageProps & { onSamples: (n: number) => void }) {
   const [look, setLook] = useState<Look>({ yaw: 0.08, pitch: -0.04, fov: 0.61 });
   const [, setFrame] = useState(0);
   const frames = useRef(0);
@@ -24,7 +24,7 @@ export default function PathStage({ value, inGallery, onSamples }: StageProps & 
     frames.current = r.frames;
   };
   return (
-    <HeroGL init={initPath} draw={draw} look={look} orbit still inGallery={inGallery}
+    <HeroGL init={initPath} draw={draw} look={look} orbit still
       onLook={l => setLook({ ...l, yaw: clamp(l.yaw, 0.7), pitch: clamp(l.pitch, 0.5) })}
       tick={() => { if (frames.current < REST) { onSamples(frames.current * SPP); setFrame(f => f + 1); } }} />
   );

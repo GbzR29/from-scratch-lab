@@ -12,8 +12,6 @@ import { useEffect, useRef, useState, type ComponentType } from "react";
 export type StageProps = {
   /** The slider's value. */
   value: number;
-  /** In the gallery, which phones scroll sideways, a finger on the drawing moves the page only. */
-  inGallery: boolean;
 };
 
 export function GLStage<P extends StageProps>({ load, ...props }: P & {

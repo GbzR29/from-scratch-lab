@@ -3,7 +3,7 @@
 // ── Way into an experience ───────────────────────────────────────────────────
 // A wide link with a real frame of it (public/explore/<id>.webp), on the home page and
 // in the lesson. Takes the colours of the page around it. Styles: .xc in
-// src/styles/exploreCard.css; .xc-pair puts two side by side.
+// src/styles/exploreCard.css; .xc-row puts several side by side.
 
 import "@/styles/exploreCard.css";
 import Image from "next/image";

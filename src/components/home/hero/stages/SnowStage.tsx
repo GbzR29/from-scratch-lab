@@ -12,7 +12,7 @@ import { HeroGL } from "./HeroGL";
 
 const PARAMS: SnowParams = { ...SNOW_DEFAULT, mode: "ball", inset: false };
 
-export default function SnowStage({ value, inGallery }: StageProps) {
+export default function SnowStage({ value }: StageProps) {
   const [time, setTime] = useState(0);
   const hover = useRef<{ x: number; y: number } | null>(null);
   const params = { ...PARAMS, depth: value };
@@ -24,7 +24,7 @@ export default function SnowStage({ value, inGallery }: StageProps) {
   };
   const draw = (gl: WebGL2RenderingContext, r: SnowRes, size: Size) => drawSnow(gl, r, size, params, time, hover.current);
   return (
-    <HeroGL init={init} draw={draw} look={SNOW_LOOK} inGallery={inGallery}
+    <HeroGL init={init} draw={draw} look={SNOW_LOOK}
       onHover={p => { hover.current = p; }} tick={dt => setTime(s => s + dt)} />
   );
 }

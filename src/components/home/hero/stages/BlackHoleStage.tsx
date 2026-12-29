@@ -14,12 +14,12 @@ const START: Look = { yaw: 0, pitch: -0.16, fov: 0.85 };
 const PARAMS = { ...BLACKHOLE_DEFAULT, back: 2, rOut: 9, step: 0.08 };
 const DRIFT = 0.02;             // rad/s
 
-export default function BlackHoleStage({ value, inGallery }: StageProps) {
+export default function BlackHoleStage({ value }: StageProps) {
   const [look, setLook] = useState(START);
   const [clock, setClock] = useState(0);
   const draw = (gl: WebGL2RenderingContext, r: BlackHoleRes, size: Size) => drawBlackHole(gl, r, size, look, { ...PARAMS, dist: value }, clock);
   return (
-    <HeroGL init={gl => initBlackHole(gl, true)} draw={draw} look={look} onLook={setLook} orbit inGallery={inGallery}
+    <HeroGL init={gl => initBlackHole(gl, true)} draw={draw} look={look} onLook={setLook} orbit
       tick={dt => { setClock(c => c + dt); setLook(l => ({ ...l, yaw: l.yaw + dt * DRIFT })); }} />
   );
 }

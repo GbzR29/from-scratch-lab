@@ -21,6 +21,6 @@ export default function PathTracer({ ui, num, onNext, figNo }: HeroProps) {
       aria={ui.homeFigPathAria ?? "A room with a metal ball and a glass ball, drawn by following random light paths; the noise fades as paths add up"}
       slider={{ label: ui.homeFigPathSlider ?? "bounces of light", value: String(bounces), min: 1, max: 8, step: 1, at: bounces, set: setBounces }}
       formula={<>{ui.homeFigPathNoise ?? "noise"} ∝ 1/√<i>N</i> · <i>N</i> = <b>{num(samples, 0)}</b></>}
-      stage={<GLStage load={load} value={bounces} inGallery={!onNext} onSamples={setSamples} />} />
+      stage={<GLStage load={load} value={bounces} onSamples={setSamples} />} />
   );
 }

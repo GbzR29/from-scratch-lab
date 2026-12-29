@@ -97,7 +97,7 @@ const chapters: Chapter[] = [
   { id: "pde",                    section: CALCULUS, title: "Partial Differential Equations: Heat & Waves", minRead: 25, load: () => import("./chapters/pde").then((m) => m.PdeContent) },
 
   { id: "counting",          section: COMBINATORICS, title: "What Is Combinatorics? The Counting Principles", minRead: 18, load: () => import("./chapters/counting").then((m) => m.CountingContent) },
-  { id: "permutations",      section: COMBINATORICS, title: "Factorials & Permutations",                   minRead: 22, load: () => import("./chapters/permutations").then((m) => m.PermutationsContent) },
+  { id: "permutations",      section: COMBINATORICS, title: "Factorials & Permutations",                   minRead: 26, load: () => import("./chapters/permutations").then((m) => m.PermutationsContent) },
   { id: "arrangements",      section: COMBINATORICS, title: "Arrangements: When Order Matters",            minRead: 20, load: () => import("./chapters/arrangements").then((m) => m.ArrangementsContent) },
   { id: "combinations",      section: COMBINATORICS, title: "Combinations: When Order Does Not Matter",    minRead: 24, load: () => import("./chapters/combinations").then((m) => m.CombinationsContent) },
   { id: "counting-advanced", section: COMBINATORICS, title: "Harder Counting: Repetition, Groups & Overlaps", minRead: 25, load: () => import("./chapters/counting-advanced").then((m) => m.CountingAdvancedContent) },

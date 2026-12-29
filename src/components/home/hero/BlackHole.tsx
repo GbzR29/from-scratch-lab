@@ -22,6 +22,6 @@ export default function BlackHole({ ui, num, onNext, figNo }: HeroProps) {
       aria={ui.homeFigHoleAria ?? "A black hole with a glowing disk in front of stars and galaxies; its gravity bends their light into arcs and rings"}
       slider={{ label: ui.homeFigHoleSlider ?? "distance D", value: <>{num(dist, 0)} r<sub>s</sub></>, min: 12, max: 45, step: 1, at: dist, set: setDist }}
       formula={<><i>b</i> = 3√3 <i>r</i>ₛ / 2 · {ui.homeFigHoleShadow ?? "shadow"} <b>{num(shadow, 1)}°</b></>}
-      stage={<GLStage load={load} value={dist} inGallery={!onNext} />} />
+      stage={<GLStage load={load} value={dist} />} />
   );
 }

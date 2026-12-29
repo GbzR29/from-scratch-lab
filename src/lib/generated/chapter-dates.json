@@ -925,7 +925,7 @@
   },
   "math/permutations": {
     "created": "2026-10-27",
-    "updated": "2026-10-27"
+    "updated": "2026-12-29"
   },
   "math/arrangements": {
     "created": "2026-10-27",
@@ -989,7 +989,7 @@
   },
   "math/chains-with-memory": {
     "created": "2026-11-03",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   "math/bayes-metropolis": {
     "created": "2026-11-03",
@@ -1505,7 +1505,7 @@
   },
   "physics/chaos": {
     "created": "2026-10-18",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   "physics/statistical-mechanics": {
     "created": "2026-10-18",

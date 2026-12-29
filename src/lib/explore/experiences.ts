@@ -4,9 +4,10 @@
 
 import type { UrlLang } from "@/lib/tracks/urls";
 import { CHAOS_TEXT } from "./chaosText";
+import { DECK_TEXT } from "./deckText";
 import { RANDOM_TEXT } from "./randomText";
 
-export type ExperienceId = "chaos" | "random";
+export type ExperienceId = "chaos" | "random" | "deck";
 
 export interface Experience {
   text: Record<UrlLang, { name: string; seoTitle: string; seoDesc: string; cardText: string }>;
@@ -18,6 +19,7 @@ export interface Experience {
 export const EXPERIENCES: Record<ExperienceId, Experience> = {
   chaos: { text: CHAOS_TEXT, glyph: "physics", lesson: { track: "Physics", chapter: "chaos", section: "determinism-is-not-predictability" } },
   random: { text: RANDOM_TEXT, glyph: "math", lesson: { track: "Math", chapter: "chains-with-memory", section: "a-machine-that-guesses-your-next-press" } },
+  deck: { text: DECK_TEXT, glyph: "math", lesson: { track: "Math", chapter: "permutations", section: "a-deck-against-the-universe" } },
 };
 
 /** What they all say: on the card and in the bar at the top. */

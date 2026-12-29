@@ -224,14 +224,7 @@ html.dark:has(.home) body { background-color: #1a1c29; }
 .hm-resume em { display: block; margin-top: 2px; font-style: normal; font-size: 13.5px; line-height: 1.35; opacity: 0.8; }
 
 /* The live figure next to the title */
-.hm-figure {
-  flex: 1 1 420px;
-  min-width: 0;
-  margin: 0;
-  border: 1.5px solid var(--hm-line);
-  background: var(--hm-surface);
-  box-shadow: 8px 8px 0 color-mix(in srgb, var(--hm-ink) 12%, transparent);
-}
+.hm-figure { margin: 0; }
 .hm-fig-head {
   display: flex;
   align-items: center;
@@ -288,31 +281,70 @@ html.dark:has(.home) body { background-color: #1a1c29; }
 .hm-fig-formula { font-family: var(--hm-serif); font-size: 19px; }
 .hm-fig-formula b { color: var(--hm-accent-text); }
 
-/* ── Figure gallery (sheet 04, FigureGallery.tsx) ───────── */
+/* The figure and, under it, the lesson that teaches it: one card */
+.hm-hero-fig {
+  flex: 1 1 420px;
+  min-width: 0;
+  border: 1.5px solid var(--hm-line);
+  background: var(--hm-surface);
+  box-shadow: 8px 8px 0 color-mix(in srgb, var(--hm-ink) 12%, transparent);
+  animation: hm-rise 0.8s ease 0.2s both;
+}
+.hm-fig-lesson {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-top: 1.5px solid var(--hm-line);
+}
+.hm-fig-lesson > span { display: grid; min-width: 0; }
+.hm-fig-lesson small {
+  font-family: var(--hm-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+  color: var(--hm-accent-text);
+}
+.hm-fig-lesson > span > span { font-family: var(--hm-serif); font-size: 17px; line-height: 1.25; }
+.hm-fig-lesson i { margin-left: auto; font-style: normal; color: var(--hm-muted); transition: translate 0.2s; }
+.hm-fig-lesson:hover > span > span { color: var(--hm-accent-text); }
+.hm-fig-lesson:hover i { color: var(--hm-accent-text); translate: 3px 0; }
 
-.hm-gal {
+/* ── Experiences (sheet 04, ExperiencesSection.tsx) ─────── */
+
+/* The main one: its picture across the sheet, always night, the words on its empty left side */
+.home .hm-xp {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
+  align-items: center;
+  min-height: clamp(380px, 42vw, 500px);
   margin-top: 30px;
+  border: 1.5px solid var(--hm-line);
+  background: #14151f;
+  color: #e7e3ef;
+  overflow: hidden;
 }
-@media (max-width: 1100px) { .hm-gal { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Phones: one strip that scrolls sideways, a card at a time */
-@media (max-width: 640px) {
-  .hm-gal {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 88%;
-    gap: 14px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    padding-bottom: 12px;
-  }
-  .hm-gal-card { scroll-snap-align: start; }
+.hm-xp-pic, .hm-xp-pic > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hm-xp-pic { pointer-events: none; }
+.hm-xp-pic img { object-fit: cover; transition: opacity 0.4s; }
+.hm-xp-pic[data-live] img { opacity: 0; }
+.hm-xp-words { position: relative; display: grid; gap: 14px; justify-items: start; max-width: 460px; padding: 28px clamp(20px, 4vw, 48px); }
+.hm-xp-words b { font-family: var(--hm-serif); font-weight: 500; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.08; text-wrap: balance; }
+.hm-xp-words > span { font-size: 18px; line-height: 1.5; color: #c5c1d3; }
+.hm-xp-words i { margin-top: 8px; padding: 13px 22px; font-style: normal; font-weight: 600; background: #f1b39c; color: #1a1c29; }
+.hm-xp:hover i { background: #e7e3ef; }
+/* Narrow: the picture on top, the words under it */
+@media (max-width: 859px) {
+  .home .hm-xp { display: block; min-height: 0; }
+  .hm-xp-pic { display: block; position: relative; aspect-ratio: 16 / 10; height: auto; }
+  .hm-xp-pic img { object-position: right; }
 }
-/* Under the gallery: the way to the simulators page */
-.home .hm-gal-more {
+.home .xc-row .xc { background: var(--hm-surface); }
+.home .xc-row .xc small { display: none; }   /* the sheet's title already says it */
+/* Under them: the way to the simulators page */
+.home .hm-more {
   display: inline-block;
   margin-top: 26px;
   font-family: var(--hm-display);
@@ -325,40 +357,7 @@ html.dark:has(.home) body { background-color: #1a1c29; }
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.home .hm-gal-more:hover { color: var(--hm-ink); }
-.hm-gal-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  border: 1.5px solid var(--hm-line);
-  background: var(--hm-surface);
-  box-shadow: 6px 6px 0 color-mix(in srgb, var(--hm-ink) 10%, transparent);
-}
-.hm-gal-card .hm-figure { flex: none; border: 0; box-shadow: none; animation: none; }
-.hm-gal-card .hm-fig-formula { font-size: 16px; }
-.hm-gal-card .hm-fig-hint { display: none; }   /* the sheet's title already says "move" */
-.hm-gal-link {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-top: 1.5px solid var(--hm-line);
-}
-.hm-gal-link > span { display: grid; min-width: 0; }
-.hm-gal-link small {
-  font-family: var(--hm-display);
-  font-stretch: 75%;
-  font-weight: 700;
-  font-size: 13px;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-  color: var(--hm-accent-text);
-}
-.hm-gal-link > span > span { font-family: var(--hm-serif); font-size: 17px; line-height: 1.25; }
-.hm-gal-link i { margin-left: auto; font-style: normal; color: var(--hm-muted); transition: translate 0.2s; }
-.hm-gal-link:hover > span > span { color: var(--hm-accent-text); }
-.hm-gal-link:hover i { color: var(--hm-accent-text); translate: 3px 0; }
+.home .hm-more:hover { color: var(--hm-ink); }
 
 /* ── Sections ───────────────────────────────────────────── */
 
@@ -549,7 +548,6 @@ html.dark:has(.home) body { background-color: #1a1c29; }
 .hm-hero-text > :nth-child(3) { animation-delay: 0.12s; }
 .hm-hero-text > :nth-child(4) { animation-delay: 0.18s; }
 .hm-hero-text > :nth-child(5) { animation-delay: 0.24s; }
-.hm-figure { animation: hm-rise 0.8s ease 0.2s both; }
 
 @media (prefers-reduced-motion: reduce) {
   .home *, .home *::before, .home *::after {

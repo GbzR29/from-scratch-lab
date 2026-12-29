@@ -11,15 +11,15 @@ import { useEffect, useRef, type ReactNode, type RefObject } from "react";
 
 export type Strings = Record<string, string | undefined>;
 
-/** What the hero picker and the gallery hand every figure. */
+/** What the hero picker hands every figure. */
 export type HeroProps = {
   ui: Strings;
   /** Locale-aware number with d decimals. */
   num: (v: number, d: number) => string;
-  /** Shows the next figure of the deck (the hero only; gallery cards have no button). */
-  onNext?: () => void;
-  /** The number in the head: "3/15" (its place in the deck) in the hero, "4.1"… in the gallery. */
-  figNo?: string;
+  /** Shows the next figure of the deck. */
+  onNext: () => void;
+  /** The number in the head: "3/15", its place in the deck. */
+  figNo: string;
 };
 
 /** Font shorthands for SVG text in the drawings. */
@@ -54,11 +54,11 @@ export function useHeroClock(ref: RefObject<HTMLElement | null>, tick: (dt: numb
   }, [ref, always]);
 }
 
-export function HeroFrame({ figRef, ui, onNext, figNo = "1", caption, aria, slider, formula, stage, children }: {
+export function HeroFrame({ figRef, ui, onNext, figNo, caption, aria, slider, formula, stage, children }: {
   figRef: RefObject<HTMLElement | null>;
   ui: Strings;
-  onNext?: () => void;
-  figNo?: string;
+  onNext: () => void;
+  figNo: string;
   caption: string;
   aria: string;
   /** The one control: label, shown value and the range input. */
@@ -74,11 +74,9 @@ export function HeroFrame({ figRef, ui, onNext, figNo = "1", caption, aria, slid
         <b>fig. {figNo}</b>
         <span>{caption}</span>
         <span className="hm-fig-hint"><i />{ui.homeFigHint ?? "move it"}</span>
-        {onNext && (
-          <button type="button" className="hm-fig-next" onClick={onNext} aria-label={ui.homeFigNextAria ?? "Show another figure"}>
-            {ui.homeFigNext ?? "another"} →
-          </button>
-        )}
+        <button type="button" className="hm-fig-next" onClick={onNext} aria-label={ui.homeFigNextAria ?? "Show another figure"}>
+          {ui.homeFigNext ?? "another"} →
+        </button>
       </div>
       {stage ? <div className="hm-fig-gl" role="img" aria-label={aria}>{stage}</div> : (
         <svg className="hm-fig-stage" viewBox="0 0 440 320" role="img" aria-label={aria}>

@@ -24,7 +24,7 @@ Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newe
 ```
 src/components/home/hero/              the live figure beside the home title: HeroFigure picks one of a deck per visit (frame.tsx =
                                        shared card + useHeroClock; one file per figure; add a figure = one file + one entry in
-                                       deck.ts, with the lesson that teaches it); WebGL figures = GLStage (loads the scene when near) + stages/ (HeroGL + the lesson's *Scene.ts renderer); home/FigureGallery.tsx shows six others (sheet 04)
+                                       deck.ts, with the lesson that teaches it, linked under the figure); WebGL figures = GLStage (loads the scene when near) + stages/ (HeroGL + the lesson's *Scene.ts renderer); home/ExperiencesSection.tsx = sheet 04, the one-minute experiences: chaos in front (still frame public/explore/chaos-wide.webp, live under the mouse), every other entry of lib/explore/experiences.ts below it by itself
 src/app/(en)/layout.tsx, src/app/pt/layout.tsx   the two root layouts (server HTML lang en / pt-BR); the document itself = components/site/RootShell.tsx;
                                        404s: components/site/NotFoundPage (each tree's not-found.tsx + app/global-not-found.tsx for unmatched URLs)
 src/app/(en)/page.tsx, src/components/home/ home page = the track list (TracksHome.tsx: cards from the catalog + progress, HomeNav,
@@ -34,7 +34,7 @@ src/components/nav/                    SiteMenu (phone ☰ sheet, styles in src/
 src/styles/learn.css                   lesson look: re-values the theme.css tokens while a .learn page is shown, syntax colours, figure numbering
 src/lib/tracks/progress.ts             reading progress + "last lesson" and its section in localStorage (sidebar, "continue" of the home and track pages: lastLessonHref);
                                        LessonView's savePlace writes it, and history.state.lessonSection for reload / back
-src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos and /explore/random (EN + /pt); <id>/<Id>Experience.tsx = phases and
+src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos, /explore/random and /explore/deck (EN + /pt); <id>/<Id>Experience.tsx = phases and
                                        words, <id>/stage.ts = drawing on canvas (no React), ExploreBar.tsx = shared top bar, ExploreCard.tsx = the link on the home page and in
                                        the lesson (its picture, public/explore/<id>.webp, is a real frame). A new one = an entry in src/lib/explore/experiences.ts + <id>Text.ts +
                                        page.tsx and opengraph-image.tsx in both app trees; maths, texts and routes in src/lib/explore, styles src/styles/explore.css

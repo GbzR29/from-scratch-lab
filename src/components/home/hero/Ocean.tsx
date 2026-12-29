@@ -23,6 +23,6 @@ export default function Ocean({ ui, num, onNext, figNo }: HeroProps) {
       aria={ui.homeFigSeaAria ?? "An ocean made of thousands of waves added together; the wind speed sets how high they are"}
       slider={{ label: ui.homeFigSeaSlider ?? "wind speed U", value: `${num(wind, 0)} m/s`, min: 3, max: 20, step: 1, at: wind, set: setWind }}
       formula={<><i>H</i>ₛ = 4√<i>m</i>₀ = <b>{num(hs, 1)} m</b></>}
-      stage={<GLStage load={load} value={wind} inGallery={!onNext} />} />
+      stage={<GLStage load={load} value={wind} />} />
   );
 }

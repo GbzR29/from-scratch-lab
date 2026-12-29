@@ -6,6 +6,7 @@ import { slug } from "@/components/lesson/headingId";
 import { gapText } from "@/lib/explore/chaosText";
 import { advance, energy, gap, release, STEP } from "@/lib/explore/doublePendulum";
 import { COINS, ROUND, habitOf, longestStreak, tellOf, tossCoin } from "@/lib/explore/coins";
+import { ATOMS, cardsToPass, factorial, GALAXY_ATOMS, GOOGOL, missing, shuffled, timesText } from "@/lib/explore/deck";
 import { EXPERIENCES } from "@/lib/explore/experiences";
 import { BELIEF, HABIT, play, type Press } from "@/lib/explore/guesser";
 import { RANDOM_TEXT } from "@/lib/explore/randomText";
@@ -87,6 +88,39 @@ test("random: the lesson quotes the machine's own numbers", () => {
   assert.ok(lesson.includes(`${HABIT[0]} after one press, ${HABIT[1]} after two equal ones, ${HABIT[2]} after three or more`));
   assert.ok(lesson.includes(`the machine uses b = ${BELIEF}`));
   assert.equal((11 + BELIEF * HABIT[1]) / (14 + BELIEF), 0.745);
+});
+
+test("deck: the factorials and the two limits", () => {
+  assert.equal(factorial(0), BigInt(1));
+  assert.equal(String(factorial(52)), "80658175170943878571660636856403766975289505440883277824000000000000");
+  assert.equal(cardsToPass(ATOMS), 59);
+  assert.equal(cardsToPass(GOOGOL), 70);
+  // The lesson: 2²²⁵ < 52! < 2²²⁶
+  assert.equal(factorial(52).toString(2).length, 226);
+});
+
+test("deck: the numbers in its words", () => {
+  const near = (a: number, b: number) => Math.abs(a / b - 1) < 0.005;
+  // 8 billion people, one shuffle a second for 13.8 billion years: 1 in 10⁴⁰
+  const chance = Number(factorial(52)) / (8e9 * 13.8e9 * 365.25 * 86400);
+  assert.equal(Math.round(Math.log10(chance)), 40);
+  // "about as many atoms in the stars of the Milky Way"
+  const galaxies = Number(factorial(52)) / GALAXY_ATOMS;
+  assert.ok(galaxies > 0.5 && galaxies < 2, String(galaxies));
+  assert.equal(timesText(missing(52, ATOMS), "pt"), "1,2 trilhão");
+  assert.equal(timesText(missing(53, ATOMS), "en"), "23 billion");
+  assert.equal(timesText(missing(58, ATOMS), "pt"), "43");
+  assert.equal(timesText(missing(59, GOOGOL), "en"), "7.2 × 10¹⁹");
+  assert.ok(near(Number(factorial(58)) / Number(factorial(52)), 2.91e10) && near(Number(factorial(59)) / Number(factorial(52)), 1.72e12));
+  assert.ok(near(Number(factorial(69)), 1.71e98) && near(Number(factorial(70)), 1.2e100));
+});
+
+test("deck: a shuffle keeps the 52 cards and gives each place to any of them", () => {
+  assert.deepEqual(shuffled().sort((a, b) => a - b), Array.from({ length: 52 }, (_, i) => i));
+  const first = new Array(52).fill(0), rounds = 20800;
+  for (let i = 0; i < rounds; i++) first[shuffled()[0]]++;
+  const chi2 = first.reduce((s, k) => s + (k - rounds / 52) ** 2 / (rounds / 52), 0);
+  assert.ok(chi2 < 110, `chi² ${chi2}`);                       // 51 degrees of freedom: past 110 about 3 times in a million
 });
 
 test("every experience ends in a section of its lesson", () => {

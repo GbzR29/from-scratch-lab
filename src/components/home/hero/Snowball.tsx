@@ -22,6 +22,6 @@ export default function Snowball({ ui, num, onNext, figNo }: HeroProps) {
       aria={ui.homeFigSnowAria ?? "A ball rolling over fresh snow and leaving a track; it follows the pointer"}
       slider={{ label: ui.homeFigSnowSlider ?? "fresh snow", value: `${num(cm, 0)} cm`, min: 4, max: 30, step: 1, at: cm, set: setCm }}
       formula={<><i>h</i> ← min(<i>h</i>, <i>y</i><sub>{ui.homeFigSnowBall ?? "ball"}</sub>) · {ui.homeFigSnowTrack ?? "track"} <b>{num(cm * SNOW_SINK, 0)} cm</b></>}
-      stage={<GLStage load={load} value={cm / 100} inGallery={!onNext} />} />
+      stage={<GLStage load={load} value={cm / 100} />} />
   );
 }

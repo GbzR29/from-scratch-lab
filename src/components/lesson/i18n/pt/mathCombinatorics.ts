@@ -1,4 +1,4 @@
-// PT text for the math widgets of the Combinatorics section (ChoiceTreeFigure, AnagramFigure, SlotsFigure,
+// PT text for the math widgets of the Combinatorics section (ChoiceTreeFigure, AnagramFigure, InsertionFigure, SlotsFigure,
 // StarsBarsFigure) and for the combinatorics practice sets (practice/combinatorics.ts, practice/sets.ts).
 // Keys match the tx() calls there; English is the fallback in the code.
 
@@ -26,6 +26,15 @@ const text: Record<string, string> = {
   figAna_click: "Clique numa palavra para ver suas cópias numeradas.",
   figAna_tap: "Toque numa palavra para ver suas cópias numeradas.",
   figAna_copies: "As cópias de {w} com as letras numeradas",
+
+  // ── InsertionFigure ──
+  figIns_title: "Uma carta a mais: quantos lugares?",
+  figIns_less: "− 1 carta",
+  figIns_more: "+ 1 carta",
+  figIns_order: "ordem",
+  figIns_orders: "ordens",
+  figIns_places: "lugares",
+  figIns_note: "À esquerda, cada ordem que as cartas tinham antes. À direita, o que ela vira quando a carta nova, na caixa preenchida, entra em cada lugar possível: no começo, entre duas cartas ou no fim. Toda linha tem o mesmo número de resultados e nenhuma ordem aparece duas vezes, então o total é um produto.",
 
   // ── SlotsFigure ──
   figSlot_title: "O método das casas",

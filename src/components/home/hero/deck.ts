@@ -1,9 +1,8 @@
 // ── Figure deck ─────────────────────────────────────────────────────────────
 // Every home-page figure and the lesson that teaches its idea. The hero shows
-// one of them (HeroFigure); the gallery shows six of the others with a link to
-// their lesson (FigureGallery). A figure without a lesson (the Bézier curve has
-// none yet) appears only in the hero. To add one: write it on HeroFrame
-// (./frame.tsx) and list it here.
+// one of them at a time, with a link to its lesson (HeroFigure); the Bézier curve
+// has no lesson yet, so no link. To add one: write it on HeroFrame (./frame.tsx)
+// and list it here.
 
 import type { ComponentType } from "react";
 import type { HeroProps } from "./frame";
@@ -41,10 +40,7 @@ export interface DeckFigure {
   lesson?: { track: string; chapter: string };
 }
 
-/**
- * In gallery order: one track after another, so six cards show six subjects. The
- * WebGL figures sit apart, so the first seven, all the gallery can reach, hold one.
- */
+/** In the order "another" shows them: the subject changes at each step, and the WebGL figures sit apart. */
 export const DECK: DeckFigure[] = [
   { Figure: Raster, lesson: { track: "OpenGL", chapter: "pipeline" } },
   { Figure: BlackHole, lesson: { track: "GLSL", chapter: "black-hole" } },
