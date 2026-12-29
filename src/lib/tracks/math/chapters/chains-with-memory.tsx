@@ -14,6 +14,7 @@ import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { KeyIdeas, Article, Lead, Goals } from "@/components/lesson/Prose";
 import { Related } from "@/components/lesson/Related";
+import { ExploreCard } from "@/components/explore/ExploreCard";
 import { MemoryWalkFigure } from "@/components/lesson/figures/markov/MemoryWalkFigure";
 import { MathPracticeFigure } from "@/components/lesson/figures/math/MathPracticeFigure";
 
@@ -135,6 +136,34 @@ export function ChainsWithMemoryContent({ t }: { t: TrackTranslations }) {
       <p>
         {tx(t, "mMem_twoWalk",
           "A walker whose rule depends on its last two steps works the same way: the state is (post, direction of the last step, direction of the step before). Only combinations that can really happen count. Arriving at post 1 always means the last step was to the left; at post 2 of a corridor with only 3 posts the two last steps always point opposite ways. The second mode of the figure builds these states for any corridor and lists them under the bars.")}
+      </p>
+
+      <H2>{tx(t, "mMem_guessTitle", "A machine that guesses your next press")}</H2>
+      <p>
+        {tx(t, "mMem_guessBody",
+          "So far the probabilities were given. When they are not, they can be counted. Ask somebody to press left or right as if tossing a coin. A real coin has no memory, but people do: most switch sides too often, above all after pressing the same side a few times in a row. So take the last presses as the state, count what the person did each time that state came up, and bet on the more frequent choice.")}
+      </p>
+      <ExploreCard id="random" />
+      <Equation label={tx(t, "mMem_eqGuess", "The chance of switching, estimated while you play")}
+        where={[
+          [r`s`, tx(t, "mMem_wS", "the state: the shape of the last presses, for example “two equal in a row”")],
+          [r`\hat p(s)`, tx(t, "mMem_wPhat", "the estimated chance that the person switches sides in state s; the hat marks an estimate")],
+          [r`a_s`, tx(t, "mMem_wAs", "how many times the person switched after state s, so far")],
+          [r`n_s`, tx(t, "mMem_wNs", "how many times state s has come up, so far")],
+          [r`h_s`, tx(t, "mMem_wHs", "what is believed before counting anything: 0.55 after one press, 0.65 after two equal ones, 0.75 after three or more")],
+          [r`b`, tx(t, "mMem_wB", "how many imaginary presses that belief is worth; the machine uses b = 6")],
+        ]}
+        words={tx(t, "mMem_guessWords", "Of all the times you were in this state, how often did you switch? The belief counts as b presses made in advance, so the first bets are sensible and the real counts soon outweigh it.")}
+        note={tx(t, "mMem_guessNote", "Two equal presses in a row came up 14 times and you switched after 11 of them: (11 + 6 · 0.65) / (14 + 6) = 14.9 / 20 = 0.745. It is above one half, so the machine bets that you will switch.")}>
+        {r`\hat p(s) = \frac{a_s + b\,h_s}{n_s + b}`}
+      </Equation>
+      <p>
+        {tx(t, "mMem_guessMemory",
+          "How much memory should the state hold? With the last five presses there are 2⁵ = 32 sequences, or 16 if left-right-right counts as the same shape as right-left-left. A hundred presses give each shape about six visits: enough to notice a strong habit, too few to measure a weak one. With only the last press there are plenty of visits, but the state misses every longer pattern. The machine does not choose. It keeps several of these chains, each with its own memory, averages their estimates, and gives more weight to the ones that have been guessing well.")}
+      </p>
+      <p>
+        {tx(t, "mMem_guessCoin",
+          "Against a real coin every state has the same answer, one half, whatever it remembers. No memory helps, and the machine gets about 50 of 100, give or take 5 (the standard deviation √(100 · ½ · ½)).")}
       </p>
 
       <H2>{tx(t, "mMem_recipeTitle", "Choosing the states: a checklist")}</H2>

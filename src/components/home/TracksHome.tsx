@@ -14,7 +14,7 @@ import HomeFooter from "@/components/home/HomeFooter";
 import HeroFigure, { useHeroDeck } from "@/components/home/hero/HeroFigure";
 import TrackCatalog from "@/components/home/TrackCatalog";
 import FigureGallery from "@/components/home/FigureGallery";
-import { ChaosCard } from "@/components/explore/ExploreCard";
+import { ExploreCard } from "@/components/explore/ExploreCard";
 import PathsSection from "@/components/home/PathsSection";
 import { TrackGlyph } from "@/components/brand/TrackGlyph";
 import { getTrack } from "@/lib/tracks";
@@ -119,7 +119,10 @@ export default function TracksHome() {
             <div className="hm-kicker hm-label">{sheet} 04 · {ui.homeGallery ?? "figures"}</div>
             <h2>{ui.homeGalleryTitle ?? "Figures you can move"}</h2>
             <p className="hm-sec-lead">{ui.homeGalleryLead}</p>
-            <ChaosCard />
+            <div className="xc-pair">
+              <ExploreCard id="random" />
+              <ExploreCard id="chaos" />
+            </div>
             <FigureGallery heroIndex={hero.index} sheet={4} lang={urlLang} />
             <Link className="hm-gal-more" href={simulatorsHref(urlLang)}>{ui.homeGallerySims ?? "Simulators you can open on their own"} →</Link>
           </div>

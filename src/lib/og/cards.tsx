@@ -9,7 +9,7 @@ import { decodeSegment, type UrlLang } from "@/lib/tracks/urls";
 import { displayName, getReference, referenceIndex } from "@/lib/reference";
 import { getSimulator, SIMULATORS } from "@/lib/simulators/catalog";
 import { SIM_TEXT } from "@/lib/simulators/text";
-import { CHAOS_TEXT } from "@/lib/explore/chaosText";
+import { EXPERIENCES, EXPLORE_TEXT, type ExperienceId } from "@/lib/explore/experiences";
 import { renderOgCard } from "./card";
 
 const COPY = {
@@ -113,9 +113,9 @@ export function referenceImage(params: { trackPath: string; fn?: string }) {
 
 // ── Experiences ─────────────────────────────────────────────────────────────
 
-export function chaosImage(lang: UrlLang) {
-  const c = CHAOS_TEXT[lang];
-  return renderOgCard({ eyebrow: `From Scratch Lab · ${c.cardKicker.toLowerCase()}`, title: c.name, detail: c.cardText, footer: SIM_COPY[lang].footer, glyph: "physics" });
+export function exploreImage(id: ExperienceId, lang: UrlLang) {
+  const { text, glyph } = EXPERIENCES[id], c = text[lang];
+  return renderOgCard({ eyebrow: `From Scratch Lab · ${EXPLORE_TEXT[lang].cardKicker.toLowerCase()}`, title: c.name, detail: c.cardText, footer: SIM_COPY[lang].footer, glyph });
 }
 
 // ── Simulators ──────────────────────────────────────────────────────────────

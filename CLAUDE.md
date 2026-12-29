@@ -34,9 +34,10 @@ src/components/nav/                    SiteMenu (phone ☰ sheet, styles in src/
 src/styles/learn.css                   lesson look: re-values the theme.css tokens while a .learn page is shown, syntax colours, figure numbering
 src/lib/tracks/progress.ts             reading progress + "last lesson" and its section in localStorage (sidebar, "continue" of the home and track pages: lastLessonHref);
                                        LessonView's savePlace writes it, and history.state.lessonSection for reload / back
-src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos (EN + /pt); chaos/ChaosExperience.tsx = phases and words,
-                                       chaos/stage.ts = simulation + canvas (no React), ExploreCard.tsx = the link on the home page and in the lesson (its picture,
-                                       public/explore/chaos.webp, is a real frame); physics, texts and routes in src/lib/explore, styles src/styles/explore.css
+src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos and /explore/random (EN + /pt); <id>/<Id>Experience.tsx = phases and
+                                       words, <id>/stage.ts = drawing on canvas (no React), ExploreBar.tsx = shared top bar, ExploreCard.tsx = the link on the home page and in
+                                       the lesson (its picture, public/explore/<id>.webp, is a real frame). A new one = an entry in src/lib/explore/experiences.ts + <id>Text.ts +
+                                       page.tsx and opengraph-image.tsx in both app trees; maths, texts and routes in src/lib/explore, styles src/styles/explore.css
 src/components/study/                  the notebook: StudyButton (in LearnTopBar) opens StudyPanel = notes, board, timer, all notes + backup; per page, shared by EN/PT;
                                        rules and storage in src/lib/study (store.ts = localStorage "study:*"), text in src/lib/i18n/study, styles src/styles/study.css
 src/app/(en)/[trackPath]/(lesson)/     LessonView.tsx = the ONE reader for every lesson of every track, mounted by layout.tsx

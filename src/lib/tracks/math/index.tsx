@@ -114,7 +114,7 @@ const chapters: Chapter[] = [
   { id: "regression",        section: PROBABILITY, title: "Correlation & Linear Regression", minRead: 21, load: () => import("./chapters/regression").then((m) => m.RegressionContent) },
   { id: "markov-chains",     section: PROBABILITY, title: "Markov Chains",                   minRead: 34, load: () => import("./chapters/markov-chains").then((m) => m.MarkovChainsContent) },
   { id: "absorbing-chains",  section: PROBABILITY, title: "Absorbing Chains & Hitting Times", minRead: 38, load: () => import("./chapters/absorbing-chains").then((m) => m.AbsorbingChainsContent) },
-  { id: "chains-with-memory", section: PROBABILITY, title: "Chains with Memory: Choosing the States", minRead: 18, load: () => import("./chapters/chains-with-memory").then((m) => m.ChainsWithMemoryContent) },
+  { id: "chains-with-memory", section: PROBABILITY, title: "Chains with Memory: Choosing the States", minRead: 21, load: () => import("./chapters/chains-with-memory").then((m) => m.ChainsWithMemoryContent) },
   { id: "bayes-metropolis",  section: PROBABILITY, title: "Bayes on a Grid & the Metropolis Algorithm", minRead: 22, load: () => import("./chapters/bayes-metropolis").then((m) => m.BayesMetropolisContent) },
   { id: "metropolis-hastings", section: PROBABILITY, title: "The Metropolis–Hastings Algorithm", minRead: 24, load: () => import("./chapters/metropolis-hastings").then((m) => m.MetropolisHastingsContent) },
   { id: "queues",            section: PROBABILITY, title: "Queues as Markov Chains",         minRead: 24, load: () => import("./chapters/queues").then((m) => m.QueuesContent) },

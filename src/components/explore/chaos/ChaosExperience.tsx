@@ -10,12 +10,13 @@
 import "@/styles/explore.css";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Maximize2, Minimize2, Volume2, VolumeX } from "lucide-react";
-import { Mark } from "@/components/brand/Mark";
+import { Volume2, VolumeX } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useUrlLang } from "@/lib/i18n/useUrlLang";
 import { CHAOS_TEXT, gapText, secondsText, type Guess } from "@/lib/explore/chaosText";
-import { chapterHref, homeHref, type UrlLang } from "@/lib/tracks/urls";
+import { EXPERIENCES } from "@/lib/explore/experiences";
+import { chapterHref, type UrlLang } from "@/lib/tracks/urls";
+import { ExploreBar } from "../ExploreBar";
 import { createStage, type Stage } from "./stage";
 import { GapGraph, type Track } from "./GapGraph";
 import { useTwoTones } from "./useTwoTones";
@@ -27,12 +28,12 @@ const CROWD = 240;
 const GUESSES: Guess[] = ["seconds", "minutes", "forever"];
 /** Still this close after CALM_AT seconds: this start is a predictable one. Past GIVE_UP it is said anyway. */
 const CALM_GAP = 1e-3, CALM_AT = 20, GIVE_UP = 60;
-const LESSON = { track: "Physics", chapter: "chaos", section: "determinism-is-not-predictability" };
+const LESSON = EXPERIENCES.chaos.lesson;
 
 const fill = (s: string, values: Record<string, string>) => s.replace(/\{(\w+)\}/g, (m, k) => values[k] ?? m);
 
 export default function ChaosExperience() {
-  const { language, setLanguage } = useLanguage();
+  const { language } = useLanguage();
   const urlLang = useUrlLang();
   const lang: UrlLang = language === "pt" ? "pt" : "en";
   const text = CHAOS_TEXT[lang];
@@ -104,16 +105,7 @@ export default function ChaosExperience() {
     stage.current?.aim();
   }, [hush, goTo]);
 
-  // ── Full screen ────────────────────────────────────────────────────────────
   const root = useRef<HTMLDivElement>(null);
-  const [full, setFull] = useState<boolean | null>(null);      // null = the browser cannot
-  useEffect(() => {
-    const update = () => setFull(document.fullscreenEnabled ? !!document.fullscreenElement : null);
-    update();
-    document.addEventListener("fullscreenchange", update);
-    return () => document.removeEventListener("fullscreenchange", update);
-  }, []);
-  const toggleFull = () => { void (full ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => {}); };
 
   // ── Words ──────────────────────────────────────────────────────────────────
   const t = secondsText(phase === "calm" ? now.time : split, lang);
@@ -189,28 +181,16 @@ export default function ChaosExperience() {
   };
 
   const soundLabel = tones.on ? text.soundOff : text.soundOn;
-  const fullLabel = full ? text.exitFullscreen : text.fullscreen;
   return (
     <div className="xp" ref={root} data-phase={phase}>
       <canvas ref={trails} className="xp-canvas" aria-hidden="true" />
       <canvas ref={arms} className="xp-canvas xp-arms" role="img" aria-label={text.stage} tabIndex={phase === "aim" ? 0 : -1} />
 
-      <header className="xp-bar">
-        <Link href={homeHref(urlLang)} aria-label={text.home}><Mark size={34} /></Link>
-        <div>
-          {(["en", "pt"] as const).map((code) => (
-            <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => setLanguage(code)}>{code.toUpperCase()}</button>
-          ))}
-          <button type="button" onClick={tones.toggle} aria-pressed={tones.on} aria-label={soundLabel} title={soundLabel}>
-            {tones.on ? <Volume2 size={18} /> : <VolumeX size={18} />}
-          </button>
-          {full !== null && (
-            <button type="button" onClick={toggleFull} aria-label={fullLabel} title={fullLabel}>
-              {full ? <Minimize2 size={17} /> : <Maximize2 size={17} />}
-            </button>
-          )}
-        </div>
-      </header>
+      <ExploreBar root={root}>
+        <button type="button" onClick={tones.toggle} aria-pressed={tones.on} aria-label={soundLabel} title={soundLabel}>
+          {tones.on ? <Volume2 size={18} /> : <VolumeX size={18} />}
+        </button>
+      </ExploreBar>
 
       <main className="xp-side">
         {phase !== "aim" && phase !== "end" && (

@@ -1,9 +1,10 @@
-// /pt/explore/chaos: the full-screen chaos experience (src/lib/explore/routes.tsx)
+// /pt/explore/chaos: a full-screen experience (src/lib/explore/experiences.ts)
 
-import { chaosMetadata, ChaosRoute } from "@/lib/explore/routes";
+import ChaosExperience from "@/components/explore/chaos/ChaosExperience";
+import { exploreMetadata, ExploreRoute } from "@/lib/explore/routes";
 
-export const metadata = chaosMetadata("pt");
+export const metadata = exploreMetadata("chaos", "pt");
 
 export default function ChaosPage() {
-  return ChaosRoute("pt");
+  return <ExploreRoute id="chaos" lang="pt"><ChaosExperience /></ExploreRoute>;
 }

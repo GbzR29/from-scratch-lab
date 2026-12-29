@@ -14,6 +14,12 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-28
 
+- **Experiência nova de um minuto: "Você consegue ser aleatório?"** (`/explore/random`, em inglês e português). A pessoa aperta esquerda ou direita cem vezes, como se jogasse uma moeda, e uma máquina adivinha cada toque antes dela.
+  - No fim, os toques adivinhados se acendem no caminho, e a página diz o hábito que mais se destacou (por exemplo, trocar de lado depois de toques iguais). Depois a mesma máquina enfrenta mil moedas sorteadas na hora, e a pessoa vê onde fica no meio delas, pelos acertos e pelo hábito. Dá para tentar de novo vendo cada palpite, contra a máquina que já a conhece.
+  - A máquina (`src/lib/explore/guesser.ts`) é um conjunto de cadeias de Markov com memórias diferentes, contadas durante o jogo. Contra moedas ela acerta 50, com desvio de 5. Contra modelos de jogadores que trocam demais, de 56 a 64 em média. Ainda não foi medida com pessoas de verdade.
+  - Funciona com toque, mouse e as setas do teclado. Nada do que a pessoa aperta sai da página.
+- **Matemática, "Cadeias com memória":** seção nova "Uma máquina que adivinha o seu próximo toque", com a fórmula da estimativa, um exemplo resolvido e o porquê de usar várias memórias. O link do fim da experiência leva a ela.
+- As duas experiências dividem a barra do topo, o cartão, as rotas e a imagem de prévia; as duas aparecem lado a lado na página inicial. Uma experiência nova entra em `src/lib/explore/experiences.ts`. A do caos não mudou.
 - **Página inicial: quatro figuras novas feitas com shaders**, ao lado do título e na galeria. O desenho é o mesmo dos laboratórios das aulas de GLSL, e cada figura abre a aula dela.
   - **Buraco negro na frente de um céu profundo:** estrelas, Via Láctea, nebulosas e doze galáxias espirais, tudo feito por fórmula (`blackhole/deepSkyShader.ts`), sem nenhuma imagem. A câmera gira devagar, e cada galáxia que passa atrás do buraco vira um anel de Einstein. O controle muda a distância e mostra o tamanho da sombra em graus; dá para arrastar.
   - **Oceano:** o controle é a velocidade do vento, e a fórmula mostra a altura das ondas, Hₛ = 4√m₀.

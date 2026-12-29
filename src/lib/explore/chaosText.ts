@@ -10,14 +10,11 @@ const en = {
   name: "Two pendulums, almost the same start",
   seoTitle: "Chaos: 240 double pendulums, one thousandth of a millimetre apart",
   seoDesc: "Drop two double pendulums that start a thousandth of a millimetre apart, guess how long they will move together, and then drop 240 of them. Interactive, free, in the browser.",
-  cardKicker: "One-minute experience",
   cardText: "They start a thousandth of a millimetre apart. How long will they move together?",
   heroLink: "See chaos in one minute",
 
   stage: "Double pendulum. Drag the bobs, or use the arrow keys: left and right turn the upper arm, up and down the lower one.",
-  home: "From Scratch Lab, home page",
   soundOn: "Turn sound on", soundOff: "Turn sound off",
-  fullscreen: "Full screen", exitFullscreen: "Exit full screen",
 
   aimTitle: "There are two pendulums here",
   aimBody: "You see one because they start almost in the same place: a thousandth of a millimetre separates their tips. Drag to choose where they fall from.",
@@ -62,14 +59,11 @@ const pt: typeof en = {
   name: "Dois pêndulos, quase o mesmo começo",
   seoTitle: "Caos: 240 pêndulos duplos a um milésimo de milímetro um do outro",
   seoDesc: "Solte dois pêndulos duplos que começam a um milésimo de milímetro de distância, dê seu palpite de quanto tempo vão andar juntos e depois solte 240. Interativo, grátis, no navegador.",
-  cardKicker: "Experiência de um minuto",
   cardText: "Eles começam a um milésimo de milímetro um do outro. Por quanto tempo vão se mover juntos?",
   heroLink: "Ver o caos em um minuto",
 
   stage: "Pêndulo duplo. Arraste as bolinhas ou use as setas: esquerda e direita giram o braço de cima, para cima e para baixo giram o de baixo.",
-  home: "From Scratch Lab, página inicial",
   soundOn: "Ligar o som", soundOff: "Desligar o som",
-  fullscreen: "Tela cheia", exitFullscreen: "Sair da tela cheia",
 
   aimTitle: "Aqui há dois pêndulos",
   aimBody: "Você vê um só porque eles começam quase no mesmo lugar: um milésimo de milímetro separa as pontas. Arraste para escolher de onde eles caem.",

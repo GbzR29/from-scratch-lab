@@ -63,6 +63,19 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
 .xp-btns > .main { background: var(--xp-ink); border-color: var(--xp-ink); color: #14151f; }
 .xp-btns > .main:hover { background: var(--xp-accent); border-color: var(--xp-accent); }
 
+/* Two big keys (random/) */
+.xp-pads { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 26rem; }
+.xp-pads button { min-height: 108px; display: grid; place-content: center; justify-items: center; border: 1.5px solid var(--xp-line); background: #14151fcc; font-size: 16px; font-weight: 500; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.xp-pads button span { font-size: 30px; line-height: 1.1; }
+.xp-pads button:hover { border-color: var(--xp-soft); }
+.xp-pads button:active { background: var(--xp-ink); border-color: var(--xp-ink); color: #14151f; }
+.xp-words .xp-keys { margin: 12px 0 0; font-size: 15px; }
+@media (hover: none) { .xp-words .xp-keys { display: none; } }
+.xp-aside[data-hit="true"] { color: var(--xp-accent); }
+/* Buttons that come where a finger was tapping wait a moment */
+.xp-late { animation: xp-late 0.9s step-end; }
+@keyframes xp-late { from { visibility: hidden; } }
+
 .xp-clock { display: grid; font-variant-numeric: tabular-nums; }
 .xp-clock b { font-family: var(--font-plex-mono), monospace; font-weight: 400; font-size: clamp(48px, 6vw, 84px); line-height: 1; letter-spacing: -0.04em; }
 .xp-clock small { font-size: 0.4em; letter-spacing: 0; color: var(--xp-soft); }
@@ -90,16 +103,21 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
   .xp-words .xp-aside { font-size: 18px; margin-bottom: 0; }
   .xp-clock b { font-size: 46px; }
   .xp-graph { max-width: 230px; }
+  .xp-coins h2 { font-size: 24px; }
+  .xp-coins p { font-size: 15px; line-height: 1.42; }
   .xp-btns > * { min-height: 44px; padding: 6px 13px; font-size: 15px; }
+  .xp-coins .xp-btns > * { padding-inline: 9px; font-size: 14px; }
 }
 /* Low windows (a phone on its side): no room for the graph */
 @media (max-height: 520px) and (min-aspect-ratio: 13/10) {
   .xp { font-size: 15px; line-height: 1.45; }
   .xp-side { inset-block-start: 44px; padding-bottom: 12px; gap: 10px; }
   .xp-graph, .xp-graphnote { display: none; }
-  .xp-words :is(h1, h2) { font-size: 25px; margin-bottom: 6px; }
+  .xp-words :is(h1, h2) { font-size: 23px; margin-bottom: 6px; }
   .xp-words p { margin-bottom: 8px; }
   .xp-words .xp-ask, .xp-words .xp-aside { font-size: 17px; }
   .xp-btns > * { min-height: 40px; padding: 4px 11px; font-size: 14px; }
+  .xp-pads button { min-height: 76px; }
+  .xp-words .xp-keys { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .xp-words { animation: none; } }
