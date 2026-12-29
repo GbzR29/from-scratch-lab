@@ -8,6 +8,7 @@ import { advance, energy, gap, release, STEP } from "@/lib/explore/doublePendulu
 import { COINS, ROUND, habitOf, longestStreak, tellOf, tossCoin } from "@/lib/explore/coins";
 import { ATOMS, cardsToPass, factorial, GALAXY_ATOMS, GOOGOL, missing, shuffled, timesText } from "@/lib/explore/deck";
 import { EXPERIENCES } from "@/lib/explore/experiences";
+import { createRecording, PARTED, RATE } from "@/lib/explore/recording";
 import { CROSSING, FALL, INSIDE, radiusAt, redshiftAt, RS_TIME, seenAt, speedAt, tideAt, watchAt } from "@/lib/explore/fall";
 import { FALL_TEXT } from "@/lib/explore/fallText";
 import { BELIEF, HABIT, play, type Press } from "@/lib/explore/guesser";
@@ -44,6 +45,36 @@ test("chaos: the pendulums keep their energy, so the parting is not an error pil
   const s = release(START, START, 2, 1e-6), e = energy(s, 0);
   for (let n = 0; n < 30 / STEP; n++) advance(s);
   assert.ok(Math.abs(energy(s, 0) - e) < 1e-4);
+});
+
+test("chaos: the recording is the simulation, at any instant and back in time", () => {
+  const rec = createRecording(START, START, 2, 1e-6), s = release(START, START, 2, 1e-6), now = new Float32Array(4);
+  rec.reach(12);
+  assert.ok(Math.abs(rec.partedAt! - parting(START, 2, 1e-6, 60)!) <= 1 / RATE + 1e-9);
+  for (let n = 1; n * STEP <= 10; n++) {
+    advance(s);
+    // Every fifth step is a sample and the others fall between two; a millimetre is a fifth of a pixel
+    if (n % 7) continue;
+    rec.pose(n * STEP, now);
+    const x = Math.sin(now[0]) + Math.sin(now[1]), y = Math.cos(now[0]) + Math.cos(now[1]);
+    const off = Math.hypot(x - Math.sin(s[0]) - Math.sin(s[1]), y - Math.cos(s[0]) - Math.cos(s[1]));
+    assert.ok(off < 1e-3, `${off} m at ${n * STEP} s`);
+  }
+  assert.ok(rec.gap(rec.partedAt!) > PARTED && rec.gap(rec.partedAt! - 2 / RATE) < PARTED);
+  assert.ok(Math.abs(rec.gap(0) - gap(release(START, START, 2, 1e-6))) < 1e-15);
+  rec.pose(0, now);
+  assert.ok(Math.abs(now[0] - START) < 1e-6);
+});
+
+test("chaos: no jump between frames, whatever the refresh rate of the screen", () => {
+  const rec = createRecording(START, START, 2, 1e-6), a = new Float32Array(4), b = new Float32Array(4), c = new Float32Array(4);
+  rec.reach(6);
+  for (const hz of [60, 90, 144, 165, 240]) for (let n = 1; n < 5 * hz; n++) {
+    rec.pose((n - 1) / hz, a); rec.pose(n / hz, b); rec.pose((n + 1) / hz, c);
+    // The speed on screen changes by the real acceleration only; whole steps per frame gave 2 rad/s and more at 165 Hz
+    const change = Math.abs(c[1] - 2 * b[1] + a[1]) * hz;
+    assert.ok(change < 0.8, `${change} rad/s at ${n / hz} s, ${hz} Hz`);
+  }
 });
 
 const score = (s: Press[]) => play(s).filter(Boolean).length;

@@ -1,72 +1,41 @@
 // ── "A deck against the universe" stage ──────────────────────────────────────
-// One canvas, four scenes: the deck laid out (deal), its orders as a sky (sky.ts), a
+// Four scenes over a still backdrop: the deck laid out (cards.ts), its orders as a sky (sky.ts), a
 // number being written (write) and that number plus one. No React in here.
 
 import { DECK } from "@/lib/explore/deck";
+import { backdrop, clamp, createPace, ease, fit, follow } from "../draw";
+import { createCards, DEALING, type Cards } from "./cards";
 import { createSky, type Sky } from "./sky";
 
-const NIGHT = "#14151f", INK = "#e7e3ef", FAINT = "#55587a", ACCENT = "#f1b39c";
-const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
-const SUITS = ["♠", "♥", "♣", "♦"].map((s) => s + "\uFE0E");       // text, never emoji
-const FLY = 620, SPREAD = 420, GATHER = 900, STEP = 1150, WRITE = 6500;   // ms
+const NIGHT = "#0d1019", INK = "#f2f0ea", ACCENT = "#ff8751";
+const GATHER = 900, STEP = 1150, WRITE = 6500;   // ms
+const TURN = 0.012;                             // rad/s: the sky turns very slowly
 
 type Scene = "deck" | "sky" | "write" | "plus";
-const ease = (u: number) => u * u * (3 - 2 * u);
-const clamp = (u: number) => Math.max(0, Math.min(1, u));
 
-export function createStage(canvas: HTMLCanvasElement, calmMotion: boolean) {
-  const c = canvas.getContext("2d")!;
+export function createStage(back: HTMLCanvasElement, canvas: HTMLCanvasElement, calmMotion: boolean, centred = false) {
   const family = getComputedStyle(canvas).fontFamily;
-  let w = 0, h = 0, dpr = 1, tall = false, box = { x: 0, y: 0, w: 1, h: 1 };
+  let { c, w, h, dpr } = fit(canvas), quality = 1, tall = false, box = { x: 0, y: 0, w: 1, h: 1 };
   let scene: Scene = "deck", since = 0;                            // since when this scene, ms
-  let order = Array.from({ length: DECK }, (_, i) => i), before = order, dealt = -1e9;
-  let sky: Sky | null = null, at = 0, goal = 0, label = "";        // cards more than a deck: shown, wanted
-  let raf = 0, last = 0;
+  let order = Array.from({ length: DECK }, (_, i) => i), before = order, dealt = performance.now() - DEALING;   // it starts being dealt
+  let cards: Cards | null = null, sky: Sky | null = null, turned = 0, at = 0, goal = 0, label = "";        // cards more than a deck: shown, wanted
+  let raf = 0, last = 0, pull = 0;                                 // pull: how fast `at` moves, cards/s
+  const pace = createPace((q) => { quality = q; resize(); });
 
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
-    w = canvas.clientWidth; h = canvas.clientHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ({ c, w, h, dpr } = fit(canvas, quality));
     // The words sit on the left of a wide window and at the bottom of a tall one
-    tall = w < 860 && w <= h * 1.3;
-    box = !tall ? { x: w * 0.47, y: h * 0.1, w: w * 0.48, h: h * 0.82 } : { x: 16, y: 62, w: w - 32, h: h * 0.44 - 62 };
-    sky = null;
+    tall = !centred && w < 860 && w <= h * 1.3;
+    box = centred ? { x: 14, y: 12, w: w - 28, h: h - 24 }
+      : !tall ? { x: w * 0.47, y: h * 0.1, w: w * 0.48, h: h * 0.82 } : { x: 16, y: 62, w: w - 32, h: h * 0.44 - 62 };
+    sky = null; cards = null;
+    backdrop(back, box.x + box.w / 2, box.y + box.h / 2, Math.min(box.w, box.h) * 0.6, [84, 58, 150], "stars");
     draw(performance.now());
   }
 
-  // ── The deck ───────────────────────────────────────────────────────────────
-
   function drawDeck(now: number, gone: number) {
-    // As many columns as give the biggest cards
-    let cols = 13, cw = 0;
-    for (let k = 7; k <= 18; k++) {
-      const size = Math.min(box.w / k, box.h / Math.ceil(DECK / k) / 1.42);
-      if (size > cw) { cw = size; cols = k; }
-    }
-    const rows = Math.ceil(DECK / cols), ch = cw * 1.42;
-    const left = box.x + (box.w - cols * cw) / 2, top = box.y + (box.h - rows * ch) / 2;
-    const slot = (i: number) => [left + ((i % cols) + 0.5) * cw, top + (Math.floor(i / cols) + 0.5) * ch];
-    const mx = box.x + box.w / 2, my = box.y + box.h / 2;
-    const from = new Map(before.map((card, i) => [card, i]));
-    let moving = false;
-    c.textAlign = "center"; c.textBaseline = "middle";
-    order.forEach((card, i) => {
-      const u = calmMotion ? 1 : clamp((now - dealt - (i / DECK) * SPREAD) / FLY);
-      if (u < 1) moving = true;
-      const [ax, ay] = slot(from.get(card)!), [bx, by] = slot(i), s = ease(u), pull = Math.sin(Math.PI * s) * 0.35;
-      let x = ax + (bx - ax) * s, y = ay + (by - ay) * s;
-      x += (mx - x) * Math.max(pull, gone); y += (my - y) * Math.max(pull, gone);
-      const red = Math.floor(card / 13) % 2 === 1, k = 1 - 0.8 * gone, W = cw * 0.86 * k, H = ch * 0.88 * k;
-      c.globalAlpha = 1 - gone;
-      c.fillStyle = "#20222f"; c.strokeStyle = FAINT; c.lineWidth = 1;
-      c.beginPath(); c.roundRect(x - W / 2, y - H / 2, W, H, W * 0.1); c.fill(); c.stroke();
-      c.fillStyle = red ? ACCENT : INK;
-      c.font = `500 ${W * 0.42}px ${family}`; c.fillText(RANKS[card % 13], x, y - H * 0.19);
-      c.font = `${W * 0.46}px ${family}`; c.fillText(SUITS[Math.floor(card / 13)], x, y + H * 0.21);
-    });
-    c.globalAlpha = 1; c.textBaseline = "alphabetic";
-    return moving;
+    cards ??= createCards(family, dpr);
+    return cards.draw(c, box, before, order, calmMotion ? Infinity : now - dealt, gone);
   }
 
   // ── The sky ────────────────────────────────────────────────────────────────
@@ -76,13 +45,16 @@ export function createStage(canvas: HTMLCanvasElement, calmMotion: boolean) {
     sky ??= createSky(R, dpr);
     c.save();
     c.globalAlpha = seen;
-    const old = sky.draw(c, at, x, y);
+    const old = sky.draw(c, at, x, y, turned);
     c.restore();
-    // Dark again behind the words
+    if (centred) return;
+    // Nothing behind the words
+    c.globalCompositeOperation = "destination-out";
     const g = tall ? c.createLinearGradient(0, box.y + box.h - 10, 0, box.y + box.h + 60) : c.createLinearGradient(box.x - 10, 0, box.x - 130, 0);
     g.addColorStop(0, NIGHT + "00"); g.addColorStop(1, NIGHT);
     c.fillStyle = g;
     if (tall) c.fillRect(0, box.y + box.h - 10, w, h); else c.fillRect(0, 0, box.x - 10, h);
+    c.globalCompositeOperation = "source-over";
     if (old && old.far > 0.6) {
       c.globalAlpha = (old.far - 0.6) / 0.4;
       const r = old.r * 1.15, up = old.y - r - 9;
@@ -140,18 +112,23 @@ export function createStage(canvas: HTMLCanvasElement, calmMotion: boolean) {
       const u = past(GATHER);
       drawSky(clamp(u * 1.6 - 0.6));
       if (u < 1 && at === 0) drawDeck(now, ease(clamp(u * 1.4)));
-      return u < 1 || at !== goal;
+      return !calmMotion || at !== goal;
     }
     if (scene === "write") { const u = past(WRITE); drawZeros(u); return u < 1; }
     const u = past(700); drawPlus(ease(u)); return u < 1;
   }
   function frame(now: number) {
     raf = 0;
-    const dt = Math.min(50, now - last); last = now;
+    const real = now - last, dt = Math.min(50, real); last = now;
+    pace(real);
+    if (scene === "sky") turned += (TURN * dt) / 1000;
     if (at !== goal) {
-      const way = goal - at, step = (dt / STEP) * Math.max(1, Math.abs(way) * 1.4);
+      // Picks up speed instead of jumping to it when several cards are asked for
+      const way = goal - at;
+      pull += ((1000 / STEP) * Math.max(1, Math.abs(way) * 1.4) - pull) * follow(dt / 1000, 0.12);
+      const step = (pull * dt) / 1000;
       at = calmMotion || Math.abs(way) <= step ? goal : at + Math.sign(way) * step;
-    }
+    } else pull = 0;
     if (draw(now)) go();
   }
   function go() { if (!raf) { raf = requestAnimationFrame(frame); } }
@@ -161,6 +138,7 @@ export function createStage(canvas: HTMLCanvasElement, calmMotion: boolean) {
   const watch = new ResizeObserver(resize);
   watch.observe(canvas);
   resize();
+  wake();
 
   return {
     deal(next: number[]) { before = order; order = next; dealt = performance.now(); show("deck"); },

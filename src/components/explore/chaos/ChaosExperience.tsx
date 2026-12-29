@@ -5,7 +5,7 @@
 // surprised; the word "chaos" and the lesson only come at the end.
 //   act 1  two pendulums 10⁻⁶ rad apart    act 2  10⁻⁹ rad    act 3  240 within 10⁻⁶
 //   free   after the end: any start, 2 or 240
-// The drawing is stage.ts; this file has the phases, the words and the numbers.
+// Once a run has parted, TimeBar.tsx goes back over it. The drawing is stage.ts; this file has the phases, the words and the numbers.
 
 import "@/styles/explore.css";
 import Link from "next/link";
@@ -19,6 +19,7 @@ import { chapterHref, type UrlLang } from "@/lib/tracks/urls";
 import { ExploreBar } from "../ExploreBar";
 import { createStage, type Stage } from "./stage";
 import { GapGraph, type Track } from "./GapGraph";
+import { TimeBar, type TimeBarHandle } from "./TimeBar";
 import { useTwoTones } from "./useTwoTones";
 
 type Act = 1 | 2 | 3 | "free";
@@ -50,15 +51,16 @@ export default function ChaosExperience() {
   const [track, setTrack] = useState<Track>([]);
   const [before, setBefore] = useState<Track | null>(null);
 
-  const trails = useRef<HTMLCanvasElement>(null), arms = useRef<HTMLCanvasElement>(null);
+  const back = useRef<HTMLCanvasElement>(null), arms = useRef<HTMLCanvasElement>(null);
+  const bar = useRef<TimeBarHandle>(null);
   const stage = useRef<Stage | null>(null);
   const words = useRef<HTMLDivElement>(null);
   const tones = useTwoTones();
   const { follow, hush } = tones;
 
   useEffect(() => {
-    const calmMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const s = createStage(trails.current!, arms.current!, {
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const s = createStage(back.current!, arms.current!, {
       tick(time, gap) {
         setNow({ time, gap });
         // After parting the distance only wanders, so the graph ends there
@@ -70,12 +72,15 @@ export default function ChaosExperience() {
         setSplit(time);
         goTo("parted");
       },
-      pose() {},
       tips: follow,
-    }, calmMotion);
+      time(time, end, playing) {
+        if (!playing) hush();
+        bar.current?.show(time, end, playing);
+      },
+    }, { calm });
     stage.current = s;
     return () => s.destroy();
-  }, [follow, goTo]);
+  }, [follow, hush, goTo]);
 
   // The crowd is left alone for a while before the last words
   useEffect(() => {
@@ -180,10 +185,11 @@ export default function ChaosExperience() {
     );
   };
 
+  const past = phase === "parted" || phase === "calm" || phase === "end";     // there is a run to go back over
   const soundLabel = tones.on ? text.soundOff : text.soundOn;
   return (
     <div className="xp" ref={root} data-phase={phase}>
-      <canvas ref={trails} className="xp-canvas" aria-hidden="true" />
+      <canvas ref={back} className="xp-canvas" aria-hidden="true" />
       <canvas ref={arms} className="xp-canvas xp-arms" role="img" aria-label={text.stage} tabIndex={phase === "aim" ? 0 : -1} />
 
       <ExploreBar root={root}>
@@ -199,8 +205,9 @@ export default function ChaosExperience() {
             <span>{text.gapLabel}: <i>{gapText(now.gap, lang)}</i></span>
           </div>
         )}
-        {phase !== "aim" && !crowd && <GapGraph now={track} before={before} label={text.gapLabel} beforeLabel={text.before} lang={lang} />}
+        {phase !== "aim" && !crowd && <GapGraph now={track} before={before} label={text.gapLabel} beforeLabel={text.before} lang={lang} at={past ? now.time : null} />}
         <div className="xp-words" ref={words} tabIndex={-1} key={`${act}-${phase}`}>{said()}</div>
+        {past && <TimeBar ref={bar} stage={stage} split={phase === "calm" ? null : split} text={text} lang={lang} />}
       </main>
     </div>
   );

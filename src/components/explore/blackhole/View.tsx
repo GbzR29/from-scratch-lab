@@ -24,7 +24,7 @@ const FALLING = { temp: 2700, exposure: -1.5 };
 const SIDE = 0.95;
 const widened = (l: Look, aspect: number): Look => ({ ...l, fov: 2 * Math.atan(Math.tan(l.fov / 2) * Math.max(1, SIDE / aspect)) });
 
-export function View({ r, clock, look, onLook, resolution, onReady }: {
+export function View({ r, clock, look, onLook, resolution, centred = false, onReady }: {
   /** Distance of the faller, r_s; null = the view from far away. */
   r: number | null;
   /** s */
@@ -32,10 +32,13 @@ export function View({ r, clock, look, onLook, resolution, onReady }: {
   look: Look;
   onLook?: (l: Look) => void;
   resolution: number;
+  /** Alone in its box, as on a card, not beside the words. */
+  centred?: boolean;
   onReady: () => void;
 }) {
   const [shift, setShift] = useState<[number, number]>([0, 0]);
   useEffect(() => {
+    if (centred) return;
     const place = () => {
       const w = window.innerWidth, h = window.innerHeight;
       setShift(w >= 860 || w > h * 1.3 ? [0.4, 0] : [0, 0.42]);    // as the stylesheet places the words
@@ -43,7 +46,7 @@ export function View({ r, clock, look, onLook, resolution, onReady }: {
     place();
     window.addEventListener("resize", place);
     return () => window.removeEventListener("resize", place);
-  }, []);
+  }, [centred]);
 
   const draw = (gl: WebGL2RenderingContext, res: BlackHoleRes, size: Size) =>
     drawBlackHole(gl, res, size, widened(r === null ? FAR : look, size.aspect), {

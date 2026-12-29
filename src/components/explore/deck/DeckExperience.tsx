@@ -40,11 +40,11 @@ export default function DeckExperience() {
   const [added, setAdded] = useState(false);                   // whether the last move was a card going in
   const [guess, setGuess] = useState(0);
 
-  const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), words = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null), back = useRef<HTMLCanvasElement>(null), canvas = useRef<HTMLCanvasElement>(null), words = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
 
   useEffect(() => {
-    const s = createStage(canvas.current!, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const s = createStage(back.current!, canvas.current!, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     stage.current = s;
     return () => s.destroy();
   }, []);
@@ -160,6 +160,7 @@ export default function DeckExperience() {
   const drawn = phase === "aim" || phase === "shuffled" ? text.cardStage : phase === "plex" ? text.zeroStage : phase === "end" ? text.plusStage : text.skyStage;
   return (
     <div className="xp" ref={root} data-phase={phase}>
+      <canvas ref={back} className="xp-canvas" aria-hidden="true" />
       <canvas ref={canvas} className="xp-canvas" role="img" aria-label={drawn} />
       <ExploreBar root={root} />
       <main className="xp-side">

@@ -320,14 +320,11 @@ html.dark:has(.home) body { background-color: #181a1b; }
   margin-top: 30px;
   border: 1px solid var(--hm-line);
   border-radius: 16px;
-  background: #14151f;
+  background: #0d1019;
   color: #f7f5ef;
   overflow: hidden;
 }
-.hm-xp-pic, .hm-xp-pic > * { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hm-xp-pic { pointer-events: none; }
-.hm-xp-pic img { object-fit: cover; transition: opacity 0.4s; }
-.hm-xp-pic[data-live] img { opacity: 0; }
+.hm-xp .xl { position: absolute; inset: 0; }
 .hm-xp-words { position: relative; display: grid; gap: 14px; justify-items: start; max-width: 460px; padding: 28px clamp(20px, 4vw, 48px); }
 .hm-xp-words b { font-family: var(--hm-body); font-weight: 700; font-size: clamp(30px, 3.8vw, 46px); letter-spacing: -0.045em; line-height: 1.08; text-wrap: balance; }
 .hm-xp-words > span { font-size: 18px; line-height: 1.5; color: #c2c1bc; }
@@ -336,8 +333,8 @@ html.dark:has(.home) body { background-color: #181a1b; }
 /* Narrow: the picture on top, the words under it */
 @media (max-width: 859px) {
   .home .hm-xp { display: block; min-height: 0; }
-  .hm-xp-pic { display: block; position: relative; aspect-ratio: 16 / 10; height: auto; }
-  .hm-xp-pic img { object-position: right; }
+  .hm-xp .xl { position: relative; inset: auto; aspect-ratio: 16 / 10; }
+  .hm-xp .xl img { object-position: right; }
 }
 .home .xc-row .xc { background: var(--hm-surface); }
 .home .xc-row .xc small { display: none; }   /* the section's title already says it */

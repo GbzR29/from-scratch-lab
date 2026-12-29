@@ -7,7 +7,7 @@ import { DECK } from "@/lib/explore/deck";
 
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 const TINTS = ["#8fb0ff", "#ffc48f", "#7fdcea", "#c79bff"];
-const YOURS = "#f1b39c";
+const YOURS = "#ff8751";
 const SPRITE = 1.12;                            // half side of a sprite, in disc radii
 
 /** The same drawing at full size, half, quarter…, so small copies do not flicker. */
@@ -70,23 +70,37 @@ export function createSky(radius: number, dpr: number) {
   const yours = (n: number) => Math.round(n * 0.42);
   const sizeIn = (n: number) => 0.86 / Math.sqrt(n);
 
+  function stamp(c: CanvasRenderingContext2D, img: HTMLCanvasElement, x: number, y: number, half: number, turned: number) {
+    if (!turned) { c.drawImage(img, x - half, y - half, 2 * half, 2 * half); return; }
+    c.save();
+    c.translate(x, y); c.rotate(turned);
+    c.drawImage(img, -half, -half, 2 * half, 2 * half);
+    c.restore();
+  }
+
   /** n copies of a level. `scale` 1 = all of them in view; 1 / sizeIn(n) = only yours, filling the disc. */
-  function copies(c: CanvasRenderingContext2D, of: Sprite, n: number, scale: number, x: number, y: number, R: number, px: number) {
+  function copies(c: CanvasRenderingContext2D, of: Sprite, n: number, scale: number, x: number, y: number, R: number, px: number, turned = 0) {
     const size = sizeIn(n), most = 1 / size, [yx, yy] = place(yours(n), n);
     const fx = (yx * most) / (most - 1), fy = (yy * most) / (most - 1);      // the point the zoom leaves in place
     const half = size * scale * SPRITE * R;
     const far = Math.log(most / scale) / Math.log(most);                     // 0 close … 1 stepped back
     const img = of.find((s, k) => k === of.length - 1 || s.width < 4 * half * px) ?? of[0];
+    const cos = Math.cos(turned), sin = Math.sin(turned);
+    const seat = (ux: number, uy: number) => {
+      const dx = (fx + (ux - fx) * scale) * R, dy = (fy + (uy - fy) * scale) * R;
+      return [x + dx * cos - dy * sin, y + dx * sin + dy * cos];
+    };
     c.globalCompositeOperation = "lighter";
     for (let i = 0; i < n; i++) {
       const [ux, uy] = place(i, n), mine = i === yours(n);
-      const cx = x + (fx + (ux - fx) * scale) * R, cy = y + (fy + (uy - fy) * scale) * R;
+      const [cx, cy] = seat(ux, uy);
       if (cx + half < 0 || cy + half < 0 || cx - half > c.canvas.width / px || cy - half > c.canvas.height / px) continue;
-      c.drawImage(img, cx - half, cy - half, 2 * half, 2 * half);
+      stamp(c, img, cx, cy, half, turned);
       glow(c, cx, cy, half * 0.8, mine ? YOURS : TINTS[n % TINTS.length], (mine ? 0.95 : 0.6) * far);
     }
     c.globalCompositeOperation = "source-over";
-    return { x: x + (fx + (yx - fx) * scale) * R, y: y + (fy + (yy - fy) * scale) * R, r: size * scale * R, far };
+    const [oldX, oldY] = seat(yx, yy);
+    return { x: oldX, y: oldY, r: size * scale * R, far };
   }
 
   function level(k: number): Sprite {
@@ -99,15 +113,14 @@ export function createSky(radius: number, dpr: number) {
   }
 
   return {
-    /** The sky with `at` cards more than a deck (a fraction = on the way). Returns where all that was before sits. */
-    draw(c: CanvasRenderingContext2D, at: number, x: number, y: number) {
+    /** The sky with `at` cards more than a deck (a fraction = on the way). The whole of it is `turned`, rad. Returns where all that was before sits. */
+    draw(c: CanvasRenderingContext2D, at: number, x: number, y: number, turned: number) {
       if (at <= 0) {
-        const half = radius * SPRITE;
-        c.drawImage(sprites[0][0], x - half, y - half, 2 * half, 2 * half);
+        stamp(c, sprites[0][0], x, y, radius * SPRITE, turned);
         return null;
       }
       const k = Math.ceil(at) - 1, n = DECK + k + 1, u = at - k, smooth = u * u * (3 - 2 * u);
-      return copies(c, level(k), n, (1 / sizeIn(n)) ** (1 - smooth), x, y, radius, dpr);
+      return copies(c, level(k), n, (1 / sizeIn(n)) ** (1 - smooth), x, y, radius, dpr, turned);
     },
   };
 }

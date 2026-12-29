@@ -52,6 +52,9 @@ const en = {
   seconds: "s",
   gapLabel: "distance between the tips",
   before: "before",
+
+  timeline: "Moment of the run. The mark is where they parted.",
+  play: "Play", pause: "Pause", speed: "Speed",
 };
 
 const pt: typeof en = {
@@ -100,6 +103,9 @@ const pt: typeof en = {
   seconds: "s",
   gapLabel: "distância entre as pontas",
   before: "antes",
+
+  timeline: "Instante da queda. A marca é onde eles se separaram.",
+  play: "Continuar", pause: "Pausar", speed: "Velocidade",
 };
 
 export const CHAOS_TEXT: Record<UrlLang, typeof en> = { en, pt };

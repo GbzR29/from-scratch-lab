@@ -2,19 +2,21 @@
    FULL-SCREEN EXPERIENCES (/explore/<id>)
    Always night, in both themes: the drawing is made of light.
    A night blue of its own, not the site's charcoal: the pictures in public/explore have it too.
+   The same colour is NIGHT in components/explore/draw.ts.
 ========================================================= */
 
-html:has(.xp), html:has(.xp) body { background: #14151f; }
+html:has(.xp), html:has(.xp) body { background: #0d1019; }
 
 .xp {
-  --xp-ink: #e7e3ef;
-  --xp-soft: #c5c1d3;
-  --xp-line: #55587a;
-  --xp-accent: #f1b39c;
+  --xp-night: #0d1019;
+  --xp-ink: #f2f0ea;
+  --xp-soft: #c3c6d2;
+  --xp-line: #3f4357;
+  --xp-accent: #ff8751;
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: #14151f;
+  background: var(--xp-night);
   color: var(--xp-ink);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
   font-size: 17px;
@@ -58,17 +60,17 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
 .xp-words .xp-ask { font-family: var(--font-dm-sans), system-ui, sans-serif; font-size: 23px; line-height: 1.3; color: var(--xp-ink); }
 .xp-words .xp-aside { font-family: var(--font-dm-sans), system-ui, sans-serif; font-size: 22px; line-height: 1.4; }
 .xp-btns { display: flex; flex-wrap: wrap; gap: 10px; }
-.xp-btns > * { min-height: 46px; display: inline-flex; align-items: center; padding: 8px 18px; border: 1.5px solid var(--xp-line); background: #14151fcc; font-size: 16px; font-weight: 500; cursor: pointer; }
+.xp-btns > * { min-height: 46px; display: inline-flex; align-items: center; padding: 8px 18px; border: 1px solid var(--xp-line); border-radius: 10px; background: #171a26cc; font-size: 16px; font-weight: 600; cursor: pointer; transition: border-color 0.15s, color 0.15s, background-color 0.15s; }
 .xp-btns > *:hover { border-color: var(--xp-accent); color: var(--xp-accent); }
-.xp-btns > .main { background: var(--xp-ink); border-color: var(--xp-ink); color: #14151f; }
-.xp-btns > .main:hover { background: var(--xp-accent); border-color: var(--xp-accent); }
+.xp-btns > .main { background: var(--xp-accent); border-color: var(--xp-accent); color: #1a110c; }
+.xp-btns > .main:hover { background: #ffa87f; border-color: #ffa87f; color: #1a110c; }
 
 /* Two big keys (random/) */
 .xp-pads { margin-top: 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 26rem; }
-.xp-pads button { min-height: 108px; display: grid; place-content: center; justify-items: center; border: 1.5px solid var(--xp-line); background: #14151fcc; font-size: 16px; font-weight: 500; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.xp-pads button { min-height: 108px; display: grid; place-content: center; justify-items: center; border: 1px solid var(--xp-line); border-radius: 14px; background: #171a26cc; font-size: 16px; font-weight: 500; cursor: pointer; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
 .xp-pads button span { font-size: 30px; line-height: 1.1; }
 .xp-pads button:hover { border-color: var(--xp-soft); }
-.xp-pads button:active { background: var(--xp-ink); border-color: var(--xp-ink); color: #14151f; }
+.xp-pads button:active { background: var(--xp-ink); border-color: var(--xp-ink); color: var(--xp-night); scale: 0.98; }
 .xp-words .xp-keys { margin: 12px 0 0; font-size: 15px; }
 @media (hover: none) { .xp-words .xp-keys { display: none; } }
 .xp-aside[data-hit="true"] { color: var(--xp-accent); }
@@ -97,6 +99,34 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
 .xp-graph .rule { stroke: var(--xp-line); stroke-width: 0.6; stroke-dasharray: 2 4; }
 .xp-graph path { fill: none; stroke-linejoin: round; stroke-width: 1.8; stroke: var(--xp-accent); }
 .xp-graph .before { stroke: #8f8ca6; stroke-width: 1.3; }
+.xp-graph .tip { fill: var(--xp-ink); }
+.xp-graph .cursor { stroke: var(--xp-ink); stroke-width: 1; }
+
+/* Time by hand (chaos/TimeBar): under the drawing, whose centre is at 68% of a wide window */
+.xp-time {
+  position: fixed;
+  left: 68%;
+  bottom: clamp(10px, 2.6vh, 26px);
+  translate: -50% 0;
+  width: min(29rem, 52vw);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: xp-in 0.5s ease-out;
+}
+.xp-time > div { position: relative; flex: 1; display: grid; }
+.xp-time button { min-width: 40px; height: 40px; display: grid; place-items: center; border-radius: 10px; font-family: var(--font-dm-mono), monospace; font-size: 15px; color: var(--xp-soft); cursor: pointer; }
+.xp-time button:hover { color: var(--xp-ink); }
+.xp-time .xp-play { border-radius: 50%; background: var(--xp-accent); color: #1a110c; }
+.xp-time .xp-play:hover { background: #ffa87f; color: #1a110c; }
+.xp-time output { min-width: 4.2em; text-align: right; font-family: var(--font-dm-mono), monospace; font-size: 15px; white-space: nowrap; }
+.xp-time input { width: 100%; height: 40px; margin: 0; appearance: none; background: none; cursor: pointer; pointer-events: auto; touch-action: none; }
+.xp-time input::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--xp-accent) var(--at, 0%), var(--xp-line) var(--at, 0%)); }
+.xp-time input::-webkit-slider-thumb { appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--xp-ink); }
+.xp-time input::-moz-range-track { height: 4px; border-radius: 4px; background: var(--xp-line); }
+.xp-time input::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--xp-accent); }
+.xp-time input::-moz-range-thumb { width: 16px; height: 16px; border: 0; border-radius: 50%; background: var(--xp-ink); }
+.xp-mark { position: absolute; top: 9px; width: 2px; height: 22px; margin-left: -1px; border-radius: 2px; background: #57e4ef; pointer-events: none; }
 
 /* ── Tall windows: words under the drawing ──────────────── */
 
@@ -109,16 +139,21 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
   .xp-words .xp-aside { font-size: 18px; margin-bottom: 0; }
   .xp-clock b { font-size: 46px; }
   .xp-graph { max-width: 230px; }
+  .xp-time { position: static; translate: none; width: 100%; order: -1; }
+  .xp-side:has(.xp-time) :is(.xp-graph, .xp-graphnote) { display: none; }
   .xp-coins h2 { font-size: 24px; }
   .xp-coins p { font-size: 15px; line-height: 1.42; }
   .xp-btns > * { min-height: 44px; padding: 6px 13px; font-size: 15px; }
   .xp-coins .xp-btns > * { padding-inline: 9px; font-size: 14px; }
 }
+/* A small phone: the last words need the room */
+@media (max-width: 859px) and (max-aspect-ratio: 13/10) and (max-height: 720px) { .xp[data-phase="end"] .xp-time { display: none; } }
 /* Low windows (a phone on its side): no room for the graph */
 @media (max-height: 520px) and (min-aspect-ratio: 13/10) {
   .xp { font-size: 15px; line-height: 1.45; }
   .xp-side { inset-block-start: 44px; padding-bottom: 12px; gap: 10px; }
   .xp-graph, .xp-graphnote { display: none; }
+  .xp-time { bottom: 2px; }
   .xp-words :is(h1, h2) { font-size: 23px; margin-bottom: 6px; }
   .xp-words p { margin-bottom: 8px; }
   .xp-words .xp-ask, .xp-words .xp-aside { font-size: 17px; }
@@ -126,7 +161,7 @@ html:has(.xp), html:has(.xp) body { background: #14151f; }
   .xp-pads button { min-height: 76px; }
   .xp-words .xp-keys { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .xp-words { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .xp-words, .xp-time { animation: none; } }
 
 /* ── The black hole (blackhole/) ────────────────────────── */
 

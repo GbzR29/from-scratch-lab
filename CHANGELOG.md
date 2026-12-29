@@ -14,6 +14,16 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **As experiências de um minuto ganharam um desenho novo**, a partir de um protótipo feito com o GPT. A ideia é que a própria matemática faça a imagem: nada é foto, vídeo ou textura. As perguntas, os textos e as contas não mudaram.
+  - **Pêndulos:** esferas iluminadas, escala de ângulos e rastros de luz que se apagam aos poucos. O rastro brilha mais onde a ponta anda devagar, e as contas marcam cada décimo de segundo. Juntos, os dois são brancos, porque o laranja e o azul se somam. Ao se separar, cada um mostra a sua cor.
+  - **Voltar no tempo:** depois que os pêndulos se separam, uma linha do tempo deixa pausar, arrastar até qualquer instante e ver em ½ ou ¼ da velocidade. Uma marca mostra onde eles se separaram, e o gráfico acompanha.
+  - **Aleatório:** abaixo do caminho aparecem dezenas de continuações possíveis, sorteadas como moedas. Cada toque apaga as que iam para o outro lado. No fim, os acertos da máquina se acendem um a um.
+  - **Baralho:** as 52 cartas têm frente e verso. Embaralhar vira, junta, corta e distribui de verdade na ordem sorteada. A galáxia das ordens gira devagar.
+  - **Buraco negro:** continua com a vista calculada raio a raio, que já era física de verdade. Só a miniatura é nova.
+- **Movimento mais fluido:** os pêndulos andavam um número inteiro de passos por quadro, o que dava pequenos trancos em telas de 144 ou 165 Hz. Agora a posição é calculada para o instante exato de cada quadro (`src/lib/explore/recording.ts`). O recuo da câmera no "aleatório" ia mais rápido em telas mais rápidas, e isso também foi corrigido. Em computadores lentos o desenho perde pixels em vez de quadros.
+- **Miniaturas vivas:** nos cartões da página inicial, de `/explore` e das aulas, a imagem dá lugar à própria simulação com o mouse ou o teclado em cima, ou no meio da tela do celular. Nada é carregado antes disso, e tudo para ao sair. Com movimento reduzido, fica a imagem.
+- Imagens novas dos cartões dos pêndulos, do aleatório e do baralho, tiradas do desenho novo.
+- Testes novos: a gravação dos pêndulos contra a simulação passo a passo, em qualquer instante, e o movimento sem trancos de 60 a 240 Hz.
 - **Caderno com muito mais espaço.** A borda do painel agora se arrasta (no celular, a de cima) e o tamanho escolhido fica guardado. Clique duplo volta ao normal, e as setas do teclado também funcionam. Arrastar até o outro lado, ou usar o botão no topo do caderno, ocupa a tela inteira. Esc volta para o lado.
   - **Notas e quadro lado a lado:** com o painel largo aparece a aba "Notas + quadro", com uma divisória que também se arrasta.
   - **Quadro sem bordas:** a folha ocupa todo o espaço livre e continua para qualquer lado. Dá para mover (ferramenta mão, Espaço, botão do meio, roda ou dois dedos) e aproximar (botões, Ctrl + roda ou pinça). A caneta fica mais fina quando se aproxima, para escrever pequeno. Os desenhos antigos abrem inteiros, no mesmo lugar.

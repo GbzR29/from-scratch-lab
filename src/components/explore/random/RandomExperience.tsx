@@ -49,14 +49,14 @@ export default function RandomExperience() {
   // Of the coins: how many it guessed at least as often, and how many had a habit at least as marked
   const [among, setAmong] = useState({ asEasy: 0, asMarked: 0 });
 
-  const root = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null), words = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null), back = useRef<HTMLCanvasElement>(null), canvas = useRef<HTMLCanvasElement>(null), words = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const machine = useRef<Guesser | null>(null);
   const presses = useRef<Press[]>([]), score = useRef(0);
   const coins = useRef<Coin[]>([]);
 
   useEffect(() => {
-    const s = createStage(canvas.current!, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const s = createStage(back.current!, canvas.current!, window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     stage.current = s;
     return () => s.destroy();
   }, []);
@@ -214,6 +214,7 @@ export default function RandomExperience() {
 
   return (
     <div className="xp" ref={root} data-phase={phase}>
+      <canvas ref={back} className="xp-canvas" aria-hidden="true" />
       <canvas ref={canvas} className="xp-canvas" role="img" aria-label={phase === "crowd" || phase === "end" ? text.coinStage : text.stage} />
       <ExploreBar root={root} />
       <main className="xp-side">

@@ -24,7 +24,7 @@ Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newe
 ```
 src/components/home/hero/              beside the home title: HeroFigure = the mountain engraving, whose buttons open the live figures of a deck (Terrain first, or a random one) (frame.tsx =
                                        shared card + useHeroClock; one file per figure; add a figure = one file + one entry in
-                                       deck.ts, with the lesson that teaches it, linked under the figure); WebGL figures = GLStage (loads the scene when near) + stages/ (HeroGL + the lesson's *Scene.ts renderer); home/ExperiencesSection.tsx = the one-minute experiences: chaos in front (still frame public/explore/chaos-wide.webp, live under the mouse), every other entry of lib/explore/experiences.ts below it by itself
+                                       deck.ts, with the lesson that teaches it, linked under the figure); WebGL figures = GLStage (loads the scene when near) + stages/ (HeroGL + the lesson's *Scene.ts renderer); home/ExperiencesSection.tsx = the one-minute experiences: chaos in front (still frame public/explore/chaos-wide.webp), every other entry of lib/explore/experiences.ts below it by itself
 src/app/(en)/layout.tsx, src/app/pt/layout.tsx   the two root layouts (server HTML lang en / pt-BR); the document itself = components/site/RootShell.tsx;
                                        404s: components/site/NotFoundPage (each tree's not-found.tsx + app/global-not-found.tsx for unmatched URLs)
 src/app/(en)/page.tsx, src/components/home/ home page = the track list (TracksHome.tsx: cards from the catalog + progress, HomeNav,
@@ -35,8 +35,9 @@ src/styles/learn.css                   lesson look: re-values the theme.css toke
 src/lib/tracks/progress.ts             reading progress + "last lesson" and its section in localStorage (sidebar, "continue" of the home and track pages: lastLessonHref);
                                        LessonView's savePlace writes it, and history.state.lessonSection for reload / back
 src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos, /explore/random, /explore/deck and /explore/black-hole (EN + /pt); <id>/<Id>Experience.tsx = phases and
-                                       words, <id>/stage.ts = drawing on canvas (no React), ExploreBar.tsx = shared top bar, ExploreCard.tsx = the link on the home page and in
-                                       the lesson (its picture, public/explore/<id>.webp, is a real frame). A new one = an entry in src/lib/explore/experiences.ts + <id>Text.ts +
+                                       words, <id>/stage.ts = drawing on canvas (no React; draw.ts = shared light, backdrop, canvas size and pace: a slow computer gets fewer pixels), ExploreBar.tsx = shared top bar, ExploreCard.tsx = the link on the home page and in
+                                       the lesson; its picture, public/explore/<id>.webp, is a real frame that LivePicture.tsx swaps for the engine itself under the mouse or in the middle of a touch screen (previews/<Id>Preview.tsx).
+                                       Motion goes by elapsed time, never by frame (screens run at 60 to 240 Hz); lib/explore/recording.ts keeps a run of the pendulums, read between samples and back in time (chaos/TimeBar.tsx). A new one = an entry in src/lib/explore/experiences.ts + <id>Text.ts + a preview in LivePicture.tsx +
                                        page.tsx and opengraph-image.tsx in both app trees; /explore lists them all (ExploreIndex.tsx); maths, texts and routes in src/lib/explore, styles src/styles/explore.css
 src/components/study/                  the notebook: StudyButton (in LearnTopBar and HomeNav, whose page is "/") opens StudyPanel = notes, board, timer, saved, all notes + backup; per page, shared by EN/PT;
                                        size dragged by the reader (usePanelSize, DragHandle; full screen; notes + board side by side when wide); board = SheetEditor (tools) + useSheetView (endless paper: pan, zoom);
