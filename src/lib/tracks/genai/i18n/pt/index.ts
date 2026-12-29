@@ -6,11 +6,14 @@ import buildADiffusionModel from "./build-a-diffusion-model";
 import comfyui from "./comfyui";
 import diffusionModels from "./diffusion-models";
 import howAiMakesImages from "./how-ai-makes-images";
+import howLlmsWrite from "./how-llms-write";
 import promptEngineering from "./prompt-engineering";
 import stableDiffusion from "./stable-diffusion";
+import temperatureTopKTopP from "./temperature-top-k-top-p";
+import trainALanguageModel from "./train-a-language-model";
 
 const bundle: LessonText = {
-  strings: { ...howAiMakesImages, ...diffusionModels, ...stableDiffusion, ...comfyui, ...promptEngineering, ...buildADiffusionModel },
+  strings: { ...howAiMakesImages, ...diffusionModels, ...stableDiffusion, ...comfyui, ...promptEngineering, ...buildADiffusionModel, ...howLlmsWrite, ...temperatureTopKTopP, ...trainALanguageModel },
   titles: track.titles,
   sections: track.sections,
 };

@@ -50,8 +50,8 @@ const SEO_TEXT: Record<string, Record<UrlLang, Wording>> = {
     pt: { title: "IA do zero em C++: machine learning e redes neurais", short: "IA do zero" },
   },
   genai: {
-    en: { title: "Generative AI Tutorial: Diffusion Models, Stable Diffusion and ComfyUI", short: "Generative AI Tutorial" },
-    pt: { title: "Tutorial de IA generativa: difusão, Stable Diffusion e ComfyUI", short: "Tutorial de IA generativa" },
+    en: { title: "Generative AI Tutorial: Diffusion, Stable Diffusion, ComfyUI and LLMs", short: "Generative AI Tutorial" },
+    pt: { title: "Tutorial de IA generativa: difusão, Stable Diffusion, ComfyUI e LLMs", short: "Tutorial de IA generativa" },
   },
   physics: {
     en: { title: "Physics from Scratch: Mechanics, Waves, Electromagnetism, Relativity and Quantum", short: "Physics from Scratch" },

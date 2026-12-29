@@ -46,3 +46,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# books downloaded by scripts/models/llm_model.py
+/scripts/models/.cache/
+/scripts/models/__pycache__/

@@ -479,6 +479,18 @@
     "created": "2026-12-28",
     "updated": "2026-12-28"
   },
+  "genai/how-llms-write": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "genai/temperature-top-k-top-p": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
+  "genai/train-a-language-model": {
+    "created": "2026-12-28",
+    "updated": "2026-12-28"
+  },
   "glsl/types": {
     "created": "2026-05-30",
     "updated": "2026-10-08"

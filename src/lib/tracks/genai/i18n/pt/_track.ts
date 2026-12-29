@@ -8,11 +8,15 @@ const track = {
     comfyui: "ComfyUI para iniciantes",
     "prompt-engineering": "Engenharia de prompts, com experimentos",
     "build-a-diffusion-model": "Crie um modelo de difusão do zero",
+    "how-llms-write": "Como um LLM escreve",
+    "temperature-top-k-top-p": "Temperatura, top-k e top-p, com experimentos",
+    "train-a-language-model": "Veja um modelo de linguagem aprender a escrever",
   } as Record<string, string>,
   sections: {
     "How It Works": "Como funciona",
     "Using It": "Como usar",
     "Building It": "Como construir",
+    "Language Models": "Modelos de linguagem",
   } as Record<string, string>,
 };
 

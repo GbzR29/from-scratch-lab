@@ -35,6 +35,7 @@ export const SIMULATOR_WIDGETS: Record<string, Widget[]> = {
     named(() => import("@/components/lesson/figures/genai/CfgFigure"), "CfgFigure"),
   ],
   "prompt-laboratory": [named(() => import("@/components/lesson/figures/genai/PromptLabFigure"), "PromptLabFigure")],
+  "llm-laboratory": [named(() => import("@/components/lesson/figures/genai/LlmLabFigure"), "LlmLabFigure")],
   "platformer-jump": [named(() => import("@/components/lesson/figures/gamedev/PlatformerFigure"), "PlatformerFigure")],
   "collision-response": [
     named(() => import("@/components/lesson/figures/gamedev/BallPitFigure"), "BallPitFigure"),

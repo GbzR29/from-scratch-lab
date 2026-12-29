@@ -28,4 +28,16 @@ export const genaiDescriptions: LessonDescriptions = {
     en: "Build a diffusion model from scratch in Python with only NumPy: data, network, backpropagation, Adam and sampling in one file you can download.",
     pt: "Crie um modelo de difusão do zero em Python, só com NumPy: dados, rede, backpropagation, Adam e geração num único arquivo para baixar.",
   },
+  "how-llms-write": {
+    en: "How an LLM writes text, with two small GPTs running in the browser: tokens, next-token probabilities, the generation loop, and text vs image diffusion.",
+    pt: "Como um LLM escreve, com dois GPTs pequenos rodando no navegador: tokens, probabilidades do próximo token, o laço de geração e texto versus difusão.",
+  },
+  "temperature-top-k-top-p": {
+    en: "LLM temperature, top-k and top-p explained with a real model: why greedy text loops, the formulas worked by hand, the seed, and settings to start from.",
+    pt: "Temperatura, top-k e top-p de LLMs explicados com um modelo real: por que o texto guloso entra em laço, as fórmulas à mão, a seed e ajustes iniciais.",
+  },
+  "train-a-language-model": {
+    en: "Watch a language model learn to write: cross-entropy and perplexity on any text, the real training curve, overfitting, parameters counted, GPT-2 and GPT-3.",
+    pt: "Veja um modelo de linguagem aprender a escrever: entropia cruzada e perplexidade em qualquer texto, a curva real de treino, overfitting, parâmetros, GPT-2 e GPT-3.",
+  },
 };

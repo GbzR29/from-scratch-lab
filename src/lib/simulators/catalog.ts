@@ -127,6 +127,30 @@ export const SIMULATORS: Simulator[] = [
     },
   },
   {
+    id: "llm-laboratory",
+    track: "GenerativeAI", chapter: "how-llms-write", trackId: "genai",
+    name: { en: "Language model laboratory", pt: "Laboratório de modelo de linguagem" },
+    title: { en: "Language model laboratory: watch a small GPT write, token by token", pt: "Laboratório de modelo de linguagem: veja um GPT pequeno escrever, token por token" },
+    summary: {
+      en: "Two small GPTs, one trained on Machado de Assis and one on Sherlock Holmes, write in your browser one token at a time. Every token shows the probability the model gave it; open one to see the other candidates, take another path and let the story continue from there, or see which earlier tokens the model looked at. Temperature, top-k, top-p and the seed are yours to change.",
+      pt: "Dois GPTs pequenos, um treinado com Machado de Assis e outro com Sherlock Holmes, escrevem no seu navegador um token por vez. Cada token mostra a probabilidade que o modelo deu a ele; abra um para ver os outros candidatos, tome outro caminho e deixe a história continuar dali, ou veja para quais tokens anteriores o modelo olhou. Temperatura, top-k, top-p e seed ficam com você.",
+    },
+    tryThis: {
+      en: [
+        "Open a red token, a surprise, and choose the most likely candidate instead.",
+        "Change only the seed: same model, same rules, another story.",
+        "Set the temperature to 0 and wait for the text to repeat itself.",
+        "Set the temperature to 1.5, then lower top-p to 0.5.",
+      ],
+      pt: [
+        "Abra um token vermelho, uma surpresa, e escolha o candidato mais provável no lugar dele.",
+        "Mude só a seed: mesmo modelo, mesmas regras, outra história.",
+        "Ponha a temperatura em 0 e espere o texto se repetir.",
+        "Ponha a temperatura em 1,5 e depois baixe o top-p para 0,5.",
+      ],
+    },
+  },
+  {
     id: "platformer-jump",
     track: "GameDev", chapter: "platformer", trackId: "gamedev",
     name: { en: "Platformer jump", pt: "Pulo de plataforma" },

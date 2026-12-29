@@ -30,7 +30,7 @@ export const learningTranslations = {
     trackAiDesc:
       "Artificial intelligence from scratch in C++: data and features, regression and gradient descent, classic machine learning, neural networks and backpropagation, deep learning, reinforcement learning and game AI — every formula derived, every model trained by hand.",
     trackGenaiDesc:
-      "How AI makes images, with real models running in the page: diffusion step by step, Stable Diffusion and its latent space, ComfyUI node by node, a prompt laboratory, and your own diffusion model in Python and NumPy.",
+      "How AI makes images and text, with real models running in the page: diffusion step by step, Stable Diffusion and its latent space, ComfyUI node by node, a prompt laboratory, your own diffusion model in Python and NumPy, and two small GPTs that write token by token.",
 
     // AI banner
 
@@ -182,7 +182,7 @@ export const learningTranslations = {
     trackAiDesc:
       "Inteligência artificial do zero em C++: dados e atributos, regressão e descida do gradiente, machine learning clássico, redes neurais e backpropagation, deep learning, aprendizado por reforço e IA para jogos — cada fórmula deduzida, cada modelo treinado à mão.",
     trackGenaiDesc:
-      "Como a IA cria imagens, com modelos de verdade rodando na página: difusão passo a passo, o Stable Diffusion e o seu espaço latente, o ComfyUI nó por nó, um laboratório de prompts e o seu próprio modelo de difusão em Python e NumPy.",
+      "Como a IA cria imagens e textos, com modelos de verdade rodando na página: difusão passo a passo, o Stable Diffusion e o seu espaço latente, o ComfyUI nó por nó, um laboratório de prompts, o seu próprio modelo de difusão em Python e NumPy e dois GPTs pequenos que escrevem token por token.",
 
 
     // ── Lesson page ─────────────────────────────────────────────────────────

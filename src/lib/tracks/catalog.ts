@@ -75,9 +75,9 @@ export const TRACK_CATALOG: TrackInfo[] = [
     descKey: "trackAiDesc", descFallback: "Artificial intelligence from scratch in C++: data and features, regression and gradient descent, classic machine learning, neural networks and backpropagation, deep learning, reinforcement learning and game AI — every formula derived, every model trained by hand.",
   },
   {
-    id: "genai", path: "GenerativeAI", title: "Generative AI", accentColor: "#d946ef", status: "available", area: "computing", plannedLessons: 6,
+    id: "genai", path: "GenerativeAI", title: "Generative AI", accentColor: "#d946ef", status: "available", area: "computing", plannedLessons: 9,
     levelKey: "begAdv", levelFallback: "Beginner → Advanced",
-    descKey: "trackGenaiDesc", descFallback: "How AI makes images, with real models running in the page: diffusion step by step, Stable Diffusion and its latent space, ComfyUI node by node, a prompt laboratory, and your own diffusion model in Python and NumPy.",
+    descKey: "trackGenaiDesc", descFallback: "How AI makes images and text, with real models running in the page: diffusion step by step, Stable Diffusion and its latent space, ComfyUI node by node, a prompt laboratory, your own diffusion model in Python and NumPy, and two small GPTs that write token by token.",
   },
   {
     id: "physics", path: "Physics", title: "Physics", accentColor: "#0ea5e9", status: "available", area: "science", plannedLessons: 48,

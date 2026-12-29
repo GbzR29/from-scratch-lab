@@ -1,0 +1,70 @@
+// PT text for src/lib/tracks/genai/chapters/temperature-top-k-top-p.tsx. Keys match the tx() calls there; English is the fallback in the code.
+
+const text: Record<string, string> = {
+  genSamp_intro: "A rede de um modelo de linguagem só dá probabilidades. Qual token é escrito quem decide são umas poucas linhas de código depois dela, com ajustes que as APIs dos modelos grandes oferecem com os mesmos nomes: temperatura, top-k e top-p. Esta aula pega um de cada vez nos dois modelos pequenos da trilha, com distribuições reais, para você ver o que cada ajuste tira e por que os valores padrão são os que são.",
+  genSamp_goal0: "Explicar por que pegar sempre o token mais provável faz um texto se repetir.",
+  genSamp_goal1: "Calcular o efeito de uma temperatura sobre um conjunto de notas.",
+  genSamp_goal2: "Dizer o que o top-k e o top-p cortam, e quando cada um corta demais ou de menos.",
+  genSamp_goal3: "Escolher ajustes para uma tarefa e testá-los com uma seed fixa.",
+
+  genSamp_greedyTitle: "Sempre o mais provável",
+  genSamp_greedyBody: "A regra mais simples pega o token de maior probabilidade toda vez. Ela se chama decodificação gulosa (greedy), e parece a escolha mais segura. Olhe a coluna da esquerda abaixo.",
+  genSamp_greedyLoop: "Na temperatura 0 o modelo de Machado logo escreve \"não posso ser padre\" e depois a mesma fala de novo, e o modelo de Sherlock empaca em \"the corner of the corner of the corner\" (o canto do canto do canto). Depois que uma frase foi escrita, a mesma continuação fica ainda mais provável na vez seguinte, e o laço se alimenta sozinho. Um texto feito só de tokens prováveis também é um texto improvável, já que a escrita de verdade está cheia de palavras que não eram a escolha óbvia. A coluna da direita mostra a falha oposta. Em 1,5 os tokens raros saem com frequência demais, e as palavras se quebram em pedaços que não existem.",
+
+  genSamp_tempTitle: "Temperatura",
+  genSamp_tempBody: "A temperatura divide todas as notas por um mesmo número antes do softmax. O nome vem da física, onde a mesma fórmula (a distribuição de Boltzmann) dá a chance de cada estado de energia de um sistema numa certa temperatura.",
+  genSamp_eqTemp: "Softmax com temperatura",
+  genSamp_wP: "a probabilidade do token i depois da temperatura",
+  genSamp_wZ: "a nota da rede para o token i",
+  genSamp_wT: "a temperatura, um número positivo; T = 1 deixa as probabilidades do próprio modelo",
+  genSamp_wJ: "passa por todos os tokens do vocabulário, para as probabilidades somarem 1",
+  genSamp_tempNumbers: "Pegue três tokens com notas 2, 1 e 0. Em T = 1 eles ficam com 66,5%, 24,5% e 9,0%. Em T = 0,5 as notas viram 4, 2 e 0, e as probabilidades 86,7%, 11,7% e 1,6%: a distância entre as notas dobrou, e o primeiro token levou quase tudo. Em T = 2 as notas viram 1, 0,5 e 0, e as probabilidades 50,6%, 30,7% e 18,6%. A ordem nunca muda; só a distância entre os tokens. Quando T se aproxima de 0, a parte do primeiro token se aproxima de 100%, então temperatura 0 é a regra gulosa (os programas tratam esse caso à parte, já que não dá para dividir por 0).",
+
+  genSamp_cutTitle: "Cortando a cauda: top-k e top-p",
+  genSamp_cutBody: "Com 1.024 tokens, cada um das centenas de tokens improváveis tem uma chance minúscula, mas juntos eles somam. Depois de \"Capitú olhou para\", os 40 tokens mais prováveis têm 95,6% da probabilidade, e os outros 984 têm 4,4%: na temperatura 1, num texto de 200 tokens, uns nove viriam dessa cauda, e muitos seriam bobagem. As duas regras abaixo tiram a cauda antes do sorteio. O que sobra é dividido pela sua soma, para voltar a somar 100%.",
+  genSamp_kTitle: "Top-k",
+  genSamp_kBody: "O top-k guarda os k tokens mais prováveis e dá probabilidade 0 aos outros. É simples, e tem um ponto fraco: um k fixo serve em alguns lugares e não em outros. Depois de \"—Não sei, disse\", o modelo tem certeza de que vem um nome ou um pronome, e 14 tokens já somam 90%. Depois de \"Uma noite destas, vindo da cidade para o\", quase qualquer lugar poderia vir: o primeiro token tem só 3,8%, e são precisos 133 tokens para chegar a 90%. Um k de 40 deixa entrar tokens estranhos no primeiro caso e corta tokens bons no segundo.",
+  genSamp_pTitle: "Top-p, o núcleo",
+  genSamp_pBody: "O top-p, proposto por Holtzman e colegas em 2019 com o nome de nucleus sampling, guarda os tokens mais prováveis até as probabilidades somarem p. A quantidade de tokens guardados segue a própria certeza do modelo: com p = 0,9, o modelo de Sherlock guarda 5 tokens depois de '\"I don't know,\" said' (\"Não sei\", disse) e 88 depois de 'It was a dark', o começo de \"era uma noite escura\".",
+  genSamp_eqTopP: "O núcleo",
+  genSamp_wVp: "o conjunto de tokens que continuam no sorteio",
+  genSamp_wV: "o vocabulário inteiro",
+  genSamp_wPp: "o ajuste: a parte da probabilidade a guardar, entre 0 e 1",
+  genSamp_wPw: "a probabilidade do token w, depois da temperatura",
+  genSamp_order: "As figuras desta trilha aplicam as regras na ordem mais comum: primeiro a temperatura, depois o top-k, depois o top-p sobre o que sobrou, e o último corte é sempre dividido pela sua soma. Como a temperatura nunca muda a ordem dos tokens, ela muda quantos tokens o top-p guarda, mas não quais vêm primeiro. Os ajustes podem ser combinados, e costumam ser: um k grande como limite de segurança e um top-p que faz o trabalho de verdade.",
+
+  genSamp_seedTitle: "A seed, e como testar ajustes",
+  genSamp_seedBody: "Os sorteios vêm de um gerador pseudoaleatório, e a seed é onde a sequência dele começa. Com o mesmo modelo, texto, ajustes e seed, a saída é a mesma, token por token. É isso que torna uma comparação justa, exatamente como com as seeds da difusão de imagens: mantenha a seed, mude um ajuste, e toda diferença que você vir vem daquele ajuste. Um texto só não prova nada, então compare algumas seeds. Muitas APIs aceitam uma seed também, embora os serviços grandes nem sempre prometam saídas idênticas, porque as contas deles são espalhadas por muitas máquinas.",
+  genSamp_try1: "Comece na temperatura 0 e suba devagar. Repare no ponto em que os laços param, e depois no ponto em que começam as palavras inventadas.",
+  genSamp_try2: "Ponha a temperatura em 1,5 e baixe o top-p para 0,5. Quente, mas só entre os tokens prováveis: o texto continua legível.",
+  genSamp_try3: "Ponha o top-k em 1. Qualquer que seja a temperatura, o texto vira o guloso.",
+  genSamp_try4: "Olhe a surpresa média embaixo do texto. Uma temperatura maior sempre a aumenta; ela mede quanto o texto é inesperado para o modelo que o escreveu.",
+
+  genSamp_recipeTitle: "Por onde começar",
+  genSamp_recipeBody: "Não existe ajuste certo, só o que combina com uma tarefa. Estes são pontos de partida comuns para modelos grandes. Teste nos seus próprios prompts.",
+  genSamp_tTask: "Tarefa",
+  genSamp_tSet: "Ajustes",
+  genSamp_tWhy: "Por quê",
+  genSamp_k1: "Extrair dados, classificar, código",
+  genSamp_k1b: "existe uma resposta certa, e variedade só acrescenta erros",
+  genSamp_k2: "Conversa, explicações",
+  genSamp_k2b: "um jeito natural de dizer, sem laços",
+  genSamp_k3: "Ideias, ficção, nomes",
+  genSamp_k3b: "escolhas mais incomuns, com a cauda ainda cortada",
+  genSamp_k4: "Várias versões para escolher",
+  genSamp_k4a: "os mesmos ajustes, várias seeds",
+  genSamp_k4b: "a variedade vem da seed, a qualidade vem dos ajustes",
+  genSamp_recipeAfter: "Modelos grandes se repetem muito menos que os nossos em T = 0, porque viram texto suficiente para saber quando uma frase acabou. Algumas APIs também oferecem uma penalidade de repetição, que baixa a nota dos tokens que já estão no texto. Ela trata o laço sem curá-lo.",
+
+  genSamp_key0: "Pegar sempre o token mais provável faz textos sem graça, que entram em laço.",
+  genSamp_key1: "A temperatura divide as notas: abaixo de 1 deixa a distribuição mais concentrada, acima de 1 mais achatada, e em 0 é a regra gulosa.",
+  genSamp_key2: "O top-k guarda um número fixo de tokens; o top-p guarda tantos quantos a certeza do modelo pede.",
+  genSamp_key3: "Com uma seed fixa os mesmos ajustes escrevem o mesmo texto, e é assim que se comparam ajustes.",
+
+  genSamp_rel1: "Como um LLM escreve",
+  genSamp_rel1b: "de onde vêm as probabilidades.",
+  genSamp_rel2: "Engenharia de prompts, com experimentos",
+  genSamp_rel2b: "seeds fixas e uma mudança por vez, para imagens.",
+};
+
+export default text;
