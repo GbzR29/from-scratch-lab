@@ -37,7 +37,7 @@ src/lib/tracks/progress.ts             reading progress + "last lesson" and its 
 src/components/explore/                full-screen experiences, lived before a lesson: /explore/chaos, /explore/random, /explore/deck and /explore/black-hole (EN + /pt); <id>/<Id>Experience.tsx = phases and
                                        words, <id>/stage.ts = drawing on canvas (no React), ExploreBar.tsx = shared top bar, ExploreCard.tsx = the link on the home page and in
                                        the lesson (its picture, public/explore/<id>.webp, is a real frame). A new one = an entry in src/lib/explore/experiences.ts + <id>Text.ts +
-                                       page.tsx and opengraph-image.tsx in both app trees; maths, texts and routes in src/lib/explore, styles src/styles/explore.css
+                                       page.tsx and opengraph-image.tsx in both app trees; /explore lists them all (ExploreIndex.tsx); maths, texts and routes in src/lib/explore, styles src/styles/explore.css
 src/components/study/                  the notebook: StudyButton (in LearnTopBar) opens StudyPanel = notes, board, timer, all notes + backup; per page, shared by EN/PT;
                                        rules and storage in src/lib/study (store.ts = localStorage "study:*"), text in src/lib/i18n/study, styles src/styles/study.css
 src/app/(en)/[trackPath]/(lesson)/     LessonView.tsx = the ONE reader for every lesson of every track, mounted by layout.tsx
@@ -55,6 +55,8 @@ src/lib/tracks/seoText.ts              per-track search wording ("OpenGL Tutoria
 src/app/sitemap.ts, src/app/robots.ts  EN + PT pages (hreflang) and the API reference, for search engines
 src/lib/og/                            link-preview images: card.tsx draws (fonts in src/assets/fonts), cards.tsx = text per page;
                                        each route's opengraph-image.tsx only picks a card (a new route with its own openGraph needs one)
+src/lib/search/                        the site search: index.ts builds /search-index.json (tracks, lessons + their sections read from the source by sections.ts,
+                                       experiences, simulators, reference), match.ts ranks it; the box = components/nav/SiteSearch.tsx (tests/search.test.ts)
 src/lib/simulators/                    /simulators + /simulators/<id> (EN + /pt): catalog.ts = THE list (id in the URL, text EN/PT,
                                        lesson it comes from), text.ts (page words), seo.ts, routes.tsx (shared by app/(en)/simulators and
                                        app/pt/simulators); the figures each page mounts: components/simulators/widgets.tsx (add a

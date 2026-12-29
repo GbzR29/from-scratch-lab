@@ -162,6 +162,13 @@ html.dark:has(.home) body { background-color: #1a1c29; }
 /* Search (search.css) sits on the right, before the tools */
 .hm-nav .hm-search { margin-left: auto; height: 34px; border-width: 1.5px; }
 .hm-nav .hm-search + .hm-tools { margin-left: 0; }
+/* Five links and the tools: here the search is only its magnifier */
+@media (max-width: 1199px) {
+  .hm-nav { column-gap: 18px; }
+  .hm-links { column-gap: 16px; }
+  .hm-nav .hm-search { flex: none; width: 34px; padding: 0; justify-content: center; }
+  .hm-nav .hm-search :is(.ss-open-text, kbd) { display: none; }
+}
 
 /* Phones: name + search + ☰; the links and tools live in the sheet (sitemenu.css) */
 .hm-nav .hm-menu { display: none; }

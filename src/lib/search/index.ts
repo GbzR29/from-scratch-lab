@@ -74,7 +74,7 @@ export function buildSearchIndex(): SearchDoc[] {
       t: [text.en.name, text.pt.name],
       s: [`${EXPLORE_TEXT.en.name} · ${trackName(info, "en")}`, `${EXPLORE_TEXT.pt.name} · ${trackName(info, "pt")}`],
       d: [text.en.cardText, text.pt.cardText],
-      w: [text.en.seoTitle, text.pt.seoTitle],
+      w: [`${text.en.seoTitle} ${text.en.seoDesc}`, `${text.pt.seoTitle} ${text.pt.seoDesc}`],
     });
   }
 

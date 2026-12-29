@@ -14,6 +14,13 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Página nova `/explore`** (em inglês e português), com todas as experiências de um minuto, e o link "Experiências" no menu do topo e no do celular. Os cartões saem de `experiences.ts`. Entrou no sitemap, com imagem de prévia própria.
+- **Busca:** encontra as experiências ("baralho", "experiências", "aleatório") e as seções das aulas. Uma aula achada por uma seção mostra qual foi e abre nela. Títulos repetidos em quatro aulas ou mais ("Erros comuns") ficam de fora. As seções são lidas do código das aulas quando o índice é gerado (`src/lib/search/sections.ts`).
+- **Fim da trilha:** o rodapé da última aula dizia "trilha concluída" mesmo com aulas por ler. Agora diz "última aula da trilha" até todas estarem marcadas.
+- **Página inicial sem WebGL2:** o navegador que não tem WebGL2 pula as quatro figuras que dependem dele. Se um desenho falhar por outro motivo, o controle dele some.
+- **Fim das experiências do baralho e do buraco negro:** o link abre direto na explicação ("O que uma carta a mais faz", "No seu relógio"), sem repetir a pergunta e o convite.
+- Descrição da trilha de IA generativa: vírgula que faltava depois de "NumPy".
+- Testes novos: a busca, as seções lidas de cada aula, a marca de WebGL das figuras da página inicial e o destino das experiências.
 - **Experiência nova de um minuto: "Um minuto até o centro de um buraco negro"** (`/explore/black-hole`, em inglês e português). A pessoa cai em tempo real num buraco negro de 4,3 milhões de Sóis, olhando em volta. Cruza o horizonte aos 31,8 segundos, sem nada que avise, e chega ao centro 28 segundos depois. Em seguida vê o mesmo minuto pelo telescópio de um amigo que ficou longe, para quem o cruzamento nunca acontece. No fim dá para parar a queda em qualquer instante.
   - A vista é calculada raio a raio, também dentro do horizonte: o shader da aula de buracos negros ganhou uma câmera em queda livre (`uFall`). As aulas e a página inicial continuam com o mesmo desenho.
   - As contas estão em `src/lib/explore/fall.ts`. A redução de pixels em computadores lentos, que era só das figuras da página inicial, virou `kit/gl/useResolution.ts`.

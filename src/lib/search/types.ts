@@ -19,7 +19,7 @@ export interface SearchDoc {
   s?: [string, string];
   /** One-line description [en, pt]. */
   d?: [string, string];
-  /** Extra words that match but are not shown [en, pt]: a track's beginner words (search/keywords.ts), the page title of a simulator or experience. */
+  /** Extra words that match but are not shown [en, pt]: a track's beginner words (search/keywords.ts), a simulator's page title, an experience's title and description for search engines. */
   w?: [string, string];
   /** A lesson's sections: #fragment, title in English and Portuguese (search/sections.ts). */
   h?: [string, string, string][];
