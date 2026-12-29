@@ -356,7 +356,10 @@ S\,R = ${SR.a}${SR.b} = ${SR.c}
         {tx(t, "oglMat_lab1",
           "Back to src/mathlab.cpp from the previous chapter. Add one include for the matrix functions, and a print helper for vec4 (points and directions now have four parts):")}
       </p>
-      <CodeBlock lang="cpp" filename="src/mathlab.cpp (top of the file)" t={t}>{`#include <glm/gtc/matrix_transform.hpp>   // NEW: glm::translate, glm::rotate, glm::scale
+      <CodeBlock lang="cpp" filename="src/mathlab.cpp (top of the file)" t={t}>{`#include <cmath>                          // std::abs
+#include <iostream>                       // already there from the previous chapter
+#include <glm/glm.hpp>                    // this one too
+#include <glm/gtc/matrix_transform.hpp>   // NEW: glm::translate, glm::rotate, glm::scale
 
 // NEW: prints a vec4. tidy() shows tiny rounding errors such as -4.37114e-08 as 0.
 float tidy(float x) { return std::abs(x) < 1e-5f ? 0.0f : x; }

@@ -150,7 +150,7 @@ export function SoundContent({ t }: { t: TrackTranslations }) {
         headers={[tx(t, "phSnd_tPipe", "Pipe"), tx(t, "phSnd_tEnds", "Ends (motion)"), tx(t, "phSnd_tFit", "What fits"), tx(t, "phSnd_tNotes", "Frequencies"), tx(t, "phSnd_tInst", "Examples")]}
         rows={[
           [tx(t, "phSnd_p1", "open at both ends"), tx(t, "phSnd_p1e", "antinode, antinode"), "L = n λ/2", "f_n = n v / 2L, n = 1, 2, 3…", tx(t, "phSnd_p1i", "flute, open organ pipes")],
-          [tx(t, "phSnd_p2", "closed at one end"), tx(t, "phSnd_p2e", "node, antinode"), "L = n λ/4, n odd", "f_n = n v / 4L, n = 1, 3, 5…", tx(t, "phSnd_p2i", "clarinet, pan pipes, a bottle you blow across")],
+          [tx(t, "phSnd_p2", "closed at one end"), tx(t, "phSnd_p2e", "node, antinode"), tx(t, "phSnd_p2l", "L = n λ/4, n odd"), "f_n = n v / 4L, n = 1, 3, 5…", tx(t, "phSnd_p2i", "clarinet, pan pipes, a bottle you blow across")],
         ]}
       />
       <p>

@@ -82,12 +82,12 @@ export function FramesInFlightContent({ t }: { t: TrackTranslations }) {
           ["renderFinished", tx(t, "vkFif_n4", "per swapchain image"), tx(t, "vkFif_o4b", "waited on by the presentation engine, which gives no signal when it is done with it. It is safe to reuse only once the same image is acquired again, which is exactly when the per-image copy is reused (Synchronization chapter).")],
           [tx(t, "vkFif_o5", "camera uniform buffer + its descriptor set"), tx(t, "vkFif_n5", "per frame"), tx(t, "vkFif_o5b", "the CPU writes it every frame; the set points at one specific buffer, so it is duplicated with it.")],
           [tx(t, "vkFif_o6", "vertex and index buffers, texture, sampler, material set"), tx(t, "vkFif_n6", "one"), tx(t, "vkFif_o6b", "written once at load time, then only read.")],
-          [tx(t, "vkFif_o7", "depth image"), tx(t, "vkFif_n7", "one"), tx(t, "vkFif_o7b", "only the GPU touches it, and the GPU runs frames one after another on one queue; the per-frame barrier from the Depth chapter orders each frame's clear after the previous frame's depth writes.")],
+          [tx(t, "vkFif_o7", "depth image"), tx(t, "vkFif_n7", "one"), tx(t, "vkFif_o7b", "only the GPU touches it, and every frame clears it. The barrier from the Depth chapter makes each frame's clear and depth tests wait for the previous frame's depth writes; being on the same queue would not be enough.")],
           [tx(t, "vkFif_o8", "pipelines, layouts"), tx(t, "vkFif_n8", "one"), tx(t, "vkFif_o8b", "immutable objects.")],
         ]}
       />
       <Callout type="info" t={t}>
-        {tx(t, "vkFif_overlapNote", "Frames in flight overlap the CPU with the GPU, not two frames on the GPU with each other. Frame k − 1 and frame k still execute one after the other on the graphics queue, which is why the depth image does not need a copy per frame.")}
+        {tx(t, "vkFif_overlapNote", "Sharing one queue does not make the GPU finish frame k − 1 before it starts frame k. Submission order says which commands come first, and barriers and semaphores use it to know what they apply to, but on its own it makes nothing wait: frame k can run vertex shaders while frame k − 1 is still shading pixels. The single depth image is safe because of the barrier each frame records before using it. Its source is the depth tests and depth writes of everything submitted earlier, the previous frame included, and its destination is this frame's depth work. The figure above draws the GPU frames end to end to keep the timing simple.")}
       </Callout>
 
       <H2>{tx(t, "vkFif_frameTitle", "FrameData")}</H2>
@@ -293,7 +293,7 @@ for (FrameData& fr : app.frames) {
           [tx(t, "vkFif_e4", "Advancing the slot on an OUT_OF_DATE acquire"), tx(t, "vkFif_e4b", "harmless with this code's frameNumber scheme; with a separate counter it can skip a slot whose fence was reset, and the next wait on it hangs.")],
           [tx(t, "vkFif_e5", "Destroying the old swapchain right after creating the new one"), tx(t, "vkFif_e5b", "its views may be in use by the frame still on the GPU: an in-use error or a device-lost. Retire it until its last frame's fence has been waited on.")],
           [tx(t, "vkFif_e6", "kFramesInFlight = 3 \"for speed\""), tx(t, "vkFif_e6b", "no faster when frame times are steady, and one more frame of input lag. Measure before raising it.")],
-          [tx(t, "vkFif_e7", "Duplicating the depth image per frame"), tx(t, "vkFif_e7b", "not wrong, just wasted memory: frames execute one after another on the queue, and the barrier already orders them.")],
+          [tx(t, "vkFif_e7", "Duplicating the depth image per frame"), tx(t, "vkFif_e7b", "not wrong, just more memory: the barrier already makes each frame's depth work wait for the previous frame's depth writes, so one image is enough.")],
         ]}
       />
 
@@ -302,7 +302,7 @@ for (FrameData& fr : app.frames) {
         "When the GPU is the bottleneck, latency is about N · g, so a third frame adds lag without adding speed; two is the usual choice.",
         "Everything the CPU writes or resets per frame is duplicated: command pool and buffer, fence, imageAvailable, uniform buffer and its descriptor set.",
         "renderFinished stays per swapchain image; imageAvailable is per slot, because the image index is unknown before the acquire.",
-        "Read-only resources, pipelines and the depth image stay single: the GPU still runs frames one after another on one queue.",
+        "Read-only resources and pipelines stay single. So does the depth image, because a barrier orders each frame's depth work after the previous frame's; submission order alone would not.",
         "The slot is frameNumber mod kFramesInFlight, and frameNumber advances only after a submit.",
         "On resize, retire the old swapchain, views, semaphores and depth image with the last frame that used them; destroy them after that frame's fence wait.",
         "Fences cover the GPU, not the presentation engine; VK_EXT_swapchain_maintenance1 closes that gap with present fences.",

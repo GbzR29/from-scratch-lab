@@ -18,8 +18,10 @@ const text: Record<string, string> = {
   cppCls_c2: "Rótulos de acesso. Tudo depois de public: pode ser usado em qualquer lugar; tudo depois de private:, só pelas funções membro da própria classe. O compilador garante isso.",
   cppCls_c3: "Uma função membro: uma função que pertence à classe e trabalha sobre um objeto. Chamada como h.damage(30).",
   cppCls_c4: "Dentro de uma função membro, os campos do objeto são usados pelo nome. São os campos do objeto sobre o qual ela foi chamada.",
+  cppCls_c4k: "hp_ dentro de damage",
   cppCls_c5: "Um getter: deixa o lado de fora ler hp_ sem poder mudá-lo. O const depois dos parênteses promete que esta função não muda o objeto.",
   cppCls_c6: "Só um costume de nomes, para que campos privados não se choquem com nomes de função como hp(). Alguns projetos usam m_hp.",
+  cppCls_c6k: "o _ em hp_",
   cppCls_thisBody: "Como damage sabe sobre qual objeto trabalhar? Toda função membro recebe um parâmetro extra escondido, this: um ponteiro para o objeto sobre o qual foi chamada. h.damage(30) é compilado de um jeito muito parecido com a chamada em C damage(&h, 30), e hp_ dentro dela significa this->hp_. O código de máquina é o mesmo da versão em C. O que mudou é quem pode chamá-la.",
   cppCls_structVsClass: "struct e class são a mesma coisa no C++, com uma diferença: os membros de um struct são públicos até você dizer o contrário, os de uma class são privados. A convenção: struct para pacotes simples de dados sem regra a manter (um Vec2, uma Color), class quando há uma invariante a proteger.",
 

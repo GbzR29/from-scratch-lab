@@ -31,6 +31,7 @@ const text: Record<string, string> = {
   mEig_sRotL: "nenhum real",
   mEig_sId: "identidade, ou kI",
   mEig_sIdV: "toda direção",
+  mEig_sIdL: "1 (ou k)",
   mEig_findTitle: "Encontrando-os: det(A − λI) = 0",
   mEig_findBody2: "A incógnita v aparece dos dois lados de Av = λv. Alguns passos a transformam numa equação só em λ, a equação característica:",
   mEig_findBody3: "Para uma matriz 2 × 2, desenvolver esse determinante dá uma equação do segundo grau em λ, resolvida com a fórmula de Bhaskara.",

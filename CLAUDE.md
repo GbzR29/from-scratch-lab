@@ -15,7 +15,7 @@ and `src/lib/generated/chapter-dates.json` (lesson created/updated dates from gi
 `projects/diffusion-numpy` and `projects/gpt-numpy` are in Python (one file each, whose pieces are the listings of their lesson);
 `scripts/pack-projects.mjs` zips them into `public/downloads` (not committed) in `predev`/`prebuild` (`npm run projects`); `npm run exes` (needs Visual Studio) builds each into `public/downloads/<name>.exe`, which IS committed: run it after changing a project
 (a test compares fingerprints in generated/project-exes.json; images of assets/ go inside the .exe, the project code does not change for it); buttons = components/lesson/ProjectDownload.tsx.
-`npm test` (tests/, about 8 s) checks the maths behind some figures, compiles C++ printed in lessons (needs g++), and checks section
+`npm test` (tests/, about 20 s) checks the maths behind some figures, compiles C++ and GLSL printed in lessons (needs g++; glslangValidator from the Vulkan SDK), and checks section
 addresses, links between lessons and missing PT. A content error found and fixed gets a test there; look for the same concept in the other tracks too.
 Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newest first).
 
@@ -76,6 +76,7 @@ src/lib/tracks/<track>/presets/        shader sources used by the lessons (openg
 src/lib/i18n/                          UI strings (en/pt/zh/es) + lessons.ts (loads lesson/widget text on demand)
 src/lib/tracks/<track>/i18n/<lang>/    lesson translations, one file per chapter module + _track.ts (titles, sections)
 src/components/lesson/i18n/<lang>/     widget translations, one file per figures/ topic folder
+src/lib/tracks/decimals.ts             decimal comma of plain-number table cells in PT (LessonTable applies it; `versions` = the numbers are versions); write such cells once, with a dot; cells with words go through tx
 src/components/lesson/LessonComponents.tsx   CodeBlock, Callout, H2, H3, IC, LessonTable, MathBlock, diagrams
 src/components/lesson/ChapterContent.tsx   renders the open chapter (React.lazy + Suspense), preloads the next one
 src/components/lesson/Prose.tsx        Article, Lead, KeyIdeas — chapter page wrappers

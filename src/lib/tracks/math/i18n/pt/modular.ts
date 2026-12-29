@@ -103,6 +103,7 @@ const text: Record<string, string> = {
   mMod_m1: "o resto fica entre 0 e n − 1: some n",
   mMod_m2w: "2x ≡ 2 (mod 12), então x ≡ 1",
   mMod_m2: "2 não tem inverso mod 12, então não pode ser cancelado; 2 · 7 = 14 ≡ 2 também",
+  mMod_m2r: "x ≡ 1 ou 7",
   mMod_m3w: "reduzir o expoente mod n",
   mMod_m3r: "mod o tamanho do ciclo",
   mMod_m3: "7¹⁰⁰ mod 10: reduza 100 mod 4, não mod 10",

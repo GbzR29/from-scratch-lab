@@ -36,6 +36,8 @@ export function Cpp26Content({ t }: { t: TrackTranslations }) {
 
       <H2>{tx(t, "cpp26_reflTitle", "Static reflection")}</H2>
       <CodeBlock lang="cpp" filename="print_fields.cpp" t={t}>{`#include <meta>
+#include <print>
+#include <string>
 
 struct Player { std::string name; int hp; float speed; };
 
@@ -121,8 +123,8 @@ std::println("{}", lives); // C++23: undefined behaviour. C++26: erroneous behav
           ["std::inplace_vector<T, N>", "inplace_vector<int, 4>", tx(t, "cpp26_f5", "A vector with a fixed maximum capacity stored inside the object: no heap, ideal for small lists in games.")],
           ["std::execution", "senders, schedulers", tx(t, "cpp26_f6", "A standard model for asynchronous work (the Concurrency chapter). Not in GCC 16.2's library yet.")],
           ["std::simd", "simd<float>", tx(t, "cpp26_f7", "Portable vector types: one operation on several floats at once. Not in GCC 16.2's library yet.")],
-          [tx(t, "cpp26_f8k", "more constexpr"), "std::sin in constexpr", tx(t, "cpp26_f8", "Most of <cmath>, exceptions and more containers usable at compile time.")],
-          [tx(t, "cpp26_f9k", "hardened standard library"), "v[10] on a 3-element vector", tx(t, "cpp26_f9", "An optional mode in which operator[], front() and similar check their preconditions and stop the program instead of reading out of bounds.")],
+          [tx(t, "cpp26_f8k", "more constexpr"), tx(t, "cpp26_f8x", "std::sin in constexpr"), tx(t, "cpp26_f8", "Most of <cmath>, exceptions and more containers usable at compile time.")],
+          [tx(t, "cpp26_f9k", "hardened standard library"), tx(t, "cpp26_f9x", "v[10] on a 3-element vector"), tx(t, "cpp26_f9", "An optional mode in which operator[], front() and similar check their preconditions and stop the program instead of reading out of bounds.")],
           [tx(t, "cpp26_f10k", "annotations for reflection"), "[[=Range{0, 100}]] int hp;", tx(t, "cpp26_f10", "Attaches a constant value to a declaration, which reflection reads back with std::meta::annotations_of: validation ranges, JSON field names, editor hints, next to the member they describe.")],
           [tx(t, "cpp26_f11k", "structured binding packs"), "auto [...xs] = point;", tx(t, "cpp26_f11", "Binds every member of an aggregate to one pack, so (0 + ... + xs) sums the members of any struct without naming them.")],
           ["std::hive", "hive<Bullet>", tx(t, "cpp26_f12", "A container that reuses the slots of erased elements and never moves the others, so pointers to them stay valid: bullets, particles, entities. The <hive> header is not in GCC 16.2's library yet.")],

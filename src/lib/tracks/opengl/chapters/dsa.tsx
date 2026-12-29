@@ -215,14 +215,14 @@ glProgramUniform1f(program, glGetUniformLocation(program, "uTime"), time);`}</Co
         headers={[tx(t, "ch11_compHeader0", "Operation"), tx(t, "ch11_compHeader1", "Bind-to-edit"), tx(t, "ch11_compHeader2", "DSA")]}
         rows={[
           [tx(t, "ch11_op1", "Create buffer"),      "glGenBuffers + glBindBuffer",    "glCreateBuffers"],
-          [tx(t, "ch11_op2", "Upload data"),         "glBufferData (bound target)",    "glNamedBufferStorage / glNamedBufferData (by ID)"],
-          [tx(t, "ch11_op3", "Update partial data"), "glBufferSubData (bound target)", "glNamedBufferSubData (by ID)"],
+          [tx(t, "ch11_op2", "Upload data"),         tx(t, "ch11_op2a", "glBufferData (bound target)"),    tx(t, "ch11_op2b", "glNamedBufferStorage / glNamedBufferData (by ID)")],
+          [tx(t, "ch11_op3", "Update partial data"), tx(t, "ch11_op3a", "glBufferSubData (bound target)"), tx(t, "ch11_op3b", "glNamedBufferSubData (by ID)")],
           [tx(t, "ch11_op4", "Create texture"),      "glGenTextures + glBindTexture",  "glCreateTextures"],
-          [tx(t, "ch11_op5", "Upload texture"),      "glTexImage2D (bound target)",    "glTextureStorage2D + glTextureSubImage2D"],
-          [tx(t, "ch11_op7", "Texture parameters"),  "glTexParameteri (bound target)", "glTextureParameteri"],
+          [tx(t, "ch11_op5", "Upload texture"),      tx(t, "ch11_op5a", "glTexImage2D (bound target)"),    "glTextureStorage2D + glTextureSubImage2D"],
+          [tx(t, "ch11_op7", "Texture parameters"),  tx(t, "ch11_op7a", "glTexParameteri (bound target)"), "glTextureParameteri"],
           [tx(t, "ch11_op8", "Bind texture for drawing"), "glActiveTexture + glBindTexture", "glBindTextureUnit"],
           [tx(t, "ch11_op6", "VAO attrib setup"),    "glVertexAttribPointer",          "glVertexArrayAttribFormat + AttribBinding + VertexBuffer"],
-          [tx(t, "ch11_op9", "Index buffer"),        "glBindBuffer(GL_ELEMENT_ARRAY_BUFFER) inside the bound VAO", "glVertexArrayElementBuffer"],
+          [tx(t, "ch11_op9", "Index buffer"),        tx(t, "ch11_op9a", "glBindBuffer(GL_ELEMENT_ARRAY_BUFFER) inside the bound VAO"), "glVertexArrayElementBuffer"],
           [tx(t, "ch11_op10", "Framebuffer attachment"), "glFramebufferTexture2D (bound FBO)", "glNamedFramebufferTexture"],
         ]}
       />

@@ -22,7 +22,7 @@ const text: Record<string, string> = {
   oglTri_dlTitle: "O projeto inteiro, pronto para compilar",
   oglTri_dlBody: "Se você prefere partir de algo que já funciona, baixe este programa como um projeto completo: o main.cpp acima, o arquivo CMake do capítulo Janela e contexto e o GLAD já gerado. É preciso ter o CMake, o Git e um compilador C++. Descompacte, abra um terminal na pasta opengl-triangle e rode:",
   oglTri_dlNotes: "Com o MinGW, acrescente -G Ninja ou -G \"MinGW Makefiles\" ao primeiro comando, para o CMake não procurar o Visual Studio. No Linux, a GLFW precisa dos pacotes de desenvolvimento do sistema de janelas, e o LEIA-ME do zip traz o comando que os instala. No macOS este projeto não roda, porque o OpenGL da Apple para na versão 4.1.",
-  oglTri_dlExe: "Ainda não tem compilador? O segundo botão baixa este mesmo programa já compilado, para Windows de 64 bits com driver OpenGL 4.6. Não é preciso instalar nada: abra o arquivo e o triângulo aparece. O arquivo não tem assinatura digital, então o Windows pode mostrar um aviso azul na primeira vez; para abrir mesmo assim, escolha \"Mais informações\" e depois \"Executar assim mesmo\". Se você prefere não rodar um programa baixado, compile o projeto: o código é o mesmo.",
+  oglTri_dlExe: "O primeiro botão é o código-fonte, e é o melhor caminho: você pode ler tudo antes de compilar. O segundo é o mesmo programa já compilado, para Windows de 64 bits com driver OpenGL 4.6, para quem ainda não tem compilador. Esse arquivo não tem assinatura digital, então o Windows pode avisar que não sabe quem o publicou. O aviso está certo: nada no arquivo prova de onde ele veio. Se isso preocupa você, ou se o computador não é seu, compile o projeto. Se usar o .exe, compare o SHA-256 dele com o que está embaixo dos botões. O mesmo valor quer dizer que o arquivo é exatamente o publicado aqui; não é uma assinatura, então não garante mais do que isso.",
   oglTri_runBody: "Rode. Sobre a cor de limpeza escura você deve ver o triângulo: vermelho embaixo à esquerda, verde embaixo à direita, azul em cima, e misturas suaves no meio. Essas misturas são a interpolação do capítulo Primeiros shaders.",
   oglTri_runResize: "Agora redimensione a janela. O triângulo estica junto, porque o NDC sempre cobre o viewport inteiro, qualquer que seja o tamanho dele (capítulo do Pipeline). Impedir que as formas estiquem precisa de uma matriz de projeção, na seção de Transformações. Esc fecha a janela.",
 
@@ -48,7 +48,7 @@ const text: Record<string, string> = {
   oglTri_m5: "Limpeza",
   oglTri_m5b: "libera os objetos da GPU, depois o contexto e a janela",
   oglTri_frameTitle: "O que um glDrawArrays dispara",
-  oglTri_frameBody2: "Dentro de um frame, glDrawArrays é a única chamada que faz a GPU trabalhar de verdade. Ela dispara o pipeline inteiro do capítulo do Pipeline, nesta ordem:",
+  oglTri_frameBody2: "Duas chamadas do frame dão à GPU pixels para escrever. glClear preenche o buffer inteiro com uma cor e não roda nenhum shader. glDrawArrays dispara o pipeline do capítulo do Pipeline: é a única chamada daqui que processa vértices e rasteriza um triângulo. glUseProgram e glBindVertexArray, antes dela, só escolhem o que o desenho vai usar. Um glDrawArrays faz isto, nesta ordem:",
   oglTri_f1: "A leitura de vértices lê 3 vértices do buffer, usando o layout guardado no VAO.",
   oglTri_f2: "O vertex shader roda 3 vezes, uma por vértice, e escreve gl_Position e vColor.",
   oglTri_f3: "O triângulo é recortado para a área visível e mapeado para o viewport, de NDC para pixels.",

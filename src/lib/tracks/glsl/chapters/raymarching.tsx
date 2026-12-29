@@ -57,7 +57,7 @@ export function RaymarchingContent({ t }: { t: TrackTranslations }) {
           [tx(t, "glslRm_s1", "Sphere"), "length(p) − r", tx(t, "glslRm_s1n", "exact")],
           [tx(t, "glslRm_s2", "Box"), "length(max(q, 0)) + min(max(q.x, max(q.y, q.z)), 0), q = |p| − b", tx(t, "glslRm_s2n", "exact; subtract r for rounded edges")],
           [tx(t, "glslRm_s3", "Torus"), "length(vec2(length(p.xz) − R, p.y)) − r", tx(t, "glslRm_s3n", "a 2D circle revolved around y")],
-          [tx(t, "glslRm_s4", "Capsule"), "distance to segment ab − r", tx(t, "glslRm_s4n", "great for limbs and pipes")],
+          [tx(t, "glslRm_s4", "Capsule"), tx(t, "glslRm_s4f", "distance to segment ab − r"), tx(t, "glslRm_s4n", "great for limbs and pipes")],
           [tx(t, "glslRm_s5", "Plane"), "dot(p, n) + h", tx(t, "glslRm_s5n", "n unit length")],
         ]}
       />

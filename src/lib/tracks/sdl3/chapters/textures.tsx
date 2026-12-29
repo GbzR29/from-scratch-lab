@@ -224,7 +224,7 @@ SDL_SetDefaultTextureScaleMode(app->renderer, SDL_SCALEMODE_NEAREST); // SDL 3.4
           ["SDL_roundf(app->x)", tx(t, "sdl06_p2", "Whole logical pixels for the drawing, as explained above. app->x itself keeps its fraction, so slow movement is still smooth over several frames.")],
           ["0.0, nullptr", tx(t, "sdl06_p3", "No rotation; the centre would be the middle of dst. SDL_RenderTextureRotated is used only for its flip argument.")],
           ["SDL_FLIP_HORIZONTAL", tx(t, "sdl06_p4", "The sheet only has frames facing right. Mirrored, the same frames face left.")],
-          ["SDL_DestroyTexture before SDL_DestroyRenderer", tx(t, "sdl06_p5", "A texture belongs to its renderer. Destroying the renderer frees its textures too, but in this order each object is freed exactly once, by you.")],
+          [tx(t, "sdl06_p5k", "SDL_DestroyTexture before SDL_DestroyRenderer"), tx(t, "sdl06_p5", "A texture belongs to its renderer. Destroying the renderer frees its textures too, but in this order each object is freed exactly once, by you.")],
         ]}
       />
       <p>

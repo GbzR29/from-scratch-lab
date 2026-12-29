@@ -117,7 +117,7 @@ if (!SDL_Init(SDL_INIT_VIDEO)) {
       </Callout>
 
       <H2>{tx(t, "sdl01_newTitle", "What is genuinely new")}</H2>
-      <LessonTable
+      <LessonTable versions
         headers={[tx(t, "sdl01_nh0", "Feature"), tx(t, "sdl01_nh1", "What it gives you"), tx(t, "sdl01_nh2", "Since")]}
         rows={[
           [tx(t, "sdl01_n1t", "SDL_GPU"), tx(t, "sdl01_n1b", "A modern graphics API over Vulkan, Direct3D 12 and Metal, from one source. It is the reason many people move to SDL3 at all."), "3.2"],

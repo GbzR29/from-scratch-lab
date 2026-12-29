@@ -134,6 +134,7 @@ save_game();`}</CodeBlock>
           "fwrite(ptr, size, count, f) copies count items of size bytes from memory to the file, unchanged; fread does the reverse. Both return how many whole items they managed, so a short count means the end of the file or an error. Binary files are compact and quick to load, which is why games use them for save files and assets.")}
       </p>
       <CodeBlock lang="c" filename="save.c" t={t}>{`#include <stdint.h>
+#include <stdio.h>
 
 typedef struct {
     uint32_t magic;       // "SAVE": tells our files apart from anything else

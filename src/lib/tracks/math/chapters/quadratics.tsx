@@ -222,7 +222,7 @@ export function QuadraticsContent({ t }: { t: TrackTranslations }) {
         headers={[tx(t, "mQuad_tWrong", "Wrong"), tx(t, "mQuad_tRight", "Right"), tx(t, "mQuad_tWhy", "Why")]}
         rows={[
           ["x² = 9 → x = 3", "x = ±3", tx(t, "mQuad_m1", "both 3 and −3 square to 9")],
-          ["x² = 3x → x = 3", "x = 0 or x = 3", tx(t, "mQuad_m2", "dividing by x loses x = 0; factor instead")],
+          ["x² = 3x → x = 3", tx(t, "mQuad_m2r", "x = 0 or x = 3"), tx(t, "mQuad_m2", "dividing by x loses x = 0; factor instead")],
           ["x² − 5x + 6 = 0, c = 6, b = 5", "b = −5", tx(t, "mQuad_m3", "the sign in front of a term belongs to its coefficient")],
           ["−b ± √(b² − 4ac) / 2a", "(−b ± √(b² − 4ac)) / (2a)", tx(t, "mQuad_m4", "the whole numerator is divided by the whole 2a; draw the fraction bar under everything")],
           ["(x + 3)² = x² + 9", "x² + 6x + 9", tx(t, "mQuad_m5", "the middle term 2 · 3 · x is always there")],

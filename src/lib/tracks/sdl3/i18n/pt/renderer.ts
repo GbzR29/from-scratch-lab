@@ -57,6 +57,7 @@ const text: Record<string, string> = {
   sdl05_l4: "Chamado uma vez, logo depois que o renderer existe. O SDL guarda a configuração e recalcula a escala sempre que a janela muda de tamanho.",
   sdl05_l5: "O limite agora é 640 − 32 = 608, em pixels do jogo, para qualquer tamanho de janela.",
   sdl05_l6: "Continuam sendo pixels da janela: o tamanho com que a janela abre, que é exatamente 2× o jogo.",
+  sdl05_l6k: "1280, 720 em SDL_CreateWindowAndRenderer",
   sdl05_runBody: "Compile e rode. De início nada parece mudar: a janela tem 1280 × 720 e o jogo é desenhado em 2×. Agora redimensione a janela. Abaixo de 1280 × 720 o jogo cai para 1× no meio; em 1920 × 1080 (ou em tela cheia numa tela assim) ele fica 3×. O quadrado sempre para na borda do jogo, e o campo nunca é cortado.",
 
   sdl05_mouseTitle: "Posições do mouse em coordenadas do jogo",

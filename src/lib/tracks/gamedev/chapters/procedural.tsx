@@ -357,8 +357,8 @@ float height(float wx, float wz) {
           [tx(t, "gdPerlin_v1", "Turbulence"), "Σ gᵏ |noise(ℓᵏp)|", tx(t, "gdPerlin_v1b", "the absolute value folds valleys into sharp creases: fire, smoke, marble veins")],
           [tx(t, "gdPerlin_v2", "Ridged"), "Σ gᵏ (1 − |noise(ℓᵏp)|)²", tx(t, "gdPerlin_v2b", "the creases turned upward into sharp mountain ridges")],
           [tx(t, "gdPerlin_v3", "Domain warping"), "fbm(p + w · fbm₂(p))", tx(t, "gdPerlin_v3b", "the lookup position is pushed around by another noise: swirls, eroded shapes, alien landscapes")],
-          [tx(t, "gdPerlin_v4", "Island mask"), "h − k·|p − centre|²", tx(t, "gdPerlin_v4b", "lowers the edges of the map into the sea")],
-          [tx(t, "gdPerlin_v5", "Terracing"), "round(h · n) / n (softened)", tx(t, "gdPerlin_v5b", "stepped plateaus, canyon walls")],
+          [tx(t, "gdPerlin_v4", "Island mask"), tx(t, "gdPerlin_v4f", "h − k·|p − centre|²"), tx(t, "gdPerlin_v4b", "lowers the edges of the map into the sea")],
+          [tx(t, "gdPerlin_v5", "Terracing"), tx(t, "gdPerlin_v5f", "round(h · n) / n (softened)"), tx(t, "gdPerlin_v5b", "stepped plateaus, canyon walls")],
           [tx(t, "gdPerlin_v6", "Biomes"), tx(t, "gdPerlin_v6f", "height + a second, low-frequency noise for moisture"), tx(t, "gdPerlin_v6b", "a 2D lookup (height × moisture) picks desert, forest, tundra…")],
         ]}
       />

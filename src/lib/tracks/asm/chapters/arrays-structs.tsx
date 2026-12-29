@@ -97,7 +97,7 @@ export function ArraysStructsContent({ t }: { t: TrackTranslations }) {
         headers={["sizeof", "gcc -O2", tx(t, "asmArr_hMath", "Arithmetic")]}
         rows={[
           ["8", "mov eax, DWORD PTR [rdi+4+rsi*8]", "a + i × 8 + 4"],
-          ["24", "lea rax, [rsi+rsi*2]   ·   mov eax, DWORD PTR [rdi+16+rax*8]", "i × 3, then a + (i × 3) × 8 + 16"],
+          ["24", "lea rax, [rsi+rsi*2]   ·   mov eax, DWORD PTR [rdi+16+rax*8]", tx(t, "asmArr_scale24", "i × 3, then a + (i × 3) × 8 + 16")],
           ["16", "sal rsi, 4   ·   mov eax, DWORD PTR [rsi+8+rdi]", tx(t, "asmArr_m16", "i × 16 with a shift, then + 8 + a")],
           ["12", "lea rax, [rsi+rsi*2]   ·   movss xmm0, DWORD PTR [rdi+8+rax*4]", tx(t, "asmArr_m12", "a float z in struct { float x, y, z; }: i × 3, then × 4, + 8")],
         ]}

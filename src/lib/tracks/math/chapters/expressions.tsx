@@ -234,7 +234,7 @@ export function ExpressionsContent({ t }: { t: TrackTranslations }) {
           ["2(x + 3) = 2x + 3", "2(x + 3) = 2x + 6", tx(t, "mExpr_m3", "the factor multiplies every term in the bracket")],
           ["−(x − 4) = −x − 4", "−(x − 4) = −x + 4", tx(t, "mExpr_m4", "a minus before a bracket flips every sign inside")],
           ["(a + b)² = a² + b²", "a² + 2ab + b²", tx(t, "mExpr_m5", "the two a·b rectangles are missing; try a = b = 1: 4 ≠ 2")],
-          ["−x² with x = −3 → 9", "−(−3)² = −9", tx(t, "mExpr_m6", "substitute in parentheses; the power comes before the minus")],
+          [tx(t, "mExpr_m6w", "−x² with x = −3 → 9"), "−(−3)² = −9", tx(t, "mExpr_m6", "substitute in parentheses; the power comes before the minus")],
         ]}
       />
 

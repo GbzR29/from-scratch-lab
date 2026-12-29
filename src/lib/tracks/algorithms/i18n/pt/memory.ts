@@ -18,6 +18,7 @@ const text: Record<string, string> = {
   alMem_s3: "inteiros até cerca de ±2,1 bilhões; um número decimal com cerca de 7 algarismos significativos",
   alMem_s4: "inteiros até cerca de ±9,2 · 10¹⁸; um número decimal com cerca de 16 algarismos significativos",
   alMem_s5: "um endereço, numa máquina de 64 bits (4 numa de 32 bits)",
+  alMem_s5t: "T* (qualquer ponteiro)",
   alMem_endianTitle: "A ordem dos bytes",
   alMem_endianBody: "Um int de 4 bytes ocupa 4 endereços consecutivos, e a máquina precisa decidir qual ponta do número vem primeiro. Os processadores x86 e ARM são little-endian: o byte menos significativo fica no endereço mais baixo. Por isso o int 0x12345678 guardado em 0x1000 aparece como 78 56 34 12 quando você lê os bytes de 0x1000 a 0x1003 um por um. Raramente se nota, porque o processador lê e escreve ints inteiros; isso só importa quando os bytes são examinados um de cada vez ou enviados a outra máquina.",
 

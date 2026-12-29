@@ -49,6 +49,7 @@ const text: Record<string, string> = {
   cppMod_s3: "Módulos nomeados; import std com a libc++.",
   cppMod_s4: "O mais completo, e o primeiro a trazer import std.",
   cppMod_s5: "Módulos nomeados suportados; import std por uma configuração experimental.",
+  cppMod_s5k: "CMake 3.28+ com Ninja",
   cppMod_s6k: "editores e ferramentas",
   cppMod_s6: "A parte mais fraca: autocompletar, clang-tidy e algumas IDEs ainda entendem módulos só em parte.",
   cppMod_adoptTip: "Um caminho prático: mantenha headers para o código compartilhado com compiladores mais velhos, comece a usar import std ou header units para a biblioteca padrão em código novo, e transforme uma parte independente do seu próprio código (uma biblioteca de matemática, por exemplo) num módulo nomeado. Meça o tempo de build antes e depois.",

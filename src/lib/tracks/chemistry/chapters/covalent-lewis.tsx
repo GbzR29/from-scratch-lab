@@ -148,7 +148,7 @@ export function CovalentLewisContent({ t }: { t: TrackTranslations }) {
         headers={[tx(t, "chCov_tCase", "Case"), tx(t, "chCov_tEx", "Examples"), tx(t, "chCov_tWhy", "What happens")]}
         rows={[
           [tx(t, "chCov_e1", "odd number of electrons"), "NO, NO₂, ClO₂", tx(t, "chCov_e1w", "with an odd total, some atom must have an unpaired electron; such molecules (radicals) are usually very reactive")],
-          [tx(t, "chCov_e2", "fewer than eight"), "BF₃, BeCl₂ (gas)", tx(t, "chCov_e2w", "boron and beryllium have too few valence electrons; BF₃ keeps 6 around boron, which makes it eager to accept a lone pair from another molecule")],
+          [tx(t, "chCov_e2", "fewer than eight"), tx(t, "chCov_e2x", "BF₃, BeCl₂ (gas)"), tx(t, "chCov_e2w", "boron and beryllium have too few valence electrons; BF₃ keeps 6 around boron, which makes it eager to accept a lone pair from another molecule")],
           [tx(t, "chCov_e3", "more than eight"), "PCl₅, SF₆, XeF₄", tx(t, "chCov_e3w", "atoms of period 3 and below are large enough to fit five or six neighbours around them; their Lewis structures show 10 or 12 electrons")],
         ]}
       />

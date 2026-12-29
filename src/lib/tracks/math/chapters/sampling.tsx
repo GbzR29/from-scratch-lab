@@ -200,9 +200,9 @@ export function SamplingContent({ t }: { t: TrackTranslations }) {
       <LessonTable
         headers={[tx(t, "mSamp_tCase", "situation"), tx(t, "mSamp_tCalc", "calculation"), tx(t, "mSamp_tInt", "95% interval")]}
         rows={[
-          [tx(t, "mSamp_tBolts", "50 bolts, x̄ = 10.2 mm, σ = 0.5 mm"), "1.96 · 0.5/√50 = 1.96 · 0.0707 ≈ 0.14", "10.06 to 10.34 mm"],
-          [tx(t, "mSamp_tPoll", "poll: 520 of 1000 in favour"), "1.96 · √(0.52 · 0.48/1000) ≈ 1.96 · 0.0158 ≈ 0.031", "48.9% to 55.1%"],
-          [tx(t, "mSamp_tBolts99", "the bolts at 99%"), "2.576 · 0.0707 ≈ 0.18", "10.02 to 10.38 mm"],
+          [tx(t, "mSamp_tBolts", "50 bolts, x̄ = 10.2 mm, σ = 0.5 mm"), "1.96 · 0.5/√50 = 1.96 · 0.0707 ≈ 0.14", tx(t, "mSamp_iBolts", "10.06 to 10.34 mm")],
+          [tx(t, "mSamp_tPoll", "poll: 520 of 1000 in favour"), "1.96 · √(0.52 · 0.48/1000) ≈ 1.96 · 0.0158 ≈ 0.031", tx(t, "mSamp_iPoll", "48.9% to 55.1%")],
+          [tx(t, "mSamp_tBolts99", "the bolts at 99%"), "2.576 · 0.0707 ≈ 0.18", tx(t, "mSamp_iBolts99", "10.02 to 10.38 mm")],
         ]}
       />
       <LiveFormula label={tx(t, "mSamp_liveCi", "Try it: a confidence interval for a mean")}

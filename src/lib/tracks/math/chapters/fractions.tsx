@@ -244,7 +244,7 @@ export function FractionsContent({ t }: { t: TrackTranslations }) {
           ["(2 + 3)/3 = 2 + 1", "(2 + 3)/3 = 5/3", tx(t, "mFrac_m2", "you may only cancel factors of the whole top and bottom, not a term of a sum")],
           ["3 ÷ ½ = 1.5", "3 ÷ ½ = 6", tx(t, "mFrac_m3", "dividing by ½ asks how many halves fit into 3; it is multiplying by the reciprocal, 2 (halving would be × ½)")],
           ["0.3 × 0.2 = 0.6", "0.3 × 0.2 = 0.06", tx(t, "mFrac_m4", "tenths times tenths are hundredths: 3/10 × 2/10 = 6/100. Count the decimal places of both factors")],
-          ["2.96 → 2.10 (2 places)", "2.96 → 3.0 (1 place)", tx(t, "mFrac_m5", "rounding a 9 up carries into the digit before it, as 29 + 1 = 30")],
+          [tx(t, "mFrac_m5w", "2.96 to one decimal place: 2.10"), tx(t, "mFrac_m5r", "2.96 to one decimal place: 3.0"), tx(t, "mFrac_m5", "2.96 is 29 tenths and a bit; the 6 rounds them up to 30 tenths, which is 3.0. A 9 that goes up becomes 0 and carries 1 to the digit before it")],
         ]}
       />
 

@@ -79,7 +79,7 @@ export function GpuExecutionContent({ t }: { t: TrackTranslations }) {
         headers={[tx(t, "glslGpu_kH0", "Condition"), tx(t, "glslGpu_kH1", "Example"), tx(t, "glslGpu_kH2", "What it costs")]}
         rows={[
           [tx(t, "glslGpu_k1", "uniform: the same for every invocation of the draw"), "if (uQuality > 1)", tx(t, "glslGpu_k1b", "only the path taken, in every warp")],
-          [tx(t, "glslGpu_k2", "coherent: changes across the screen, but neighbours agree"), "if (d < 0.0) // a large shape", tx(t, "glslGpu_k2b", "one path in most warps; both only in the warps along the border")],
+          [tx(t, "glslGpu_k2", "coherent: changes across the screen, but neighbours agree"), tx(t, "glslGpu_k2x", "if (d < 0.0) // a large shape"), tx(t, "glslGpu_k2b", "one path in most warps; both only in the warps along the border")],
           [tx(t, "glslGpu_k3", "incoherent: changes from pixel to pixel"), "if (hash(p) > 0.5)", tx(t, "glslGpu_k3b", "both paths in nearly every warp")],
         ]}
       />

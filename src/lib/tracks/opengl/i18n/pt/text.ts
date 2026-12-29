@@ -17,6 +17,7 @@ const text: Record<string, string> = {
   oglText_m3: "Bearing y",
   oglText_m3m: "da linha de base até o topo da tinta",
   oglText_m4: "Advance",
+  oglText_m4f: "advance.x (em 1/64 px!)",
   oglText_m4m: "quanto a caneta avança depois deste glifo; >> 6 para obter pixels",
   oglText_m5: "Ascender / descender / line gap",
   oglText_m5m: "altura da linha = ascender − descender + line gap",

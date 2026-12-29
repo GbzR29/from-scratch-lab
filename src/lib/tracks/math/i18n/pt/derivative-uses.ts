@@ -2,6 +2,10 @@
 
 const text: Record<string, string> = {
   mUse_goal0: "Achar onde uma função sobe, desce e se curva.",
+  mDuse_lin4: "eˣ em 0, inclinação 1",
+  mDuse_lin3: "(1 + x)¹⁰ em 0, inclinação 10",
+  mDuse_lin2: "sin x em 0, inclinação cos 0 = 1",
+  mDuse_lin1: "√x em 4, inclinação 1/(2·2)",
   mUse_goal1: "Achar o maior ou o menor valor num problema real.",
   mUse_goal2: "Aproximar uma função pela reta tangente, e achar raízes com o método de Newton.",
   mUse_goal3: "Resolver problemas de taxas relacionadas, e calcular limites difíceis com a regra de L'Hôpital.",

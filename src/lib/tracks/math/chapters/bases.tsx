@@ -175,7 +175,7 @@ export function BasesContent({ t }: { t: TrackTranslations }) {
         headers={[tx(t, "mBase_tWrong", "Wrong"), tx(t, "mBase_tRight", "Right"), tx(t, "mBase_tWhy", "Why")]}
         rows={[
           ["101₂ = 101", "101₂ = 5", tx(t, "mBase_m1", "the subscript names the base: the places are worth 4, 2 and 1, not 100, 10 and 1")],
-          ["1 + 1 = 2 (in binary)", "1 + 1 = 10₂", tx(t, "mBase_m2", "binary has no digit 2: write 0 and carry 1")],
+          [tx(t, "mBase_m2w", "1 + 1 = 2 (in binary)"), "1 + 1 = 10₂", tx(t, "mBase_m2", "binary has no digit 2: write 0 and carry 1")],
           ["A₁₆ = 1", "A₁₆ = 10", tx(t, "mBase_m3", "the hex digits A to F stand for the values 10 to 15")],
           [tx(t, "mBase_m4w", "remainders read top down"), tx(t, "mBase_m4r", "read bottom up"), tx(t, "mBase_m4", "the first remainder is the ones digit")],
           ["2.7 h = 2 h 70 min", "2.7 h = 2 h 42 min", tx(t, "mBase_m5", "0.7 is tenths of an hour: 0.7 × 60 = 42 minutes")],

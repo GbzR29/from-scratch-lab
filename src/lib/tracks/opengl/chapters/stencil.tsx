@@ -107,8 +107,8 @@ glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT | GL_STENCIL_BUFFER_BIT);`}</C
           ["GL_KEEP", "s", tx(t, "oglSten_uKeep", "leave it alone (the default for all three)")],
           ["GL_ZERO", "0", tx(t, "oglSten_uZero", "clear a region while drawing")],
           ["GL_REPLACE", "ref", tx(t, "oglSten_uReplace", "mark pixels covered by an object")],
-          ["GL_INCR / GL_DECR", "s ± 1, clamped to [0, 255]", tx(t, "oglSten_uIncr", "counting: overdraw, nested portals")],
-          ["GL_INCR_WRAP / GL_DECR_WRAP", "s ± 1, wraps 255 ↔ 0", tx(t, "oglSten_uWrap", "shadow volumes, where +1 and −1 must cancel exactly")],
+          ["GL_INCR / GL_DECR", tx(t, "oglSten_uIncrX", "s ± 1, clamped to [0, 255]"), tx(t, "oglSten_uIncr", "counting: overdraw, nested portals")],
+          ["GL_INCR_WRAP / GL_DECR_WRAP", tx(t, "oglSten_uWrapX", "s ± 1, wraps 255 ↔ 0"), tx(t, "oglSten_uWrap", "shadow volumes, where +1 and −1 must cancel exactly")],
           ["GL_INVERT", "~s", tx(t, "oglSten_uInvert", "even/odd fills (concave polygons in one pass)")],
         ]}
       />
@@ -193,11 +193,11 @@ void main() {
       <LessonTable
         headers={[tx(t, "oglSten_thTech", "Technique"), tx(t, "oglSten_thHow", "Stencil state"), tx(t, "oglSten_thIdea", "Idea")]}
         rows={[
-          [tx(t, "oglSten_t1", "Mirrors & portals"), "ALWAYS/REPLACE, then EQUAL", tx(t, "oglSten_t1i", "draw the mirror's surface into the stencil only, then draw the reflected scene where stencil = 1. Nested portals use INCR and one ref per depth level.")],
-          [tx(t, "oglSten_t2", "Decals on one surface"), "ref = surface id", tx(t, "oglSten_t2i", "floors write 1, walls 2; a floor decal is drawn with EQUAL 1 so it never spills onto a wall")],
+          [tx(t, "oglSten_t1", "Mirrors & portals"), tx(t, "oglSten_t1X", "ALWAYS/REPLACE, then EQUAL"), tx(t, "oglSten_t1i", "draw the mirror's surface into the stencil only, then draw the reflected scene where stencil = 1. Nested portals use INCR and one ref per depth level.")],
+          [tx(t, "oglSten_t2", "Decals on one surface"), tx(t, "oglSten_t2X", "ref = surface id"), tx(t, "oglSten_t2i", "floors write 1, walls 2; a floor decal is drawn with EQUAL 1 so it never spills onto a wall")],
           [tx(t, "oglSten_t3", "Shadow volumes"), "INCR_WRAP / DECR_WRAP", tx(t, "oglSten_t3i", "extrude silhouettes away from the light; count front faces +1 and back faces −1; non-zero = in shadow (Doom 3)")],
-          [tx(t, "oglSten_t4", "Deferred light volumes"), "two-sided ops", tx(t, "oglSten_t4i", "mark only the pixels inside a light's sphere so the lighting shader runs nowhere else")],
-          [tx(t, "oglSten_t5", "UI clipping masks"), "INCR per nested level", tx(t, "oglSten_t5i", "scroll views with rounded corners clip their children to any shape")],
+          [tx(t, "oglSten_t4", "Deferred light volumes"), tx(t, "oglSten_t4X", "two-sided ops"), tx(t, "oglSten_t4i", "mark only the pixels inside a light's sphere so the lighting shader runs nowhere else")],
+          [tx(t, "oglSten_t5", "UI clipping masks"), tx(t, "oglSten_t5X", "INCR per nested level"), tx(t, "oglSten_t5i", "scroll views with rounded corners clip their children to any shape")],
           [tx(t, "oglSten_t6", "Overdraw debugging"), "ALWAYS/INCR", tx(t, "oglSten_t6i", "count writes per pixel, then colour the screen by count: a heatmap of wasted fill rate")],
         ]}
       />

@@ -96,6 +96,7 @@ const text: Record<string, string> = {
   mExpr_m4: "um menos antes de um parêntese troca todos os sinais de dentro",
   mExpr_m5: "faltam os dois retângulos a·b; teste a = b = 1: 4 ≠ 2",
   mExpr_m6: "substitua entre parênteses; a potência vem antes do menos",
+  mExpr_m6w: "−x² com x = −3 → 9",
 
   // ── In words, live formula (2026-10-07) ──
   mExpr_likeWords: "Três x mais dois x são cinco x: para juntar termos semelhantes, some os coeficientes e mantenha a parte da variável.",

@@ -58,7 +58,7 @@ const text: Record<string, string> = {
   vkDepth_formatBody: "A especificação garante D16_UNORM, pelo menos um entre X8_D24_UNORM_PACK32 e D32_SFLOAT, e pelo menos um entre D24_UNORM_S8_UINT e D32_SFLOAT_S8_UINT como depth attachments. Ainda não precisamos de stencil, então tentamos D32_SFLOAT primeiro e caímos para os outros:",
 
   vkDepth_imageTitle: "A imagem de profundidade",
-  vkDepth_imageBody: "O depth attachment é uma imagem comum, feita pelo createImage do capítulo anterior, com um formato de profundidade, uso DEPTH_STENCIL_ATTACHMENT e o aspecto DEPTH. Ela precisa ter exatamente o tamanho do color attachment com que é usada, então é refeita sempre que a swapchain é. Uma imagem de profundidade basta para todas as imagens da swapchain: os frames são renderizados um depois do outro numa única fila, e a barreira abaixo faz cada frame esperar as escritas de profundidade do anterior.",
+  vkDepth_imageBody: "O depth attachment é uma imagem comum, feita pelo createImage do capítulo anterior, com um formato de profundidade, uso DEPTH_STENCIL_ATTACHMENT e o aspecto DEPTH. Ela precisa ter exatamente o tamanho do color attachment com que é usada, então é refeita sempre que a swapchain é. Uma imagem de profundidade basta para todas as imagens da swapchain: a barreira abaixo faz o trabalho de profundidade de cada frame esperar as escritas de profundidade do anterior. Submeter os dois frames à mesma fila não garantiria isso sozinho.",
 
   vkDepth_pipeTitle: "Estado do pipeline",
 

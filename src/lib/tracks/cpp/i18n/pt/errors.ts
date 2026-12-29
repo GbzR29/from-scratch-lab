@@ -58,6 +58,7 @@ const text: Record<string, string> = {
   cppErr_hEg: "Exemplo",
   cppErr_g1k: "não lança",
   cppErr_g1: "…está bem, porque nada pode lançar.",
+  cppErr_g1x: "swap, destrutores, moves noexcept",
   cppErr_g2k: "forte",
   cppErr_g2: "…está exatamente como antes da chamada: tudo ou nada.",
   cppErr_g3k: "básica",

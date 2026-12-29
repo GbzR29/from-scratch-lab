@@ -2,6 +2,8 @@
 
 const text: Record<string, string> = {
   oglDepth_goal0: "Ligar o teste de profundidade para que superfícies próximas escondam as distantes.",
+  oglDepth_atFar: "100 (plano far)",
+  oglDepth_atNear: "0,1 (plano near)",
   oglDepth_goal1: "Escolher uma função de profundidade, e ligar e desligar a escrita de profundidade.",
   oglDepth_goal2: "Mostrar o depth buffer na tela.",
   oglDepth_goal3: "Explicar o z-fighting, e por que a precisão acaba com a distância.",

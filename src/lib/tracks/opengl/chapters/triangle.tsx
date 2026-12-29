@@ -205,7 +205,7 @@ int main() {
       </p>
       <p>
         {tx(t, "oglTri_dlExe",
-          "No compiler yet? The second button downloads this same program already built, for 64-bit Windows with an OpenGL 4.6 driver. There is nothing to install: open the file and the triangle appears. The file is not digitally signed, so Windows may show a blue warning the first time; to open it anyway, choose \"More info\" and then \"Run anyway\". If you would rather not run a downloaded program, build the project instead: it is the same code.")}
+          "The first button is the source code, and it is the one to prefer: you can read all of it before building. The second is the same program already built, for 64-bit Windows with an OpenGL 4.6 driver, in case you have no compiler yet. That file is not digitally signed, so Windows may warn that it does not know who published it. The warning is correct: nothing in the file proves where it came from. If that worries you, or the computer is not yours, build the project instead. If you do use the .exe, compare its SHA-256 with the one under the buttons. The same value means the file is exactly the one published here; it is not a signature, so it does not say more than that.")}
       </p>
       <p>
         {tx(t, "oglTri_runBody",
@@ -231,7 +231,7 @@ int main() {
       <H3>{tx(t, "oglTri_frameTitle", "What one glDrawArrays sets off")}</H3>
       <p>
         {tx(t, "oglTri_frameBody2",
-          "Inside one frame, glDrawArrays is the only call that makes the GPU do real work. It starts the whole pipeline from the Pipeline chapter, in this order:")}
+          "Two calls in the frame give the GPU pixels to write. glClear fills the whole buffer with one colour and runs no shader. glDrawArrays starts the pipeline from the Pipeline chapter: it is the only call here that processes vertices and rasterizes a triangle. glUseProgram and glBindVertexArray, before it, only choose what the draw will use. One glDrawArrays does this, in this order:")}
       </p>
       <ol className="list-decimal pl-6 space-y-1.5">
         <li>{tx(t, "oglTri_f1", "The vertex fetch reads 3 vertices from the buffer, using the layout stored in the VAO.")}</li>

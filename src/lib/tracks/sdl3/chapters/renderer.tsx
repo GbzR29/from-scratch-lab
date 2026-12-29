@@ -214,7 +214,7 @@ void SDL_AppQuit(void* appstate, SDL_AppResult result) {
           ["x = 304, y = 164", tx(t, "sdl05_l3", "The centre for a 32-pixel square: (640 − 32) / 2 = 304 and (360 − 32) / 2 = 164.")],
           ["SDL_SetRenderLogicalPresentation", tx(t, "sdl05_l4", "Called once, right after the renderer exists. SDL keeps the setting and recomputes the scale whenever the window changes size.")],
           ["GAME_W - FRAME", tx(t, "sdl05_l5", "The limit is now 640 − 32 = 608, in game pixels, for every window size.")],
-          ["1280, 720 in SDL_CreateWindowAndRenderer", tx(t, "sdl05_l6", "Still window pixels: the size the window opens at, which is exactly 2× the game.")],
+          [tx(t, "sdl05_l6k", "1280, 720 in SDL_CreateWindowAndRenderer"), tx(t, "sdl05_l6", "Still window pixels: the size the window opens at, which is exactly 2× the game.")],
         ]}
       />
       <p>

@@ -45,7 +45,7 @@ export function ShadersContent({ t }: { t: TrackTranslations }) {
           "You do not compile shaders ahead of time, as you do with C++. As the Pipeline chapter explained, the driver compiles the GLSL text while your program runs, for the GPU that is installed.")}
       </p>
       <p>{tx(t, "oglSh_anatomyBody", "Every shader has the same parts:")}</p>
-      <CodeBlock lang="glsl" filename="vertex.glsl" t={t}>{`#version 460 core                         // 1. the GLSL version, always the first line
+      <CodeBlock lang="glsl" filename="vertex.glsl" t={t}>{`#version 460 core                         // 1. the GLSL version, before any other code
 
 layout (location = 0) in vec3 aPos;       // 2. inputs: one value per vertex (attributes)
 layout (location = 1) in vec3 aColor;
@@ -61,7 +61,7 @@ void main() {                             // 5. main: runs once per invocation
       <LessonTable
         headers={[tx(t, "oglSh_tPart", "Part"), tx(t, "oglSh_tMeaning", "Meaning")]}
         rows={[
-          ["#version 460 core", tx(t, "oglSh_p1", "which GLSL version the source is written in; 460 matches OpenGL 4.6, core the Core profile. It must be the very first line (only comments and blank lines may come before it).")],
+          ["#version 460 core", tx(t, "oglSh_p1", "which GLSL version the source is written in; 460 matches OpenGL 4.6, core the Core profile. It must come before any other code; only comments and white space may go before it.")],
           ["in", tx(t, "oglSh_p2", "an input. In the vertex shader it is a vertex attribute read from a buffer; in the fragment shader it is a value interpolated from the vertex shader's outputs.")],
           ["uniform", tx(t, "oglSh_p3", "a value set from C++ that is the same for every invocation of a draw call: a colour, the time, a transformation matrix.")],
           ["out", tx(t, "oglSh_p4", "an output. From the vertex shader it goes to the rasterizer to be interpolated; from the fragment shader it is the colour written to the framebuffer.")],
@@ -451,7 +451,7 @@ int main() {
       <LessonTable
         headers={[tx(t, "oglSh_tMistake", "Mistake"), tx(t, "oglSh_tFix", "What happens, and the fix")]}
         rows={[
-          [tx(t, "oglSh_e1", "Anything before #version"), tx(t, "oglSh_e1b", "a compile error: the version line must come first. Watch for a stray blank character when loading from a file with a byte-order mark.")],
+          [tx(t, "oglSh_e1", "Code before #version"), tx(t, "oglSh_e1b", "a compile error: only comments and white space may come before it. Watch for the invisible byte-order mark some editors put at the start of a file, which some drivers do not accept there.")],
           [tx(t, "oglSh_e2", "An out and an in with different names or types"), tx(t, "oglSh_e2b", "a link error (or, on some drivers, a silent 0). Keep the pair identical; the live figure's link-error preset shows the message.")],
           [tx(t, "oglSh_e3", "Writing 1 where a float is expected"), tx(t, "oglSh_e3b", "GLSL 4.60 converts it, GLSL ES and older versions refuse. Write 1.0 and your shaders work everywhere.")],
           [tx(t, "oglSh_e4", "Expecting * on two vectors to be a dot product"), tx(t, "oglSh_e4b", "it multiplies component by component. Use dot(a, b) or cross(a, b).")],

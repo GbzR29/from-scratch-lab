@@ -40,7 +40,7 @@ export function TextContent({ t }: { t: TrackTranslations }) {
           [tx(t, "oglText_m1", "Bitmap size"), "bitmap.width, bitmap.rows", tx(t, "oglText_m1m", "the glyph's ink box in pixels")],
           [tx(t, "oglText_m2", "Bearing x"), "bitmap_left", tx(t, "oglText_m2m", "from the pen position to the left edge of the ink (can be negative: 'j')")],
           [tx(t, "oglText_m3", "Bearing y"), "bitmap_top", tx(t, "oglText_m3m", "from the baseline up to the top of the ink")],
-          [tx(t, "oglText_m4", "Advance"), "advance.x (in 1/64 px!)", tx(t, "oglText_m4m", "how far the pen moves after this glyph; >> 6 to get pixels")],
+          [tx(t, "oglText_m4", "Advance"), tx(t, "oglText_m4f", "advance.x (in 1/64 px!)"), tx(t, "oglText_m4m", "how far the pen moves after this glyph; >> 6 to get pixels")],
           [tx(t, "oglText_m5", "Ascender / descender / line gap"), "size->metrics", tx(t, "oglText_m5m", "line height = ascender − descender + line gap")],
           [tx(t, "oglText_m6", "Kerning"), "FT_Get_Kerning / GPOS table", tx(t, "oglText_m6m", "a per-pair adjustment: AV, To, Ta get pulled together")],
         ]}

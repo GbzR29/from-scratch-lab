@@ -14,6 +14,16 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Revisão técnica de OpenGL, Matemática e Vulkan, EN e PT**, a partir de sete apontamentos do GPT, conferidos um a um no código e nas especificações.
+  - **Vulkan:** a mesma fila não faz os frames rodarem um de cada vez na GPU. Frames em voo, profundidade e dispositivos agora dizem que a ordem de submissão sozinha não faz nada esperar, e que a imagem de profundidade única é segura por causa da barreira. O código já estava certo.
+  - **OpenGL, `#version`:** pipeline e primeiros shaders dizem a mesma coisa que a trilha de GLSL: só comentários e espaços em branco podem vir antes.
+  - **OpenGL, o triângulo:** `glClear` também é trabalho da GPU; `glDrawArrays` é a chamada que processa vértices e rasteriza.
+  - **Downloads:** sai a instrução para passar pelo aviso do Windows. O código-fonte vem primeiro, e embaixo dos botões aparecem o SHA-256 do `.exe`, o comando para conferir e o link do código no GitHub.
+  - **Reta numérica:** a tabela de erros separa 5 ÷ 0 (nenhuma resposta) de 0 ÷ 0 (nenhuma resposta única).
+  - **Frações:** o exemplo de arredondamento diz que é para uma casa decimal.
+- **`#include` que faltava em dez listagens** (OpenGL, GLSL, C/C++ e IA), começando pelo `<iostream>` do `readFile`.
+- **Tabelas em português com vírgula decimal:** mais de mil células de 13 trilhas mostravam 0.65. Listas usam ponto e vírgula: (0,6; 0,1). Código e números de versão continuam com ponto (`src/lib/tracks/decimals.ts`). Cerca de 50 células que só existiam em inglês foram traduzidas.
+- Testes novos: `tests/listings.test.ts` passa as listagens de C, C++ e GLSL por compiladores de verdade, e `tests/tables.test.ts` confere os números das tabelas, células sem tradução e as afirmações corrigidas.
 - **Música: as quatro aulas que faltavam, EN e PT.** A trilha está completa, com 20 aulas, e ganhou as seções Harmonia e Melodia e forma.
   - **Os modos e a escala pentatônica** (`modes`): os sete modos vistos de dois jeitos (mesmas notas ou mesma casa), do mais claro ao mais escuro, a armadura por p = r − f, as pentatônicas e a escala blues. A aula anterior já anunciava este assunto.
   - **Acordes: tríades e sétimas** (`chords`): as quatro tríades como terças empilhadas, a razão 4 : 5 : 6 do acorde maior, inversões, acordes com sétima, o trítono dentro do G7 e a leitura de cifras.

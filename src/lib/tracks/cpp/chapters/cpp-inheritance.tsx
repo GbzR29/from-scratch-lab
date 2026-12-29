@@ -85,7 +85,7 @@ int main() {
           ["protected:", tx(t, "cppInh_b2", "A third access level: like private for the outside world, but derived classes may use it. Slime's functions can read hp_; main cannot.")],
           ["Slime() : Enemy(20)", tx(t, "cppInh_b3", "A derived constructor names the base constructor first in its initialiser list. The base part is built before the derived members, and destroyed after them.")],
           ["s.hit(5)", tx(t, "cppInh_b4", "Slime did not write hit; it inherited it. Inside, hp_ is the hp_ of the Enemy part of s.")],
-          ["update in both classes", tx(t, "cppInh_b5", "Slime's update hides Enemy's: through a Slime, the call reaches Slime::update.")],
+          [tx(t, "cppInh_b5k", "update in both classes"), tx(t, "cppInh_b5", "Slime's update hides Enemy's: through a Slime, the call reaches Slime::update.")],
         ]}
       />
       <p>

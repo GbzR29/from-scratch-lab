@@ -19,6 +19,7 @@ const text: Record<string, string> = {
   cppInh_b3: "Um construtor derivado nomeia primeiro o construtor da base na sua lista de inicialização. A parte base é construída antes dos membros da derivada, e destruída depois deles.",
   cppInh_b4: "Slime não escreveu hit; ela herdou. Lá dentro, hp_ é o hp_ da parte Enemy de s.",
   cppInh_b5: "O update de Slime esconde o de Enemy: por um Slime, a chamada chega em Slime::update.",
+  cppInh_b5k: "update nas duas classes",
   cppInh_isA: "Use herança pública só quando a frase \"um Slime é um Enemy\" for verdadeira: em todo lugar onde o programa espera um Enemy, um Slime precisa poder ficar no lugar. É disso que trata a próxima seção.",
 
   cppInh_ptrTitle: "Por um ponteiro para a base, a função da derivada se perde",

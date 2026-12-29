@@ -181,7 +181,8 @@ export function GeneralisationContent({ t }: { t: TrackTranslations }) {
       />
 
       <H2>{tx(t, "aiGen_codeTitle", "In C++")}</H2>
-      <CodeBlock lang="cpp" filename="validate.h" t={t}>{`#include <functional>
+      <CodeBlock lang="cpp" filename="validate.h" t={t}>{`#include <algorithm>
+#include <functional>
 #include <numeric>
 #include <random>
 #include "dataset.h"

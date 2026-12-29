@@ -97,7 +97,7 @@ export function MolecularShapeContent({ t }: { t: TrackTranslations }) {
           ["3", "AX₂E", tx(t, "chShp_s1", "bent"), "SO₂, 119°"],
           ["4", "AX₃E", tx(t, "chShp_s2", "trigonal pyramidal"), "NH₃, 106.8°"],
           ["4", "AX₂E₂", tx(t, "chShp_s3", "bent"), "H₂O, 104.5°"],
-          ["5", "AX₄E", tx(t, "chShp_s4", "seesaw"), "SF₄, 102° and 173°"],
+          ["5", "AX₄E", tx(t, "chShp_s4", "seesaw"), tx(t, "chShp_s4x", "SF₄, 102° and 173°")],
           ["5", "AX₃E₂", tx(t, "chShp_s5", "T-shaped"), "ClF₃, 87.5°"],
           ["5", "AX₂E₃", tx(t, "chShp_s6", "linear"), "XeF₂, 180°"],
           ["6", "AX₅E", tx(t, "chShp_s7", "square pyramidal"), "BrF₅, 85°"],

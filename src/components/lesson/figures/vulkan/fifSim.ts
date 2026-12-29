@@ -3,8 +3,8 @@
 // of the Frames in Flight and Modern Vulkan chapters. Frame k uses slot
 // k mod N. The CPU may start recording frame k once it has finished frame
 // k − 1 and the fence of slot k mod N, signalled when frame k − N finished on
-// the GPU, has been waited on. The GPU runs frames one after another in
-// submission order. There is no vsync: the display is assumed not to limit
+// the GPU, has been waited on. The GPU is simplified to one frame at
+// a time, in submission order (a real one may overlap them). There is no vsync: the display is assumed not to limit
 // the rate (MAILBOX or IMMEDIATE), so the numbers show CPU and GPU alone.
 
 export type FrameTimes = {

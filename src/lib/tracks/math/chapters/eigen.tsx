@@ -77,7 +77,7 @@ export function EigenContent({ t }: { t: TrackTranslations }) {
           [tx(t, "mEig_sProj", "flatten onto the x-axis"), tx(t, "mEig_sProjV", "x-axis (kept), y-axis (crushed)"), "1, 0"],
           [tx(t, "mEig_sShear", "shear [1 k; 0 1]"), tx(t, "mEig_sShearV", "only the x-axis"), tx(t, "mEig_sShearL", "1 (twice)")],
           [tx(t, "mEig_sRot", "rotation by 40°"), tx(t, "mEig_sRotV", "none: every direction turns"), tx(t, "mEig_sRotL", "no real ones")],
-          [tx(t, "mEig_sId", "identity, or kI"), tx(t, "mEig_sIdV", "every direction"), "1 (or k)"],
+          [tx(t, "mEig_sId", "identity, or kI"), tx(t, "mEig_sIdV", "every direction"), tx(t, "mEig_sIdL", "1 (or k)")],
         ]}
       />
 

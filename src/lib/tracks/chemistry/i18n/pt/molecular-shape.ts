@@ -49,6 +49,7 @@ const text: Record<string, string> = {
   chShp_s2: "piramidal trigonal",
   chShp_s3: "angular",
   chShp_s4: "gangorra",
+  chShp_s4x: "SF₄, 102° e 173°",
   chShp_s5: "em forma de T",
   chShp_s6: "linear",
   chShp_s7: "pirâmide de base quadrada",

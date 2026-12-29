@@ -59,6 +59,7 @@ const text: Record<string, string> = {
   mBase_tWhy: "Por quê",
   mBase_m1: "o índice indica a base: as casas valem 4, 2 e 1, não 100, 10 e 1",
   mBase_m2: "o binário não tem o algarismo 2: escreva 0 e vai 1",
+  mBase_m2w: "1 + 1 = 2 (em binário)",
   mBase_m3: "os algarismos hex de A a F representam os valores de 10 a 15",
   mBase_m4w: "restos lidos de cima para baixo",
   mBase_m4r: "leia de baixo para cima",

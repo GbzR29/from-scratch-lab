@@ -21,7 +21,7 @@
   },
   "ai/generalisation": {
     "created": "2026-09-30",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "ai/k-nearest-neighbours": {
     "created": "2026-09-30",
@@ -97,7 +97,7 @@
   },
   "algorithms/memory": {
     "created": "2026-09-26",
-    "updated": "2026-12-27"
+    "updated": "2026-12-29"
   },
   "algorithms/complexity": {
     "created": "2026-09-26",
@@ -229,7 +229,7 @@
   },
   "asm/arrays-structs": {
     "created": "2026-10-16",
-    "updated": "2026-10-16"
+    "updated": "2026-12-29"
   },
   "asm/floating-point": {
     "created": "2026-10-16",
@@ -281,11 +281,11 @@
   },
   "chemistry/covalent-lewis": {
     "created": "2026-10-24",
-    "updated": "2026-10-24"
+    "updated": "2026-12-29"
   },
   "chemistry/molecular-shape": {
     "created": "2026-10-24",
-    "updated": "2026-10-24"
+    "updated": "2026-12-29"
   },
   "cpp/history": {
     "created": "2026-10-14",
@@ -317,7 +317,7 @@
   },
   "cpp/c-io-files": {
     "created": "2026-10-14",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "cpp/c-to-cpp": {
     "created": "2026-10-14",
@@ -333,7 +333,7 @@
   },
   "cpp/cpp-classes": {
     "created": "2026-10-14",
-    "updated": "2026-10-24"
+    "updated": "2026-12-29"
   },
   "cpp/cpp-strings-vectors": {
     "created": "2026-10-14",
@@ -353,11 +353,11 @@
   },
   "cpp/cpp-inheritance": {
     "created": "2026-10-14",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "cpp/cpp-lambdas": {
     "created": "2026-10-14",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "cpp/cpp-containers": {
     "created": "2026-10-14",
@@ -377,19 +377,19 @@
   },
   "cpp/ranges": {
     "created": "2026-09-03",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "cpp/errors": {
     "created": "2026-09-03",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "cpp/vocabulary": {
     "created": "2026-09-03",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "cpp/modules": {
     "created": "2026-09-03",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "cpp/concurrency": {
     "created": "2026-09-03",
@@ -401,7 +401,7 @@
   },
   "cpp/cpp26": {
     "created": "2026-09-03",
-    "updated": "2026-10-25"
+    "updated": "2026-12-29"
   },
   "cpp/tooling": {
     "created": "2026-09-03",
@@ -421,11 +421,11 @@
   },
   "gamedev/random": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "gamedev/perlin": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "gamedev/collision": {
     "created": "2026-09-25",
@@ -545,7 +545,7 @@
   },
   "glsl/gpu-execution": {
     "created": "2026-10-26",
-    "updated": "2026-10-26"
+    "updated": "2026-12-29"
   },
   "glsl/debugging": {
     "created": "2026-10-26",
@@ -609,7 +609,7 @@
   },
   "glsl/raymarching": {
     "created": "2026-09-24",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "glsl/black-hole": {
     "created": "2026-09-28",
@@ -629,11 +629,11 @@
   },
   "glsl/shaderclass": {
     "created": "2026-05-30",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "math/number-line": {
     "created": "2026-09-25",
-    "updated": "2026-10-13"
+    "updated": "2026-12-29"
   },
   "math/order-of-operations": {
     "created": "2026-09-25",
@@ -641,11 +641,11 @@
   },
   "math/fractions": {
     "created": "2026-09-25",
-    "updated": "2026-10-13"
+    "updated": "2026-12-29"
   },
   "math/ratios": {
     "created": "2026-09-25",
-    "updated": "2026-11-03"
+    "updated": "2026-12-29"
   },
   "math/rule-of-three": {
     "created": "2026-11-03",
@@ -661,15 +661,15 @@
   },
   "math/bases": {
     "created": "2026-09-25",
-    "updated": "2026-10-13"
+    "updated": "2026-12-29"
   },
   "math/modular": {
     "created": "2026-10-14",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "math/expressions": {
     "created": "2026-09-25",
-    "updated": "2026-10-13"
+    "updated": "2026-12-29"
   },
   "math/linear-equations": {
     "created": "2026-09-25",
@@ -689,7 +689,7 @@
   },
   "math/quadratics": {
     "created": "2026-09-25",
-    "updated": "2026-10-27"
+    "updated": "2026-12-29"
   },
   "math/polynomials": {
     "created": "2026-09-25",
@@ -837,7 +837,7 @@
   },
   "math/eigen": {
     "created": "2026-09-26",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "math/complex": {
     "created": "2026-09-26",
@@ -865,7 +865,7 @@
   },
   "math/derivative-uses": {
     "created": "2026-09-26",
-    "updated": "2026-10-09"
+    "updated": "2026-12-29"
   },
   "math/integrals": {
     "created": "2026-09-26",
@@ -969,7 +969,7 @@
   },
   "math/sampling": {
     "created": "2026-09-26",
-    "updated": "2026-10-09"
+    "updated": "2026-12-29"
   },
   "math/likelihood-beta": {
     "created": "2026-11-03",
@@ -1117,7 +1117,7 @@
   },
   "opengl/pipeline": {
     "created": "2026-03-18",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "opengl/vbo": {
     "created": "2026-02-09",
@@ -1129,11 +1129,11 @@
   },
   "opengl/shaders": {
     "created": "2026-02-09",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "opengl/triangle": {
     "created": "2026-03-18",
-    "updated": "2026-12-28"
+    "updated": "2026-12-29"
   },
   "opengl/ebo": {
     "created": "2026-05-30",
@@ -1149,7 +1149,7 @@
   },
   "opengl/linear-algebra": {
     "created": "2026-05-30",
-    "updated": "2026-12-27"
+    "updated": "2026-12-29"
   },
   "opengl/transformations": {
     "created": "2026-05-30",
@@ -1173,7 +1173,7 @@
   },
   "opengl/depth-testing": {
     "created": "2026-09-03",
-    "updated": "2026-10-14"
+    "updated": "2026-12-29"
   },
   "opengl/light-color": {
     "created": "2026-09-24",
@@ -1233,7 +1233,7 @@
   },
   "opengl/color-spaces": {
     "created": "2026-09-24",
-    "updated": "2026-10-09"
+    "updated": "2026-12-29"
   },
   "opengl/deferred": {
     "created": "2026-09-24",
@@ -1285,7 +1285,7 @@
   },
   "opengl/stencil-testing": {
     "created": "2026-09-24",
-    "updated": "2026-10-09"
+    "updated": "2026-12-29"
   },
   "opengl/blending": {
     "created": "2026-09-03",
@@ -1329,7 +1329,7 @@
   },
   "opengl/text-rendering": {
     "created": "2026-09-24",
-    "updated": "2026-10-10"
+    "updated": "2026-12-29"
   },
   "opengl/picking": {
     "created": "2026-09-24",
@@ -1389,7 +1389,7 @@
   },
   "opengl/dsa": {
     "created": "2026-05-30",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "opengl/debugging": {
     "created": "2026-09-03",
@@ -1461,7 +1461,7 @@
   },
   "physics/sound": {
     "created": "2026-10-17",
-    "updated": "2026-10-17"
+    "updated": "2026-12-29"
   },
   "physics/fluid-statics": {
     "created": "2026-10-17",
@@ -1593,7 +1593,7 @@
   },
   "sdl3/whats-new": {
     "created": "2026-09-03",
-    "updated": "2026-10-26"
+    "updated": "2026-12-29"
   },
   "sdl3/setup": {
     "created": "2026-09-03",
@@ -1609,11 +1609,11 @@
   },
   "sdl3/renderer": {
     "created": "2026-09-03",
-    "updated": "2026-10-26"
+    "updated": "2026-12-29"
   },
   "sdl3/textures": {
     "created": "2026-09-03",
-    "updated": "2026-10-26"
+    "updated": "2026-12-29"
   },
   "sdl3/text": {
     "created": "2026-09-03",
@@ -1641,7 +1641,7 @@
   },
   "vulkan/devices": {
     "created": "2026-09-29",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "vulkan/swapchain": {
     "created": "2026-09-29",
@@ -1677,11 +1677,11 @@
   },
   "vulkan/depth": {
     "created": "2026-09-30",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "vulkan/frames-in-flight": {
     "created": "2026-09-30",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "vulkan/mipmaps-msaa": {
     "created": "2026-09-30",

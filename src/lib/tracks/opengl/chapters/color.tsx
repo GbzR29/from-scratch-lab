@@ -33,8 +33,8 @@ export function ColorSpacesContent({ t }: { t: TrackTranslations }) {
       <LessonTable
         headers={[tx(t, "oglColor_thPart", "Part"), tx(t, "oglColor_thWhat", "What it fixes"), tx(t, "oglColor_thSrgb", "sRGB's choice")]}
         rows={[
-          [tx(t, "oglColor_p1", "Primaries"), tx(t, "oglColor_p1w", "the exact red, green and blue that (1,0,0), (0,1,0), (0,0,1) mean"), "Rec.709: xy (0.64, 0.33), (0.30, 0.60), (0.15, 0.06)"],
-          [tx(t, "oglColor_p2", "White point"), tx(t, "oglColor_p2w", "the colour of (1,1,1)"), "D65 (daylight, ~6504 K): xy (0.3127, 0.3290)"],
+          [tx(t, "oglColor_p1", "Primaries"), tx(t, "oglColor_p1w", "the exact red, green and blue that (1,0,0), (0,1,0), (0,0,1) mean"), tx(t, "oglColor_p1v", "Rec.709: xy (0.64, 0.33), (0.30, 0.60), (0.15, 0.06)")],
+          [tx(t, "oglColor_p2", "White point"), tx(t, "oglColor_p2w", "the colour of (1,1,1)"), tx(t, "oglColor_p2v", "D65 (daylight, ~6504 K): xy (0.3127, 0.3290)")],
           [tx(t, "oglColor_p3", "Transfer function"), tx(t, "oglColor_p3w", "how stored numbers map to light: linear, gamma, log, PQ…"), tx(t, "oglColor_p3s", "piecewise: linear toe, then ≈ gamma 2.4 (the curve from the Gamma chapter)")],
         ]}
       />

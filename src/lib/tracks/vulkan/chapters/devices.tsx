@@ -99,7 +99,7 @@ static bool hasExtensions(VkPhysicalDevice gpu) {
       <H2>{tx(t, "vkDev_queueTitle", "Queues and queue families")}</H2>
       <p>
         {tx(t, "vkDev_queueBody",
-          "The GPU receives work through queues. A queue is an inbox: you submit command buffers to it and the GPU executes them, in order of submission within that queue. A GPU has several hardware engines that can work at the same time: the main graphics engine, often extra compute engines, and copy engines (DMA engines, which move data over the PCIe bus without using the shader cores). Vulkan groups queues that feed the same kind of engine into a queue family. All queues in a family are identical; families differ in what their queues can do, which vkGetPhysicalDeviceQueueFamilyProperties reports as flags:")}
+          "The GPU receives work through queues. A queue is an inbox: you submit command buffers to it and the GPU starts them in order of submission. It may overlap their work, though, unless you tell it to wait (Synchronization chapter). A GPU has several hardware engines that can work at the same time: the main graphics engine, often extra compute engines, and copy engines (DMA engines, which move data over the PCIe bus without using the shader cores). Vulkan groups queues that feed the same kind of engine into a queue family. All queues in a family are identical; families differ in what their queues can do, which vkGetPhysicalDeviceQueueFamilyProperties reports as flags:")}
       </p>
       <LessonTable
         headers={[tx(t, "vkDev_tFlag", "Flag"), tx(t, "vkDev_tCan", "Queues of this family can run")]}

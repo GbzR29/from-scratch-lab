@@ -2,6 +2,7 @@
 
 const text: Record<string, string> = {
   asmArr_intro: "A CPU não faz ideia do que é um array ou uma struct. Ela conhece endereços, e tamanhos de 1, 2, 4 ou 8 bytes. Todo o resto é aritmética que o compilador faz por você: a[i] vira \"o endereço de a, mais i vezes o tamanho de um elemento\", e p->y vira \"p mais o deslocamento de y\". Este capítulo mostra essa aritmética na saída do gcc, explica o preenchimento (padding) que o compilador enfia entre os campos de uma struct e monta um array de structs à mão no NASM.",
+  asmArr_scale24: "i × 3, depois a + (i × 3) × 8 + 16",
   asmArr_goal0: "Calcular o endereço de a[i], g[r][c] e a[i].f a partir da base, dos tamanhos e dos deslocamentos.",
   asmArr_goal1: "Explicar de onde vem o padding, e reordenar os campos de uma struct para eliminá-lo.",
   asmArr_goal2: "Reconhecer os truques de lea e de deslocamento que o gcc usa para multiplicar pelo tamanho de uma struct.",

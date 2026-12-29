@@ -68,6 +68,7 @@ const text: Record<string, string> = {
   chCov_e1: "número ímpar de elétrons",
   chCov_e1w: "com um total ímpar, algum átomo fica com um elétron desemparelhado; essas moléculas (radicais) costumam ser muito reativas",
   chCov_e2: "menos de oito",
+  chCov_e2x: "BF₃, BeCl₂ (gás)",
   chCov_e2w: "boro e berílio têm poucos elétrons de valência; o BF₃ fica com 6 em volta do boro, o que o deixa ávido por receber um par isolado de outra molécula",
   chCov_e3: "mais de oito",
   chCov_e3w: "átomos do período 3 para baixo são grandes o bastante para caber cinco ou seis vizinhos em volta; suas estruturas de Lewis mostram 10 ou 12 elétrons",

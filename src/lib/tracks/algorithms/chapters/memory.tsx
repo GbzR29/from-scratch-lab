@@ -48,7 +48,7 @@ export function MemoryContent({ t }: { t: TrackTranslations }) {
           ["short", "2", tx(t, "alMem_s2", "integers from −32 768 to 32 767")],
           ["int, float", "4", tx(t, "alMem_s3", "integers up to about ±2.1 billion; a decimal number with about 7 significant digits")],
           ["long long, double", "8", tx(t, "alMem_s4", "integers up to about ±9.2 · 10¹⁸; a decimal number with about 16 significant digits")],
-          ["T* (any pointer)", "8", tx(t, "alMem_s5", "an address, on a 64-bit machine (4 on a 32-bit one)")],
+          [tx(t, "alMem_s5t", "T* (any pointer)"), "8", tx(t, "alMem_s5", "an address, on a 64-bit machine (4 on a 32-bit one)")],
         ]}
       />
       <CodeBlock lang="cpp" filename="sizes.cpp" t={t}>{`#include <cstdio>

@@ -113,6 +113,7 @@ if (it != enemies.end()) std::println("{} has {} hp", it->name, it->hp);`}</Code
           "A view is a range that does not own its elements. std::views::filter(v, is_even) does not build a new vector: it builds a small object that remembers v and is_even, and produces the even elements when someone walks through it. Copying a view is cheap, and making one does no work at all. Views live in <ranges>, and std::views is a short name for std::ranges::views.")}
       </p>
       <CodeBlock lang="cpp" filename="pipe.cpp" t={t}>{`#include <ranges>
+#include <vector>
 
 bool is_even(int x) { return x % 2 == 0; }
 int  square(int x)  { return x * x; }

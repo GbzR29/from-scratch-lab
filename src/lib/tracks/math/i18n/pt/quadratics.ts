@@ -69,6 +69,7 @@ const text: Record<string, string> = {
   mQuad_tWhy: "Por quê",
   mQuad_m1: "tanto 3 quanto −3 ao quadrado dão 9",
   mQuad_m2: "dividir por x perde x = 0; fatore em vez disso",
+  mQuad_m2r: "x = 0 ou x = 3",
   mQuad_m3: "o sinal na frente de um termo pertence ao seu coeficiente",
   mQuad_m4: "o numerador inteiro é dividido pelo 2a inteiro; desenhe o traço de fração embaixo de tudo",
   mQuad_m5: "o termo do meio 2 · 3 · x está sempre lá",

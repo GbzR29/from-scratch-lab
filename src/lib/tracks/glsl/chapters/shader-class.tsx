@@ -167,6 +167,8 @@ void main() {
       <H2>{tx(t, "glsl06_hotreloadTitle", "Hot reload pattern")}</H2>
       <p>{tx(t, "glsl06_hotreloadBody2", "Hot reload means rebuilding the program while the app runs, as soon as you save a shader file. Once a frame, ask the file system for the last-modified time of both files (a cheap metadata query, no reading). If either changed, build a fresh Shader. If the fresh one is ok(), delete the old program and adopt the new ID; if it failed, delete nothing and keep drawing with the old program. Everything stays on the render thread, because an OpenGL context belongs to the thread that made it current, so compiling on another thread would need a second shared context.")}</p>
       <CodeBlock lang="cpp" filename="hot_reload.cpp" t={t}>{`#include <filesystem>
+#include <iostream>
+#include <string>
 namespace fs = std::filesystem;
 
 struct ShaderWatcher {

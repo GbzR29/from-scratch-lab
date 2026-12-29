@@ -82,6 +82,7 @@ log(std::string_view{buf, len});     // part of a char buffer`}</CodeBlock>
 
       <H2>{tx(t, "cppVoc_spanTitle", "span: the same idea for arrays")}</H2>
       <CodeBlock lang="cpp" filename="span.cpp" t={t}>{`#include <span>
+#include <vector>
 
 float average(std::span<const float> xs) {        // any contiguous floats
     float sum = 0;

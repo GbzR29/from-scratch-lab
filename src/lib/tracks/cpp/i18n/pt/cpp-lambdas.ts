@@ -17,6 +17,7 @@ const text: Record<string, string> = {
   cppLam_a2: "Os parâmetros, exatamente como numa função normal. O sort chama a lambda com dois inimigos de cada vez.",
   cppLam_a3: "O corpo. Aqui ele responde \"a vem antes de b?\", que é o que o sort pergunta.",
   cppLam_a4: "O tipo de retorno, escrito depois dos parâmetros. Em geral fica de fora: o compilador deduz pelos return.",
+  cppLam_a4k: "-> bool (opcional)",
   cppLam_a5k: "a expressão inteira",
   cppLam_a5: "Um valor, como 42 ou \"hi\". Pode ser passado a uma função, guardado numa variável com auto, ou chamado ali mesmo.",
   cppLam_algBody: "Os algoritmos padrão recebem lambdas para dizer o que \"combina\" ou \"vem primeiro\" quer dizer. Os que você vai usar mais:",

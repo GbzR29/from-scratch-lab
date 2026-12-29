@@ -87,7 +87,7 @@ void main() {
       <LessonTable
         headers={[tx(t, "oglPipe_tLine", "Line"), tx(t, "oglPipe_tMeans", "What it means")]}
         rows={[
-          ["#version 460 core", tx(t, "oglPipe_vl1", "the GLSL version: 4.60, which goes with OpenGL 4.6, Core profile. It must be the first line.")],
+          ["#version 460 core", tx(t, "oglPipe_vl1", "the GLSL version: 4.60, which goes with OpenGL 4.6, Core profile. It must come before any other code; only comments and white space may go before it.")],
           ["layout (location = 0)", tx(t, "oglPipe_vl2", "gives this input the number 0. The C++ side uses that number to say \"the positions in my buffer go to input 0\" (the VAO chapter does exactly that).")],
           ["in vec3 aPos", tx(t, "oglPipe_vl3", "an input of the shader, here a vec3 (three floats: x, y, z) called aPos. The name is your choice; the a stands for attribute, one of the vertex's values.")],
           ["void main()", tx(t, "oglPipe_vl4", "the function the GPU calls once per vertex.")],
@@ -236,7 +236,7 @@ void main() {
 })";`}</CodeBlock>
       <Callout type="tip" t={t}>
         {tx(t, "oglPipe_srcTip",
-          "#version must be the very first thing in the string, so write it right after R\"( on the same line; a line break before it is a compile error on some drivers.")}
+          "Write #version right after R\"( on the same line. Desktop GLSL accepts comments, spaces and blank lines before it, but nothing else. Starting on the first line is still a good habit: WebGL 2 and OpenGL ES 3 require it, and the line numbers in compile errors then match the lines you see.")}
       </Callout>
 
       <H3>{tx(t, "oglPipe_filesTitle", "Shaders in their own files")}</H3>
@@ -253,6 +253,7 @@ shaders/triangle.frag      # fragment shader`}</CodeBlock>
           "The files hold exactly the GLSL from this chapter, without R\"( and )\". The extensions .vert and .frag are only a convention (.vs/.fs and .glsl are also common); OpenGL never sees the file name. Editors use it to pick GLSL highlighting: in VS Code, install a GLSL extension. Then a small function reads a whole file into a std::string:")}
       </p>
       <CodeBlock lang="cpp" filename="src/main.cpp" t={t}>{`#include <fstream>
+#include <iostream>    // std::cerr; already there if you follow along in main.cpp
 #include <sstream>
 #include <string>
 

@@ -230,8 +230,8 @@ export function RatiosContent({ t }: { t: TrackTranslations }) {
           ["+10 %, −10 % = 0 %", "× 1.1 × 0.9 = −1 %", tx(t, "mRat_m1", "each percentage is of a different amount; factors multiply")],
           ["20 % + 30 % = 50 %", "1 − 0.8 × 0.7 = 44 %", tx(t, "mRat_m2", "the second reduction applies to what is left after the first")],
           ["90 km/h = 90 m/s", "90 km/h = 25 m/s", tx(t, "mRat_m3", "both units change: × 1000 m per km and ÷ 3600 s per hour")],
-          ["3 : 2 of 100 = 150", "60 and 40", tx(t, "mRat_m4", "a ratio a : b splits the total into a + b parts")],
-          ["10 % → 15 % is +5 %", tx(t, "mRat_m5r", "+5 points, +50 %"), tx(t, "mRat_m5", "percentage points are a difference; percent change is relative")],
+          [tx(t, "mRat_m4w", "3 : 2 of 100 = 150"), tx(t, "mRat_m4r", "60 and 40"), tx(t, "mRat_m4", "a ratio a : b splits the total into a + b parts")],
+          [tx(t, "mRat_m5w", "10 % → 15 % is +5 %"), tx(t, "mRat_m5r", "+5 points, +50 %"), tx(t, "mRat_m5", "percentage points are a difference; percent change is relative")],
           [tx(t, "mRat_m6w", "stretch a photo to fill any screen"), "s = min(sw/pw, sh/ph)", tx(t, "mRat_m6", "one scale for both axes keeps the aspect ratio")],
         ]}
       />

@@ -222,7 +222,7 @@ export function ModularContent({ t }: { t: TrackTranslations }) {
         headers={[tx(t, "mMod_tWrong", "Wrong"), tx(t, "mMod_tRight", "Right"), tx(t, "mMod_tWhy", "Why")]}
         rows={[
           ["−3 mod 12 = −3", "9", tx(t, "mMod_m1", "a remainder is kept between 0 and n − 1: add n")],
-          [tx(t, "mMod_m2w", "2x ≡ 2 (mod 12), so x ≡ 1"), "x ≡ 1 or 7", tx(t, "mMod_m2", "2 has no inverse mod 12, so it cannot be cancelled; 2 · 7 = 14 ≡ 2 too")],
+          [tx(t, "mMod_m2w", "2x ≡ 2 (mod 12), so x ≡ 1"), tx(t, "mMod_m2r", "x ≡ 1 or 7"), tx(t, "mMod_m2", "2 has no inverse mod 12, so it cannot be cancelled; 2 · 7 = 14 ≡ 2 too")],
           [tx(t, "mMod_m3w", "reducing the exponent mod n"), tx(t, "mMod_m3r", "mod the cycle length"), tx(t, "mMod_m3", "7¹⁰⁰ mod 10: reduce 100 mod 4, not mod 10")],
           [tx(t, "mMod_m4w", "aᵖ⁻¹ ≡ 1 for any modulus"), tx(t, "mMod_m4r", "only for a prime p"), tx(t, "mMod_m4", "mod 8: 3⁷ = 2187 ≡ 3, not 1")],
           [tx(t, "mMod_m5w", "every a ≠ 0 has an inverse"), tx(t, "mMod_m5r", "only if gcd(a, n) = 1"), tx(t, "mMod_m5", "4 · x mod 12 is only ever 0, 4 or 8")],

@@ -3,12 +3,14 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { headingId } from "./headingId";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { useLessonLook } from "./look";
 import { markCode } from "./proseCode";
 import { Prism as SyntaxHighlighter, createElement } from "react-syntax-highlighter";
 import { lessonSyntaxTheme } from "@/lib/syntaxTheme";
 import { RefToken, useReference, useRefEntry } from "@/components/reference/RefToken";
 import { referenceIndex, type RefEntry } from "@/lib/reference";
+import { decimalComma } from "@/lib/tracks/decimals";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 
@@ -398,10 +400,15 @@ export function H3({ children }: { children: React.ReactNode }) {
 export function LessonTable({
   headers,
   rows,
+  versions = false,
 }: {
   headers: string[];
   rows: (string | React.ReactNode)[][];
+  /** The bare numbers are version numbers: 3.2 stays 3.2 in Portuguese. */
+  versions?: boolean;
 }) {
+  const comma = useLanguage().language === "pt" && !versions;
+  const local = <T,>(cell: T) => (comma && typeof cell === "string" ? decimalComma(cell) : cell);
   // Clean look: code names inside the text columns read as code too
   const { clean } = useLessonLook();
   return (
@@ -411,7 +418,7 @@ export function LessonTable({
           <tr className="border-b border-[var(--border-strong)]">
             {headers.map((h, i) => (
               <th key={i} className="text-left pl-0 pr-4 pt-2.5 pb-2 lettering keep-case text-[13.5px] text-[var(--text-muted)]">
-                {h}
+                {local(h)}
               </th>
             ))}
           </tr>
@@ -419,7 +426,7 @@ export function LessonTable({
         <tbody className="divide-y divide-[var(--border)] border-b border-[var(--border)]">
           {rows.map((row, i) => (
             <tr key={i}>
-              {row.map((cell, j) => (
+              {row.map(local).map((cell, j) => (
                 <td key={j} className={`pl-0 pr-4 py-2.5 text-[13.5px] align-baseline ${j === 0 ? "font-mono text-[var(--primary)]" : "text-[var(--text-main)] opacity-90"}`}>
                   {clean && j > 0 && typeof cell === "string" ? markCode(cell) : cell}
                 </td>

@@ -140,7 +140,7 @@ export function DepthContent({ t }: { t: TrackTranslations }) {
       <H2>{tx(t, "vkDepth_imageTitle", "The depth image")}</H2>
       <p>
         {tx(t, "vkDepth_imageBody",
-          "The depth attachment is an ordinary image from the previous chapter's createImage, with a depth format, DEPTH_STENCIL_ATTACHMENT usage and the DEPTH aspect. It must be exactly as large as the colour attachment it is used with, so it is rebuilt whenever the swapchain is. One depth image is enough for every swapchain image: frames are rendered one after another on one queue, and the barrier below makes each frame wait for the previous one's depth writes.")}
+          "The depth attachment is an ordinary image from the previous chapter's createImage, with a depth format, DEPTH_STENCIL_ATTACHMENT usage and the DEPTH aspect. It must be exactly as large as the colour attachment it is used with, so it is rebuilt whenever the swapchain is. One depth image is enough for every swapchain image: the barrier below makes each frame's depth work wait for the previous frame's depth writes. Submitting both frames to the same queue would not guarantee that by itself.")}
       </p>
       <CodeBlock lang="cpp" filename="depth.cpp" t={t}>{`// App gains: Image depth; VkFormat depthFormat;   (depthFormat = findDepthFormat(app.gpu) after pickGpu)
 void createDepth(App& app) {

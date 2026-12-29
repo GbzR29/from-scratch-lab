@@ -60,7 +60,7 @@ std::ranges::sort(enemies, [p](const Enemy& a, const Enemy& b) {
           ["[p]", tx(t, "cppLam_a1", "The capture list: which variables from the surrounding code the lambda may use, and how. [p] takes a copy of p. An empty [] uses none.")],
           ["(const Enemy& a, const Enemy& b)", tx(t, "cppLam_a2", "The parameters, exactly as in a normal function. sort calls the lambda with two enemies at a time.")],
           ["{ return …; }", tx(t, "cppLam_a3", "The body. Here it answers \"must a come before b?\", which is what sort asks.")],
-          ["-> bool (optional)", tx(t, "cppLam_a4", "The return type, written after the parameters. Usually left out: the compiler deduces it from the return statements.")],
+          [tx(t, "cppLam_a4k", "-> bool (optional)"), tx(t, "cppLam_a4", "The return type, written after the parameters. Usually left out: the compiler deduces it from the return statements.")],
           [tx(t, "cppLam_a5k", "the whole expression"), tx(t, "cppLam_a5", "A value, like 42 or \"hi\". It can be passed to a function, stored in a variable with auto, or called on the spot.")],
         ]}
       />

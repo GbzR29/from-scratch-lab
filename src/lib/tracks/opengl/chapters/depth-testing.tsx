@@ -257,14 +257,14 @@ z_{\text{buffer}} = \frac{z_{\text{ndc}} + 1}{2}`}
       <LessonTable
         headers={[tx(t, "oglDepth_tDist", "Distance d"), tx(t, "oglDepth_tDepth", "Stored depth")]}
         rows={[
-          ["0.1 (near plane)", "0.0000"],
+          [tx(t, "oglDepth_atNear", "0.1 (near plane)"), "0.0000"],
           ["0.2", "0.5005"],
           ["0.5", "0.8008"],
           ["1", "0.9009"],
           ["3", "0.9676"],
           ["8", "0.9885"],
           ["30", "0.9977"],
-          ["100 (far plane)", "1.0000"],
+          [tx(t, "oglDepth_atFar", "100 (far plane)"), "1.0000"],
         ]}
       />
       <LiveFormula label={tx(t, "oglDepth_liveDepth", "Try it: a distance into the depth buffer")}

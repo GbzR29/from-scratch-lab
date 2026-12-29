@@ -81,6 +81,7 @@ const text: Record<string, string> = {
   sdl06_p3: "Sem rotação; o centro seria o meio do dst. O SDL_RenderTextureRotated é usado só pelo argumento de flip.",
   sdl06_p4: "A sheet só tem quadros virados para a direita. Espelhados, os mesmos quadros olham para a esquerda.",
   sdl06_p5: "Uma textura pertence ao seu renderer. Destruir o renderer também libera as texturas dele, mas nesta ordem cada objeto é liberado exatamente uma vez, por você.",
+  sdl06_p5k: "SDL_DestroyTexture antes de SDL_DestroyRenderer",
   sdl06_runBody: "Compile e rode. O personagem respira parado, anda quando você aperta uma tecla, e olha para a esquerda ou a direita conforme a última tecla horizontal. Teclas na diagonal mantêm a animação de caminhada e o último lado.",
 
   sdl06_modTitle: "Tingir e desbotar",

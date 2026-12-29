@@ -222,7 +222,8 @@ export function NumberLineContent({ t }: { t: TrackTranslations }) {
           ["−5 > −2", "−5 < −2", tx(t, "mNL_m1", "−5 is further left on the line; the bigger size does not make it bigger")],
           ["3 − (−2) = 1", "3 − (−2) = 5", tx(t, "mNL_m2", "subtracting a negative is adding its opposite: 3 + 2")],
           ["|a − b| = |a| − |b|", "|−3 − 2| = 5, |−3| − |2| = 1", tx(t, "mNL_m3", "absolute value does not distribute over subtraction (or addition)")],
-          ["x ÷ 0 = 0", tx(t, "mNL_m4r", "undefined"), tx(t, "mNL_m4", "no number times 0 gives x; exclude the values that make a divisor 0")],
+          ["5 ÷ 0 = 0", tx(t, "mNL_m4r", "undefined"), tx(t, "mNL_m4", "no number times 0 gives 5, and the same goes for any x ÷ 0 with x ≠ 0; exclude the values that make a divisor 0")],
+          ["0 ÷ 0 = 1", tx(t, "mNL_m4r", "undefined"), tx(t, "mNL_m6", "every number times 0 gives 0, so 1 fits, but so do 2 and −7: there is no single answer")],
           ["2 − 5 = 5 − 2", "2 − 5 = −(5 − 2)", tx(t, "mNL_m5", "swapping a subtraction flips the sign of the result")],
         ]}
       />

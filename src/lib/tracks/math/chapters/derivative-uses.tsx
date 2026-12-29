@@ -178,10 +178,10 @@ export function DerivativeUsesContent({ t }: { t: TrackTranslations }) {
       <LessonTable
         headers={[tx(t, "mUse_tEst", "Estimate"), tx(t, "mUse_tHow", "Using"), tx(t, "mUse_tApprox", "Approximation"), tx(t, "mUse_tTrue", "True value")]}
         rows={[
-          ["√4.1", "√x at 4, slope 1/(2·2)", "2 + 0.1/4 = 2.025", "2.02485"],
-          ["sin 0.1", "sin x at 0, slope cos 0 = 1", "0.1", "0.09983"],
-          ["1.02¹⁰", "(1 + x)¹⁰ at 0, slope 10", "1 + 10 · 0.02 = 1.2", "1.21899"],
-          ["e^0.05", "eˣ at 0, slope 1", "1.05", "1.05127"],
+          ["√4.1", tx(t, "mDuse_lin1", "√x at 4, slope 1/(2·2)"), "2 + 0.1/4 = 2.025", "2.02485"],
+          ["sin 0.1", tx(t, "mDuse_lin2", "sin x at 0, slope cos 0 = 1"), "0.1", "0.09983"],
+          ["1.02¹⁰", tx(t, "mDuse_lin3", "(1 + x)¹⁰ at 0, slope 10"), "1 + 10 · 0.02 = 1.2", "1.21899"],
+          ["e^0.05", tx(t, "mDuse_lin4", "eˣ at 0, slope 1"), "1.05", "1.05127"],
         ]}
       />
       <p>

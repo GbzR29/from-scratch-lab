@@ -62,7 +62,10 @@ load_save("slot1.sav", &s);
 // warning: ignoring return value of 'int load_save(const char*, Save*)', declared with attribute 'nodiscard'`}</CodeBlock>
 
       <H2>{tx(t, "cppErr_excTitle", "Exceptions: throw, try, catch")}</H2>
-      <CodeBlock lang="cpp" filename="exceptions.cpp" t={t}>{`#include <stdexcept>
+      <CodeBlock lang="cpp" filename="exceptions.cpp" t={t}>{`#include <fstream>
+#include <print>
+#include <stdexcept>
+#include <string>
 
 Save load_save(const std::string& path) {
     std::ifstream f{path, std::ios::binary};
@@ -139,7 +142,7 @@ Buffer(Buffer&& other) noexcept;             // a move constructor that cannot f
       <LessonTable
         headers={[tx(t, "cppErr_hGuar", "Guarantee"), tx(t, "cppErr_hProm", "After an exception, the object…"), tx(t, "cppErr_hEg", "Example")]}
         rows={[
-          [tx(t, "cppErr_g1k", "no-throw"), tx(t, "cppErr_g1", "…is fine, because nothing can throw."), "swap, destructors, noexcept moves"],
+          [tx(t, "cppErr_g1k", "no-throw"), tx(t, "cppErr_g1", "…is fine, because nothing can throw."), tx(t, "cppErr_g1x", "swap, destructors, noexcept moves")],
           [tx(t, "cppErr_g2k", "strong"), tx(t, "cppErr_g2", "…is exactly as it was before the call: all or nothing."), "vector::push_back"],
           [tx(t, "cppErr_g3k", "basic"), tx(t, "cppErr_g3", "…is valid, with nothing leaked, but its contents may have changed."), tx(t, "cppErr_g3e", "most operations")],
         ]}

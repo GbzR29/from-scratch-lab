@@ -41,6 +41,7 @@ const text: Record<string, string> = {
   glslGpu_k1: "uniforme: a mesma para toda invocação do draw",
   glslGpu_k1b: "só o caminho tomado, em todo warp",
   glslGpu_k2: "coerente: muda pela tela, mas vizinhos concordam",
+  glslGpu_k2x: "if (d < 0.0) // uma forma grande",
   glslGpu_k2b: "um caminho na maioria dos warps; os dois só nos warps ao longo da borda",
   glslGpu_k3: "incoerente: muda de pixel para pixel",
   glslGpu_k3b: "os dois caminhos em quase todo warp",

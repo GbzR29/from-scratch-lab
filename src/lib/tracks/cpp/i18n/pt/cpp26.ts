@@ -43,8 +43,10 @@ const text: Record<string, string> = {
   cpp26_f7: "Tipos vetoriais portáveis: uma operação em vários floats ao mesmo tempo. Ainda não está na biblioteca do GCC 16.2.",
   cpp26_f8k: "mais constexpr",
   cpp26_f8: "Quase todo o <cmath>, exceções e mais contêineres utilizáveis em tempo de compilação.",
+  cpp26_f8x: "std::sin em constexpr",
   cpp26_f9k: "biblioteca padrão reforçada",
   cpp26_f9: "Um modo opcional em que operator[], front() e parecidos conferem as suas pré-condições e param o programa em vez de ler fora dos limites.",
+  cpp26_f9x: "v[10] num vector de 3 elementos",
 
   cpp26_supportTitle: "O que o meu compilador tem?",
   cpp26_hMacro: "Macro de teste de recurso",

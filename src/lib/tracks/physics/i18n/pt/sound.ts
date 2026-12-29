@@ -78,6 +78,7 @@ const text: Record<string, string> = {
   phSnd_p1e: "ventre, ventre",
   phSnd_p1i: "flauta, tubos abertos de órgão",
   phSnd_p2: "fechado numa ponta",
+  phSnd_p2l: "L = n λ/4, n ímpar",
   phSnd_p2e: "nó, ventre",
   phSnd_p2i: "clarinete, flauta de pã, uma garrafa em que você sopra por cima",
   phSnd_pipeBody2: "Um tubo fechado soa uma oitava abaixo de um tubo aberto do mesmo comprimento (λ = 4L em vez de 2L), e só tem harmônicos ímpares. A falta dos harmônicos pares é parte do som oco do clarinete, cuja ponta da palheta funciona como fechada: o seu tubo de 60 cm dá f₁ ≈ 343 / (4 × 0,6) = 143 Hz, perto da sua nota mais grave, ré 3, em 147 Hz. Um tubo de órgão aberto para o dó grave de 65 Hz precisa ter cerca de 343 / (2 × 65) = 2,6 m. (Na prática o ventre fica um pouco além de uma ponta aberta, cerca de 0,6 vez o raio do tubo, então os tubos reais são um pouco mais curtos.)",

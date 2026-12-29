@@ -175,7 +175,7 @@ target_link_libraries(game PRIVATE geometry)`}</CodeBlock>
           ["GCC 15–16", tx(t, "cppMod_s2", "-fmodules; import std; GCC 16 can build the std module itself with --compile-std-module.")],
           ["Clang 17+", tx(t, "cppMod_s3", "Named modules; import std with libc++.")],
           ["MSVC (Visual Studio 2022)", tx(t, "cppMod_s4", "The most complete and the first to ship import std.")],
-          ["CMake 3.28+ with Ninja", tx(t, "cppMod_s5", "Named modules supported; import std through an experimental setting.")],
+          [tx(t, "cppMod_s5k", "CMake 3.28+ with Ninja"), tx(t, "cppMod_s5", "Named modules supported; import std through an experimental setting.")],
           [tx(t, "cppMod_s6k", "editors and tools"), tx(t, "cppMod_s6", "The weakest part: code completion, clang-tidy and some IDEs still understand modules partially.")],
         ]}
       />

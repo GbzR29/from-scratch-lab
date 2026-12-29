@@ -26,6 +26,7 @@ const text: Record<string, string> = {
   glslRm_s3: "Toro",
   glslRm_s3n: "um círculo 2D girado em torno de y",
   glslRm_s4: "Cápsula",
+  glslRm_s4f: "distância até o segmento ab − r",
   glslRm_s4n: "ótima para membros e canos",
   glslRm_s5: "Plano",
   glslRm_s5n: "n com comprimento 1",

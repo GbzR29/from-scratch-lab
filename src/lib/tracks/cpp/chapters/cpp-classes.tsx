@@ -80,9 +80,9 @@ int main() {
           ["class Health { … };", tx(t, "cppCls_c1", "Defines a new type, like a struct. Note the semicolon after the closing brace.")],
           ["public: / private:", tx(t, "cppCls_c2", "Access labels. Everything after public: can be used anywhere; everything after private: only by the class's own member functions. The compiler enforces it.")],
           ["void damage(int n) { … }", tx(t, "cppCls_c3", "A member function: a function that belongs to the class and works on one object. Called as h.damage(30).")],
-          ["hp_ inside damage", tx(t, "cppCls_c4", "Inside a member function, the object's fields are used by name. They are the fields of the object it was called on.")],
+          [tx(t, "cppCls_c4k", "hp_ inside damage"), tx(t, "cppCls_c4", "Inside a member function, the object's fields are used by name. They are the fields of the object it was called on.")],
           ["int hp() const", tx(t, "cppCls_c5", "A getter: lets the outside read hp_ without being able to change it. const after the parentheses promises that this function does not change the object.")],
-          ["the _ in hp_", tx(t, "cppCls_c6", "Only a naming habit, so that private fields do not clash with function names such as hp(). Some codebases use m_hp instead.")],
+          [tx(t, "cppCls_c6k", "the _ in hp_"), tx(t, "cppCls_c6", "Only a naming habit, so that private fields do not clash with function names such as hp(). Some codebases use m_hp instead.")],
         ]}
       />
       <p>
@@ -215,6 +215,7 @@ private:
           "A class is a blueprint. An object, also called an instance, is one actual thing built from it, with its own copy of every field: two Health objects keep two separate hp_ values. Creating an object always means two things: memory is found for it, and then its constructor runs in that memory. Where the memory comes from decides how long the object lives and who destroys it. There are four places.")}
       </p>
       <CodeBlock lang="cpp" filename="create.cpp" t={t}>{`#include <memory>
+#include <print>
 #include <vector>
 
 Noisy g{"g"};                              // static: built before main starts, destroyed after it ends
