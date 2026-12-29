@@ -52,5 +52,5 @@ export default function HeroFigure({ index, onNext }: { index: number; onNext: (
   const { t } = useLanguage();
   const num = useFigureNum();
   const { Figure } = DECK[index];
-  return <Figure key={index} ui={t as unknown as Strings} num={num} onNext={onNext} />;
+  return <Figure key={index} ui={t as unknown as Strings} num={num} onNext={onNext} figNo={`${index + 1}/${DECK.length}`} />;
 }

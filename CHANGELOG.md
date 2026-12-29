@@ -14,6 +14,15 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-28
 
+- **Página inicial: quatro figuras novas feitas com shaders**, ao lado do título e na galeria. O desenho é o mesmo dos laboratórios das aulas de GLSL, e cada figura abre a aula dela.
+  - **Buraco negro na frente de um céu profundo:** estrelas, Via Láctea, nebulosas e doze galáxias espirais, tudo feito por fórmula (`blackhole/deepSkyShader.ts`), sem nenhuma imagem. A câmera gira devagar, e cada galáxia que passa atrás do buraco vira um anel de Einstein. O controle muda a distância e mostra o tamanho da sombra em graus; dá para arrastar.
+  - **Oceano:** o controle é a velocidade do vento, e a fórmula mostra a altura das ondas, Hₛ = 4√m₀.
+  - **Bola na neve:** a bola segue o ponteiro e deixa rastro; o controle é a profundidade da neve.
+  - **Path tracer:** uma sala com uma bola de metal e uma de vidro, cujo ruído some conforme os caminhos se somam; o controle é o número de quiques da luz.
+  - A cena só é baixada quando a figura vai aparecer, para a página continuar leve. A roda do mouse e o dedo continuam rolando a página por cima do desenho, e computadores lentos recebem menos pixels.
+- **Página inicial: as figuras ao lado do título agora têm número** ("fig. 3/15", a posição entre as quinze). Antes era sempre "fig. 0".
+- Os desenhos dos laboratórios do buraco negro, da neve, do oceano e do path tracer foram para arquivos próprios (`*Scene.ts`), usados pela aula e pela página inicial. Nada muda nas aulas.
+- Testes novos (`tests/homeFigures.test.ts`): links e títulos em português das figuras da página inicial, textos nas duas línguas, no máximo uma figura WebGL na galeria e galáxias que não se sobrepõem.
 - **IA generativa: aula nova "Qual é a cor da lua? Associação de atributos"**, a sétima da trilha, em inglês e português, com um laboratório de composição. A ideia, o modelo treinado e o protótipo vieram de um dossiê externo; a aula e a figura foram refeitas com os componentes do site.
   - Um modelo de difusão de 24 × 12 em cores, com dois objetos por imagem e 339.488 parâmetros, roda no navegador (`public/models/composition.bin`, 1,4 MB, carregado só quando a figura aparece). A figura pede quatro imagens a partir do mesmo ruído: a cena A e a mesma com as cores trocadas, em palavras soltas e por objeto. Dá para prever antes de ver, andar passo a passo, mudar as formas, as cores e a seed, e copiar um link da cena (`?scene=…`), que vale nos dois idiomas. Um juiz escreve o que lê em cada imagem.
   - A aula mostra que a lista de palavras só tem 100 versões para 256 cenas. Por isso ninguém passaria de 400 acertos em 1.024 nesse teste, e a rede fez 360. Por objeto ela faz 1.023. O único erro some num segundo treino da mesma rede, o que também é contado.

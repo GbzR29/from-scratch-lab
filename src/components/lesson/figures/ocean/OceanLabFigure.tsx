@@ -3,18 +3,12 @@
 import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
-import { compileProgram } from "../../kit/gl/gl";
-import { FULL_VS, drawFullscreen } from "../../kit/gl/glx";
-import { GLView, useAnimationTime, type Look } from "../../kit/gl/GLView";
+import { GLView, useAnimationTime, type Look, type Size } from "../../kit/gl/GLView";
 import { useVisible } from "../../kit/figure";
 import { DEFAULT_SKY_PARAMS, type SkyParams } from "../sky/proceduralSky";
 import { DEFAULT_WATER, WATER_COLOURS, type WaterParams } from "../water/waterParams";
-import { applyUniforms } from "../water/waterCommon";
-import { ringGrid, drawGrid, deleteGrid, type WaterGrid } from "../water/waterGrid";
-import { PROBE_FS, makeSkyProbe, renderSkyProbe, bindSkyProbe, type SkyProbe } from "../water/skyProbe";
-import { CASCADES, initialSpectrum, seaStats, type SeaState } from "./spectrum";
-import { makeOcean, uploadSpectrum, stepOcean, currentFoam, type Ocean } from "./fft";
-import { OCEAN_VS, OCEAN_FS, OCEAN_SKY_FS, oceanUniforms } from "./oceanShader";
+import { CASCADES, seaStats, type SeaState } from "./spectrum";
+import { drawOcean, initOcean, type Foam, type OceanParams as Params, type OceanRes } from "./oceanScene";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -23,9 +17,6 @@ import { FigureShell } from "@/components/lesson/kit/FigureShell";
 // a displaced ring mesh, and foam that is injected where the surface folds
 // and fades over seconds. Cascades can be switched off one by one, and the
 // views show the Jacobian, the foam density and which cascade does what.
-
-type Foam = { bias: number; gain: number; life: number; amount: number; scale: number };
-type Params = { sea: SeaState; chop: number; foam: Foam; water: WaterParams };
 
 const PRESETS: { id: string; label: string; sea: SeaState; chop: number; sky: Partial<SkyParams>; cam: number }[] = [
   { id: "calm", label: "Light air", sea: { wind: 5, fetch: 40, gamma: 3.3, windDir: 30, spread: 8, short: 1.2 }, chop: 0.9,
@@ -44,15 +35,10 @@ const DEFAULT: Params = {
   water: { ...DEFAULT_WATER, depth: 400, slope: 0, detail: 0, shoreFoam: 0, caustics: 0, camHeight: first.cam },
 };
 
-type Res = {
-  water: WebGLProgram; sky: WebGLProgram; probeProg: WebGLProgram; probe: SkyProbe; ocean: Ocean;
-  vao: WebGLVertexArrayObject; grid: WaterGrid; seaKey: string; last: number;
-};
 type Tab = "sea" | "foam" | "water" | "sky";
 // Water Lab views 0–2 and 5, plus the ocean's own (6 = foam density, 7 = cascades)
 const VIEWS: [number, string][] = [[0, "final"], [1, "normals"], [2, "Jacobian J"], [5, "Fresnel"], [6, "foam density"], [7, "cascades"]];
 const QUALITY: [string, number][] = [["low", 0.4], ["medium", 0.6], ["high", 1]];
-const SEED = 7;
 
 export function OceanLabFigure({ t }: { t?: TrackTranslations }) {
   const [look, setLook] = useState<Look>({ yaw: 0.9, pitch: -0.12, fov: 1.1 });
@@ -78,56 +64,8 @@ export function OceanLabFigure({ t }: { t?: TrackTranslations }) {
     setPreset(id);
   };
 
-  const init = (gl: WebGL2RenderingContext): Res => ({
-    water: compileProgram(gl, OCEAN_VS, OCEAN_FS), sky: compileProgram(gl, FULL_VS, OCEAN_SKY_FS),
-    probeProg: compileProgram(gl, FULL_VS, PROBE_FS), probe: makeSkyProbe(gl), ocean: makeOcean(gl),
-    vao: gl.createVertexArray()!, grid: ringGrid(gl, p.water.camHeight), seaKey: "", last: time,
-  });
-  const draw = (gl: WebGL2RenderingContext, r: Res, size: { w: number; h: number; aspect: number }) => {
-    // A new sea state means new random amplitudes h̃0 for every cascade
-    const key = JSON.stringify(p.sea);
-    if (key !== r.seaKey) {
-      let lMax = Infinity;
-      CASCADES.forEach((c, i) => { uploadSpectrum(gl, r.ocean, i, initialSpectrum(p.sea, c, lMax, SEED + i).data); lMax = c.lMin; });
-      r.seaKey = key;
-    }
-    const camHeight = Math.max(p.water.camHeight, stats.hs + 1);
-    if (r.grid.height !== camHeight) { deleteGrid(gl, r.grid); r.grid = ringGrid(gl, camHeight); }
-    const dt = Math.min(Math.max(time - r.last, 0), 0.1);
-    r.last = time;
-    const simTime = (time + 20) * p.water.speed;
-    stepOcean(gl, r.ocean, {
-      time: simTime, dt: dt * p.water.speed, chop: p.chop, on,
-      foamBias: p.foam.bias, foamGain: p.foam.gain, foamLife: p.foam.life,
-    });
-    const w = { ...p.water, camHeight, foam: p.foam.amount };
-    const u = oceanUniforms(w, sky, look, size.aspect, time, r.grid, { on, view: p.water.view, foamScale: p.foam.scale, hs: stats.hs });
-    gl.useProgram(r.probeProg);
-    applyUniforms(gl, r.probeProg, u);
-    renderSkyProbe(gl, r.probe, r.probeProg, () => drawFullscreen(gl, r.vao));
-
-    gl.viewport(0, 0, size.w, size.h);
-    gl.disable(gl.DEPTH_TEST);
-    gl.useProgram(r.sky);
-    applyUniforms(gl, r.sky, u);
-    drawFullscreen(gl, r.vao);
-
-    gl.enable(gl.DEPTH_TEST);
-    gl.depthFunc(gl.LESS);
-    gl.clear(gl.DEPTH_BUFFER_BIT);
-    gl.useProgram(r.water);
-    applyUniforms(gl, r.water, u);
-    gl.uniform1f(gl.getUniformLocation(r.water, "uPix"), 2 * Math.tan(look.fov / 2) / size.h);
-    const bindTex = (unit: number, name: string, tex: WebGLTexture) => {
-      gl.activeTexture(gl.TEXTURE0 + unit);
-      gl.bindTexture(gl.TEXTURE_2D, tex);
-      gl.uniform1i(gl.getUniformLocation(r.water, name), unit);
-    };
-    r.ocean.cascades.forEach((c, i) => { bindTex(i, `uDisp${i}`, c.disp); bindTex(3 + i, `uDeriv${i}`, c.deriv); });
-    bindTex(6, "uFoam", currentFoam(r.ocean));
-    bindSkyProbe(gl, r.water, r.probe, 7);
-    drawGrid(gl, r.grid);
-  };
+  const init = (gl: WebGL2RenderingContext) => initOcean(gl, p.water.camHeight, time);
+  const draw = (gl: WebGL2RenderingContext, r: OceanRes, size: Size) => drawOcean(gl, r, size, look, p, sky, on, time);
 
   const btn = (active: boolean) =>
     `px-2.5 py-1 text-[10px] font-semibold rounded-lg border transition-all ${active
@@ -166,7 +104,7 @@ export function OceanLabFigure({ t }: { t?: TrackTranslations }) {
       </div>
 
       <div className="bg-[var(--code-bg)] border-b border-[var(--border)] p-2">
-        <GLView<Res> init={init} draw={draw} look={look} onLook={setLook} resolution={quality}
+        <GLView<OceanRes> init={init} draw={draw} look={look} onLook={setLook} resolution={quality}
           frame={[look, p, sky, time, on]} aspect={16 / 9} fovRange={[0.4, 1.8]} />
       </div>
 

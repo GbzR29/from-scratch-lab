@@ -1,0 +1,53 @@
+// The home page's deck of figures (components/home/hero). Node cannot load its
+// components (.tsx), so the deck is read as text.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { TRACK_CATALOG } from "@/lib/tracks/catalog";
+import { homeTranslations } from "@/lib/i18n/home/homeTranslations";
+import { EDGE, GALAXIES } from "@/components/lesson/figures/blackhole/deepSkyShader";
+import { SNOW_DEFAULT } from "@/components/lesson/figures/snow/deformScene";
+import { dot, forwardFrom } from "@/components/lesson/kit/gl/gl";
+
+const HERO = "src/components/home/hero/";
+const source = (name: string) => readFileSync(`${HERO}${name}.tsx`, "utf8");
+
+const DECK = [...readFileSync(`${HERO}deck.ts`, "utf8").matchAll(/^  \{ Figure: (\w+)(?:, lesson: \{ track: "(\w+)", chapter: "([\w-]+)" \})? \},$/gm)]
+  .map(([, name, track, chapter]) => ({ name, track, chapter }));
+
+test("every figure of the home page that names a lesson links to one that exists, with a title in Portuguese", async () => {
+  assert.equal(DECK.length, 15);
+  for (const { track, chapter } of DECK.filter(d => d.track)) {
+    const id = TRACK_CATALOG.find(t => t.path === track)?.id;
+    assert.ok(id, track);
+    assert.ok(readFileSync(`src/lib/tracks/${id}/index.tsx`, "utf8").includes(`id: "${chapter}"`), `${track}/${chapter}`);
+    const pt = (await import(`@/lib/tracks/${id}/i18n/pt/_track`)).default as { titles: Record<string, string> };
+    assert.ok(pt.titles[chapter], `${track}/${chapter} in Portuguese`);
+    assert.match(readFileSync(`${HERO}deck.ts`, "utf8"), new RegExp(`${id}: ${id}Pt`));
+  }
+});
+
+test("the gallery never shows more than one WebGL figure, whichever the hero shows", () => {
+  const webgl = (i: number) => source(DECK[i].name).includes("<GLStage");
+  assert.equal(DECK.filter((_, i) => webgl(i)).length, 4);
+  assert.ok([0, 1, 2, 3, 4, 5, 6].filter(webgl).length <= 1);
+});
+
+test("every text of the home figures exists in English and Portuguese", () => {
+  const { en, pt } = homeTranslations as unknown as Record<string, Record<string, string>>;
+  for (const { name } of DECK) {
+    for (const [, key] of source(name).matchAll(/ui\.(\w+) \?\?/g)) assert.ok(en[key] && pt[key], key);
+  }
+});
+
+test("the snow figure quotes the depth its scene really uses", () => {
+  assert.match(source("Snowball"), new RegExp(`SNOW_SINK = ${SNOW_DEFAULT.sink};`));
+});
+
+test("the galaxies of the deep sky do not overlap, since the shader draws one per direction", () => {
+  GALAXIES.forEach((a, i) => GALAXIES.slice(i + 1).forEach((b, j) => {
+    const apart = Math.acos(dot(forwardFrom(a.yaw, a.pitch), forwardFrom(b.yaw, b.pitch)));
+    assert.ok(apart > EDGE * (a.radius + b.radius), `galaxies ${i} and ${i + 1 + j}`);
+  }));
+});

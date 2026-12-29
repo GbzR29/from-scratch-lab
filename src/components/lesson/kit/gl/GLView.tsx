@@ -32,7 +32,7 @@ export function rayDir(l: Look, aspect: number, ndcX: number, ndcY: number): Vec
 }
 
 export function GLView<R>({
-  init, draw, frame, look, onLook, onHover, aspect: wideAspect = 16 / 9, phoneAspect = 4 / 3, className = "", fovRange = [0.6, 1.9], orbit = false, resolution = 1, children,
+  init, draw, frame, look, onLook, onHover, aspect: wideAspect = 16 / 9, phoneAspect = 4 / 3, className = "", fovRange = [0.6, 1.9], orbit = false, resolution = 1, wheelZoom = true, touchAction = "none", children,
 }: {
   /** Builds GPU resources once. May be async (texture loads). */
   init: (gl: WebGL2RenderingContext) => R | Promise<R>;
@@ -55,6 +55,10 @@ export function GLView<R>({
   orbit?: boolean;
   /** Drawing-buffer scale on top of the (capped) device pixel ratio: < 1 for heavy shaders. */
   resolution?: number;
+  /** Off where the page must keep scrolling under the pointer (the home page). */
+  wheelZoom?: boolean;
+  /** CSS touch-action of the canvas: which finger moves stay with the page. */
+  touchAction?: string;
   children?: React.ReactNode;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -154,7 +158,7 @@ export function GLView<R>({
     const c = canvas.current;
     if (!c) return;
     const onWheel = (e: WheelEvent) => {
-      if (!onLook) return;
+      if (!onLook || !wheelZoom) return;
       e.preventDefault();
       const l = lookRef.current;
       const fov = Math.max(fovRange[0], Math.min(fovRange[1], l.fov * (e.deltaY > 0 ? 1.06 : 0.94)));
@@ -164,7 +168,7 @@ export function GLView<R>({
     c.addEventListener("wheel", onWheel, { passive: false });
     c.addEventListener("mousedown", onDown);
     return () => { c.removeEventListener("wheel", onWheel); c.removeEventListener("mousedown", onDown); };
-  }, [onLook, fovRange, gen]);
+  }, [onLook, fovRange, wheelZoom, gen]);
 
   const ndcOf = (e: React.PointerEvent) => {
     const r = canvas.current!.getBoundingClientRect();
@@ -187,7 +191,7 @@ export function GLView<R>({
         key={gen}
         ref={canvas}
         className={`absolute inset-0 w-full h-full rounded ${onLook ? "cursor-grab active:cursor-grabbing" : ""}`}
-        style={{ touchAction: "none" }}
+        style={{ touchAction }}
         onPointerDown={e => {
           if (!onLook || (e.pointerType === "mouse" && e.button === 2)) return;
           canvas.current?.setPointerCapture(e.pointerId);

@@ -3,11 +3,10 @@
 import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
-import { compileProgram, forwardFrom, norm, cross, type Vec3 } from "../../kit/gl/gl";
-import { FULL_VS, drawFullscreen, makeColorTarget, deleteColorTarget, type ColorTarget } from "../../kit/gl/glx";
-import { GLView, useAnimationTime, type Look } from "../../kit/gl/GLView";
+import { GLView, useAnimationTime, type Look, type Size } from "../../kit/gl/GLView";
 import { useVisible } from "../../kit/figure";
-import { PATH_TRACE_FS, PATH_DISPLAY_FS, DEFAULT_PATH, type PathParams } from "./pathShader";
+import { DEFAULT_PATH, type PathParams } from "./pathShader";
+import { MAX_FRAMES, drawPath, initPath, type PathRes } from "./pathScene";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -15,11 +14,6 @@ import { FigureShell } from "@/components/lesson/kit/FigureShell";
 // paths per pixel to a running average kept in a float texture; the image
 // starts as noise and converges. Any change (camera, settings) restarts it.
 
-type Res = {
-  trace: WebGLProgram; show: WebGLProgram; vao: WebGLVertexArrayObject;
-  acc: [ColorTarget | null, ColorTarget | null]; ping: number; frames: number; key: string; float: boolean;
-};
-const MAX_FRAMES = 4000;
 const MATS = ["diffuse", "metal", "glass"] as const;
 
 export function PathTracerFigure({ t }: { t?: TrackTranslations }) {
@@ -31,53 +25,8 @@ export function PathTracerFigure({ t }: { t?: TrackTranslations }) {
   const tick = useAnimationTime(running);
   const set = <K extends keyof PathParams>(k: K, v: PathParams[K]) => setP(o => ({ ...o, [k]: v }));
 
-  const init = (gl: WebGL2RenderingContext): Res => ({
-    trace: compileProgram(gl, FULL_VS, PATH_TRACE_FS), show: compileProgram(gl, FULL_VS, PATH_DISPLAY_FS),
-    vao: gl.createVertexArray()!, acc: [null, null], ping: 0, frames: 0, key: "", float: !!gl.getExtension("EXT_color_buffer_float"),
-  });
-
-  const draw = (gl: WebGL2RenderingContext, r: Res, size: { w: number; h: number; aspect: number }) => {
-    // (Re)create the two accumulation targets at canvas size
-    if (!r.acc[0] || r.acc[0].w !== size.w || r.acc[0].h !== size.h) {
-      deleteColorTarget(gl, r.acc[0]); deleteColorTarget(gl, r.acc[1]);
-      r.acc = [0, 1].map(() => makeColorTarget(gl, size.w, size.h, { float: true, depth: false, linear: false })) as [ColorTarget, ColorTarget];
-      r.frames = 0;
-    }
-    // Anything that changes the picture restarts the average
-    const key = JSON.stringify([look, p.bounces, p.sampling, p.nee, p.roulette, p.matA, p.matB, p.rough, p.lightSize, size.w, size.h]);
-    if (key !== r.key) { r.key = key; r.frames = 0; }
-
-    const f = forwardFrom(look.yaw, look.pitch), dist = 7.6;
-    const right = norm(cross(f, [0, 1, 0])), up = cross(right, f);
-    const cam: Vec3 = [-f[0] * dist, -f[1] * dist, -f[2] * dist];
-
-    if (r.frames < MAX_FRAMES) {
-      const src = r.acc[r.ping]!, dst = r.acc[1 - r.ping]!;
-      gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fbo);
-      gl.viewport(0, 0, size.w, size.h);
-      gl.useProgram(r.trace);
-      const u = (n: string) => gl.getUniformLocation(r.trace, n);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, src.tex[0]); gl.uniform1i(u("uPrev"), 0);
-      gl.uniform1f(u("uFrame"), r.frames);
-      gl.uniform2f(u("uRes"), size.w, size.h);
-      gl.uniform3fv(u("uCamPos"), cam); gl.uniform3fv(u("uCamF"), f); gl.uniform3fv(u("uCamR"), right); gl.uniform3fv(u("uCamU"), up);
-      gl.uniform1f(u("uTanHalf"), Math.tan(look.fov / 2)); gl.uniform1f(u("uAspect"), size.aspect);
-      gl.uniform1f(u("uRough"), p.rough); gl.uniform1f(u("uLightSize"), p.lightSize);
-      gl.uniform1i(u("uBounces"), p.bounces); gl.uniform1i(u("uSpp"), p.spp); gl.uniform1i(u("uSampling"), p.sampling);
-      gl.uniform1i(u("uMatA"), p.matA); gl.uniform1i(u("uMatB"), p.matB);
-      gl.uniform1i(u("uNee"), +p.nee); gl.uniform1i(u("uRoulette"), +p.roulette);
-      drawFullscreen(gl, r.vao);
-      r.ping = 1 - r.ping;
-      r.frames++;
-    }
-    // Show the average
-    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, size.w, size.h);
-    gl.useProgram(r.show);
-    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, r.acc[r.ping]!.tex[0]);
-    gl.uniform1i(gl.getUniformLocation(r.show, "uAcc"), 0);
-    gl.uniform1f(gl.getUniformLocation(r.show, "uExposure"), p.exposure);
-    drawFullscreen(gl, r.vao);
+  const draw = (gl: WebGL2RenderingContext, r: PathRes, size: Size) => {
+    drawPath(gl, r, size, look, p);
     if (r.frames !== stats.frames && (r.frames % 4 === 0 || r.frames < 8 || r.frames === MAX_FRAMES)) setStats({ frames: r.frames, spp: r.frames * p.spp, float: r.float });
     else if (r.frames === 0 && stats.frames !== 0) setStats({ frames: 0, spp: 0, float: r.float });
   };
@@ -101,7 +50,7 @@ export function PathTracerFigure({ t }: { t?: TrackTranslations }) {
         <span className="text-[9px] text-[var(--text-muted)] font-mono">{tx(t, "figPath_hint", "drag to orbit · any change restarts the average")}</span>
       </div>
       <div className="bg-[var(--code-bg)] border-b border-[var(--border)] p-2 relative">
-        <GLView<Res> orbit init={init} draw={draw} look={look}
+        <GLView<PathRes> orbit init={initPath} draw={draw} look={look}
           onLook={l => setLook({ ...l, yaw: Math.max(-0.7, Math.min(0.7, l.yaw)), pitch: Math.max(-0.5, Math.min(0.5, l.pitch)) })} fovRange={[0.5, 1.1]}
           frame={[look, p, tick]} aspect={4 / 3} className="max-w-[640px] mx-auto" />
         <div className="absolute top-3 left-3 font-mono text-[10px] text-white/85 bg-black/45 rounded px-2 py-1 pointer-events-none">

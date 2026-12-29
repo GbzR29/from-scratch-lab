@@ -24,7 +24,7 @@ Record every change with its date at the top of `CHANGELOG.md` (Portuguese, newe
 ```
 src/components/home/hero/              the live figure beside the home title: HeroFigure picks one of a deck per visit (frame.tsx =
                                        shared card + useHeroClock; one file per figure; add a figure = one file + one entry in
-                                       deck.ts, with the lesson that teaches it); home/FigureGallery.tsx shows six others (sheet 04)
+                                       deck.ts, with the lesson that teaches it); WebGL figures = GLStage (loads the scene when near) + stages/ (HeroGL + the lesson's *Scene.ts renderer); home/FigureGallery.tsx shows six others (sheet 04)
 src/app/(en)/layout.tsx, src/app/pt/layout.tsx   the two root layouts (server HTML lang en / pt-BR); the document itself = components/site/RootShell.tsx;
                                        404s: components/site/NotFoundPage (each tree's not-found.tsx + app/global-not-found.tsx for unmatched URLs)
 src/app/(en)/page.tsx, src/components/home/ home page = the track list (TracksHome.tsx: cards from the catalog + progress, HomeNav,

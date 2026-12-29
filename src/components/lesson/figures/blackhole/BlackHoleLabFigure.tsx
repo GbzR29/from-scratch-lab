@@ -3,13 +3,10 @@
 import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
-import { compileProgram } from "../../kit/gl/gl";
-import { FULL_VS, drawFullscreen } from "../../kit/gl/glx";
-import { GLView, lookBasis, useAnimationTime, type Look } from "../../kit/gl/GLView";
+import { GLView, useAnimationTime, type Look, type Size } from "../../kit/gl/GLView";
 import { Btn, Readout, Row, Slider, Sliders, useVisible } from "../../kit/figure";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
-import { makeBlackbodyTexture } from "./blackbody";
-import { BLACKHOLE_FS } from "./blackholeShader";
+import { BLACKHOLE_DEFAULT as DEFAULT, BLACKHOLE_START as START, drawBlackHole, initBlackHole, type BlackHoleParams as Params, type BlackHoleRes } from "./blackholeScene";
 import { redshift, shadowRadius, orbitSpeed, tangentialEll, type Bending } from "./geodesic";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -25,18 +22,6 @@ const BENDING_LABEL: Record<Bending, readonly [string, string]> = {
   none: ["figBh_bNone", "none"], newton: ["figBh_bNewton", "newton"], einstein: ["figBh_bEinstein", "einstein"],
 };
 
-type Params = {
-  bending: number; dist: number; disk: boolean; rIn: number; rOut: number; temp: number; density: number;
-  doppler: boolean; grav: boolean; spin: number; exposure: number; back: number; view: number; step: number;
-};
-const DEFAULT: Params = {
-  bending: 2, dist: 22, disk: true, rIn: 3, rOut: 12, temp: 5000, density: 0.75,
-  doppler: true, grav: true, spin: 8, exposure: 0.7, back: 0, view: 0, step: 0.06,
-};
-const START: Look = { yaw: 0, pitch: -0.1, fov: 0.8 };
-
-type Res = { prog: WebGLProgram; vao: WebGLVertexArrayObject; bb: WebGLTexture };
-
 export function BlackHoleLabFigure({ t }: { t?: TrackTranslations }) {
   const [p, setP] = useState<Params>(DEFAULT);
   const [look, setLook] = useState<Look>(START);
@@ -45,45 +30,7 @@ export function BlackHoleLabFigure({ t }: { t?: TrackTranslations }) {
   const clock = useAnimationTime(playing && vis.on);
   const set = <K extends keyof Params>(k: K, v: Params[K]) => setP(o => ({ ...o, [k]: v }));
 
-  const init = (gl: WebGL2RenderingContext): Res => ({
-    prog: compileProgram(gl, FULL_VS, BLACKHOLE_FS), vao: gl.createVertexArray()!, bb: makeBlackbodyTexture(gl),
-  });
-
-  const draw = (gl: WebGL2RenderingContext, r: Res, size: { w: number; h: number; aspect: number }) => {
-    const { f, r: right, u } = lookBasis(look);
-    // Orbit camera around the hole: it sits behind its own forward direction
-    const eye = [-f[0] * p.dist, -f[1] * p.dist, -f[2] * p.dist];
-    gl.viewport(0, 0, size.w, size.h);
-    gl.useProgram(r.prog);
-    const loc = (n: string) => gl.getUniformLocation(r.prog, n);
-    gl.uniform3fv(loc("uCamPos"), eye);
-    gl.uniform3fv(loc("uCamF"), f);
-    gl.uniform3fv(loc("uCamR"), right);
-    gl.uniform3fv(loc("uCamU"), u);
-    const tanHalf = Math.tan(look.fov / 2);
-    gl.uniform1f(loc("uTanHalf"), tanHalf);
-    gl.uniform1f(loc("uAspect"), size.aspect);
-    gl.uniform1f(loc("uPix"), (2 * tanHalf) / size.h);
-    // Simulated time in units of r_s/c: `spin` of them per second
-    gl.uniform1f(loc("uTime"), clock * p.spin);
-    gl.uniform1f(loc("uPeriod"), 30);
-    gl.uniform1f(loc("uStepK"), p.step);
-    gl.uniform1f(loc("uDiskIn"), p.rIn);
-    gl.uniform1f(loc("uDiskOut"), p.rOut);
-    gl.uniform1f(loc("uTemp"), p.temp);
-    gl.uniform1f(loc("uDensity"), p.density);
-    gl.uniform1f(loc("uExposure"), p.exposure);
-    gl.uniform1i(loc("uBending"), p.bending);
-    gl.uniform1i(loc("uDisk"), p.disk ? 1 : 0);
-    gl.uniform1i(loc("uDoppler"), p.doppler ? 1 : 0);
-    gl.uniform1i(loc("uGravShift"), p.grav ? 1 : 0);
-    gl.uniform1i(loc("uBack"), p.back);
-    gl.uniform1i(loc("uView"), p.view);
-    gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, r.bb);
-    gl.uniform1i(loc("uBB"), 0);
-    drawFullscreen(gl, r.vao);
-  };
+  const draw = (gl: WebGL2RenderingContext, r: BlackHoleRes, size: Size) => drawBlackHole(gl, r, size, look, p, clock);
 
   // Numbers for the readouts, from the same formulas as the shader
   const deg = (a: number) => (a * 180) / Math.PI;
@@ -113,7 +60,7 @@ export function BlackHoleLabFigure({ t }: { t?: TrackTranslations }) {
       </div>
 
       <div className="bg-[var(--code-bg)] border-b border-[var(--border)] p-2">
-        <GLView<Res> init={init} draw={draw} look={look} onLook={setLook} orbit resolution={0.75} fovRange={[0.12, 1.7]}
+        <GLView<BlackHoleRes> init={initBlackHole} draw={draw} look={look} onLook={setLook} orbit resolution={0.75} fovRange={[0.12, 1.7]}
           frame={[look, p, clock]} aspect={16 / 9} />
       </div>
 

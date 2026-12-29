@@ -2,14 +2,17 @@
 // One ray per pixel, traced backwards from the camera along a light path bent
 // by a Schwarzschild black hole (units r_s = 1, c = 1). Each RK4 step checks
 // whether the path crossed the disk plane y = 0; the path ends in the horizon,
-// in the sky (stars or a coordinate grid, read in the final direction), or when
+// in the sky (stars, a coordinate grid or the deep sky of deepSkyShader.ts, read in
+// the final direction), or when
 // the disk has become opaque.
 
 import { T_MIN, T_MAX, BB_SIZE } from "./blackbody";
+import { DEEP_SKY_GLSL } from "./deepSkyShader";
 
 export const MAX_STEPS = 400;
 
-export const BLACKHOLE_FS = `#version 300 es
+/** `deep` adds the deep sky (uBack 2), which takes longer to compile, so only who shows it asks for it. */
+export const blackholeFs = (deep = false) => `#version 300 es
 precision highp float;
 in vec2 vUV;
 out vec4 FragColor;
@@ -83,6 +86,7 @@ vec3 stars(vec3 d) {
   return col;
 }
 
+${deep ? DEEP_SKY_GLSL : ""}
 // Lines of latitude and longitude every 15°, the four quarters of the sky in four colours
 vec3 grid(vec3 d) {
   float lon = atan(d.z, d.x), lat = asin(clamp(d.y, -1.0, 1.0));
@@ -217,7 +221,9 @@ void main() {
   // The sky is evaluated for every pixel (grid lines need screen derivatives,
   // which are only defined outside branches) and kept where the ray got out
   vec3 d = normalize(v);
-  vec3 sky = uBack == 0 ? stars(d) : grid(d);
+  vec3 sky = vec3(0.0);
+  if (uBack == 1) sky = grid(d);
+  else if (uBack == 0) sky = stars(d);${deep ? "\n  else if (escaped) sky = deepSky(d);" : ""}
   if (uView != 0) sky *= 0.35;
   col += (escaped ? trans : 0.0) * sky;
 

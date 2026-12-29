@@ -271,6 +271,9 @@ html.dark:has(.home) body { background-color: #1a1c29; }
     linear-gradient(90deg, var(--hm-grid-major) 1px, transparent 1px);
   background-size: 20px 20px;
 }
+/* A WebGL stage: same shape as the SVG one, dark until the scene is ready */
+.hm-fig-gl { position: relative; aspect-ratio: 440 / 320; background: #05060a; overflow: hidden; }
+.hm-fig-gl canvas { border-radius: 0; }
 .hm-fig-foot {
   display: flex;
   flex-wrap: wrap;
