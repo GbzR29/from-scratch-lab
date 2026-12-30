@@ -137,7 +137,7 @@ export function PythagorasContent({ t }: { t: TrackTranslations }) {
           [r`a,\ b`, tx(t, "mPy_wOther", "the other two sides")],
         ]}
         note={tx(t, "mPy_convNote", "Example: 5, 6, 8. The longest is 8: 5² + 6² = 25 + 36 = 61 and 8² = 64 > 61, so the triangle is obtuse. With 6, 7, 8: 36 + 49 = 85 > 64, acute.")}>
-        {r`c^2 < a^2 + b^2 \Rightarrow \text{acute} \qquad c^2 = a^2 + b^2 \Rightarrow \text{right} \qquad c^2 > a^2 + b^2 \Rightarrow \text{obtuse}`}
+        {r`c^2 < a^2 + b^2 \Rightarrow \text{acute} \qquad c^2 = a^2 + b^2 \Rightarrow \text{${tx(t, "mPy_liveRight", "right")}} \qquad c^2 > a^2 + b^2 \Rightarrow \text{obtuse}`}
       </Equation>
       <LiveFormula label={tx(t, "mPy_liveClass", "Try it: name a triangle from its sides")}
         tex={r`c^2 \;\lessgtr\; a^2 + b^2 \qquad (c = \text{${tx(t, "mPy_liveLongest", "the longest side")}})`}

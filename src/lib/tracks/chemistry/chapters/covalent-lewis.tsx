@@ -65,7 +65,7 @@ export function CovalentLewisContent({ t }: { t: TrackTranslations }) {
       <Derivation t={t} label={tx(t, "chCov_eqCo2", "Carbon dioxide, step by step")}
         steps={[
           { tex: r`4 + 2 \times 6 = 16\ \text{electrons}`, why: tx(t, "chCov_d1", "carbon has 4 valence electrons, each oxygen 6") },
-          { tex: r`\text{O}-\text{C}-\text{O}: \quad 16 - 4 = 12\ \text{left}`, why: tx(t, "chCov_d2", "carbon is less electronegative, so it goes in the middle; two single bonds use 4") },
+          { tex: r`\text{O}-\text{C}-\text{O}: \quad 16 - 4 = 12\ \text{${tx(t, "chCov_texLeft", "left")}}`, why: tx(t, "chCov_d2", "carbon is less electronegative, so it goes in the middle; two single bonds use 4") },
           { tex: r`\text{each O gets 3 lone pairs}: \quad 12 - 12 = 0`, why: tx(t, "chCov_d3", "the oxygens now have octets; no electrons are left for carbon") },
           { tex: r`\text{C has only } 2 + 2 = 4`, why: tx(t, "chCov_d4", "carbon is four electrons short of an octet") },
           { tex: r`\text{O}=\text{C}=\text{O}`, why: tx(t, "chCov_d5", "move one lone pair from each oxygen into a second bond: now every atom has eight, each oxygen with two lone pairs") },

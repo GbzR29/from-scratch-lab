@@ -145,7 +145,7 @@ export function WaveOpticsContent({ t }: { t: TrackTranslations }) {
         steps={[
           { tex: r`\Delta = 2\,n\,t`, why: tx(t, "phWo_f1", "looking straight on, the back reflection crosses the film of thickness t twice; inside the film the wavelength is λ/n, so the extra path counts as 2nt in vacuum wavelengths") },
           { tex: r`\Delta_{total} = 2nt + \tfrac{\lambda}{2}`, why: tx(t, "phWo_f2", "the front reflection (air → soap, into a higher index) flips; the back one (soap → air) does not; so one of the two is half a wave behind") },
-          { tex: r`\green{2nt = \big(m + \tfrac12\big)\lambda \ \text{bright}, \qquad 2nt = m\lambda \ \text{dark}}`, why: tx(t, "phWo_f3", "put that into the interference conditions; each thickness reinforces some wavelengths and removes others, so the film looks coloured") },
+          { tex: r`\green{2nt = \big(m + \tfrac12\big)\lambda \ \text{${tx(t, "phWo_texBright", "bright")}}, \qquad 2nt = m\lambda \ \text{${tx(t, "phWo_texDark", "dark")}}}`, why: tx(t, "phWo_f3", "put that into the interference conditions; each thickness reinforces some wavelengths and removes others, so the film looks coloured") },
           { tex: r`t \to 0: \quad \text{dark for every } \lambda`, why: tx(t, "phWo_f4", "a film much thinner than a wavelength has no path difference left, only the flip: the two reflections cancel for every colour, and the film looks black") },
         ]} />
       <ThinFilmFigure t={t} />

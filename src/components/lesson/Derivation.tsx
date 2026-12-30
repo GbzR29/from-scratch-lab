@@ -15,7 +15,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Transport } from "@/components/lesson/kit/Transport";
 import { scaledMs, useFigureSpeed } from "@/components/lesson/kit/Stepper";
-import { render, useLinkedCard, useSymbolLinks, WhereList } from "./Tex";
+import { useLinkedCard, useSymbolLinks, useTex, WhereList } from "./Tex";
 
 export type DerivationStep = {
   tex: string;
@@ -38,7 +38,8 @@ export function Derivation({ label, steps, where, note, t }: {
   const [speed] = useFigureSpeed();
   const links = useSymbolLinks<HTMLDivElement>();
   const card = useLinkedCard(steps.map(s => s.tex), where);
-  const lines = useMemo(() => card.texs.map(tex => render(`\\displaystyle ${tex}`, false, card.colors)), [card]);
+  const render = useTex();
+  const lines = useMemo(() => card.texs.map(tex => render(`\\displaystyle ${tex}`, false, card.colors)), [card, render]);
   const n = steps.length;
   const focus = picked !== null && picked < shown ? picked : shown - 1;
   // A new line takes the light back from a clicked one

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
+import { useGrouped } from "@/components/lesson/kit/localNumbers";
 import { mat4, compileProgram, forwardFrom, type Vec3 } from "../../kit/gl/gl";
 import { GLView, type Look } from "../../kit/gl/GLView";
 import { tessQuad, type Spacing } from "./tessellator";
@@ -66,6 +67,7 @@ type Res = { prog: WebGLProgram; vao: WebGLVertexArrayObject; vbo: WebGLBuffer; 
 const MODES = ["per edge", "per patch"] as const;
 
 export function TessTerrainFigure({ t }: { t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const [look, setLook] = useState<Look>({ yaw: -0.35, pitch: -0.42, fov: 0.95 });
   const [mode, setMode] = useState<(typeof MODES)[number]>("per edge");
   const [target, setTarget] = useState(12);
@@ -190,7 +192,7 @@ export function TessTerrainFigure({ t }: { t?: TrackTranslations }) {
           frame={[look, mode, target, maxLevel, hScale, spacing, wire, heat, cull]} aspect={16 / 9} />
         <div className="absolute top-3 left-3 font-mono text-[10px] text-white/85 bg-black/45 rounded px-2 py-1 pointer-events-none leading-relaxed">
           <div>{stats.patches} {tx(t, "figTessTer_patches", "patches drawn")} · {stats.culled} {tx(t, "figTessTer_culled", "culled")}</div>
-          <div>{stats.tris.toLocaleString()} {tx(t, "figTessTer_tris", "triangles")}</div>
+          <div>{grouped(stats.tris)} {tx(t, "figTessTer_tris", "triangles")}</div>
         </div>
       </div>
       <div className="p-4 md:p-5 space-y-3">

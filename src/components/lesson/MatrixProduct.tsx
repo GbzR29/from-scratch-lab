@@ -10,11 +10,12 @@
 // when the sizes allow it. Clicking an entry of the product jumps to it.
 
 import { useEffect, useState, type ReactNode } from "react";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Transport } from "@/components/lesson/kit/Transport";
 import { scaledMs, useFigureSpeed } from "@/components/lesson/kit/Stepper";
-import { render } from "./Tex";
+import { useTex } from "./Tex";
 
 export type MatrixPreset = { name: string; A: number[][]; B: number[][]; names?: [string, string] };
 
@@ -23,7 +24,6 @@ const PAIRS = ["amber", "green", "blue", "purple"] as const;
 
 const fmt = (v: number) => String(Math.round(v * 1000) / 1000).replace("-", "−");
 const par = (v: number) => (v < 0 ? `(${fmt(v)})` : fmt(v));
-const toText = (M: number[][]) => M.map(row => row.map(fmt));
 const toNum = (s: string) => {
   const v = parseFloat(s.replace("−", "-").replace(",", "."));
   return Number.isFinite(v) ? v : 0;
@@ -50,6 +50,10 @@ export function MatrixProduct({ t, label, presets, note }: {
   presets: MatrixPreset[];
   note?: ReactNode;
 }) {
+  const { language } = useLanguage();
+  // A cell as text: 0,5 on a Portuguese page, where a dot can be typed too
+  const show = (v: number) => (language === "pt" ? fmt(v).replace(".", ",") : fmt(v));
+  const toText = (M: number[][]) => M.map(row => row.map(show));
   const [preset, setPreset] = useState(0);
   const [A, setA] = useState(() => toText(presets[0].A));
   const [B, setB] = useState(() => toText(presets[0].B));
@@ -57,6 +61,7 @@ export function MatrixProduct({ t, label, presets, note }: {
   const [k, setK] = useState(1);                 // entries filled so far (1 … m·p)
   const [playing, setPlaying] = useState(false);
   const [speed] = useFigureSpeed();
+  const render = useTex();
 
   const m = A.length, n = B.length, p = B[0].length;
   const total = m * p;
@@ -133,7 +138,7 @@ export function MatrixProduct({ t, label, presets, note }: {
           return (
             <button key={`${i}-${j}`} type="button" onClick={() => { setPlaying(false); setK(idx + 1); }}
               className={`mxp-cell mxp-out ${state}`}>
-              {idx < k ? fmt(entry(i, j)) : "?"}
+              {idx < k ? show(entry(i, j)) : "?"}
             </button>
           );
         }} />

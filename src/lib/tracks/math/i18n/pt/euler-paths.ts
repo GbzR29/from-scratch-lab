@@ -110,6 +110,7 @@ const text: Record<string, string> = {
   mEul_key4: "Königsberg tem quatro pedaços de terra ímpares: nenhum passeio atravessa cada ponte uma vez.",
   mEul_key5: "Um ciclo hamiltoniano visita cada vértice uma vez; não se conhece teste simples. Kₙ tem (n − 1)!/2 deles.",
   mEul_key6: "Dirac: n ≥ 3 e todo grau ≥ n/2 garantem um ciclo hamiltoniano, mas não o contrário.",
+  mEul_texEnd: "fim",
 };
 
 export default text;

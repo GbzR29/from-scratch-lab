@@ -4,6 +4,7 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { C, Choice, Figure, Slider } from "@/components/lesson/kit/figure";
+import { useGrouped } from "@/components/lesson/kit/localNumbers";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // The cost of a full rebuild of a project whose .cpp files all use <vector>,
@@ -16,9 +17,9 @@ import { C, Choice, Figure, Slider } from "@/components/lesson/kit/figure";
 const INC_MS = 488, IMP_MS = 92, BUILD_MS = 1681, LINES = 43_135;
 
 const fmtTime = (ms: number) => (ms < 10_000 ? `${(ms / 1000).toFixed(1)} s` : ms < 120_000 ? `${Math.round(ms / 1000)} s` : `${(ms / 60_000).toFixed(1)} min`);
-const fmtInt = (n: number) => n.toLocaleString("en-US");
 
 export function ModuleCostFigure({ t }: { t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const [files, setFiles] = useState(300);
   const [mode, setMode] = useState<"include" | "import">("include");
   const inc = files * INC_MS;
@@ -57,7 +58,7 @@ export function ModuleCostFigure({ t }: { t?: TrackTranslations }) {
             <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">{tx(t, "figCppMod_perFile", "what the compiler does for each file")}</div>
             {mode === "include" ? (
               <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">
-                {tx(t, "figCppMod_incText", "The preprocessor pastes the four headers in: {n} lines of library code before your one-line function. The compiler parses and checks all of it, in every file, every build: 488 ms.").replace("{n}", fmtInt(LINES))}
+                {tx(t, "figCppMod_incText", "The preprocessor pastes the four headers in: {n} lines of library code before your one-line function. The compiler parses and checks all of it, in every file, every build: 488 ms.").replace("{n}", grouped(LINES))}
               </p>
             ) : (
               <p className="text-[12.5px] leading-relaxed text-[var(--text-main)]">
@@ -76,7 +77,7 @@ export function ModuleCostFigure({ t }: { t?: TrackTranslations }) {
           <div className={box}>
             <div className="text-[10px] text-[var(--text-muted)] leading-tight">{tx(t, "figCppMod_lines", "header lines parsed in total")}</div>
             <div className="font-mono text-[15px] font-bold" style={{ color: mode === "include" ? C.red : C.green }}>
-              {mode === "include" ? fmtInt(files * LINES) : fmtInt(LINES)}
+              {mode === "include" ? grouped(files * LINES) : grouped(LINES)}
             </div>
           </div>
           <div className={box}>

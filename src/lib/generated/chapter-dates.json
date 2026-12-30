@@ -757,7 +757,7 @@
   },
   "math/pythagoras": {
     "created": "2026-09-25",
-    "updated": "2026-10-08"
+    "updated": "2026-12-29"
   },
   "math/similarity": {
     "created": "2026-09-26",
@@ -1013,11 +1013,11 @@
   },
   "math/euler-paths": {
     "created": "2026-10-17",
-    "updated": "2026-10-17"
+    "updated": "2026-12-29"
   },
   "math/trees-math": {
     "created": "2026-10-17",
-    "updated": "2026-10-17"
+    "updated": "2026-12-29"
   },
   "math/planar-coloring": {
     "created": "2026-10-17",
@@ -1509,7 +1509,7 @@
   },
   "physics/wave-optics": {
     "created": "2026-10-18",
-    "updated": "2026-10-18"
+    "updated": "2026-12-29"
   },
   "physics/lagrangian": {
     "created": "2026-10-18",

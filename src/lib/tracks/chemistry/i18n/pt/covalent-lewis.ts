@@ -117,6 +117,7 @@ const text: Record<string, string> = {
   chCov_key4: "Ressonância: quando várias estruturas são igualmente boas, a molécula real é um híbrido fixo com ligações médias.",
   chCov_key5: "Moléculas com número ímpar de elétrons, boro e berílio, e átomos grandes do período 3 para baixo fogem da regra do octeto.",
   chCov_key6: "A diferença de eletronegatividade define a polaridade: apolar, covalente polar ou iônica, uma escala contínua só.",
+  chCov_texLeft: "restantes",
 };
 
 export default text;

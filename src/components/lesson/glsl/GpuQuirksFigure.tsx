@@ -142,7 +142,7 @@ export function GpuQuirksFigure({ t }: { t?: TrackTranslations }) {
           <tbody>
             {CASES.map(c => (
               <tr key={c.id} className="border-t border-[var(--code-line)]">
-                <td className="px-3 py-1.5 text-[var(--text-main)] whitespace-nowrap">{tx(t, `figQuirk_e_${c.id}`, c.expr)}</td>
+                <td data-code className="px-3 py-1.5 text-[var(--text-main)] whitespace-nowrap">{tx(t, `figQuirk_e_${c.id}`, c.expr)}</td>
                 <td className="px-3 py-1.5 text-[var(--text-muted)] font-sans">{tx(t, `figQuirk_s_${c.id}`, c.spec)}</td>
                 <td className="px-3 py-1.5 text-right font-bold" style={{ color: tone(v[c.id]) }}>{show(v[c.id])}</td>
               </tr>

@@ -9,6 +9,7 @@
 //   • offers a fullscreen button: native fullscreen plus a landscape lock where
 //     the browser allows it, a fixed overlay elsewhere (iPhone Safari);
 //   • rewrites mouse-only hints ("scroll to zoom") on touch screens.
+// On Portuguese pages its numbers get a decimal comma (localNumbers.ts).
 // The stage is found from the DOM, so figures need no extra markup: it is the
 // largest canvas/svg, widened to its biggest ancestor that holds no controls.
 // Styles live in globals.css under "Figure frame".
@@ -16,6 +17,7 @@
 import { useCallback, useEffect, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { useLocalNumbers } from "./localNumbers";
 import { STACKED, TOUCH } from "./media";
 
 const FRAME = "relative my-6 rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shadow-sm";
@@ -107,6 +109,7 @@ export function FigureShell({ as = "figure", ref, className = "", fullscreen = t
   }) {
   const root = useRef<HTMLElement | null>(null);
   const { language } = useLanguage();
+  useLocalNumbers(root);
   const [fs, setFs] = useState<null | "native" | "overlay">(null);
 
   const setRef = useCallback((el: HTMLElement | null) => {

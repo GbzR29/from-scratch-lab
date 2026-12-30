@@ -115,6 +115,7 @@ const text: Record<string, string> = {
   mTree_key4: "Todo grafo conexo tem uma árvore geradora; o determinante de Kirchhoff as conta.",
   mTree_key5: "Uma árvore binária cheia tem uma folha a mais que vértices internos; altura h permite no máximo 2ʰ folhas.",
   mTree_key6: "Cayley: nⁿ⁻² árvores rotuladas, porque o código de Prüfer as associa uma a uma a listas de n − 2 rótulos.",
+  mTree_texOn: "com",
 };
 
 export default text;

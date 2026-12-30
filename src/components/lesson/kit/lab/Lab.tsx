@@ -15,6 +15,7 @@
 // LabParts.tsx. Styles: src/styles/lab.css.
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useLocalNumbers } from "../localNumbers";
 import { createPortal } from "react-dom";
 import { Check, ChevronLeft, ChevronRight, Maximize2, RotateCcw, X } from "lucide-react";
 import { tx } from "@/lib/tracks/tx";
@@ -70,7 +71,9 @@ export function Lab({ lab, title, steps, insights = [], stage, controls, recap =
   const [hint, setHint] = useState(false);
   const opened = useRef(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const root = useRef<HTMLDivElement>(null);
   useEffect(() => setMounted(true), []);
+  useLocalNumbers(root, mounted && open);
 
   const reached = new Set(progress.reached);
   const step = steps[Math.min(at, steps.length - 1)];
@@ -119,7 +122,7 @@ export function Lab({ lab, title, steps, insights = [], stage, controls, recap =
   const finish = () => { setProgress({ ...progress, done: true }); setFinished(true); };
 
   return createPortal(
-    <div className="lab-root fixed inset-0 z-[70] flex flex-col bg-[var(--bg)] text-[var(--text-main)]" role="dialog" aria-modal="true" aria-label={title}
+    <div ref={root} className="lab-root fixed inset-0 z-[70] flex flex-col bg-[var(--bg)] text-[var(--text-main)]" role="dialog" aria-modal="true" aria-label={title}
       data-lab-focus={!finished && step.focus && !ready ? step.focus : undefined}>
       {/* ── Top bar: title, progress, close ── */}
       <header className="flex items-center gap-3 px-3 md:px-5 h-12 flex-shrink-0 border-b border-[var(--border)] bg-[var(--surface)]">

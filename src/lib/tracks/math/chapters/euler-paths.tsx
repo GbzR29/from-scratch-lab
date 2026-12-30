@@ -70,8 +70,8 @@ export function EulerPathsContent({ t }: { t: TrackTranslations }) {
       <Derivation t={t} label={tx(t, "mEul_eqNec", "What an Euler trail forces on the degrees")}
         steps={[
           { full: true, tex: r`\deg v = 2 \times (\text{number of times the trail passes through } v)`, why: tx(t, "mEul_n1", "for a vertex in the middle of the trail: each pass uses one edge in and one edge out") },
-          { full: true, tex: r`\deg(\text{start}) = 1 + 2(\ldots), \qquad \deg(\text{end}) = 2(\ldots) + 1`, why: tx(t, "mEul_n2", "the start has one extra edge out, the end one extra edge in: both odd, if they differ") },
-          { full: true, tex: r`\text{start} = \text{end} \;\Rightarrow\; \deg = 1 + 2(\ldots) + 1 = \text{even}`, why: tx(t, "mEul_n3", "for a circuit the two extra edges belong to the same vertex") },
+          { full: true, tex: r`\deg(\text{start}) = 1 + 2(\ldots), \qquad \deg(\text{${tx(t, "mEul_texEnd", "end")}}) = 2(\ldots) + 1`, why: tx(t, "mEul_n2", "the start has one extra edge out, the end one extra edge in: both odd, if they differ") },
+          { full: true, tex: r`\text{start} = \text{${tx(t, "mEul_texEnd", "end")}} \;\Rightarrow\; \deg = 1 + 2(\ldots) + 1 = \text{even}`, why: tx(t, "mEul_n3", "for a circuit the two extra edges belong to the same vertex") },
           { full: true, tex: r`\green{\text{circuit: no odd vertex} \qquad \text{trail: exactly 2 odd vertices, its two ends}}`, why: tx(t, "mEul_n4", "so the number of odd vertices must be 0 or 2") },
         ]} />
       <p>

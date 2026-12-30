@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Figure, Choice, Readout, Row, C, T, f2 } from "@/components/lesson/kit/figure";
+import { useGrouped } from "@/components/lesson/kit/localNumbers";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // The post-processing pass needs geometry that covers every pixel once. Left:
@@ -46,6 +47,7 @@ function blocks(w: number, h: number) {
 }
 
 export function FullscreenTriFigure({ t }: { t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const L = (k: string, en: string) => tx(t, `figFsTri_${k}`, en);
   const [mode, setMode] = useState<Mode>("quad");
   const [res, setRes] = useState<Res>("1080");
@@ -62,9 +64,9 @@ export function FullscreenTriFigure({ t }: { t?: TrackTranslations }) {
       controls={<>
         <Row>
           <Choice value={res} onChange={setRes} options={[["720", "720p"], ["1080", "1080p"], ["2160", "4K"]] as const} />
-          <Readout>{L("pixels", "pixels")} {(w * h).toLocaleString("en-US")}</Readout>
-          <Readout color={quad ? C.red : C.green}>{L("twice", "blocks shaded twice")} {quad ? big.toLocaleString("en-US") : 0}</Readout>
-          <Readout color={quad ? C.red : C.green}>{L("extra", "extra invocations")} {quad ? `${(big * 4).toLocaleString("en-US")} (${f2((big * 4 * 100) / (w * h), 2)}%)` : "0"}</Readout>
+          <Readout>{L("pixels", "pixels")} {grouped(w * h)}</Readout>
+          <Readout color={quad ? C.red : C.green}>{L("twice", "blocks shaded twice")} {quad ? grouped(big) : 0}</Readout>
+          <Readout color={quad ? C.red : C.green}>{L("extra", "extra invocations")} {quad ? `${grouped(big * 4)} (${f2((big * 4 * 100) / (w * h), 2)}%)` : "0"}</Readout>
         </Row>
         <div className="font-mono text-[10.5px] text-[var(--text-muted)] flex flex-wrap gap-x-4">
           {verts.map((p, i) => (

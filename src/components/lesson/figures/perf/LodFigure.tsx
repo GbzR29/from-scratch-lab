@@ -6,6 +6,7 @@ import type { TrackTranslations } from "@/lib/tracks/types";
 import { mat4, compileProgram, forwardFrom, norm, type Vec3 } from "../../kit/gl/gl";
 import { GLView, useAnimationTime, type Look } from "../../kit/gl/GLView";
 import { useVisible } from "../../kit/figure";
+import { useGrouped } from "@/components/lesson/kit/localNumbers";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
 
 // ── What this figure shows ────────────────────────────────────────────────────
@@ -101,6 +102,7 @@ type Res = {
 };
 
 export function LodFigure({ t }: { t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const [look, setLook] = useState<Look>({ yaw: 0.2, pitch: -0.28, fov: 0.9 });
   const [tint, setTint] = useState(true);
   const [bias, setBias] = useState(1);
@@ -227,7 +229,7 @@ export function LodFigure({ t }: { t?: TrackTranslations }) {
           {stats.counts.map((c, i) => (
             <div key={i}><span style={{ color: LOD_COLORS[i] }}>■</span> LOD{i} ({TRIS[i]} tris): {c}</div>
           ))}
-          <div className="mt-1">{stats.tris.toLocaleString()} {tx(t, "figLod_tris", "triangles")} · {stats.all ? ((stats.tris / stats.all) * 100).toFixed(1) : 0}% {tx(t, "figLod_ofAll", "of all-LOD0")}</div>
+          <div className="mt-1">{grouped(stats.tris)} {tx(t, "figLod_tris", "triangles")} · {stats.all ? ((stats.tris / stats.all) * 100).toFixed(1) : 0}% {tx(t, "figLod_ofAll", "of all-LOD0")}</div>
           <div>{tx(t, "figLod_switches", "switches this frame")}: {stats.switches}</div>
         </div>
       </div>

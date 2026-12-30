@@ -62,7 +62,7 @@ export function TreesMathContent({ t }: { t: TrackTranslations }) {
         steps={[
           { full: true, tex: r`n = 1: \quad 0 \text{ edges} = 1 - 1`, why: tx(t, "mTree_i1", "base case: a single vertex, no edge") },
           { full: true, tex: r`\text{assume every tree on } k \text{ vertices has } k - 1 \text{ edges}`, why: tx(t, "mTree_i2", "inductive hypothesis, for some k ≥ 1") },
-          { full: true, tex: r`T \text{ on } k + 1 \text{ vertices} \;\to\; T - \text{leaf: a tree on } k \text{ vertices}`, why: tx(t, "mTree_i3", "T has a leaf (it has at least 2 vertices); remove it with its edge") },
+          { full: true, tex: r`T \text{ ${tx(t, "mTree_texOn", "on")} } k + 1 \text{ vertices} \;\to\; T - \text{leaf: a tree on } k \text{ vertices}`, why: tx(t, "mTree_i3", "T has a leaf (it has at least 2 vertices); remove it with its edge") },
           { full: true, tex: r`E(T) = (k - 1) + 1 = \green{k = (k + 1) - 1}`, why: tx(t, "mTree_i4", "the smaller tree has k − 1 edges by the hypothesis, and one edge was removed") },
         ]} />
       <p>

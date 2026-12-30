@@ -4,6 +4,7 @@ import { useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { C, Choice, Figure } from "@/components/lesson/kit/figure";
+import { useGrouped } from "@/components/lesson/kit/localNumbers";
 
 // ── What this figure shows ────────────────────────────────────────────────────
 // What the cache actually loads when a loop touches a few fields of a
@@ -28,9 +29,9 @@ const LOOPS: Record<Loop, { fields: Field[]; code: string }> = {
 const N = 4_000_000;
 const LINES_SHOWN = 6;
 const fmtMB = (bytes: number) => `${(bytes / 1_000_000).toFixed(0)} MB`;
-const fmtInt = (n: number) => n.toLocaleString("en-US");
 
 export function CacheLineFigure({ t }: { t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const [layout, setLayout] = useState<"aos" | "soa">("aos");
   const [loop, setLoop] = useState<Loop>("movey");
   const used = new Set<Field>(LOOPS[loop].fields);
@@ -112,7 +113,7 @@ export function CacheLineFigure({ t }: { t?: TrackTranslations }) {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           <div className={box}>
             <div className="text-[10px] text-[var(--text-muted)] leading-tight">{tx(t, "figCppCache_cLines", "cache lines for 4M particles")}</div>
-            <div className="font-mono text-[15px] font-bold text-[var(--text-main)]">{fmtInt(lines)}</div>
+            <div className="font-mono text-[15px] font-bold text-[var(--text-main)]">{grouped(lines)}</div>
           </div>
           <div className={box}>
             <div className="text-[10px] text-[var(--text-muted)] leading-tight">{tx(t, "figCppCache_cBytes", "bytes read from memory")}</div>

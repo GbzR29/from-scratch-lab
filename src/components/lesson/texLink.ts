@@ -56,8 +56,11 @@ function parse(s: string, i = 0, close = ""): [Atom[], number] {
       const [inner, k] = parse(s, j + 1, "}");
       return [atom(j, k, `{${inner.map(a => a.key).join("")}}`, "sym", [inner]), k];
     }
-    const [one, k] = parse(s.slice(0, j) + s.slice(j).match(/^(\\[a-zA-Z]+|\\.|.)/)![0], j);
-    return [one[0] ?? null, k];
+    // A command comes with its own arguments: the index of V_\text{cone} is the whole word
+    const token = s.slice(j).match(/^(\\[a-zA-Z]+|\\.|.)/)![0];
+    let k = j + token.length;
+    for (let n = OPAQUE[token.slice(1)] ?? ARGS[token.slice(1)] ?? 0; token[0] === "\\" && n > 0; n--) k = arg(k)[1];
+    return [parse(s.slice(0, k), j)[0][0] ?? null, k];
   };
 
   while (i < s.length) {

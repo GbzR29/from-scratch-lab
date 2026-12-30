@@ -14,6 +14,13 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Fórmulas e figuras das páginas em português, com notação brasileira.** Cada fórmula continua escrita uma vez só.
+  - **Fórmulas:** vírgula decimal (460 fórmulas tinham ponto) e ponto e vírgula entre os números de uma lista, como em (0,5; 2).
+  - **Palavras dentro das fórmulas:** as frases em inglês ("if", "area under", "for every", "number of walks" e outras) aparecem em português, inclusive nos passos das derivações. Nomes de variáveis e de código continuam como estão.
+  - **Figuras:** vírgula decimal nos rótulos, controles e resultados, também enquanto a figura roda. Código, versões (OpenGL 4.6) e milhares (1.000) ficam com ponto. Números inteiros grandes usam espaço: 1 048 576.
+  - **Produto de matrizes:** as células mostram e aceitam vírgula.
+  - **Volumes, EN e PT:** letras coloridas no meio de palavras, como o r de "frustum", não acontecem mais.
+  - Testes novos (`tests/tex.test.ts` e `tests/tables.test.ts`); um deles falha se uma frase em inglês ficar dentro de uma fórmula.
 - **Por dentro da GPU** (`/explore/gpu`, EN e PT): laboratório em tela cheia que acompanha um triângulo dos 72 bytes do VBO até o framebuffer, em sete etapas contínuas: memória, layout, vertex shader, recorte, rasterização, fragment shader e framebuffer. Tem cartão na aula "O pipeline gráfico", na página inicial e em `/explore`.
   - **Dá para mudar:** qualquer bit ou float do buffer, stride e offset (com os erros comuns prontos), a posição dos vértices arrastando, a transformação com perspectiva, o tamanho do framebuffer, quatro fragment shaders e o teste de profundidade. Cada mudança refaz todas as etapas seguintes.
   - **Dá para ver:** os números antes e depois de cada etapa, a parte de cada vértice em um pixel escolhido, a cor e a profundidade dele e o código C++ ou GLSL da etapa, escrito com os valores atuais.

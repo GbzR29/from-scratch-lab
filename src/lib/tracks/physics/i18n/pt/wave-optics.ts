@@ -120,6 +120,8 @@ const text: Record<string, string> = {
   phWo_key3: "Toda abertura borra um ponto num disco de ângulo 1,22 λ/D; esse é o limite de difração de telescópios e olhos.",
   phWo_key4: "Uma rede obedece a d sen θ = mλ com linhas bem nítidas, e separa a luz no seu espectro.",
   phWo_key5: "Películas finas colorem a luz por 2nt mais meia onda a cada reflexão para um índice maior; películas de λ/(4n) cancelam reflexos.",
+  phWo_texBright: "claro",
+  phWo_texDark: "escuro",
 };
 
 export default text;

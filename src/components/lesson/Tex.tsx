@@ -2,8 +2,9 @@
 
 import katex from "katex";
 import "katex/dist/katex.min.css";
-import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
+import { portugueseTex } from "@/lib/tracks/texLocal";
 import { autoLink } from "./texLink";
 
 // The "where" heading of an equation's symbol list, and the words/symbols toggle, per UI language
@@ -52,7 +53,7 @@ const MACROS: Record<string, string> = {
 /** \sym id → colour class, for the symbols of one card (see symColors). */
 export type SymColors = Map<string, string>;
 
-export function render(tex: string, display: boolean, colors?: SymColors): string {
+function render(tex: string, display: boolean, colors?: SymColors): string {
   const html = katex.renderToString(tex, {
     displayMode: display,
     throwOnError: false,          // a typo shows red source instead of crashing the page
@@ -66,6 +67,13 @@ export function render(tex: string, display: boolean, colors?: SymColors): strin
     const c = ids.split(" ").map(id => colors.get(id)).find(Boolean);
     return c ? `class="enclosing ${c}" data-sym="${ids}"` : m;
   });
+}
+
+/** TeX → HTML in the notation of the page's language (texLocal.ts): every formula of the site goes through here. */
+export function useTex() {
+  const { language } = useLanguage();
+  return useCallback((tex: string, display: boolean, colors?: SymColors) =>
+    render(language === "pt" ? portugueseTex(tex) : tex, display, colors), [language]);
 }
 
 const SYM = /\\sym\{([\w-]+)[^}]*\}(\{\\(red|green|blue|amber|purple|cyan|muted)\{)?/;
@@ -138,6 +146,7 @@ export function useSymbolLinks<E extends HTMLElement>() {
  */
 export const WhereList = memo(function WhereList({ where, colors }: { where?: [string, ReactNode][]; colors?: SymColors }) {
   const { language } = useLanguage();
+  const render = useTex();
   if (!where?.length) return null;
   return (
     <div className="px-4 pb-3.5 pt-1 border-t border-[var(--separator)] grid gap-x-4 gap-y-1.5 grid-cols-[auto_1fr] items-baseline text-[13px]">
@@ -154,6 +163,7 @@ export const WhereList = memo(function WhereList({ where, colors }: { where?: [s
 
 /** Inline formula: <Tex>{String.raw`\cos\theta`}</Tex> */
 export function Tex({ children }: { children: string }) {
+  const render = useTex();
   return <span className="tex-inline" dangerouslySetInnerHTML={{ __html: render(children, false) }} />;
 }
 
@@ -177,7 +187,8 @@ export function Equation({ children, label, where, note, notes, glsl, glm, words
   const [inWords, setInWords] = useState(false);
   const links = useSymbolLinks<HTMLDivElement>();
   const card = useLinkedCard([children], where);
-  const html = useMemo(() => render(card.texs[0], true, card.colors), [card]);
+  const render = useTex();
+  const html = useMemo(() => render(card.texs[0], true, card.colors), [card, render]);
   const [wordsLabel, symbolsLabel] = IN_WORDS[language] ?? IN_WORDS.en;
   return (
     <div ref={links.ref} {...links.handlers} className="eq-card my-6 rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-[var(--shadow-sm)] overflow-hidden">

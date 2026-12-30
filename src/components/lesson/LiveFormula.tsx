@@ -8,7 +8,8 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import { Slider } from "@/components/lesson/kit/figure";
-import { render, useLinkedCard, useSymbolLinks, WhereList } from "./Tex";
+import { useLocalNumbers } from "@/components/lesson/kit/localNumbers";
+import { useLinkedCard, useSymbolLinks, useTex, WhereList } from "./Tex";
 
 export type LiveVar = {
   id: string;
@@ -29,8 +30,10 @@ export function LiveFormula({ label, tex, vars, compute, where, note }: {
 }) {
   const [vals, setVals] = useState<Record<string, number>>(() => Object.fromEntries(vars.map(v => [v.id, v.value])));
   const links = useSymbolLinks<HTMLDivElement>();
+  useLocalNumbers(links.ref);
   const card = useLinkedCard([tex], where);
-  const html = useMemo(() => render(card.texs[0], true, card.colors), [card]);
+  const render = useTex();
+  const html = useMemo(() => render(card.texs[0], true, card.colors), [card, render]);
   const out = compute(vals);
 
   return (

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
 import { Btn, C, Figure, Readout, Row, Slider, f2, useFrame, useVisible } from "@/components/lesson/kit/figure";
+import { useGrouped } from "@/components/lesson/kit/localNumbers";
 import { random, type LlmLang } from "./llm";
 import { drawChar, encode, nextChar, readGpt, type TinyGpt } from "./gptNumpy";
 import { ModelStatus, useModel } from "./parts";
@@ -22,6 +23,7 @@ const FIELD = "w-full rounded-lg border border-[var(--border)] bg-[var(--surface
 const urlOf = (lang: LlmLang) => `/models/gpt-numpy-${lang}.bin`;
 
 export function GptNumpyFigure({ t }: { t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const vis = useVisible<HTMLDivElement>();
   const [lang, setLang] = useState<LlmLang>(usePageModel());
   const loaded = useModel<TinyGpt>(urlOf(lang), readGpt, vis.on);
@@ -92,7 +94,7 @@ export function GptNumpyFigure({ t }: { t?: TrackTranslations }) {
         </Row>
         {gpt && (
           <Row>
-            <Readout>{gpt.params.toLocaleString()} {L("params", "parameters")}</Readout>
+            <Readout>{grouped(gpt.params)} {L("params", "parameters")}</Readout>
             <Readout>{gpt.chars.length} {L("chars", "characters")}</Readout>
             {last && <Readout color={C.teal}>{L("unseen", "loss on unseen text")} {f2(last[2], 2)}</Readout>}
           </Row>
@@ -113,6 +115,7 @@ export function GptNumpyFigure({ t }: { t?: TrackTranslations }) {
 
 /** The training log as two lines: the batch loss and the loss on unseen text. */
 function Curve({ log, t }: { log: TinyGpt["log"]; t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const W = 600, H = 120, P = 28;
   const steps = log.at(-1)![0], top = Math.ceil(Math.max(...log.map((r) => Math.max(r[1], r[2]))));
   const x = (s: number) => P + (s / steps) * (W - P - 8);
@@ -130,7 +133,7 @@ function Curve({ log, t }: { log: TinyGpt["log"]; t?: TrackTranslations }) {
       <path d={line(1)} fill="none" stroke={C.amber} strokeWidth={1.6} />
       <path d={line(2)} fill="none" stroke={C.teal} strokeWidth={1.6} />
       <text x={P} y={H - 6} fontSize="10.5" fill="currentColor" opacity={0.7} fontFamily="monospace">{L("step", "step")} 0</text>
-      <text x={W - 8} y={H - 6} textAnchor="end" fontSize="10.5" fill="currentColor" opacity={0.7} fontFamily="monospace">{steps.toLocaleString()}</text>
+      <text x={W - 8} y={H - 6} textAnchor="end" fontSize="10.5" fill="currentColor" opacity={0.7} fontFamily="monospace">{grouped(steps)}</text>
       <text x={W / 2 - 8} y={H - 6} textAnchor="end" fontSize="10.5" fill={C.amber} fontFamily="monospace">{L("batch", "loss on the batch")}</text>
       <text x={W / 2 + 8} y={H - 6} fontSize="10.5" fill={C.teal} fontFamily="monospace">{L("unseenLine", "on unseen text")}</text>
     </svg>

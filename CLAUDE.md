@@ -80,6 +80,9 @@ src/lib/i18n/                          UI strings (en/pt/zh/es) + lessons.ts (lo
 src/lib/tracks/<track>/i18n/<lang>/    lesson translations, one file per chapter module + _track.ts (titles, sections)
 src/components/lesson/i18n/<lang>/     widget translations, one file per figures/ topic folder
 src/lib/tracks/decimals.ts             decimal comma of plain-number table cells in PT (LessonTable applies it; `versions` = the numbers are versions); write such cells once, with a dot; cells with words go through tx
+src/lib/tracks/texLocal.ts, texWords.ts   the TeX of every formula on a PT page: decimal commas, `;` in lists and the EN → PT words of its \text{…} (Tex.tsx applies it through useTex);
+                                       write formulas once, in English notation; a new phrase inside \text goes in texWords.ts (tests/tex.test.ts lists what is missing), a word with a different meaning in one lesson through tx
+src/components/lesson/kit/localNumbers.ts   the same for the text of figures: FigureShell, Lab and LiveFormula rewrite "0.5" as "0,5" on PT pages (decimalText in decimals.ts; data-code = leave this text alone); useGrouped = whole numbers in threes
 src/components/lesson/LessonComponents.tsx   CodeBlock, Callout, H2, H3, IC, LessonTable, MathBlock, diagrams
 src/components/lesson/ChapterContent.tsx   renders the open chapter (React.lazy + Suspense), preloads the next one
 src/components/lesson/Prose.tsx        Article, Lead, KeyIdeas — chapter page wrappers

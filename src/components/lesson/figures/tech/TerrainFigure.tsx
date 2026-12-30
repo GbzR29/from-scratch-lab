@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { tx } from "@/lib/tracks/tx";
 import type { TrackTranslations } from "@/lib/tracks/types";
+import { useGrouped } from "@/components/lesson/kit/localNumbers";
 import { mat4, compileProgram, forwardFrom, type Vec3 } from "../../kit/gl/gl";
 import { GLView, type Look } from "../../kit/gl/GLView";
 import { FigureShell } from "@/components/lesson/kit/FigureShell";
@@ -86,6 +87,7 @@ void main() {
 const LOD_TINT: Vec3[] = [[1.3, 0.7, 0.7], [0.8, 1.25, 0.75], [0.7, 0.85, 1.35], [1.25, 1.15, 0.6]];
 
 export function TerrainFigure({ t }: { t?: TrackTranslations }) {
+  const grouped = useGrouped();
   const heights = useMemo(makeHeights, []);
   const [look, setLook] = useState<Look>({ yaw: 0.7, pitch: -0.45, fov: 1.0 });
   const [dist, setDist] = useState(115);
@@ -203,7 +205,7 @@ export function TerrainFigure({ t }: { t?: TrackTranslations }) {
       <div className="bg-[var(--code-bg)] border-b border-[var(--border)] p-2 relative">
         <GLView<Res> orbit init={init} draw={draw} look={look} onLook={onLook} frame={[look, dist, lodDist, skirts, tint, grid, splat]} aspect={16 / 9} />
         <div className="absolute top-3 left-3 font-mono text-[10px] text-white/85 bg-black/45 rounded px-2 py-1 pointer-events-none">
-          {stats.tris.toLocaleString()} {tx(t, "figTerr_tris", "triangles")} · {tx(t, "figTerr_vs", "full detail would be")} {stats.full.toLocaleString()}
+          {grouped(stats.tris)} {tx(t, "figTerr_tris", "triangles")} · {tx(t, "figTerr_vs", "full detail would be")} {grouped(stats.full)}
         </div>
       </div>
       <div className="p-4 md:p-5 space-y-3">
