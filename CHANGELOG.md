@@ -14,6 +14,7 @@ Totais em 2026-10-09: 9 trilhas e 243 lições (OpenGL 70 · Matemática 62 · G
 
 ### 2026-12-29
 
+- **Fórmulas para leitores de tela, EN e PT:** 45 fórmulas com `\max`, `\min` ou `\det` sozinho num índice ou denominador (como v_max), em 34 páginas, tinham a versão em MathML quebrada, e o Firefox avisava no console. Agora ela é válida. O desenho não muda. Um teste novo desenha as fórmulas das lições nas duas línguas e confere isso.
 - **Fórmulas e figuras das páginas em português, com notação brasileira.** Cada fórmula continua escrita uma vez só.
   - **Fórmulas:** vírgula decimal (460 fórmulas tinham ponto) e ponto e vírgula entre os números de uma lista, como em (0,5; 2).
   - **Palavras dentro das fórmulas:** as frases em inglês ("if", "area under", "for every", "number of walks" e outras) aparecem em português, inclusive nos passos das derivações. Nomes de variáveis e de código continuam como estão.

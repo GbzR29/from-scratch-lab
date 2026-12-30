@@ -93,6 +93,7 @@ src/components/lesson/ReportLink.tsx   "report an error" button + ReportDialog.t
                                        (src/lib/report/; needs GITHUB_REPORT_TOKEN in the environment, without it the form offers GitHub's page); under every lesson, its right rail and every simulator
 src/components/lesson/headingId.ts     ids of the h2/h3 sections: always from the English heading (tx.ts remembers it), so #links work in every language
 src/components/lesson/Tex.tsx          Equation (KaTeX); \sym{id}{…} links a symbol to its "where" line and colours it (ids in "where" get auto colours; \sym{a b}{…} = several groups); `words` = "in words" toggle
+src/components/lesson/texRender.ts      TeX → HTML with KaTeX (macros, colours, valid MathML for screen readers), no React, so tests render every formula with it
 src/components/lesson/Derivation.tsx   step-by-step derivation (lines + reasons, Transport bar); LiveFormula.tsx: formula with sliders, numbers plugged in live
 src/components/lesson/texLink.ts       autoLink: finds each "where" symbol inside the formula and adds the \sym links itself (cards with a hand-written \sym are left alone)
 src/components/lesson/texMatrix.ts     bmatrix + linkedProduct (A·B = C with row/column-linked \sym ids); MatrixProduct.tsx: product filled entry by entry

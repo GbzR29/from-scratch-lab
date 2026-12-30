@@ -1,73 +1,21 @@
 "use client";
 
-import katex from "katex";
+// ── Formula components ────────────────────────────────────────────────────────
+// Inline formulas, equation cards and their "where" lists. The TeX itself (the
+// colour macros, \sym links) is explained in texRender.ts.
+
 import "katex/dist/katex.min.css";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 import { portugueseTex } from "@/lib/tracks/texLocal";
 import { autoLink } from "./texLink";
+import { render, type SymColors } from "./texRender";
 
 // The "where" heading of an equation's symbol list, and the words/symbols toggle, per UI language
 const WHERE: Record<string, string> = { en: "where", pt: "onde", es: "donde", zh: "其中" };
 const IN_WORDS: Record<string, [string, string]> = {
   en: ["in words", "symbols"], pt: ["em palavras", "símbolos"], es: ["en palabras", "símbolos"], zh: ["文字", "符号"],
 };
-
-// ── LaTeX for lessons ─────────────────────────────────────────────────────────
-// Rendered to HTML on the server with KaTeX, so formulas appear with the page
-// and never shift the layout. Colour macros map to CSS classes (see
-// globals.css → .tx-*), so a symbol is the same colour here and in the figures
-// in both themes:
-//   \red{…} \green{…} \blue{…} \amber{…} \purple{…} \cyan{…} \muted{…}
-// A few shorthands keep lighting formulas short:
-//   \vN \vL \vV \vR \vH   bold unit vectors n̂, l̂, v̂, r̂, ĥ in their figure colours
-//   \dotp{a}{b}           a · b
-// Linked symbols: \sym{id}{…} marks a symbol. Pointing at it (or tapping it)
-// lights it up everywhere in the same equation, together with the "where"
-// line whose symbol carries the same \sym id, and the other way round.
-//   • Colour comes for free: every id explained in the "where" list gets its
-//     own colour, in the formula and in its line alike, unless its TeX already
-//     picks one (\sym{now}{\amber{X_n}}).
-//   • One symbol can belong to several groups: \sym{r2 e21 e22}{c}. The first
-//     id is the one pointing at it lights; the others make it light up when
-//     any of those ids is lit (see texMatrix.ts: an entry of a product lights
-//     its row and its column). Its colour is that of its first coloured id.
-
-const MACROS: Record<string, string> = {
-  "\\sym": "\\htmlData{sym=#1}{#2}",
-  "\\red": "\\htmlClass{tx-red}{#1}",
-  "\\green": "\\htmlClass{tx-green}{#1}",
-  "\\blue": "\\htmlClass{tx-blue}{#1}",
-  "\\amber": "\\htmlClass{tx-amber}{#1}",
-  "\\purple": "\\htmlClass{tx-purple}{#1}",
-  "\\cyan": "\\htmlClass{tx-cyan}{#1}",
-  "\\muted": "\\htmlClass{tx-muted}{#1}",
-  "\\vN": "\\green{\\hat{\\mathbf{n}}}",
-  "\\vL": "\\amber{\\hat{\\mathbf{l}}}",
-  "\\vV": "\\blue{\\hat{\\mathbf{v}}}",
-  "\\vR": "\\red{\\hat{\\mathbf{r}}}",
-  "\\vH": "\\purple{\\hat{\\mathbf{h}}}",
-  "\\dotp": "{#1}\\cdot{#2}",
-};
-
-/** \sym id → colour class, for the symbols of one card (see symColors). */
-export type SymColors = Map<string, string>;
-
-function render(tex: string, display: boolean, colors?: SymColors): string {
-  const html = katex.renderToString(tex, {
-    displayMode: display,
-    throwOnError: false,          // a typo shows red source instead of crashing the page
-    strict: false,
-    macros: { ...MACROS },
-    trust: ctx => ctx.command === "\\htmlClass" || ctx.command === "\\htmlData",
-  });
-  if (!colors?.size) return html;
-  // KaTeX writes \htmlData as <span class="enclosing" data-sym="…">: colour it by its first id that has a colour
-  return html.replace(/class="enclosing" data-sym="([\w -]+)"/g, (m, ids: string) => {
-    const c = ids.split(" ").map(id => colors.get(id)).find(Boolean);
-    return c ? `class="enclosing ${c}" data-sym="${ids}"` : m;
-  });
-}
 
 /** TeX → HTML in the notation of the page's language (texLocal.ts): every formula of the site goes through here. */
 export function useTex() {
